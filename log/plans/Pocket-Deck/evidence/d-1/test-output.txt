@@ -1,0 +1,14 @@
+PASS  1440px layout  · wide
+PASS  1440px no horizontal scroll
+PASS  keyboard fires deck-button (9 keys, down+up)  · up:down,up:up,down:down,down:up,left:down,left:up,right:down,right:up,a:down,a:up,b:down,b:up,x:down,x:up,y:down,y:up,shoulder:down,shoulder:up
+PASS  pointer press depresses A  · a
+PASS  undock() then dock(rect) resolve  · {"undocked":true,"docked":true}
+PASS  1440px snapshot 466x466 ImageData  · ImageData nonzero-samples=2239 backend=unified
+PASS  compare(): identical ~0, vs black >= 0, diff is 466 ImageData  · {"same":0,"vs":52.305390287780824,"dw":466,"dcls":"ImageData"}
+PASS  1440px no page errors
+PASS  390px layout  · tall
+PASS  390px no horizontal scroll
+PASS  390px snapshot 466x466 ImageData  · ImageData nonzero-samples=2239 backend=unified
+PASS  compare(): identical ~0, vs black >= 0, diff is 466 ImageData  · {"same":0,"vs":29.949529370590728,"dw":466,"dcls":"ImageData"}
+PASS  390px no page errors
+ALL PASS
