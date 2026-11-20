@@ -1,6 +1,6 @@
 # Golden frames
 
-Pixel and structure checks that the entity looks the same on every surface. Today it compares the Pocket device renderer (`nebula_lite` via `RaBbLE-Pocket/sim` sources, no hardware) with the web rig (Puppet Spec page, `prop='pocket'`, elevation 17). Later the unified NeBuLA web backend plugs in (W2-5/W2-6).
+Pixel and structure checks that the entity looks the same on every surface. Today it compares the Pocket device renderer (`nebula_lite` via `RaBbLE-Pocket/sim` sources, no hardware) with the web rig (Puppet Spec page, `prop='pocket'`, elevation 0, head-on: ruling 27). Later the unified NeBuLA web backend plugs in (W2-5/W2-6).
 
 | File | What |
 |---|---|
@@ -17,7 +17,8 @@ Pixel and structure checks that the entity looks the same on every surface. Toda
 ```bash
 cd RaBbLE-Grimoire/registry/entity/golden
 uv venv .venv && uv pip install pillow numpy playwright && .venv/bin/python -m playwright install chromium
-./run.sh                 # capture both surfaces, diff; exit 0 = green
+./run.sh                 # = --surface pocket: set head_on, device vs web rig at elevation 0; exit 0 = green
+./run.sh --surface web   # set tilt17: web-only surfaces at elevation 17, baseline guard (baselines/web-tilt17), no device compare
 .venv/bin/python -I diff.py --only swap_0.50    # re-diff without recapturing
 ```
 
@@ -44,3 +45,7 @@ Upload `out/report/` as the artifact on failure. Run it when `RaBbLE-Pocket/firm
 ## Tuning notes
 
 Crops and masks (`CROP`, `MASKS`) and tolerances (`TOL`, `TOL_BASE`) are at the top of `diff.py`. Device mesh and ring sit outside the device crop; glass is not drawn by either surface yet, so the mask lists are empty and ready for W2-7b/d. The web rig has no listening or boot, so those fixtures are device-only (baseline guard).
+
+## Sets (W2-4b, S354)
+
+`head_on` (Pocket surfaces, `expected.json`, `baselines/web`): elevation 0. `tilt17` (web-only, `baselines/web-tilt17`; `expected.tilt17.json` is the historical U1 device-vs-17 record). Re-recorded against RaBbLE-Pocket 0c27163 and RaBbLE-NeBuLA a6fe0d8 (committed HEADs). All 13 cross fixtures stay expected failures (elevation 0 moved metrics by under 0.03 ssim); infinity returns with W2-14.

@@ -1,6 +1,6 @@
 """Capture every fixture from a web surface on a stepped clock (headless Playwright, no desktop).
 Usage: .venv/bin/python -I capture_web.py [--surface rig|nebula] [--url PAGE] [--out DIR]
-  rig     (default) the Puppet Spec page with prop='pocket' and the elevation slider at 17.
+  rig     (default) the Puppet Spec page with prop='pocket' and the elevation slider at --elevation (default 0, head-on).
   nebula  HOOK for the unified web backend (W2-5/W2-6): pass --url of a NeBuLA page. The page must expose
           window.__golden(fixture) -> Promise, which sets state/level/move/progress/boot for the fixture
           (fixture fields as in fixtures.json) and renders it; the canvas selector is --canvas (default #cv).
@@ -20,11 +20,12 @@ window.__step = (T) => { while (window.__T < T - 1e-9) { window.__T = Math.min(T
 ap = argparse.ArgumentParser()
 ap.add_argument("--surface", default="rig", choices=["rig", "nebula"])
 ap.add_argument("--url"); ap.add_argument("--canvas", default="#cv")
+ap.add_argument("--elevation", type=float, default=0.0, help="camera elevation deg (0 = head-on, ruling 27; 17 = tilt17 set)")
 ap.add_argument("--out", default=str(HERE / "out/web"))
 a = ap.parse_args()
 out = pathlib.Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
 doc = json.loads((HERE / "fixtures.json").read_text())
-elev = str(doc["elevation"])
+elev = str(a.elevation)
 BTN = {"portal_swap": "#mvP", "turn": "#mvY"}
 
 if a.surface == "rig":
