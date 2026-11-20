@@ -38,113 +38,101 @@
     "swap_0.25": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-b: Pocket swap is planar 0.7 s smoothstep, the portals meet and touch; rig is 1.45 s with a 75-unit depth arc (W2-12)",
-        "U1-c: Pocket withdraw = sin(pi*fl), eye still about half height at 25%; rig smootherstep plateau, nearly gone (W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.6245,
-        "mean": 0.143
+        "ssim": 0.5969,
+        "mean": 0.1191
       }
     },
     "swap_0.40": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-b: Pocket swap is planar 0.7 s smoothstep, the portals meet and touch; rig is 1.45 s with a 75-unit depth arc (W2-12)",
-        "U1-c: Pocket withdraw = sin(pi*fl), eye still about half height at 25%; rig smootherstep plateau, nearly gone (W2-12)",
-        "Mid-swap faults (ruling 25): (1) squashed eye lies on top of the well, (2) rim halves swap in one frame at 0.50 (flipped = fl >= 0.5), (3) portals touch with no depth order, magenta over cyan by push order (W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.7332,
-        "mean": 0.0739
+        "ssim": 0.7559,
+        "mean": 0.0438
       }
     },
     "swap_0.45": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-b: Pocket swap is planar 0.7 s smoothstep, the portals meet and touch; rig is 1.45 s with a 75-unit depth arc (W2-12)",
-        "U1-c: Pocket withdraw = sin(pi*fl), eye still about half height at 25%; rig smootherstep plateau, nearly gone (W2-12)",
-        "Mid-swap faults (ruling 25): (1) squashed eye lies on top of the well, (2) rim halves swap in one frame at 0.50 (flipped = fl >= 0.5), (3) portals touch with no depth order, magenta over cyan by push order (W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.7518,
-        "mean": 0.0573
+        "ssim": 0.7663,
+        "mean": 0.043
       }
     },
     "swap_0.50": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-b: Pocket swap is planar 0.7 s smoothstep, the portals meet and touch; rig is 1.45 s with a 75-unit depth arc (W2-12)",
-        "U1-c: Pocket withdraw = sin(pi*fl), eye still about half height at 25%; rig smootherstep plateau, nearly gone (W2-12)",
-        "Mid-swap faults (ruling 25): (1) squashed eye lies on top of the well, (2) rim halves swap in one frame at 0.50 (flipped = fl >= 0.5), (3) portals touch with no depth order, magenta over cyan by push order (W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.7765,
-        "mean": 0.046
+        "ssim": 0.7716,
+        "mean": 0.0425
       }
     },
     "swap_0.55": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-b: Pocket swap is planar 0.7 s smoothstep, the portals meet and touch; rig is 1.45 s with a 75-unit depth arc (W2-12)",
-        "U1-c: Pocket withdraw = sin(pi*fl), eye still about half height at 25%; rig smootherstep plateau, nearly gone (W2-12)",
-        "Mid-swap faults (ruling 25): (1) squashed eye lies on top of the well, (2) rim halves swap in one frame at 0.50 (flipped = fl >= 0.5), (3) portals touch with no depth order, magenta over cyan by push order (W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.7492,
-        "mean": 0.0576
+        "ssim": 0.7677,
+        "mean": 0.043
       }
     },
     "swap_0.60": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-b: Pocket swap is planar 0.7 s smoothstep, the portals meet and touch; rig is 1.45 s with a 75-unit depth arc (W2-12)",
-        "U1-c: Pocket withdraw = sin(pi*fl), eye still about half height at 25%; rig smootherstep plateau, nearly gone (W2-12)",
-        "Mid-swap faults (ruling 25): (1) squashed eye lies on top of the well, (2) rim halves swap in one frame at 0.50 (flipped = fl >= 0.5), (3) portals touch with no depth order, magenta over cyan by push order (W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.7326,
-        "mean": 0.0732
+        "ssim": 0.7573,
+        "mean": 0.0437
       }
     },
     "swap_0.75": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-b: Pocket swap is planar 0.7 s smoothstep, the portals meet and touch; rig is 1.45 s with a 75-unit depth arc (W2-12)",
-        "U1-c: Pocket withdraw = sin(pi*fl), eye still about half height at 25%; rig smootherstep plateau, nearly gone (W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.6396,
-        "mean": 0.153
+        "ssim": 0.6719,
+        "mean": 0.0914
       }
     },
     "turn_0.25": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-d: device has no turn (hardware roll only), renders the idle frame; rig does a 1.4 s yaw half-turn (device gains turn or registry marks none, W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.5062,
-        "mean": 0.2152
+        "ssim": 0.5632,
+        "mean": 0.1565
       }
     },
     "turn_0.50": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-d: device has no turn (hardware roll only), renders the idle frame; rig does a 1.4 s yaw half-turn (device gains turn or registry marks none, W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.4194,
-        "mean": 0.3925
+        "ssim": 0.6091,
+        "mean": 0.1843
       }
     },
     "turn_0.75": {
       "expect": "expected_fail",
       "reasons": [
-        "U1-d: device has no turn (hardware roll only), renders the idle frame; rig does a 1.4 s yaw half-turn (device gains turn or registry marks none, W2-12)"
+        "W2-12 (S354, device): swap is the registry move (1.45 s, plateau, outward bow, rim roles switch while the eyes are gone, fixed draw order, ruling 25) and the device turns (yaw half-turn, eyes trade sides); remaining difference is the web side's glow, well gradient and mesh (U1-e, W2-5/W2-7). Proof by assertion: RaBbLE-Pocket/sim/move_proof.sh"
       ],
       "baseline": {
-        "ssim": 0.5023,
-        "mean": 0.2224
+        "ssim": 0.548,
+        "mean": 0.1639
       }
     }
   }
