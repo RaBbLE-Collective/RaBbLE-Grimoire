@@ -132,7 +132,8 @@
         "default": {},
         "min": { "type": "number" }, "max": { "type": "number" },
         "values": { "type": "array" },
-        "unit": { "type": "string" }
+        "unit": { "type": "string" },
+        "status": { "enum": ["canon", "seed", "proposed"] }
       }
     },
     "effect": {
@@ -247,7 +248,7 @@
             "persp_full_rad": { "type": "number" },
             "camd_fu": { "type": "number" },
             "tilt": { "type": "object", "required": ["eps0", "epsk"], "properties": { "eps0": { "type": "number" }, "epsk": { "type": "number" } }, "additionalProperties": false },
-            "top_down": { "type": "object", "required": ["shrink_rad", "settle_rad", "eye_fit"], "properties": { "shrink_rad": { "$ref": "#/$defs/range" }, "settle_rad": { "$ref": "#/$defs/range" }, "eye_fit": { "type": "number" } }, "additionalProperties": false },
+            "top_down": { "type": "object", "required": ["shrink_rad", "settle_rad", "eye_fit"], "properties": { "shrink_rad": { "$ref": "#/$defs/range" }, "settle_rad": { "$ref": "#/$defs/range" }, "eye_fit": { "type": "number" }, "squash_fade_rad": { "$ref": "#/$defs/range" } }, "additionalProperties": false },
             "rim_points": { "type": "integer" }
           }
         },
