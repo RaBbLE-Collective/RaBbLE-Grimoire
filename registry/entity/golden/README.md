@@ -18,6 +18,7 @@ Pixel and structure checks that the entity looks the same on every surface. Toda
 cd RaBbLE-Grimoire/registry/entity/golden
 uv venv .venv && uv pip install pillow numpy playwright && .venv/bin/python -m playwright install chromium
 ./run.sh                 # = --surface pocket: set head_on, device vs web rig at elevation 0; exit 0 = green
+./run.sh --surface device # W2-14: tilted device frames (elevation 17..90) vs baselines/device-tilt (tilt_device.py; --update to re-record)
 ./run.sh --surface web   # set tilt17: web-only surfaces at elevation 17, baseline guard (baselines/web-tilt17), no device compare
 .venv/bin/python -I diff.py --only swap_0.50    # re-diff without recapturing
 ```
@@ -49,3 +50,7 @@ Crops and masks (`CROP`, `MASKS`) and tolerances (`TOL`, `TOL_BASE`) are at the 
 ## Sets (W2-4b, S354)
 
 `head_on` (Pocket surfaces, `expected.json`, `baselines/web`): elevation 0. `tilt17` (web-only, `baselines/web-tilt17`; `expected.tilt17.json` is the historical U1 device-vs-17 record). Re-recorded against RaBbLE-Pocket 0c27163 and RaBbLE-NeBuLA a6fe0d8 (committed HEADs). All 13 cross fixtures stay expected failures (elevation 0 moved metrics by under 0.03 ssim); infinity returns with W2-14.
+
+## Tilted device frames (W2-14, S354)
+
+`tilt_device.py` renders the Pocket harness at camera elevations (`ELEV` degrees: idle 17, 40, 65, 90, blink 40, swap 0.50 at 40, listening 40) and holds each to its own baseline in `baselines/device-tilt` (mean delta 0.5, 0.2% of pixels over 24), then checks the tilt changes the picture against head-on and that elevation 0 (docked) is head-on. No web compare yet: the unified web backend's tilted frames join with W2-5/6. Head-on (`./run.sh`) is unchanged and GREEN.

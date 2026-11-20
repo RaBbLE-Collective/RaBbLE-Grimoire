@@ -58,7 +58,7 @@ int main(int argc, char **argv)
     /* Run the scene up to t_end at 60 fps so easing and the level history fill in. */
     double sim_ms = 0, ren_ms = 0; int frames = 0, prims = 0;
     for (float t = 0; t <= t_end; t += 1 / 60.0f) {
-        in.t = t; if (getenv("FLIP")) in.flip = (float)atof(getenv("FLIP")); if (getenv("BOOT")) in.boot = (float)atof(getenv("BOOT")); if (getenv("TURN")) in.turn = (float)atof(getenv("TURN"));
+        in.t = t; if (getenv("FLIP")) in.flip = (float)atof(getenv("FLIP")); if (getenv("BOOT")) in.boot = (float)atof(getenv("BOOT")); if (getenv("TURN")) in.turn = (float)atof(getenv("TURN")); if (getenv("ELEV")) in.elevation = (float)atof(getenv("ELEV")) * 3.14159265f / 180;
         in.level = level * (0.5f + 0.5f * sinf(t * 7) * sinf(t * 2.3f));
         double t0 = now_ms();
         nl_simulate(&in);
