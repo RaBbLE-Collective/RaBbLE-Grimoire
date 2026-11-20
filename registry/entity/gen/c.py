@@ -110,7 +110,44 @@ def build(out_path, profile):
     o.d("NL_ENT_SPACING_HALF", f(body["spacing"] * ew / 2), "eye centre to the middle")
     o.d("NL_ENT_PORTAL_Y", f(body["portal_y"]["default"] * body["eye"]["h"] * ew / 2),
         "portal centre to eye centre (portal_y eye half-heights)")
-    o.d("NL_ENT_ELEVATION_DEG", f(P["camera"].get("fixed_elevation_deg", 0)), "head-on (ruling 27)")
+    o.d("NL_ENT_ELEVATION_DEG", f(P["camera"].get("fixed_elevation_deg", 0)), "the docked / fixed pose (head-on); the live elevation is the device's tilt (nl_inputs_t.elevation)")
+    o.raw()
+
+    cam = P["camera"]
+    fx = data["base"]["effects"]
+    o.raw("/* Camera (W2-14): elevation, perspective, portal tilt, top-down settle. Canon 5: opening = sin(eps), eps = (|e| + EPS0 + sqrt((|e| - EPS0)^2 + EPSK^2)) / 2. */")
+    o.d("NL_ENT_CAMD", f(cam["camd_fu"] * px), "camera distance (px)")
+    o.d("NL_ENT_PERSP_FULL_RAD", f(cam["persp_full_rad"]), "persp = smoothstep(|e| / this)")
+    o.d("NL_ENT_EPS0", f(cam["tilt"]["eps0"]))
+    o.d("NL_ENT_EPSK", f(cam["tilt"]["epsk"]))
+    o.d("NL_ENT_TD_SHRINK_LO", f(cam["top_down"]["shrink_rad"][0]), "the eye shrinks to fit its ring between these elevations (rad)")
+    o.d("NL_ENT_TD_SHRINK_HI", f(cam["top_down"]["shrink_rad"][1]))
+    o.d("NL_ENT_TD_SETTLE_LO", f(cam["top_down"]["settle_rad"][0]), "the eye settles into the centre of its ring between these")
+    o.d("NL_ENT_TD_SETTLE_HI", f(cam["top_down"]["settle_rad"][1]))
+    o.d("NL_ENT_TD_EYE_FIT", f(cam["top_down"]["eye_fit"]), "the eye's height as a share of its ring's")
+    pb, pf = fx["portal.back"]["params"], fx["portal.front"]["params"]
+    o.d("NL_ENT_RIM_FAR_ALPHA_PERSP", f(pb["rim_far_alpha_persp"]["default"]), "far rim alpha at full perspective")
+    o.d("NL_ENT_RIM_FAR_WIDTH_K", f(pb["rim_far_width_persp"]["default"] / pb["rim_far_width_ortho"]["default"]), "far rim width at full perspective, over head-on")
+    o.d("NL_ENT_RIM_NEAR_WIDTH_K", f(pf["rim_near_width_persp"]["default"] / pf["rim_near_width_ortho"]["default"]), "near rim width at full perspective, over head-on")
+    inf = fx["infinity"]
+    tier = inf["support"][profile]
+    ip = {k: v["default"] for k, v in inf["params"].items()}
+    if tier == "reduced":
+        ip.update(inf.get("reduced", {}))
+    o.d("NL_ENT_INFINITY", {"none": "0", "reduced": "1", "full": "2"}[tier], "0 none, 1 reduced, 2 full (this profile's support)")
+    streams = [i for i in (1, 2, 3) if ip[f"alpha_{i}"] > 0]
+    o.d("NL_ENT_INF_STREAMS", str(len(streams)), "streams drawn (alpha 0 drops one)")
+    o.raw("static const float NL_ENT_INF_RHO[] = { " + ", ".join(f(ip[f"rho_{i}"]) for i in streams) + " };   /* ring radius over the portal's */")
+    o.raw("static const float NL_ENT_INF_REACH[] = { " + ", ".join(f(ip[f"reach_{i}"]) for i in streams) + " };")
+    o.raw("static const float NL_ENT_INF_WIDTH[] = { " + ", ".join(f(ip[f"width_{i}"]) for i in streams) + " };   /* px */")
+    o.raw("static const float NL_ENT_INF_ALPHA[] = { " + ", ".join(f(ip[f"alpha_{i}"]) for i in streams) + " };")
+    o.d("NL_ENT_INF_GAP_HALF", f(ip["gap_half_angle"]), "rad: the loop's gap faces the other portal")
+    o.d("NL_ENT_INF_FADE_LO", f(ip["fade_in_start"]), "alpha = smoothstep(|e|) between these (rad)")
+    o.d("NL_ENT_INF_FADE_HI", f(ip["fade_in_end"]))
+    o.d("NL_ENT_INF_DASH", f(ip["dash"]), "px")
+    o.d("NL_ENT_INF_DASH_GAP", f(ip["dash_gap"]), "px")
+    o.d("NL_ENT_INF_DASH_SPEED", f(ip["dash_speed"]), "px/s; 0: static")
+    o.d("NL_ENT_INF_GLOW_ALPHA", f(ip["under_glow_alpha"]))
     o.raw()
 
     sw = P["moves"]["portal_swap"]
