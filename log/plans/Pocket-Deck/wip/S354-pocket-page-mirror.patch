@@ -1,0 +1,164 @@
+diff --git a/companion-app/web/public/index.html b/companion-app/web/public/index.html
+index 14d06e1..a4fe044 100644
+--- a/companion-app/web/public/index.html
++++ b/companion-app/web/public/index.html
+@@ -143,7 +143,7 @@
+             </section>
+ 
+             <section class="pk-panel" id="panel-entity" data-panel="entity" role="tabpanel" hidden>
+-              <small>Pose and Swap and Turn go to the mock Pocket and the real one. Mode is a preview on the mock only.</small>
++              <small>Pose and Swap and Turn go to the mock Pocket and the real one. Mode is a preview on the mock only. While a Pocket is connected the mock follows it: roll, elevation, pose, swap and turn.</small>
+               <div class="pk-opt"><b>Pose</b><div class="pk-chips" id="poseChips" role="radiogroup" aria-label="Pose"></div></div>
+               <div class="pk-opt"><b>Mode</b><div class="pk-chips" id="modeChips" role="radiogroup" aria-label="Mode"></div></div>
+               <div class="pk-row">
+@@ -153,6 +153,8 @@
+               </div>
+               <label class="pk-check"><input type="checkbox" id="optMic"> Room sound moves the bars</label>
+               <p class="pk-msg" id="entityMsg" role="status"></p>
++              <p class="pk-msg" id="entState" role="status" aria-label="What the Pocket reports"></p>
++              <small id="entMirrorNote"></small>
+             </section>
+ 
+             <section class="pk-panel" id="panel-about" data-panel="about" role="tabpanel" hidden>
+diff --git a/companion-app/web/public/portal.js b/companion-app/web/public/portal.js
+index 11f548c..683add1 100644
+--- a/companion-app/web/public/portal.js
++++ b/companion-app/web/public/portal.js
+@@ -578,7 +578,7 @@ async function installRun() {
+ const MARKER = /@(status|setup|wifi|notes(?:\.done|\.rm)?|note(?:\.part|\.end)?|shot(?:\.end)?|entity)(?: |$)/;
+ 
+ class DeviceConsole {
+-  constructor(port) { this.port = port; this.waiters = []; this.subs = new Set(); this.quiet = false; this.closed = false; this.buf = ''; }
++  constructor(port) { this.port = port; this.waiters = []; this.subs = new Set(); this.quiet = false; this.hush = false; this.closed = false; this.buf = ''; }
+ 
+   async open() {
+     await this.port.open({ baudRate: CONSOLE_BAUD });
+@@ -618,7 +618,7 @@ class DeviceConsole {
+     const at = line.search(MARKER);
+     if (at > 0) line = line.slice(at);
+     // status JSON can hold the beam URL, and a note or a frame dump is thousands of lines: keep the log readable
+-    if (!this.quiet && !/^@(status|wifi|note\.part|shot) /.test(line)) log(line);
++    if (!this.quiet && !this.hush && !/^@(status|wifi|note\.part|shot) /.test(line)) log(line);
+     for (const fn of this.subs) { try { fn(line); } catch { /* a listener's own error */ } }
+     this.waiters = this.waiters.filter((w) => !(w.test(line) && (w.resolve(line), true)));
+   }
+@@ -1003,7 +1003,6 @@ function dockWhenKnown(c) {
+   try { Promise.resolve(d.dock?.(rect)).catch(() => {}); } catch { /* an element without dock() */ }
+   markDocked();
+   log('Pocket docked in the cradle');
+-  pushEntity({}, ['entity.imu=dock'], { quiet: true });   // the real Pocket holds the same fixed pose as the mock while it is docked here
+ }
+ function undockPocket() {
+   if (!state.docked) return;
+@@ -1350,10 +1349,76 @@ async function loadVocab() {
+   renderChips('poseChips', VOCAB.pose, 'pose', (n) => `entity.pose=${n}`);
+   renderChips('modeChips', VOCAB.mode, 'mode', null);
+ }
+-$('entSwap').addEventListener('click', () => pushEntity({ swap: !state.ent.swap }, ['entity.swap']));
+-$('entTurn').addEventListener('click', () => pushEntity({ turn: (state.ent.turn + 1) % 2 }, ['entity.turn']));
++// A move on the mock starts on a rising edge, so each click drops the flag first. The poll below mirrors the real Pocket's swapped
++// flag and turn count onto the mock; a click that already moved the mock moves the mirror's record with it.
++const linked = () => !!(state.console && state.lastStatus);
++$('entSwap').addEventListener('click', () => {
++  state.ent.swap = false; pushMock();
++  if (linked()) mirror.swapped = !mirror.swapped;
++  pushEntity({ swap: true }, ['entity.swap']);
++});
++$('entTurn').addEventListener('click', () => {
++  state.ent.turn = 0; pushMock();
++  if (linked()) mirror.turns += 1;
++  pushEntity({ turn: 1 }, ['entity.turn']);
++});
+ $('parityBtn').addEventListener('click', () => runParity());
+ 
++
++// ---------------------------------------------------------------- the mirror: the mock follows the real Pocket
++
++// While a Pocket is connected the page asks >entity.state? about twice a second and draws the same picture on the mock: imu live,
++// roll and elevation, pose, audio level, and the swapped flag and turn count as moves. It never sends anything on disconnect, and it
++// pauses while anything else owns the cable (flashing, pairing, a Parity capture, notes transfers, a >shot dump).
++const MIRROR_MS = 500;
++const mirror = { console: null, off: false, fails: 0, inflight: false, swapped: false, turns: 0, pose: null, seen: false, last: null };
++const RAD = 180 / Math.PI;
++function applyMirror(r) {
++  const p = pocket();
++  if (!p) return;
++  const imu = r.imu === 'dock' ? 'dock' : 'live';
++  if (p.getAttribute('imu') !== imu) p.setAttribute('imu', imu);
++  if (imu === 'live') {
++    try { p.setElevation?.((+r.elev || 0) * RAD); p.setImu?.({ roll: +r.roll || 0 }); } catch { /* an element without them */ }
++  }
++  const patch = { audio: [+r.level || 0, +r.level || 0] };
++  if (r.pose && r.pose !== mirror.pose) { patch.pose = r.pose; mirror.pose = r.pose; }
++  try { p.setState?.(patch); } catch (e) { log(`mock Pocket: ${e.message}`); }
++  const swapped = !!r.swap?.swapped, turns = +r.turn?.count || 0;
++  if (swapped !== mirror.swapped) {   // a rising edge starts the portal swap on the mock
++    mirror.swapped = swapped;
++    try { p.setState?.({ swap: false }); p.setState?.({ swap: true }); } catch { /* no mock */ }
++  }
++  if (turns > mirror.turns && mirror.seen) {
++    try { p.setState?.({ turn: false }); p.setState?.({ turn: true }); } catch { /* no mock */ }
++  }
++  mirror.turns = turns; mirror.seen = true;
++  mirror.last = r;
++  const f = (n, d = 2) => (+n || 0).toFixed(d);
++  $('entState').textContent = `Pocket says: ${r.pose} · ${r.mode} · ${r.app} · imu ${r.imu} · roll ${f(r.roll)} rad · elev ${f(r.elev)} rad · swap ${r.swap?.phase} ${f(r.swap?.progress)} ${swapped ? 'swapped' : 'unswapped'} · turn ${r.turn?.phase} ${f(r.turn?.progress)} (${turns}) · level ${f(r.level)} · joy ${f(r.happy)} · screen ${r.screen}`;
++  const mismatch = [];
++  if (r.screen && r.screen !== 'entity') mismatch.push(`the Pocket shows its ${r.screen} (the mock shows only the entity)`);
++  $('entMirrorNote').textContent = mismatch.length ? `Not mirrored now: ${mismatch.join('; ')}. Blink and gaze are never mirrored.` : 'Blink and gaze are not mirrored: the Pocket makes them inside its renderer and does not report them.';
++}
++async function pollEntity() {
++  const c = state.console;
++  if (c !== mirror.console) Object.assign(mirror, { console: c, off: false, fails: 0, seen: false, pose: null, last: null });
++  if (!c || !state.lastStatus || mirror.off || mirror.inflight) return;
++  if (state.busy || state.pairing || state.parityBusy || c.quiet || c.subs.size) return;
++  mirror.inflight = true; c.hush = true;
++  try {
++    const reply = c.wait((l) => l.startsWith('@entity'), 1200);
++    await c.send('entity.state?');
++    const r = JSON.parse((await reply).slice(8));
++    if (!r.pose) throw new Error('no state');
++    mirror.fails = 0;
++    applyMirror(r);
++  } catch {
++    if (++mirror.fails >= 3) { mirror.off = true; $('entState').textContent = 'The Pocket does not report its state: its firmware may be older than this page.'; }
++  } finally { mirror.inflight = false; c.hush = false; }
++}
++setInterval(() => { pollEntity(); }, MIRROR_MS);
++
+ // ---------------------------------------------------------------- captures (the Pocket's notes store)
+ 
+ // >notes -> "@notes {id,title,created,bytes,offloaded}" per note, then "@notes {end:true,ready,count,used,total}".
+@@ -1508,6 +1573,7 @@ function paint(id, img) {
+   cv.width = img.width; cv.height = img.height;
+   cv.getContext('2d').putImageData(img, 0, 0);
+ }
++const PARITY_SETTLE_MS = 300;
+ async function runParity() {
+   $('parity').hidden = false;
+   $('parity').scrollIntoView?.({ block: 'nearest' });
+@@ -1518,8 +1584,12 @@ async function runParity() {
+   $('parityScore').textContent = '…';
+   try {
+     say('parityMsg', 'Holding the Pocket in the docked pose, then asking for its frame…');
++    // Docked only for this capture: the lease is 5 s on the Pocket, renewed right before the frame is asked for, and live again after.
++    pocket().setAttribute('imu', 'dock');
+     await sendEntityLine('entity.imu=dock', { quiet: true });
+     await sendEntityLine(`entity.pose=${state.ent.pose}`, { quiet: true });
++    await new Promise((r) => setTimeout(r, PARITY_SETTLE_MS));
++    await sendEntityLine('entity.imu=dock', { quiet: true });
+     const real = rgb565Image(await grabShot(c));
+     const mock = pocket().snapshot?.();
+     if (!mock) throw new Error('The mock Pocket cannot take a snapshot yet (NeBuLA build too old).');
+@@ -1532,8 +1602,10 @@ async function runParity() {
+     $('parityScore').textContent = '-';
+     say('parityMsg', e.message === 'timeout' ? 'The Pocket did not send a frame. Its firmware may not support Shot.' : e.message, 'bad');
+   } finally {
+-    state.parityBusy = false;
+     if (c) c.quiet = false;
++    try { pocket().setAttribute('imu', 'live'); } catch { /* no mock */ }
++    await sendEntityLine('entity.imu=live', { quiet: true });   // always, also after an error: the Pocket never stays docked
++    state.parityBusy = false;
+   }
+ }
+ $('parityClose').addEventListener('click', () => { $('parity').hidden = true; });

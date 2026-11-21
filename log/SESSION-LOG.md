@@ -19,6 +19,16 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-21 · Session S354 (pocket-deck-unified-entity)
+
+- **Repos:** Pocket (companion-app/web, firmware, sim), NeBuLA (backends, elements, effects), Grimoire (registry, golden, spells, plan, evidence). `new-horizons`.
+- **Asked:** redesign the Pocket page from Mark's sketch as a NeBuLA-drawn handheld "Pocket Deck" whose mock Pocket mirrors the real one, and fold in the NeBuLA/entity wave 2, with a Sonnet fan-out; agents may flash and shoot (keep mode, never Wi-Fi or key).
+- **Done:** plan + rulings D1-D7 in `log/plans/Pocket-Deck/`. Web: unified 2D backend with profiles (W2-5), `<nebula-deck>` and `<nebula-pocket>`, the Deck page (panels, drawer, Captures, Entity, Parity, Debug as a panel), effect host + yield ladder and 13 registry keys (W2-6), old pocket-entity.js deleted. Device: generated header, Canon swap and turn, `>entity.*` console with a 5 s dock lease and full state (W2-3/W2-12), cached rotated glass sprites (the 30 fps cause), tilt + reduced infinity in NeBuLA lite (W2-14), golden head-on retune (W2-4b). Pocket flashed in keep mode (Wi-Fi, key, Linked kept; NVS backed up). `flash-pocket.sh` token check fixed for the nested status. Dev path: `:8799/?nebula=local` proxies the NeBuLA watcher.
+- **Rulings (Mark):** Deck as the Pocket manager; state mirror + shot parity; device gate cleared; agents may flash (keep); the Pocket runs undocked (dock only for a capture); swap 1.45 → 0.7 → 0.4 s built, then 0.6 s with less eye separation (D7, not built).
+- **Not done:** D7; the Deck mirror page work is uncommitted and untested (tree + `wip/*.patch`); W2-7 effects, W2-10, W2-11; listening still 30-34 fps on the device; Mark's hand checks (tilt, roll, voice turn).
+- **Next:** HANDOFF-S354: D7 swap retune, finish the mirror, depth-fade ruling, W2-7.
+---
+
 ## 2026-11-18 · Session S353 (unified-entity-orchestration)
 
 - **Repos:** Grimoire (docs, schema, evidence). Read every entity-render member; ran the Pocket host harness from a scratch copy (no Pocket files changed). `new-horizons`.

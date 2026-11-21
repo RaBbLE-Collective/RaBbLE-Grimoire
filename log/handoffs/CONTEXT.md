@@ -11,6 +11,7 @@ fresh agent. One file per work thread. When the work is done, move to `done/`.
 
 ## Active (pending implementation)
 
+- `HANDOFF-S354-Pocket-Deck.md`: Pocket Deck parked: D7 swap retune (0.6 s, less separation), finish the Deck mirror (wip patches), Mark's hand checks, W2-7 effects.
 - `HANDOFF-S350-Mapper-and-Unified-Render.md`: RAM-run board mapper, unified render surface (web + Pocket), boot animation.
 - `HANDOFF-S350-Portal-Chat-and-Pockets-Tab.md`: portal home chat, cross-surface conversations, Pockets tab to workbench, dev proxy.
 
