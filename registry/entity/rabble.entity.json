@@ -6099,12 +6099,10 @@
           "enabled": true
         },
         "mesh_edges": {
-          "blend": "source-over",
-          "enabled": false
+          "blend": "source-over"
         },
         "mesh_nodes": {
           "blend": "source-over",
-          "enabled": false,
           "params": {
             "halo": false
           }
@@ -6114,7 +6112,6 @@
         },
         "mesh_signals": {
           "blend": "source-over",
-          "enabled": false,
           "params": {
             "slots": 16
           }
@@ -6147,7 +6144,7 @@
           "enabled": true
         }
       },
-      "note": "orbit durations: orbit.js DUR 820 ms (ORBJS:17-18), easing cubic-out has no registry id, kept as base easing (SEED) | Mark, S355: the mock draws what the real Pocket draws (support_overrides none wherever pocket_hw is none); glass.clock and glass.status are drawn on both. Mesh layers are off on the mock: the device draws the mesh only for touch and the mock takes none.",
+      "note": "orbit durations: orbit.js DUR 820 ms (ORBJS:17-18), easing cubic-out has no registry id, kept as base easing (SEED) | Mark, S355: the mock draws what the real Pocket draws (support_overrides none wherever pocket_hw is none); glass.clock and glass.status are drawn on both. The mesh stays on: the real Pocket draws it at both edges (Parity frame, S355).",
       "scale": {
         "fu_to_px": 0.506
       },
