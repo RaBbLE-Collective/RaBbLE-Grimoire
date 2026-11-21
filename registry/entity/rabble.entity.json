@@ -4977,7 +4977,7 @@
       },
       "portal_swap": {
         "clock": "smoothstep",
-        "duration": 1.45,
+        "duration": 0.4,
         "params": {
           "arc_fu": 75,
           "curves": {
@@ -5019,7 +5019,8 @@
             "RaBbLE-Grimoire/log/plans/Unified-Entity/live/live.js:261-263 ghosts",
             "RaBbLE-Grimoire/log/plans/Unified-Entity/live/live.js:115 motion stretch",
             "device today: 0.7 s planar (ENT:59, SC:689-712); the device adopts this move (U3 device side)",
-            "RaBbLE-Grimoire/log/plans/Unified-Entity/live/live.js:115,257 motion stretch differences the eye over 0.03 s (sideGeom(now-.03))"
+            "RaBbLE-Grimoire/log/plans/Unified-Entity/live/live.js:115,257 motion stretch differences the eye over 0.03 s (sideGeom(now-.03))",
+            "Mark, S354 D5 (0.4 s): the swap is 0.4 s on every surface (was 1.45 s; 0.7 s ruled first, then 0.4 s); the depth arc, plateau shape and no-touch rule are kept; the turn (1.4 s) is unchanged. Ghosts and motion stretch are in absolute seconds but shared with the turn, so they are left as they are."
           ],
           "support": {
             "ball": "full",

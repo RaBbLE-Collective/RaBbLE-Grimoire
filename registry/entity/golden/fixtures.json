@@ -1,5 +1,5 @@
 {
-  "_doc": "Surface-independent golden fixtures. time: seconds on the stepped clock (rig: moves start at 6.0 and run 1.45 s swap / 1.4 s turn; device: settled at 6.0, FLIP=progress). move progress 0..1. rig=false means the web rig has no equivalent (listening, boot); the diff then records n/a for web vs device. elevation: camera elevation degrees (rig slider). Device 'turn' has no equivalent (hardware roll only): it renders the idle frame.",
+  "_doc": "Surface-independent golden fixtures. time: seconds on the stepped clock (rig: moves start at 6.0 and run 0.4 s swap / 1.4 s turn; device: settled at 6.0, FLIP=progress). move progress 0..1. rig=false means the web rig has no equivalent (listening, boot); the diff then records n/a for web vs device. elevation: camera elevation degrees (rig slider). Device 'turn' has no equivalent (hardware roll only): it renders the idle frame.",
   "elevation": 0,
   "fixtures": [
     {
