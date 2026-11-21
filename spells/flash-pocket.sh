@@ -189,7 +189,8 @@ list(lines(0.3)); buf = b""
 if mode == "status":
     s = status()
     if s is None: sys.exit(4)
-    print(json.dumps({"token": bool(s.get("beam", {}).get("token")), "beam": s.get("beam", {}).get("state", ""), "wifi": s.get("wifi", {}).get("state", ""), "fw": s.get("fw", "")}))
+    d = s.get("device") if isinstance(s.get("device"), dict) else s   # firmware 0.1.3+ nests wifi/beam/fw under "device"
+    print(json.dumps({"token": bool(d.get("beam", {}).get("token")), "beam": d.get("beam", {}).get("state", ""), "wifi": d.get("wifi", {}).get("state", ""), "fw": d.get("fw", "")}))
 elif mode == "send":
     for cmd in sys.stdin.read().splitlines():
         if not cmd: continue
