@@ -187,3 +187,48 @@ Re-score after each change: R up, T down, same rubric. A component graduates to 
 - Non-visual or not mountable in a still: `AnimationFilter`, `EntropyAttractor`, `EntropyShader` (needs a Stream or GL host), `PatternGenerator`, `BootSequence`, `Stream`, `Runtime`, backends other than those mounted above, `unified-backend`, `rig-face`, `eye-behavior`. Grade them by their effect inside the components above; the `Pocket` and `entity-canvas` cards already cover most.
 - Motion quality of all components (needs video or a frame capture series).
 - `examples/*.html` pages other than `deck.html` and `gallery.html`.
+
+---
+
+## Re-grade after S356 pass
+
+Source: NeBuLA `new-horizons` at the S356 commits (colour source, components, glyph proposal). Renders: `gallery/after/*.png` (same gallery ids, 1280x800, software GL, three.js at 25 s). Stills only: motion, hover states and the Pocket/Deck are not re-graded here. Pocket and Deck were not touched (other tracks own `pocket.js`, `orbit-glass.js`, `deck.js`), so their grades stand.
+
+### Success checks
+- `grep -rE "#[0-9a-fA-F]{6}|0x[0-9a-fA-F]{6}" src` outside `effects/_palette.js` (the only fallback table now; `puppet/palette.js` imports it), `orbit-glass.js` and the generated `registry/entity.generated.js` returns nothing. The generated file is rebuilt from the registry and Palette and was not hand-edited.
+- Em dashes removed from every `src/` file except `deck.js`, `pocket.js`, `orbit-glass.js` (not mine to touch).
+- Placeholder copy gone: no `threshold N`, no `watching` caption, no door glyphs, no rune strip.
+
+### Before and after
+
+| Component | Before R / T | After R / T | Grade | What changed | What is left |
+|---|---|---|---|---|---|
+| `<rabble-entity>` canvas2d | 4 / 2.5 | 4 / 2 | B+ | Particle ramp from tokens (cyan, magenta, violet, pink and two dimmer steps each); hard-edged squares, soft glow on 10 percent; entropy sets how many are live; portal fill is the void token | Still small and centred in a void (T12); that is host layout, not the element |
+| `<rabble-entity backend="alive">` | INCOMPLETE | 4 / 2.5 | B | Resolved: a bare alive entity is dormant until `boot()` runs (by design); the gallery now boots and skips so it renders. Hex fallbacks in its CSS come from the palette module | Not compared against Pocket by a person; the white-alpha glow textures are tinted by material colour and left |
+| `backend="threejs"` | 2.5 / 4 | 3.5 / 2.5 | B- | Root cause of the giant framing: the host draws the canvas at 2.35x overscan, so the camera now backs off by that factor (face is about 15 percent of host height, like canvas2d); 240+90 billboard squares (was 900+320 spheres); token colours only, no white or grey; count follows entropy; the frame loop no longer reads layout | Faceted ellipse halos still visible up close; still not guaranteed to match canvas2d in motion |
+| `<rabble-floor>` | 3 / 3.5 | 3.5 / 2.5 | B- | Fixed seeded layout by owner sector; node size by weight (doc weight, else edge degree); shape by kind (circle, square, diamond); owner colour snaps to a palette pole instead of a bilinear blend (the blend produced an off-palette blue); labels styled with the mono token (zero-specificity, so World still wins); idle halo off; edges in the border token, owner colour on focus | Hover and select were not exercised in a still |
+| `<rabble-graph>` | 3 / 3.5 | 3.5 / 2.5 | B- | Same as floor, through the shared `elements/_graph-shared.js` | Not merged into one element: the two still duplicate their eye and interaction code (about 300 lines); the shared module covers everything that decides how a node looks |
+| `<rabble-doors>` | 3 / 3.5 | 3.5 / 2.5 | B- | Organ names (Aether, NeBuLA, sCoRE, OS, Pocket, World); no glyphs; door is a flat portal slit in the entity's grammar; cyan and magenta poles alternate; violet and glow only on the active door; core is the entity's portal pair (cyan portal above the left eye, magenta below the right, white eyes) | Glyphs wait for Mark's pick; default doors do not link to real organ URLs |
+| `ui.createEntityMini` | 3.5 / 3 | 4 / 2.5 | B | Poles per organ from tokens (magenta, cyan, violet, pink, green only), haze and dots derived from the pair, hard square dots, no glow unless `active`, silhouette per organ (gap, eye height, portal width, tilt) | At small size the forms are subtle; `ec-*` classes still have no stylesheet in this repo |
+| `ui.createGrimoireEye` | 2.5 / 3.5 | 3.5 / 2 | B | One portal plus one eye, cyan (portal above) or magenta (below) by `side`; no pupil, no lid; blink squashes the eye; caption only when `setState(word)` is given a state word; own stylesheet (nothing defined the old classes) | Not wired to a live entity state |
+| `ui.createAmbientEye` | 2 / 4 | 3.5 / 2 | B- | Spinner replaced by the entity cell: set bracket, two portals, two eyes from the cell word; `setCell('001')` and a provisional `setEntityState` (calm and idle round brackets, anything else square) | The state-to-cell mapping is mine and provisional; Mark should rule on it |
+| `ui.createGrimoireRing` | 3 / 4 | 3.5 / 2.5 | C+ | Unicode runes removed; 12 neutral square marks; ticks in the muted token; own stylesheet with reduced-motion off switch; stronger outer ring | Runes return when a glyph set is chosen |
+| `effects.starfield` | 2 / 4.5 | 3.5 / 2.5 | B- | Now the Collective sky: seeded stars above the ambient-field horizon, cyan and magenta poles, six organ anchor stars on the diagonal with their names, `activity` (0..1) sets live star share and anchor brightness, cursor only lights the nearest anchor | `activity` is a parameter: nothing feeds it commit or session counts yet |
+| `effects.haze / streaks / constellation` | 3 / 3 | 3.5 / 2.5 | B- | Haze is a visible magenta horizon glow plus cyan and violet up the diagonal; streaks travel between organ anchors; constellation links the anchors in a chain and the cursor reaches only anchors | Streak rate and haze strength were judged on one still |
+| `effects.ambientField` | 4 / 2 | 4.5 / 1.5 | A- | Horizon band fading to void upward, one hard horizon line, floor lines brightening toward the viewer (about 30 percent magenta at the nearest), violet fan lines, hard-edged token particles | Needs a motion check for the half-rate path |
+| `<nebula-pocket>`, `<nebula-deck>` | 5 / 1.5, 4 / 2 | unchanged | A-, B+ | Not touched | Pocket badges and Deck caps wait for the glyph set and the Deck pass |
+
+### What was refused
+- The shared 8x8 glyph set. `examples/glyph-proposal.html` shows four candidate renderings (Pixel, Contour, Cell kernel, Seal) of one shared bitmap set for the six organs, 12 ring runes and the Settings Orbit items; render at `gallery/after/glyph-proposal.png`. Calibrate is drawn as a spirit level in every set by Mark's ruling. The bitmaps themselves are first drafts and share a drawing across sets, so the choice is about rendering and grammar first. Until Mark picks, doors have no glyphs and the ring has neutral dots.
+
+### Tests (S356, `PLAYWRIGHT` pointed at a 1.61 package, since the repo has none)
+- `test/alive.playwright.mjs`: all pass. `test/deck.playwright.mjs`: all pass.
+- `test/unified.playwright.mjs`: 4 fail, none from this pass. Three are the swap timing checks (the arc is 0.6 s since S355; the test still expects 0.4 s) and one is the `backdrop()` check. `test/effects.playwright.mjs` fails on the stars effect never enabling; the same failure reproduces on a build of the commit before this pass.
+- `test/orbit.playwright.mjs` not run (track B owns it).
+
+### Open
+- Choose a glyph set, then draw the doors, ring runes, Pocket badges and Orbit items from it.
+- Merge floor and graph into one element if it is wanted; today only the look is shared.
+- Feed `starfield` `activity` from real Collective data; map ring runes to doc kinds.
+- Fix the stale swap-timing and stars-effect checks in `unified` and `effects`.
+- Motion, hover and perf (DPR cap, entropy-driven counts at 1000 entities) were not measured.
