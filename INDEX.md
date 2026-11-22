@@ -340,6 +340,7 @@ Status lives in each plan; the one-line status table is [log/plans/CONTEXT.md](l
 - [HANDOFF-S353-Unified-Entity-Wave2](log/handoffs/HANDOFF-S353-Unified-Entity-Wave2.md) — S353: wave 1 done (census, U1, U8, schema); wave 2 build briefs W2-1..11 behind Mark's sign-off gate
 - [Pocket-Deck-Plan](log/plans/Pocket-Deck/Pocket-Deck-Plan.md) — S354: the Pocket page becomes the Pocket Deck (`<nebula-deck>` + `<nebula-pocket>` mirror); rulings D1-D7; evidence in `evidence/`
 - [HANDOFF-S354-Pocket-Deck](log/handoffs/HANDOFF-S354-Pocket-Deck.md) — S354 park: what landed (W2-3/4b/5/6/12/14, Deck), next: D7 swap retune 0.6 s, finish the Deck mirror (wip patches), W2-7
+- [HANDOFF-S356-Pocket-Flasher](log/handoffs/HANDOFF-S356-Pocket-Flasher.md) — S356: flasher screens, Orbit mirror + parity, Settings Orbit rework, NeBuLA and Aether identity audits and passes, Aether hard-edge default on dev; rulings, held decisions, next steps
 - [census-S353](log/plans/Unified-Entity/census-S353/) — S353 wave-1 census: entity constants (web, device) with file:line, effects per surface, name catalogue, per-member render inventories, code refs
 - [u1](log/plans/Unified-Entity/u1/) — S353 U1 evidence: Pocket vs rig side-by-side at 17 degrees, zooms, deterministic capture scripts
 - [EP2-Accounts-Encryption-Spec](log/plans/EP2-Accounts-Encryption-Spec.md) — the user scaffold: accounts/sessions, then encrypted ingestion
