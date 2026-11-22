@@ -1,5 +1,19 @@
 # Settings Orbit: layout rework (S356) and proposed additions
 
+## Status of the additions (updated S356)
+
+| # | Addition | State |
+|---|---|---|
+| 4 | Clock (System) with 12 h / 24 h | BUILT. Clock opens the date/time/zone screen; the 24-hour switch lives on that screen (NVS `clock24`) and drives the face clock and the hour roller. The face long-press stays. |
+| 6 | Battery (System), read-only | BUILT. `orbit_battery_text` is pure and host-tested; rate and hours come from `rabble_battery_read` and `rabble_battery_drain` while System is open. |
+| 2 | Shake to wake (Sleep & wake) | BUILT as wake only (NVS `shake_wake`, default on): gates the shake that wakes the dark screen in `rabble_motion.c`. The idle chirp is not gated. |
+| 3 | Wi-Fi power (Wi-Fi page) | BUILT (NVS `wifi_saver`, default auto = unchanged). Saver makes the voice task's idle pass use the deepest save (`WIFI_PS_MAX_MODEM`) awake and on USB too. A voice turn still sets full power before it starts. Trade: while idle, inbound traffic can wait up to the beacon wake interval, so a beam push, ping or connection check is slower; saves radio power. |
+| 5 | Reset trim | HELD, not approved yet. |
+| 1 | Face upright | HELD, not approved yet. |
+| 9, 10 | Forget all networks, factory reset | HELD (destructive; Mark decides). |
+
+System is now Calibrate, Clock, Battery, About; Sleep & wake has 5 items; the Wi-Fi page has 4. New items use text glyph placeholders ("clk", "bat", "shk", "ps"); Calibrate is decided as a spirit level (tube with a bubble) but wears "cal" until the glyph set is picked.
+
 Status: the layout below is built (RaBbLE-Pocket `firmware/entities/RaBbLE/src/rabble_orbit_logic.c`, host-tested, not flashed). The additions are a proposal only: nothing here is built. Sources read: `core/rabble_core/include/rabble_settings.h` and `rabble_state.h`, `core/rabble_motion/include/rabble_motion.h`, `core/rabble_wifi/include/rabble_wifi.h`, `entities/RaBbLE/rabble_beam/include/rabble_beam.h`, `core/rabble_power` battery header, `rabble_ui.h`, `rabble_clock_screen.c`, `rabble_level_screen.c`.
 
 ## 1. Page layout (built)
