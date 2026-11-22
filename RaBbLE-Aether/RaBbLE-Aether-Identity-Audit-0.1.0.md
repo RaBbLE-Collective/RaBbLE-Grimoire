@@ -220,3 +220,69 @@ Headless script: Playwright, 1280x800, `page.goto(...?c=<id>)`, wait for `window
 - Light or high-contrast variants: none ship.
 - Mobile and tablet breakpoints: only 1280x800 was rendered.
 - Real-hardware colour: the Pocket and Deck LCD gamut differs from the desktop render.
+
+---
+
+## Re-grade after S356 pass
+
+Source: Aether `new-horizons`, commits `f9fdfeb` (opt-in set), `b3b11c5` (bug fixes), `4a27812` (gallery). Renders: `gallery/after/*.png` (same 1280x800 method; `before-after-*.png` stack the 0.1.0 render over the new one). Nothing was deployed, versioned or published; `dist/` is git-ignored and was only rebuilt locally. Mark's ruling: the new look ships as opt-in classes first, so the default `.rabble-btn`, `.rabble-card`, `.rabble-input` keep their look and their grades. Opt-in classes are graded on their own rows. Every opt-in grade is from still renders only; none has been seen on World or Pocket yet.
+
+### Grades, before and after
+
+| Component group | Before R / T | After R / T | After grade | What moved |
+|---|---|---|---|---|
+| Tokens: palette and semantic colour | 4.5 / 1.5 | 4.5 / 1.5 | A- | Unchanged. `--rabble-elevation-3` hex and the hex inside the glow tokens are still there |
+| Tokens: glow, elevation, spacing, radius, type | 3.5 / 2.5 | 4 / 2 | B | Added `--rabble-radius-hard`, `--rabble-radius-edge`, `--rabble-edge-w`, `--rabble-edge-press` |
+| Themes | 3.5 / 2.5 | 4 / 1.5 | B+ | T19 fixed: a wrapper that sets `--aether-grad-a` now re-skins (see `before-after-themes.png`) |
+| Typography | 3.5 / 3 | 4 / 2.5 | B- | T15 fixed: wordmark prints RaBbLE. Holo text and text-shadows remain (default look) |
+| Buttons, default `.rabble-btn` | 2 / 4.5 | 2 / 4.2 | D | Only the white label became off-white. Gradient, shimmer, lift remain until Mark approves |
+| **Buttons, opt-in `.rabble-btn-key`** | n/a | 4.5 / 1.5 | A- | Matte, one coloured edge, collapse on press, glow only when active |
+| Cards, default `.rabble-card` | 2.5 / 4 | 2.5 / 3.5 | C- | T16 fixed; the `-cyan`/`-violet` stripes now work. Lift, top bar remain |
+| **Cards, opt-in `.rabble-card-plate`** | n/a | 4 / 1.5 | B+ | Hard edge, bevel, accent segment, no lift, no glow |
+| Inputs, default `.rabble-input` | 3 / 3 | 3 / 3 | C | Unchanged |
+| **Inputs, opt-in `.rabble-input-hard`, `.rabble-check`, `.rabble-radio`** | n/a | 4 / 2 | B+ | disabled, invalid, select, textarea, check, radio all styled |
+| **Tabs, `.rabble-tabs`** | missing | 4 / 1.5 | B+ | New |
+| **Table, `.rabble-table`** | missing | 3.5 / 2 | B | New |
+| Status | 3.5 / 3 | 3.5 / 3 | C+ | Unchanged (rgba to color-mix only) |
+| Navigation | 3.5 / 3 | 3.5 / 2.5 | C+ | Wordmark casing fixed; link glow and gradient hairline remain |
+| Panels, glass, overlay, whisper | 3 / 3.5 | 3 / 3.5 | C | Unchanged |
+| Chat, log, terminal | 3.5 / 3 | 3.5 / 2.5 | C+ | `.rabble-log-line` defined once; bubbles remain |
+| Backgrounds | 4 / 2 | 4 / 1.5 | A- | Duplicates removed; raw rgba gone. Faint scanlines left as they were |
+
+Graduation rule from this doc (no T5, T9, T13, T14, T15, T16 and R 4.5 or more): only the key button reaches it, and only after Mark sees it on World and Pocket.
+
+### Measured, same greps as before
+
+| Check | 0.1.0 | Now |
+|---|---|---|
+| Duplicate class rules in components (`awk ... uniq -d`) | 3 (card, btn, log-line) plus base overlap | 0 |
+| `rgba()` literals in components and base | 49 and 16 | 0 and 0 |
+| Raw hex in components and base (including `var(x, #fallback)`) | 0 and 10 | 0 and 0 |
+| Em dashes in CSS comments | 91 | 0 (docs and AGENT.md not touched) |
+| `color: white` | 1 | 0 (the `white` in `mask` gradients stays: it is a mask, not a colour) |
+| Shadow lines in components | 57 | 46 default plus 11 in the opt-in file (target under 15 needs the default look to change) |
+| `translateY(-` in components | 4 | 4 (all in the default look) |
+| New file: raw colours, gradients, lifts, shimmer | n/a | 0 raw colours, 0 lifts, 0 shimmer, 4 gradient lines (select caret triangles) |
+
+### Opt-in classes (file `assets/components/rabble-hard-edge.css`, bundled after components)
+
+`.rabble-btn-key`, `-key-cyan`, `-key-magenta`, `-key-ghost`, `-key-sm`, `-key-lg`, states `:hover`, `:focus-visible`, `:active` or `.is-pressed`, `:disabled` or `aria-disabled`, `aria-invalid` or `.is-invalid`, `.is-active` or `aria-pressed`. `.rabble-card-plate` (`.is-active`, `.is-flat`). `.rabble-input-hard` (`.typing`, `:disabled`, `aria-invalid`), `select.rabble-input-hard`, `textarea.rabble-input-hard`, `.rabble-check`, `.rabble-radio`. `.rabble-tabs` and `.rabble-tab` (`aria-selected` or `.is-active`, disabled). `.rabble-table` (`tr.is-selected`, `.is-num`). Tokens added to the palette: `--rabble-radius-hard`, `--rabble-radius-edge`, `--rabble-edge-w`, `--rabble-edge-press`. All opt-in glow is computed at the use site from `--rabble-accent` and `--aether-neon`, so a wrapper can re-skin or dim it. Gallery: `?c=keys` and `?c=hard`.
+
+### Changes that could alter other members' pages (default classes)
+
+1. **Wordmark casing.** `.rabble-brand-text`, `.rabble-brand-text-2` and `.brandmark` now print RaBbLE with no tracking (they printed RABBLE or tracked 0.18em to 0.28em). No member page was found using them outside Aether, Chrysalis and examples, so the visible impact should be small, but any page that uses them will look different.
+2. **`.rabble-card-cyan`, `-magenta`, `-violet` now show their stripe.** Before the merge the later `.rabble-card` rule reset them, so all three rendered the accent stripe (magenta). World `account.html`, World `RaBbLE-Catalog.html` and Pocket `index.html` use `-cyan` or `-violet` and will now show cyan and violet stripes (see `before-after-cards.png`). Likely what they wanted.
+3. **Card padding: no bug found.** The audit says the later rule dropped the 28px padding. A computed-style probe (gallery `padding probe` cell, no inline padding) reads 28px before and after, and the renders are pixel-identical there. The merge keeps 28px, the glass background and the existing hover (lift, violet border, accent shadow). The one real card difference is item 2. The hover also still repaints the stripe violet; left as is.
+4. **Button label colour.** White (`#fff`) to `--rabble-text` (off-white). About 9 percent dimmer on every default button.
+5. **Gradients resolve per scope.** `.rabble-btn`, `.rabble-progress-fill`, `.rabble-rail-fill`, the nav hairline, the card bar and both brand-text classes read `--aether-grad-a/b` at the use site. At `:root` nothing changes. A page that already set those vars on a wrapper (they did nothing before) will now re-skin. The `--rabble-gradient-*` tokens still exist for consumers and still resolve at `:root`.
+6. **rgba to color-mix.** Same hue and alpha, so renders differ by at most 12 of 255 per channel. Black overlays (vignette, scanlines, card shadows) now mix `--rabble-bg` and white overlays mix `--rabble-text`, so under `[data-aether="muted"]` or a re-skinned wrapper they follow the palette instead of staying fixed.
+7. **Base and components duplicates removed.** Resets, prose, focus ring, scanlines, vignette, chromatic, floor, horizon, crt-sweep, grid-bg, brand text, tagline, mono, cursor now live only in `rabble-base.css`. The bundle (`src/entry.css`) is unaffected. Anything that loads `rabble-components.css` on its own without base would lose them; no member does (checked by grep), and the root dev entry `rabble.css` now imports base. `rabble.css` also imports the new hard-edge file.
+8. **Legacy aliases** (`.rc-panel`, `.rc-badge`, `.rc-stat-row` and parts, `.rd2-transmission`, all `--rc-*`) are marked deprecated in a comment and kept. Users by grep: RaBbLE-World (`world/css/RaBbLE-panels.css`, `RaBbLE-dock.css`, `RaBbLE-unified.css`, `RaBbLE-os.css`, `world/js/RaBbLE-dock.js`, `RaBbLE-ui.js`, `RaBbLE-movements.js`, `RaBbLE-stage.js`), RaBbLE-Chrysalis (ep1 and world-2026-06 copies), and NeBuLA (`src/elements/doors.js` reads `--rc-font-mono`). BaBbLE, OS, Pocket, sCoRE, ScRiBbLE, Xperimental: none.
+
+### Migration note
+
+A page opts in by using the new class names next to or instead of the old ones: `class="rabble-btn-key rabble-btn-key-cyan"` replaces `rabble-btn rabble-btn-cyan`, `rabble-card-plate` replaces `rabble-card`, `rabble-input-hard` replaces `rabble-input`, and the tab and table classes are new. Set the edge colour with a tone class or `rabble-accent-*` on the element or any wrapper, and mark the latched key with `is-active` or `aria-pressed="true"`. Pocket's `#flasher .rabble-btn` override in `RaBbLE-Pocket/companion-app/web/public/portal.css` is the prototype of `.rabble-btn-key`; once Mark approves, swap the Deck's buttons to `rabble-btn-key` (cyan keys to `-key-cyan`, ghost to `-key-ghost`), re-render the Deck, then delete the override block and the page-scoped comment above it. The default `.rabble-btn` can then be flipped to the key look in one later release (alias `.rabble-btn` to the key rules, delete the gradient, shimmer and lifts), with World pages reviewed first. That flip is not part of this pass.
+
+### Not done in this pass (needs Mark)
+
+Default-look changes: glow, text-shadow and lift removal from default components, faint scanlines raised, `.rabble-tint-radial`, eyebrow and link glows, panel halos, overlay blooms, bubble replacement, status chip merge, `.pill` and `.statusbar`/`.sb-*` removal. Also left: hex in the glow tokens and `--rabble-elevation-3` (palette file, Collective-wide), em dashes in AGENT.md, CONTEXT.md, README and the Visual Spec, and a headed-browser check of focus rings (headless focus capture was used again).
