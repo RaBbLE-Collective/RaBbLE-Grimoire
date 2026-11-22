@@ -19,6 +19,16 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-22 · Session S356 (pocket-flasher)
+
+- **Repos:** NeBuLA, Pocket (companion-app/web + firmware), Aether, Grimoire. `new-horizons` everywhere.
+- **Asked:** Mark's sketch: Deck shell hardware (shoulders, power, volume wheel, Start/Select, D-pad left), six flasher screens, Orbit control over serial and a mock Orbit that matches the device; then audits of NeBuLA and Aether against RaBbLE feel vs AI tells, and a Settings Orbit rework.
+- **Done:** Deck shell; flasher tabs + serial Orbit + status strip; `>orbit=view` firmware and mock Orbit renderer (device parity 5 to 7 mean diff on Home/Volume/Applets); firmware 0.1.4 flashed in keep mode; NeBuLA and Aether identity audits with renders; Aether hard-edge look made the default on dev; Settings Orbit regrouped (Sound, Sleep & wake, System; Level becomes Calibrate).
+- **In flight at write time:** NeBuLA identity pass, mock parity re-check, Aether follow-up, Settings additions (Clock, Battery, Shake to wake, Wi-Fi power); then flash + parity on the new pages.
+- **Not done:** glyph set not picked (proposal page built), mid-slide mesh mirror, Text page device capture, battery in the strip, release/publish (nothing published).
+- **Next:** HANDOFF-S356-Pocket-Flasher.md.
+---
+
 ## 2026-11-22 · Session S355 (pocket-deck-parity)
 
 - **Repos:** Pocket (companion-app/web), NeBuLA (backends, elements, registry output), Grimoire (registry, golden baselines, plan). `new-horizons` everywhere.
