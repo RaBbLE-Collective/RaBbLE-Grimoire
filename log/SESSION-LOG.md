@@ -19,6 +19,16 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-22 · Session S355 (pocket-deck-parity)
+
+- **Repos:** Pocket (companion-app/web), NeBuLA (backends, elements, registry output), Grimoire (registry, golden baselines, plan). `new-horizons` everywhere.
+- **Asked:** pick up the parked Pocket work: D7 swap retune, finish the Deck mirror, then Parity (mock must match the real Pocket), Deck/flasher cleanup.
+- **Done:** Deck mirror finished and committed (state poll, no dock on connect, Parity docks only for the capture, `portal_test.py` green). D7: swap 0.6 s, `arc_fu` 75 to 30 (bow about 15 px; min well gap 27.8 px, no touch), swap baselines re-recorded, Pocket flashed twice in keep mode (wifi connected, key present after). Deck: one display (status + screen share a frame), outlines no longer fold at the cradle corner, wider spacing on face buttons and D-pad, D-pad up/down walk controls and left/right change tab, magenta palette, tall layout status strip fixed. Mock Pocket: two small side buttons + USB-C slot, no IMU rotation, glass (clock, mode icon, Wi-Fi/sCoRE row, ring, two badges), device look on `pocket_web` (flat backdrop, no soft glows, thin mesh, no scanline overlays). Parity run headless against a real frame (verified sha256): mean pixel diff in the circle 24 to 14.
+- **Fixed:** the unified backend fast-forwarded the sim on the host's `t: Date.now()` (eyes vanished, `thinking` flashed the screen); NeBuLA styles never reached the mock's shadow root, so at DPR 2 the entity was double size and off-centre.
+- **Not done:** web lag unmeasured; Parity score on Mark's GPU not seen; mesh node look, eye and portal size/crispness, ring colour split and Wi-Fi icon size still differ from the real frame; battery not fed to the glass; NeBuLA Playwright tests not run (no Node playwright here); swap depth fade ruling, hands-on checks, listening fps, W2-7 effects port, W2-10/11 untouched.
+- **Next:** Mark runs Parity (Y) and reads the fps line; then HANDOFF-S355 (mesh/eye match, lag profile), W2-7.
+---
+
 ## 2026-11-21 · Session S354 (pocket-deck-unified-entity)
 
 - **Repos:** Pocket (companion-app/web, firmware, sim), NeBuLA (backends, elements, effects), Grimoire (registry, golden, spells, plan, evidence). `new-horizons`.
