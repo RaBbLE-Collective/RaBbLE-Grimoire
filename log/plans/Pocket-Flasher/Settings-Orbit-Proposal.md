@@ -70,3 +70,7 @@ Home stays at 8. System becomes: Calibrate, Reset trim, Clock, Face upright, Bat
 - Glyph set first, then the glyph pass; the level screen title ("Level") rename.
 - Whether 9 (forget all networks) and 10 (factory reset) are wanted at all.
 - Whether "Sleep & wake" should stay one 12-character name (it fits exactly) or shorten to "Sleep/wake".
+
+## Decided (Mark, S356)
+- Grouping approved: Home (Volume, Brightness, Wi-Fi, sCoRE, Sound, Sleep & wake, Power off, System). Level is a setting (IMU calibration), lives on System as Calibrate.
+- Calibrate glyph: a spirit level, a tube with a bubble. The rest of the glyph set is still open (proposal page: RaBbLE-NeBuLA/examples/glyph-proposal.html).
