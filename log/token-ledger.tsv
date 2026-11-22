@@ -354,3 +354,4 @@ cb184c92-ce1a-4c12-81ce-429eedf9985a	os-layerctl-rework	layerctl rework	rabble	a
 c7c5213a-2b53-42aa-aa05-0350666c6337	unified-entity-orchestration	S353: rulings 11-27, wave 2 partial, device baseline	claude	anthropic	claude-opus-5-5
 794c7c49-79f0-4733-ab09-e8f4c7609beb	pocket-deck-unified-entity		claude	anthropic	claude-opus-5-5
 51796d37-1379-4dcb-858c-d21130309dfb	pocket-deck-parity	S355	claude	anthropic	claude-sonnet-5-5
+4a123fa4-ff39-459f-9f34-c47b3c293f07	pocket-flasher-s356	S356: flasher screens, Orbit parity, Settings Orbit, identity audits	claude	anthropic	claude-sonnet-5-5

@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-22 · S355 (pocket-deck-parity)
+## LATEST — 2026-11-22 · S356 (pocket-flasher-s356)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S355: Deck mirror, swap 0.6 s, mock matches device look, DPR/t fixes
+**This session:** S356: flasher screens, Orbit mirror + parity, Settings Orbit rework flashed, NeBuLA/Aether audits and Aether default
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** Parity on Mark's GPU, mesh/eye match, lag profile, W2-7 (HANDOFF-S355)
+**Next:** Mark picks glyph set + held Settings items (HANDOFF-S356)
 
 ---
 
