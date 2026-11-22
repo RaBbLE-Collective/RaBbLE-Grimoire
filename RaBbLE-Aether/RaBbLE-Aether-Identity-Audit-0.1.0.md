@@ -225,6 +225,8 @@ Headless script: Playwright, 1280x800, `page.goto(...?c=<id>)`, wait for `window
 
 ## Re-grade after S356 pass
 
+> **Superseded (S356, later the same day):** Mark reversed the opt-in ruling. The hard-edge set below is now the default look, and the `-key`, `-plate`, `-hard` classes stay as working aliases. Read the section "Default promotion after S356" at the end of this file for the current grades. The text in this section describes the opt-in step as it was built.
+
 Source: Aether `new-horizons`, commits `f9fdfeb` (opt-in set), `b3b11c5` (bug fixes), `4a27812` (gallery). Renders: `gallery/after/*.png` (same 1280x800 method; `before-after-*.png` stack the 0.1.0 render over the new one). Nothing was deployed, versioned or published; `dist/` is git-ignored and was only rebuilt locally. Mark's ruling: the new look ships as opt-in classes first, so the default `.rabble-btn`, `.rabble-card`, `.rabble-input` keep their look and their grades. Opt-in classes are graded on their own rows. Every opt-in grade is from still renders only; none has been seen on World or Pocket yet.
 
 ### Grades, before and after
@@ -286,3 +288,57 @@ A page opts in by using the new class names next to or instead of the old ones: 
 ### Not done in this pass (needs Mark)
 
 Default-look changes: glow, text-shadow and lift removal from default components, faint scanlines raised, `.rabble-tint-radial`, eyebrow and link glows, panel halos, overlay blooms, bubble replacement, status chip merge, `.pill` and `.statusbar`/`.sb-*` removal. Also left: hex in the glow tokens and `--rabble-elevation-3` (palette file, Collective-wide), em dashes in AGENT.md, CONTEXT.md, README and the Visual Spec, and a headed-browser check of focus rings (headless focus capture was used again).
+
+---
+
+## Default promotion after S356
+
+Source: Aether `new-horizons`, commit `39ce606` (promotion) on top of the commits above, plus the gallery label commit. Mark's ruling changed: the new look is the default and is live on the dev pages (dev-serve maps `/aether/v0.0.0.0/aether.css` to the local `dist/aether.css`, rebuilt with the plain local `npm run build:dev` and `npm run build`; no deploy, version bump or CDN action). Renders: `gallery/after/*.png` (components) and `gallery/after/page-*.png` (before on the left, after on the right, real pages, 1280 wide).
+
+### What became the default
+
+- `.rabble-btn` is the matte key: neutral raised face, 1px edge, 3px bottom edge that collapses on press, off-white uppercase tracked label, no gradient, shimmer or lift, glow only on `.is-active` or `aria-pressed`. Mapped variants: `-cyan` = cyan edge key, `-ghost` = transparent key with a visible edge, `-sm`, `-lg`, `.is-secondary`/`.secondary` = quiet key, `-pill` = rounded edge. **Default accent edge: neutral at rest, magenta on hover and when active** (magenta is the primary pole, and a neutral rest state keeps colour meaningful: cyan keys read "connect or link", a lit edge reads "this is the one that is on"). It also matches the approved Pocket Deck prototype.
+- `.rabble-card` is the plate (hard 2px edge, top bevel, 24px accent segment, no lift or glow). `-magenta`, `-cyan`, `-violet` set the accent; `.is-flat`, `.is-raised` (3px bottom edge), `.is-active` map onto it.
+- `.rabble-input`, `select`, `textarea` take the hard field look; `.rabble-check` and `.rabble-radio` are new classes (native unclassed checkboxes are not restyled, on purpose). `.rabble-tabs` and `.rabble-table` exist.
+- One chip grammar: `.rabble-tag`, `.rabble-badge`, `.rabble-status-pill`, `.pill` (and `.rc-badge`) are square mono caps with a 1px chip-coloured edge and no fill. Added tones red, yellow, pink. Status dots no longer glow or pulse; `.is-live` pulses.
+- Glow and tells removed from defaults: link, eyebrow, section-header, statusbar and whisper text-shadows; hr glow; focus-ring halo (now a plain 2px outline); floor drop-shadow; wordmark drop-shadow; panel halo; login overlay blooms; ask-box focus halo (and the double ring); progress and rail glow and gradient (solid accent); applet rest glow; chat entity bubble glow (entity bubble is now magenta). `.rabble-brand-text` and `-2` are solid off-white with a 2px accent underline seam (the only gradient wordmark class left is `.rabble-brand-flow`). Nav: gradient hairline replaced by a bottom border plus a 24px accent segment; the active link is a 2px accent bottom edge. Scanlines raised to 8 percent on a 4px pitch. `.statusbar` is merged into `.rabble-statusbar`; `.sb-*` keep their layout minus glow.
+- Left alone on purpose: `.rabble-horizon`, `.rabble-horizon-glow` and `.applet.wm-active` (the allowed glows), `.rabble-border-harmony` (opt-in ring), `.rabble-brand-flow`, `.rabble-tint-radial`, chat and log bubbles' shape, `.sb-*` markup, the glow tokens in the palette.
+
+### New default grades (R / T)
+
+| Component group | Before S356 | Now | Grade |
+|---|---|---|---|
+| Tokens: palette and semantic colour | 4.5 / 1.5 | 4.5 / 1.5 | A- |
+| Tokens: glow, spacing, radius, type | 3.5 / 2.5 | 4 / 2 | B |
+| Themes | 3.5 / 2.5 | 4 / 1.5 | B+ |
+| Typography | 3.5 / 3 | 4 / 2 | B+ |
+| Buttons | 2 / 4.5 | 4.5 / 1.5 | A- |
+| Cards | 2.5 / 4 | 4 / 1.5 | B+ |
+| Inputs and fields | 3 / 3 | 4 / 2 | B+ |
+| Status chips and progress | 3.5 / 3 | 4 / 2 | B+ |
+| Navigation (nav, statusbar, dock) | 3.5 / 3 | 4 / 2 | B+ |
+| Panels, glass, overlay, whisper | 3 / 3.5 | 3.5 / 2.5 | B- |
+| Chat, log, terminal | 3.5 / 3 | 3.5 / 2.5 | C+ |
+| Backgrounds | 4 / 2 | 4 / 1.5 | A- |
+| Tabs and tables | missing | 4 / 1.5 and 3.5 / 2 | B+ and B |
+
+Buttons meet the graduation rule on stills (no T5, T9, T13, T14, T15, T16 findings, R 4.5); the rest stay at B. Still renders only: motion, real hover on every page, and headed-browser focus rings are unchecked.
+
+### Measured
+
+Em dashes in CSS 0; raw rgba or hex in components, hard-edge and base 0; duplicate class rules in components 0; `translateY(-n)` lifts in components and the hard-edge file 0 (the `-50%` centring on the whisper is not a lift); shadow, text-shadow and drop-shadow lines: components 10, base 1, hard-edge 11 (the audit target of under 15 was for the components file; the remaining ones are the active-element glows, the horizon, the wm-active tile and `box-shadow: none` resets).
+
+### Pages checked (before and after, local dev build)
+
+World `/` (dev-serve :8080), `/world/account.html`, `/world/RaBbLE-Catalog.html`, `/world/os.html`; Pocket Deck `public/index.html` (login state, and the signed-in sections forced visible to see the `#flasher` buttons); ScRiBbLE `index.html`; BaBbLE `prototypes/RaBbLE-Strata.html`. Chrysalis ep1 ships its own copy `css/aether.css`, so the Aether source does not reach it. The `rc-`/`rd2-` dock and panel rules in World are page CSS that sit on top of the aliases and were exercised only through the loaded scene on `/`; the dock bar itself did not open under script, so it is not verified.
+
+### Breakages found
+
+1. ScRiBbLE toolbar (eraser, T, undo, close) used `.rabble-btn-ghost` and became near-invisible when ghost lost its edge. Cause was Aether; fixed in the same pass (ghost keeps a visible edge and off-white label). No page edit needed.
+2. No page was found with a layout shift or unreadable text. Differences to expect, none of them breakage: buttons and chips are square (2px) instead of 8px or pill; cards are 24px padded instead of 28px; inputs have a near-black fill; the sign-in card is matte instead of glass; the World index wordmark and the page-specific wordmarks are untouched.
+3. Page text now stale (page edit, not done): `RaBbLE-World/world/RaBbLE-Catalog.html` describes `.rabble-section-header` as "mono, cyan, glow" and cards as "lift plus glow" in its sample copy; Pocket `RaBbLE-Pocket/companion-app/web/public/portal.css` had a code comment about Aether's gradient button that went away with the override.
+4. Pocket: the `#flasher .rabble-btn` override block (19 lines at the end of `portal.css`) is removed (Pocket commit `2c2785e`); `python3 test/portal_test.py` shows 0 failures; the Deck keys render the same matte look from Aether alone (the Deck's keys are now 2px radius instead of its former 8px).
+
+### What remains
+
+Mark to review the page renders in a headed browser (focus rings, hover, pressed). Not done: `.rabble-tint-radial` pole split, native unclassed checkboxes, `.rabble-border-harmony` as one-per-page, panel 2px accent top edge, status dot pulse on state change only (now `.is-live`), glow tokens' hex in the palette, em dashes in the markdown docs, the dock bar check, and the version bump and CDN release (not started, by instruction).
