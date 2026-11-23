@@ -29,6 +29,7 @@ Format: date, what was done, where things were left, what's next.
 - **Third part (Mark's rulings):** `alive` renamed **nimbus** (alias kept); tiers stable / in progress / High Entropy with measured cost; `nebula.high-entropy` bundle with Ball, Rave, Body rig, Fourier, Matrix; Studio to Chrysalis; Crew faces have opposed poles (`color_pole`, proposed); nimbus stroke pass about 10 percent faster, pixel-identical. Correction: the S353 U8 row calling drop `entity-rig` older than `specs/rig/entity-rig-demo.html` is wrong, they are different programs.
 - **Wordmark:** `.rabble-brand-flow` blends pole to pole in OKLCH through violet; the pole hold added earlier this session had left a flat magenta block (Mark caught it).
 - **Fourth part:** Pocket mirror no longer zooms in on load. Gallery: 41 controls to 26, each with a measured effect, plain labels, changed parts outlined, Compare. `design-lint.py` (251 errors to 0 across six members), World's OS page and legacy layer, ScRiBbLE fallback bug. Docs: Design-System, generated Design-Reference, Colour-Roles proposal, Cohesion audit, Renderer decision.
+- **Fifth part (Mark's rulings):** cyan low energy, magenta high, RaBbLE in equilibrium (Colour-Roles rewritten around it; "cyan is you" withdrawn). Crew second colour = partner, on trial. Deck display blank when nothing is slotted, `screen="off"` blanks it.
 - **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
 
 ---
