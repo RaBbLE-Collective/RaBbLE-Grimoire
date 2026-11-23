@@ -94,7 +94,7 @@ def emit_kitty():
 
 
 def emit_shell():
-    return f"# {NOTE}\n" + "".join(f"RABBLE_RGB_{k.upper()}='{";".join(map(str, rgb(h)))}'\n" for k, h in COLORS.items())
+    return f"# {NOTE}\n" + "".join(f"RABBLE_RGB_{k.upper()}='{";".join(map(str, rgb(h)))}'\n" for k, h in COLORS.items()) + "".join(f"RABBLE_HEX_{k.upper()}='{h}'\n" for k, h in COLORS.items())
 
 
 EMIT = {"RaBbLE-OS/config/shell/zsh/rabble-palette.sh": emit_shell, "RaBbLE-OS/config/waybar/rabble-palette.css": emit_waybar, "RaBbLE-OS/config/kitty/rabble-palette.conf": emit_kitty}
