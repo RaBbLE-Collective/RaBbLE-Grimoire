@@ -17,7 +17,7 @@ transcribe ~ nebula >> one gallery for Aether, NeBuLA and the apps, with a look 
 - **Markup** shows the code of the specimen on screen.
 - **Source** toggles the original for comparison. Looks can be saved by name, exported, imported; **Copy CSS** gives the changed tokens to paste into `assets/palette/rabble-palette.css`. Nothing writes to source by itself.
 
-Controls are read from the loaded stylesheet, so a new token in a known family appears by itself. Colour roles choose among palette tokens; there is no colour picker, because the Palette is locked. A struck-out label means no Aether rule reads that token (a page still might).
+A control is offered only if it has a plain-language entry in `look.js` (META) and a measured effect in `effects.js`, which `test/gallery-effects.mjs` generates. Changing one outlines what it touched, says how many parts changed, or names the specimen where it shows. **Compare** puts source and your look side by side. Colour roles choose among palette tokens; there is no colour picker, because the Palette is locked.
 
 ## Files
 

@@ -222,6 +222,11 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - **[RaBbLE-NeBuLA-Rearchitecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Rearchitecture.md)** — **Active plan:** 7-phase modular decomposition, frame budgeting, effects systems (supersedes Perf-Fix-Plan)
 - [RaBbLE-NeBuLA-Identity](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Identity.md) — origin story, consciousness model
 - [RaBbLE-NeBuLA-Architecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Architecture.md) — Layer model, system interface, frame budget, effects layer
+- [RaBbLE-Design-System](RaBbLE-Agent/RaBbLE-Design-System.md) — START HERE for any UI or visual work: rules, where things are, lint, releases (S358)
+- [RaBbLE-Design-Reference](RaBbLE-Agent/RaBbLE-Design-Reference.md) — generated list of every Aether token and class
+- [RaBbLE-Colour-Roles](RaBbLE-Agent/RaBbLE-Colour-Roles.md) — what each colour means (proposal, awaiting Mark)
+- [RaBbLE-Cohesion-Audit-S358](RaBbLE-Aether/RaBbLE-Cohesion-Audit-S358.md) — Aether and NeBuLA checked across every consumer
+- [RaBbLE-NeBuLA-Renderer-Decision](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Renderer-Decision.md) — Canvas2D or Three.js: measurements and recommendation
 - [Thin-Shells-Plan](log/plans/Thin-Shells-Plan.md) — all rendering in Aether and NeBuLA, apps as thin shells: what moved (S358), what is left
 - [RaBbLE-NeBuLA-Entropy-Tiers](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Entropy-Tiers.md) — stable / in progress / High Entropy: rules and measured cost per renderer (S358)
 - [RaBbLE-NeBuLA-Gallery](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Gallery.md) — design gallery: Aether + NeBuLA specimens and real app pages under one look panel (S358, `RaBbLE-NeBuLA/gallery/`)
