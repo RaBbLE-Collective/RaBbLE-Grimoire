@@ -1,5 +1,7 @@
 # RaBbLE-OS · Boot Layer — Plymouth EP1 Refinement
 
+> **Superseded for pictures, layout and animation by `RaBbLE-OS-Boot-Art.md` (S360).** What follows about files, frames and constants is history; the debugging and GPU notes still hold.
+
 > Feature map and implementation record for the Episode 1 boot-chain polish pass.
 > Built from: S89 session, phone-captured reboot video (IMG_8949.mov).
 > See `RaBbLE-OS-Layer-Boot.md` for the full boot layer overview.

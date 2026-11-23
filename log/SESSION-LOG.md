@@ -30,6 +30,19 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
+## 2026-11-23 · Session S360 (boot-chain-render)
+
+- **Repos:** NeBuLA, Aether, OS, Grimoire, Collective. Committed, not pushed. Not deployed: `apply-aether.sh --boot` is Mark's to run.
+- **Asked (Mark):** lock screen like the login; login with a new entity (rendered, or live NeBuLA in Quickshell); Plymouth redrawn (brandmark, entity with portal outlines first and then the eyes, new log); a process to redraw all this when NeBuLA or Aether change; GRUB reworked, perhaps as the Deck; can the Claude crab have several colours.
+- **NeBuLA:** `ui/entity-face.js`, the face on any 2D context (no DOM): `FACE_BOOT` (rims, voids, eyes), a loop that closes, live poses; runs inside QML's Canvas (`adaptQmlContext`). `rig-face` got a `reveal` hook; 19 of 19 web renders pixel-identical.
+- **Process:** `RaBbLE-Aether/themes/boot` (`boot.json`, `bootlog.json`, `build.mjs` with a stamp of every input) and the spell `boot-art.sh check | build | shots`. NeBuLA and Aether builds say when pictures are behind; `apply-aether.sh --boot` refuses old ones. Guide: `RaBbLE-OS/layers/RaBbLE-OS-Boot-Art.md`.
+- **GRUB:** the Deck, menu, countdown, console and editor in its screen. Found: theme fonts were named "Regular Regular" and never matched; console text was black on black.
+- **Plymouth:** runs on the system's clock, frames skipped when slow; found its magenta was still the old one (a float `palette.py` cannot see; now generated).
+- **Login and lock:** one QML picture (`themes/qml`), entity live. Lock is Quickshell (Fedora's); `rabble-lock` hands over to hyprlock on any failure.
+- **Verified:** GRUB and plymouthd in QEMU (4K), greeter and lock in headless sway, lock with PAM allow and deny, killed, missing, broken, never-locking, called twice; installer in a throwaway root; `ansible-playbook --syntax-check`; design-lint 0; palette check.
+- **Not verified:** real hardware boot, real PAM stack, niri and Hyprland taking over a dead locker (sway does), CPU of the lock on the real GPU (software GL: 45% of a core in use, 20% quiet, then still).
+- **Crab:** two colours is all its theme has: body, and eyes (`clawd_background`). Now magenta with cyan eyes.
+
 ## 2026-11-23 · Session S359 (aether-native-themes)
 
 - **Repos:** Aether, NeBuLA, OS, Grimoire, Chrysalis, Collective. Not pushed.

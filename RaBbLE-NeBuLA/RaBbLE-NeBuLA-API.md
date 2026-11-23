@@ -194,6 +194,7 @@ Source: `src/ui/index.js`.
 
 ```js
 window.NeBuLA.ui.createEntityBody({ size, poles, elevation, animate, frame })  // eyes, portals, infinity flow, any angle
+window.NeBuLA.ui.createEntityFace({ poles, glow, motes })   // the face on any 2D context, no DOM: step/draw, drawBoot(t), drawLoop(u), drawLight, setPose, look, shake. Boot splash, login, lock; FACE_BOOT is the boot's timeline
 window.NeBuLA.ui.createEntityMini(slug, { size, active, elevation })            // a Crew member; unknown ids draw RaBbLE
 window.NeBuLA.ui.CREW            // generated from RaBbLE/Crew/*.md by registry/entity/gen/crew.py
 window.NeBuLA.ui.ENTITY_PALETTES // { slug: { left, right } }

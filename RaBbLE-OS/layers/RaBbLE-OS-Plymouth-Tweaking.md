@@ -1,5 +1,7 @@
 # RaBbLE-OS Plymouth — Tweaking & Debugging Guide
 
+> **Superseded for pictures, layout and animation by `RaBbLE-OS-Boot-Art.md` (S360).** What follows about files, frames and constants is history; the debugging and GPU notes still hold.
+
 > How to adjust the boot splash layout, test changes without rebooting, and diagnose
 > problems when something looks wrong. Assumes you are on the ProArt P16 running Fedora 43.
 >

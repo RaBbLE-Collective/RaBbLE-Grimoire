@@ -71,7 +71,8 @@ def emitters(c, muted):
         bg = c["bg"]
         o = {
             "text": c["text"], "inverseText": bg, "inactive": read, "inactiveShimmer": c["text"], "subtle": c["dimmer"],
-            "claude": c["magenta"], "claudeShimmer": c["cyan"], "clawd_body": c["magenta"], "clawd_background": bg,
+            "claude": c["magenta"], "claudeShimmer": c["cyan"], "clawd_body": c["magenta"], "clawd_background": c["cyan"],  # the mascot has two colours: its body, and its eyes
+           
             "briefLabelClaude": c["magenta"], "briefLabelYou": c["cyan"],
             "promptBorder": c["muted"], "promptBorderShimmer": c["violet"], "bashBorder": c["cyan"],
             "permission": c["violet"], "permissionShimmer": c["pink"], "autoAccept": c["violet"], "autoAcceptShimmer": c["pink"],
@@ -84,6 +85,11 @@ def emitters(c, muted):
             "rate_limit_fill": c["magenta"], "rate_limit_empty": c["border"],
         }
         return json.dumps({"name": "RaBbLE-Theme", "base": "dark", "overrides": o}, indent=2) + "\n"
+
+    def qml():
+        rows = "".join(f'    readonly property color {k}: "{v}"\n' for k, v in c.items())
+        return (f"// {NOTE}\npragma Singleton\nimport QtQuick\n\nQtObject {{\n{rows}"
+                "    readonly property int windowRadius: 10\n    readonly property string hero: \"Orbitron\"\n    readonly property string ui: \"Exo 2\"\n    readonly property string mono: \"Share Tech Mono\"\n}\n")
 
     def qtct():
         # QPalette order: WindowText Button Light Midlight Dark Mid Text BrightText ButtonText Base Window Shadow Highlight
@@ -167,5 +173,5 @@ def emitters(c, muted):
 """
 
     return {T + "waybar/rabble-palette.css": gtk_names, T + "gtk3/palette.css": gtk_names, T + "gtk4/palette.css": gtk_names, T + "kitty/rabble-palette.conf": kitty, T + "zsh/rabble-palette.sh": shell,
-            T + "mako/rabble-aether": mako, T + "fuzzel/rabble-aether.ini": fuzzel, T + "plans/aether-theme-override.css": plans, T + "claude/rabble-theme.json": claude, T + "qt/RaBbLE-Aether.conf": qtct,
+            T + "mako/rabble-aether": mako, T + "fuzzel/rabble-aether.ini": fuzzel, T + "plans/aether-theme-override.css": plans, T + "claude/rabble-theme.json": claude, T + "qml/Aether.qml": qml, T + "qt/RaBbLE-Aether.conf": qtct,
             T + "kde/RaBbLE-Aether.colors": kde_colors, T + "kde/kdeglobals": kdeglobals, "RaBbLE-Aether/assets/theme/rabble-theme.css": muted_css}

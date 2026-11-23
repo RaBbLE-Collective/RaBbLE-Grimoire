@@ -35,13 +35,7 @@ No visual breaks — the boot reads as one continuous performance.
 
 ## rabble-aether themes (S87)
 
-**Plymouth** (`RaBbLE-Aether/themes/plymouth/`) is a *frame player*,
-not a hand-coded animation: 96 PNG frames (512², 12fps, 5.6 MB) are pre-captured from
-the canonical `RaBbLE-World/world/RaBbLE-Boot.html` NeBuLA animation via Playwright
-video + ffmpeg crop (`build-assets.sh` — rerun it when the boot animation changes;
-Ansible only deploys committed frames). `rabble-aether.script` plays the convergence
-once, ping-pongs the eye-pulse loop (frames 78–96), and draws live: fake boot log
-(adapted from `RaBbLE-boot.js`), color-cycling wordmark, real progress bar, systemd
+**Pictures, layout and animation of GRUB, Plymouth, login and lock: `RaBbLE-OS-Boot-Art.md` (S360).** Plymouth plays frames NeBuLA drew and shows real systemd
 messages, LUKS password dialog. `Image.Text` needs `plymouth-plugin-label` (pinned in
 manifest); JetBrains Mono enters the initrd via `/etc/dracut.conf.d/90-rabble-plymouth-fonts.conf`.
 

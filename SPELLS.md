@@ -586,6 +586,16 @@ bash spells/blockers.sh open-count [--tag ep1-gate]                             
 transcribe ~ grimoire >> spells documented // %SPELLS_CURRENT%
 ```
 
+## boot-art.sh
+
+Boot pictures (GRUB, Plymouth, login, lock), all drawn by NeBuLA and Aether. Guide: `RaBbLE-OS/layers/RaBbLE-OS-Boot-Art.md`.
+
+```bash
+bash spells/boot-art.sh check     # older than NeBuLA, Aether, the palette or boot.json? exit 1
+bash spells/boot-art.sh build     # redraw what is stale (--all: everything, 45 s)
+bash spells/boot-art.sh shots     # the real GRUB, Plymouth, login and lock, in VMs and a headless compositor
+```
+
 ## palette.py
 
 Colour is data. `registry/palette/rabble.palette.json` decides every value.
