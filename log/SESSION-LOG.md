@@ -19,6 +19,17 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-23 · Session S361 (tmp-rescue-niri-resize)
+
+- **Repos:** Grimoire, OS. Nothing pushed, nothing committed in OS.
+- **Asked (Mark):** triage `/tmp` before a reboot and keep what is worth keeping; then make niri windows resizable by dragging an edge.
+- **/tmp rescue:** Crew reports S333 to AC2 (NiBbLE reviews 1 to 5, AC1/AC2 reviews, CoBbLE/CrumBbLE notes, crosstalk, Hermes survey) and five one-shot scripts copied to `log/archive/crew-reports-S333-AC2/` with a README index. gitleaks clean (one test-secret false positive allowlisted in `crumble-smoke.sh`). AC2 findings (refresh race `accounts.py:276-289`, silent console mailer) were not re-checked against current code. Left in `/tmp`: `pocket-deploy` (stale copy of `RaBbLE-Pocket/companion-app/web`), screenshots, logs, venvs, probe scratch, `claude-1000/`.
+- **Niri resize:** built in already: Mod+right-drag resizes, Mod+left-drag moves, double-click an edge for full width or auto height. Plain edge-drag is not possible with `prefer-no-csd` (niri FAQ: no resize handles then, and niri draws none). Options were drop `prefer-no-csd` (loses niri border and uniform corners on CSD apps) or write a niri patch or upstream PR (few hundred lines of Rust, recurring rebase). **Mark ruled: accept the quirk. No change.**
+- **Touched:** a three-line comment above the resize binds in `RaBbLE-OS/config/niri/config.kdl` documenting the mouse gestures. Uncommitted: the OS tree already carries S359's uncommitted edits, including that file.
+- **Not verified:** the Mod+right-drag behaviour on Mark's desktop (no live-desktop testing).
+
+---
+
 ## 2026-11-23 · Session S359 (aether-native-themes)
 
 - **Repos:** Aether, NeBuLA, OS, Grimoire, Chrysalis, Collective. Not pushed.
