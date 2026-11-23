@@ -316,7 +316,7 @@ Fresh Fedora 43 KDE install on ASUS ProArt P16. Hardware state verified:
 
 **Design tokens established that day:**
 ```
-bg_deep:   #0a0010   accent1: #ff2d78   accent2: #00f5ff   accent3: #bf5fff
+bg_deep:   #0a0010   accent1: #ff2d9b   accent2: #00f5ff   accent3: #bf5fff
 ```
 These have since been refined (see `Theming.md` for current palette in `all.yml`).
 

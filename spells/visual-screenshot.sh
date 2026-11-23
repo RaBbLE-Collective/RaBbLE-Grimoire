@@ -53,11 +53,11 @@ DELAY="2"
 WORKSPACE="9"   # scratch workspace — isolates capture from IDE; always return after
 PLAYWRIGHT=0    # 0 = Hyprland/Firefox, 1 = headless Playwright
 
-MAGENTA='\033[38;2;255;45;120m'
+MAGENTA='\033[38;2;255;45;155m'
 CYAN='\033[38;2;0;245;255m'
 GREEN='\033[38;2;80;250;123m'
 YELLOW='\033[38;2;241;250;140m'
-RED='\033[38;2;224;92;111m'
+RED='\033[38;2;214;0;0m'
 RESET='\033[0m'
 
 pulse()   { echo -e "${MAGENTA}${1}${RESET}"; }

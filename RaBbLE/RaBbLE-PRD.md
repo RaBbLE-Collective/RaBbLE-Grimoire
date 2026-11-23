@@ -177,7 +177,7 @@ Void-dark backgrounds, saturated neons, bright off-white signal text. Hierarchy 
 
 | Role | Hex |
 |---|---|
-| Hot Magenta (primary neon) | `#ff2d78` |
+| Hot Magenta (primary neon) | `#ff2d9b` |
 | Electric Cyan (secondary) | `#00f5ff` |
 | Soft Violet (tertiary) | `#bf5fff` |
 | Outrun Pink (grid/horizon) | `#ff79c6` |

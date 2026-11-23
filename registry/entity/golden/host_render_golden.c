@@ -50,9 +50,9 @@ int main(int argc, char **argv)
     }
     in.sprites[0] = (nl_sprite_t){ s_blk, 90, 24, 90, 233, 76, 0xe8e6f0, 255, 1 };          /* clock */
     in.sprites[1] = (nl_sprite_t){ s_blk, 90, 24, 90, 233, 420, 0x6b6880, 255, 1 };         /* status */
-    in.sprites[2] = (nl_sprite_t){ s_blk, 24, 24, 90, 393, 339, 0xff2d78, 255, 2 };         /* talk hint */
+    in.sprites[2] = (nl_sprite_t){ s_blk, 24, 24, 90, 393, 339, 0xff2d9b, 255, 2 };         /* talk hint */
     in.n_sprites = 3;
-    in.badges[0] = (nl_badge_t){ 393, 339, 17, 0xff2d78, 255, 0 };
+    in.badges[0] = (nl_badge_t){ 393, 339, 17, 0xff2d9b, 255, 0 };
     in.badges[1] = (nl_badge_t){ 393, 127, 17, 0x00f5ff, 255, 0 };
     in.n_badges = 2;
     /* Run the scene up to t_end at 60 fps so easing and the level history fill in. */

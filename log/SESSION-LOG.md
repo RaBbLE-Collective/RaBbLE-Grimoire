@@ -33,6 +33,7 @@ Format: date, what was done, where things were left, what's next.
 - **Sixth part:** Crew faces as ink families (`color_face`, a set of two, flip-safe), GoBbLE oil slick (`setSlick`), print specimen, polarity trial theme (gallery only), deep-red candidates. Colour-Roles rewritten with Mark's directions; mirrored partners withdrawn.
 - **Seventh part:** colour grammar extracted from the VSCode Aether theme (Mark: most on brand, magenta is active) and applied in Aether: ladder tokens, neutral at rest, cyan names, `.rabble-btn-primary`. Polarity trial and energy specimen withdrawn. Crew ink families kept for now.
 - **Eighth part:** round outside, hard inside: windows 10px (cap) with the flowing cyan and magenta ring on the one in focus, everything inside square. Waybar moved to the colour grammar (headless render only, not deployed). Magenta and red candidates measured and put on trial in the gallery.
+- **Ninth part:** colour became data (Mark): `registry/palette` + `spells/palette.py` (apply, check, report). Magenta `#ff2d9b`, red `#d60000` carried through eight repos. Waybar, Kitty, NeBuLA and the console ring now inherit. An older palette found and removed from Kvantum, GTK3, Hyprland and Ansible. Entity goldens and the sCoRE face fixture re-recorded (colour only). Red is an edge, not a fill (Mark).
 - **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
 
 ---

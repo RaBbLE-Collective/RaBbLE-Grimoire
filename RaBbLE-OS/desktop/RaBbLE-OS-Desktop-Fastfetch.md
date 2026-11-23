@@ -82,7 +82,7 @@ Approximations of `RaBbLE-Palette.md` hex values in the 256-color cube:
 | Electric Cyan | `#00f5ff` | 51 | `38;5;51` |
 | Soft Violet | `#bf5fff` | 135 | `38;5;135` |
 | Outrun Pink | `#ff79c6` | 205 | `38;5;205` |
-| Hot Magenta | `#ff2d78` | 197 | `38;5;197` |
+| Hot Magenta | `#ff2d9b` | 197 | `38;5;197` |
 | Muted | `#6b6880` | 60 | `38;5;60` |
 | Bright white (portal cores) | — | — | `97` (ANSI bright white) |
 

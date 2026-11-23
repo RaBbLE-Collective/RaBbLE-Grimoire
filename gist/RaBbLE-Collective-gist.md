@@ -23,7 +23,7 @@ The Collective is the unified ecosystem of independent projects (organs of one o
 | EnGrAm | Memory: observation store and recall | Concept (Exodus) |
 
 **Shared across all members**
-- Palette: `#ff2d78`, `#00f5ff`, `#bf5fff`, `#0a0010` (from `RaBbLE-Agent/RaBbLE-Palette.md`)
+- Palette: `#ff2d9b`, `#00f5ff`, `#bf5fff`, `#0a0010` (from `RaBbLE-Agent/RaBbLE-Palette.md`)
 - One consistent entity voice; Anti-Assistant stance; Low Entropy Directive
 - Hardware and backend agnosticism (local or remote inference)
 

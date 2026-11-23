@@ -23,7 +23,7 @@ BIOS/UEFI
 
 **Target:** Power button to usable desktop in under 10 seconds.
 
-Each stage uses the same palette — deep void background (`#0a0010`), hot magenta (`#ff2d78`) as the primary identity color, electric cyan (`#00f5ff`) as the secondary accent. The boot sequence should feel like one continuous performance, not a series of different programs.
+Each stage uses the same palette — deep void background (`#0a0010`), hot magenta (`#ff2d9b`) as the primary identity color, electric cyan (`#00f5ff`) as the secondary accent. The boot sequence should feel like one continuous performance, not a series of different programs.
 
 ---
 
@@ -41,7 +41,7 @@ Each stage uses the same palette — deep void background (`#0a0010`), hot magen
 
 **Palette targets:**
 - Background: `#0a0010` (deep void)
-- Selected entry text: `#ff2d78` (hot magenta)
+- Selected entry text: `#ff2d9b` (hot magenta)
 - Active highlight: `#00f5ff` (electric cyan)
 - Unselected entries: `#6b6880` (muted)
 
@@ -61,9 +61,9 @@ Each stage uses the same palette — deep void background (`#0a0010`), hot magen
 
 **Theme:** `rabble`
 - Background: `#0a0010` (deep void — matches GRUB, no visual jump)
-- "RaBbLE" text: `#ff2d78` (hot magenta)
+- "RaBbLE" text: `#ff2d9b` (hot magenta)
 - Tagline "Low Entropy. Infinite Resonance.": `#bf5fff` (soft violet)
-- Spinner frames: `#00f5ff` → `#ff2d78` sweep
+- Spinner frames: `#00f5ff` → `#ff2d9b` sweep
 - Theme files: `themes/plymouth/rabble/` → `/usr/share/plymouth/themes/rabble/`
 
 **Rebuild initrd after changes:**
@@ -94,8 +94,8 @@ The `-R` flag rebuilds initrd automatically. Or via Ansible handler: `dracut -f 
 **Palette targets in `Main.qml`:**
 - Background: `#0a0010`
 - Input field background: `#12132a` (surface)
-- Input field border (focus): `#ff2d78` + `DropShadow { color: "#ff2d78"; radius: 12 }` (glow)
-- Button background: `#ff2d78`, text: `#0a0010`
+- Input field border (focus): `#ff2d9b` + `DropShadow { color: "#ff2d9b"; radius: 12 }` (glow)
+- Button background: `#ff2d9b`, text: `#0a0010`
 - User/label text: `#e8e6f0` / `#6b6880`
 
 **Testing without reboot:**
@@ -134,7 +134,7 @@ waybar            ← status bar (active — Quickshell pending Phase 1)
 
 **Palette targets in `look.conf`:**
 ```ini
-col.active_border   = rgba(ff2d78ff) rgba(bf5fffff) 45deg   # magenta → violet gradient
+col.active_border   = rgba(ff2d9bff) rgba(bf5fffff) 45deg   # magenta → violet gradient
 col.inactive_border = rgba(2a2840ff)                         # border inactive
 col.background      = rgba(0a0010ff)
 ```

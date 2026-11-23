@@ -224,7 +224,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [RaBbLE-NeBuLA-Architecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Architecture.md) — Layer model, system interface, frame budget, effects layer
 - [RaBbLE-Design-System](RaBbLE-Agent/RaBbLE-Design-System.md) — START HERE for any UI or visual work: rules, where things are, lint, releases (S358)
 - [RaBbLE-Design-Reference](RaBbLE-Agent/RaBbLE-Design-Reference.md) — generated list of every Aether token and class
-- [RaBbLE-Colour-Roles](RaBbLE-Agent/RaBbLE-Colour-Roles.md) — what each colour means (proposal, awaiting Mark)
+- [RaBbLE-Colour-Roles](RaBbLE-Agent/RaBbLE-Colour-Roles.md) — what each colour means and when to use it (ruled S358); values are data in [registry/palette](registry/palette/rabble.palette.json), carried by spells/palette.py
 - [RaBbLE-Cohesion-Audit-S358](RaBbLE-Aether/RaBbLE-Cohesion-Audit-S358.md) — Aether and NeBuLA checked across every consumer
 - [RaBbLE-NeBuLA-Renderer-Decision](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Renderer-Decision.md) — Canvas2D or Three.js: measurements and recommendation
 - [Thin-Shells-Plan](log/plans/Thin-Shells-Plan.md) — all rendering in Aether and NeBuLA, apps as thin shells: what moved (S358), what is left

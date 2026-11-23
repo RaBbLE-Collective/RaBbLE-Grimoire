@@ -37,13 +37,13 @@ WORLD_ROOT="$RABBLE_ROOT/RaBbLE-World"
 # same version clock until Echo 1. See RaBbLE-Versioning.md.
 CDN_VERSION="v0.0.0.0"
 
-MAGENTA='\033[38;2;255;45;120m'
+MAGENTA='\033[38;2;255;45;155m'
 CYAN='\033[38;2;0;245;255m'
 VIOLET='\033[38;2;191;95;255m'
 GREEN='\033[38;2;80;250;123m'
 YELLOW='\033[38;2;241;250;140m'
 MUTED='\033[38;2;107;104;128m'
-RED='\033[38;2;224;92;111m'
+RED='\033[38;2;214;0;0m'
 RESET='\033[0m'
 
 pulse()   { echo -e "${MAGENTA}${1}${RESET}"; }

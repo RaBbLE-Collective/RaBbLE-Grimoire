@@ -16,7 +16,7 @@
 |---|---|
 | To see everything, live | gallery: `bash RaBbLE-Grimoire/spells/dev-serve.sh`, `http://localhost:8080/gallery/` |
 | Class and token names | `RaBbLE-Design-Reference.md` (generated, always current) |
-| Which colour | `RaBbLE-Colour-Roles.md`: neutral at rest, magenta ladder for activity, cyan names. Hexes in `RaBbLE-Palette.md` |
+| Which colour | `RaBbLE-Colour-Roles.md`: neutral at rest, magenta ladder for activity, cyan names. Values are data: `registry/palette`, carried by `spells/palette.py` (`check` before you commit); never type a hex |
 | An entity | `createEntityBody` (any angle) or `<rabble-entity>`; not nimbus unless the page is built around it |
 | A Crew face | `NeBuLA.ui.createEntityMini('quibble')` |
 | The device | `<nebula-pocket>`, `<nebula-deck>` |

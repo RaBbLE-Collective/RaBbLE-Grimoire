@@ -10,7 +10,7 @@ var PROP={reference:{name:'Rig baseline',eh:3.13,sp:2.11,pw:2.69,fl:0.30,off:nul
           pocket:{name:'Pocket today',eh:2.64,sp:1.95,pw:2.0,fl:0.25,off:[0.86,0.79]},
           baseline:{name:'Rig baseline today',eh:3.13,sp:2.11,pw:2.69,fl:0.30,off:[0.93,0.93]}};
 var ENV={eh:[2.5,3.2],sp:[1.9,2.2],pw:[1.9,2.8],fl:[0.22,0.33]};
-var W=87,POLE=['#00f5ff','#ff2d78'],GAP=6;
+var W=87,POLE=['#00f5ff','#ff2d9b'],GAP=6;
 var ZARC=75,DUR_P=1.45,DUR_S=0.8,DUR_B=1.4,portalK=1.0,MINO=0.26; /* portalK: portal distance from the eye centre, in eye half-heights */
 var word=HOME,prop='reference',sel='calm',rotMode='spin',elev=17,ortho=false,w={};
 ORDER.forEach(function(k){w[k]=k==='calm'?1:0;});
@@ -23,7 +23,7 @@ function hslOf(h){var n=parseInt(h.slice(1),16),r=(n>>16)/255,g=((n>>8)&255)/255
 function hex2(H,S,l){var c=(1-Math.abs(2*l-1))*S,x=c*(1-Math.abs((H/60)%2-1)),m=l-c/2,r,g,b;
   if(H<60){r=c;g=x;b=0;}else if(H<120){r=x;g=c;b=0;}else if(H<180){r=0;g=c;b=x;}else if(H<240){r=0;g=x;b=c;}else if(H<300){r=x;g=0;b=c;}else{r=c;g=0;b=x;}
   var f=function(v){return Math.round((v+m)*255);};return '#'+((1<<24)|(f(r)<<16)|(f(g)<<8)|f(b)).toString(16).slice(1);}
-var HC=hslOf('#00f5ff'),HM=hslOf('#ff2d78');
+var HC=hslOf('#00f5ff'),HM=hslOf('#ff2d9b');
 /* hue runs the short way round, cyan through violet to magenta, so the crossing stays saturated instead of going grey */
 function volCol(x){var B=96,t=smooth((x+B)/(2*B)),dh=((HM[0]-HC[0]+540)%360)-180;return hex2((HC[0]+dh*t+360)%360,lerp(HC[1],HM[1],t),lerp(HC[2],HM[2],t));}
 function bitsOf(sd){return sd===0?{e:EL,p:PL}:{e:ER,p:PR};}

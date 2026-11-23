@@ -1,0 +1,34 @@
+{
+  "about": "The RaBbLE palette as data. The only place a colour value is decided. Change a hex here, then run: python3 spells/palette.py apply",
+  "colors": {
+    "magenta": { "hex": "#ff2d9b", "title": "Hot Magenta", "role": "active: focus, selection, the one primary action" },
+    "cyan":    { "hex": "#00f5ff", "title": "Electric Cyan", "role": "names and pointers: links, titles, info" },
+    "violet":  { "hex": "#bf5fff", "title": "Soft Violet", "role": "kinds, selected text" },
+    "pink":    { "hex": "#ff79c6", "title": "Outrun Pink", "role": "magenta touched, horizon" },
+    "bg":      { "hex": "#0a0010", "title": "Deep Void", "role": "background" },
+    "surface": { "hex": "#12132a", "title": "Surface", "role": "panels" },
+    "raised":  { "hex": "#1a1b2e", "title": "Raised", "role": "cards, inputs" },
+    "border":  { "hex": "#2a2840", "title": "Border", "role": "edges at rest" },
+    "text":    { "hex": "#e8e6f0", "title": "Primary Text", "role": "text" },
+    "muted":   { "hex": "#6b6880", "title": "Muted Text", "role": "secondary text" },
+    "dimmer":  { "hex": "#3d3860", "title": "Dimmer", "role": "decorative only" },
+    "red":     { "hex": "#d60000", "title": "Broken", "role": "errors, destructive. A fill or an edge: as small text it is under 4:1" },
+    "green":   { "hex": "#50fa7b", "title": "Success", "role": "added, running, passed" },
+    "yellow":  { "hex": "#f1fa8c", "title": "Warning", "role": "changed, caution" }
+  },
+  "retired": { "#ff2d78": "magenta until S358", "#e05c6f": "red until S358" },
+  "repos": ["RaBbLE-Aether", "RaBbLE-NeBuLA", "RaBbLE-World", "RaBbLE-OS", "RaBbLE-Pocket", "RaBbLE-sCoRE", "RaBbLE-ScRiBbLE", "RaBbLE-Grimoire", "."],
+  "skip": {
+    "RaBbLE-Grimoire": ["log/*", "*/historical/*", "RaBbLE-Mythos/*", "RaBbLE/Genesis/*", "registry/palette/*", "registry/entity/golden/out/*", "registry/entity/golden/run-log.txt", "registry/entity/golden/baselines/*", "RaBbLE-Agent/RaBbLE-Colour-Roles.md", "RaBbLE-Agent/RaBbLE-Palette-Candidates.md", "RaBbLE-Agent/RaBbLE-Cohesion-Audit*", "RaBbLE-OS/RaBbLE-OS-DevHistory.md", "RaBbLE-Aether/*Audit*"],
+    "RaBbLE-NeBuLA": ["test/fixtures/device/*", "src/registry/*.generated.js"],
+    "RaBbLE-sCoRE": ["tests/fixtures/*"],
+    "RaBbLE-Aether": ["assets/reference/*"]
+  },
+  "include": ["RaBbLE-Grimoire/log/plans/Unified-Entity/Unified-Entity-Puppet-Spec.html", "RaBbLE-Grimoire/log/plans/Unified-Entity/live/live.js"],
+  "legacy": {
+    "about": "Values of the palette before RaBbLE-Palette.md (named in the header config/gtk-3.0/gtk.css had). Only these RaBbLE-OS files; elsewhere the same hex can mean something else",
+    "paths": ["config/kvantum/*", "config/gtk-3.0/*", "config/hypr/*", "assets/generate_wallpaper.py", "ansible/inventory/*", "RaBbLE-OS-dotctl.sh"],
+    "map": { "#120025": "surface", "#1a0030": "raised", "#200040": "raised", "#2a0050": "border", "#f8f4ff": "text", "#e8d5ff": "text", "#8860aa": "muted", "#f7a8d4": "pink", "#000005": "bg", "#080010": "bg", "#0d001a": "bg" }
+  },
+  "keep": { "RaBbLE-Grimoire/RaBbLE/Crew/nibble.md": ["red"], "RaBbLE-Grimoire/RaBbLE-sCoRE/RaBbLE-sCoRE-Crew.md": ["red"] }
+}

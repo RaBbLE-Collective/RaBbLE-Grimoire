@@ -94,7 +94,7 @@ Color cycle (magenta → violet → cyan → magenta, 48 steps, every 3 ticks) u
 
 **Geometry:** ported from `NeBuLA/src/effects/ambient-field.js → _bakeGrid()`.
 - Vanishing point: `(W/2, H * 0.74)` — matches web version exactly
-- 18 radial fan lines alternating **cyan** (#00f5ff, α=0.28) and **magenta** (#ff2d78, α=0.28) — upgraded from web's all-violet to interlaced cyan/magenta
+- 18 radial fan lines alternating **cyan** (#00f5ff, α=0.28) and **magenta** (#ff2d9b, α=0.28) — upgraded from web's all-violet to interlaced cyan/magenta
 - 11 horizontal power-curved lines (`pow(j/11, 1.65)`) alternating magenta/cyan, α=0.22, edge-fading to transparent
 - Fully transparent background PNG → composited over void by Plymouth
 

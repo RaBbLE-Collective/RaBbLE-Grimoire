@@ -1,7 +1,7 @@
 # RaBbLE-Colour-Roles.md: what each colour means and when to use it
 
 ```
-status: applied in Aether S358 on Mark's steer (magenta is active; the VSCode Aether theme is the most on brand). Open points at the end.
+status: ruled and applied S358. Open points at the end.
 ```
 
 Live: gallery, **How colour is used**. Source of the grammar: `RaBbLE-Aether/themes/vscodium/` (479 interface colours and 68 syntax rules, counted S358).
@@ -15,7 +15,7 @@ Live: gallery, **How colour is used**. Source of the grammar: `RaBbLE-Aether/the
 | **violet** | kinds | type labels, selected text, icons | types, classes, storage |
 | **green** | added, passed, running | success, live process | strings |
 | **yellow** | changed, caution | warnings, modified | numbers |
-| **red** | removed, failed | errors, destructive | deleted, invalid |
+| **red** | removed, failed | errors, destructive: an edge, with the word in text colour | deleted, invalid |
 | **pink** | magenta, touched | hover of a filled magenta; horizon scenery | parameters |
 | text, muted, border | nothing to say | everything at rest | punctuation, comments |
 
@@ -81,21 +81,28 @@ Cost, 6x CPU throttle, DPR 2: no ring 1 to 3% of the main thread, one ring 19%, 
 
 `RaBbLE-OS/config/waybar/style.css` follows this page: neutral modules, magenta active workspace, square modules, 10px tooltip. Agent pills are neutral at rest and keep their own signals (busy, ready, needs you). Busy is still cyan, against rule 3. Rendered in a headless sway; not deployed.
 
+## Colour is data (Mark, S358)
+
+`registry/palette/rabble.palette.json` decides every value; `spells/palette.py` carries it. Surfaces **inherit** where the format can refer to a name, and are **synced** (rewritten in place) where it only takes literals. New code inherits; never type a hex.
+
+| Surface | How |
+|---|---|
+| Aether, World, Pocket companion, ScRiBbLE pages | inherit `var(--rabble-x)` |
+| NeBuLA | inherits: page tokens, and the generated registry as fallback |
+| sCoRE, Crew launcher | inherit: read `RaBbLE-Palette.md` |
+| Waybar, Kitty | inherit: import a generated `rabble-palette` file |
+| Pocket firmware | one header, synced; the console ring now refers to it |
+| VSCodium, Firefox, GTK, Kvantum, KDE colours, niri, Hyprland, Mako, Fuzzel, SwayOSD, Yazi, GRUB, Plymouth script, SDDM, fastfetch, shells | synced literals |
+
+Found by the check: Kvantum (every Qt app), `gtk-3.0/gtk.css`, Hyprland and the Ansible variables held an older palette (text `#f8f4ff`, muted `#8860aa`, surface `#120025`). Migrated. The Ansible variables were unused.
+
+**S358 values:** magenta `#ff2d9b` (was `#ff2d78`), red `#d60000` (was `#e05c6f`). Red is an edge, never small text (3.1 to 3.8:1) and never a solid chip among outlines (Mark): the word stays in text colour. Destructive and urgent are red, not magenta (GTK4, niri).
+
 ## Open
 
-1. **Magenta leans red** (Mark). Measured in OKLCH and OKLab x100:
-
-| Magenta | Hue | From `#f00000` | From pink | Opposite cyan (180 is exact) |
-|---|---|---|---|---|
-| `#ff2d78` today | 6 | 11.1 | 13.5 | 166 |
-| `#ff2d8a` | 0 | 13.5 | 12.3 | 160 |
-| `#ff2d9b` | 355 | 16.0 | 11.5 | 155 |
-| `#ff2dac` | 350 | 18.5 | 11.1 | 149 |
-| `#ff2db9` | 346 | 20.4 | 11.2 | 146 |
-
-   Mark likes "2db9": to confirm whether that is `#ff2d9b` or `#ff2db9`.
-
-   Red sits at hue 29, so today's magenta is 23 degrees from it. Today's red `#e05c6f` is only 8.1 from today's magenta. Moving magenta away from red moves it toward pink and away from cyan's opposite. Candidates only; live in the gallery under Colours on trial.
-2. **Red:** Mark leans `#d60000`. It is 22.4 from `#ff2db9` and 18.3 from `#ff2d9b`. Light text on it is 4.4:1 (3.6 on `#f00000`), so it is the better fill. As small text it is 3.1 on a card and 3.8 on void, under 4.5: use it as a fill or edge, with the words in text colour.
-3. Deck and Pocket hardware cap colours are separate for now (Mark).
-4. Print: naive CMYK of cyan `#00f5ff` is 100, 4, 0, 0; magenta `#ff2d78` is 0, 82, 53, 0. Two-ink RaBbLE is possible; no proofs made. A bluer magenta needs less yellow ink.
+1. **Not yet one theme:** the installed GTK3 theme (`RaBbLE-OS/config/themes/RaBbLE-Aether/gtk-3.0`, 5,343 lines) is a third-party base with greys, indigo and other neons. Rebuild it from `RaBbLE-Aether/themes/gtk3`.
+2. **Pictures keep the old magenta** until rebuilt: Plymouth frames, GRUB background, wallpapers, icons, and the Pocket until its next flash.
+3. Red words in VSCodium and terminals are dimmer than before (3.8:1 on void): those formats have no edge to use.
+4. NiBbLE's Crew colour stays `#e05c6f`: red now means broken, and a Crew member should not be that. Its second colour `#8b2237` was derived from it.
+5. The muted Aether variant has its own dim magenta `#c42060`, made from the old one.
+6. Agent "busy" pill in Waybar is cyan, against rule 3. Deck and Pocket cap colours are separate for now (Mark).

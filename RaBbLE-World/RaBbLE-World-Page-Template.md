@@ -155,7 +155,7 @@ New pages should:
 ```html
 <!-- WRONG: Never add CSS per page -->
 <style>
-  .my-special-button { background: #ff2d78; }
+  .my-special-button { background: #ff2d9b; }
 </style>
 ```
 
@@ -165,7 +165,7 @@ New pages should:
 
 ```html
 <!-- WRONG: Inline styles force overrides -->
-<div style="color: #ff2d78; padding: 20px;">Styled</div>
+<div style="color: #ff2d9b; padding: 20px;">Styled</div>
 
 <!-- RIGHT: Use Aether classes -->
 <div class="rabble-card">Styled with Aether</div>

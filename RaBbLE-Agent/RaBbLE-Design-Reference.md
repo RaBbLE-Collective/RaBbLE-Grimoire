@@ -8,7 +8,7 @@
 |---|---|
 | `--aether-neon` | `1` |
 | `--aether-grad-hold` | `18%` |
-| `--rabble-magenta` | `#ff2d78` |
+| `--rabble-magenta` | `#ff2d9b` |
 | `--rabble-cyan` | `#00f5ff` |
 | `--rabble-violet` | `#bf5fff` |
 | `--rabble-pink` | `#ff79c6` |
@@ -19,15 +19,15 @@
 | `--rabble-text` | `#e8e6f0` |
 | `--rabble-muted` | `#6b6880` |
 | `--rabble-dimmer` | `#3d3860` |
-| `--rabble-red` | `#e05c6f` |
+| `--rabble-red` | `#d60000` |
 | `--rabble-green` | `#50fa7b` |
 | `--rabble-yellow` | `#f1fa8c` |
 | `--rabble-elevation-0` | `var(--rabble-bg)` |
 | `--rabble-elevation-1` | `var(--rabble-surface)` |
 | `--rabble-elevation-2` | `var(--rabble-raised)` |
 | `--rabble-elevation-3` | `#222340` |
-| `--rabble-grid-line` | `rgba(255, 121, 198, 0.18)` |
-| `--rabble-grid-horizon` | `linear-gradient(180deg, transparent 0%, rgba(255,45,120,0.10) 65%, rgba(255,45,120,0.45) 1` |
+| `--rabble-grid-line` | `color-mix(in srgb, var(--rabble-pink) 18%, transparent)` |
+| `--rabble-grid-horizon` | `linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--rabble-magenta) 10%, tran` |
 | `--rabble-accent` | `var(--rabble-magenta)` |
 | `--aether-grad-a` | `var(--rabble-magenta)` |
 | `--aether-grad-b` | `var(--rabble-cyan)` |

@@ -38,7 +38,7 @@ The LVGL drag-drop simulator and the NeBuLA/Aether→LVGL asset translator Mark 
 - Vendor `bsp/esp-bsp.h` already exposes `bsp_i2c_init()`, `bsp_i2c_get_handle()`, `bsp_io_expander_init()` — reused, not reimplemented. Vendor BSP stays out of power/button/RTC (`BSP_CAPS_BUTTONS 0`), so that's exactly this plan's custom-HAL scope.
 - AXP2101 (from working `examples/esp-idf/01_AXP2101` reference, `XPowersLib`): `XPOWERS_AXP2101_COMMON_CONFIG` reg `0x10` bit 0 = software shutdown (cuts all rails except VRTC). `XPOWERS_AXP2101_BAT_PERCENT_DATA` reg `0xA4` = direct 0–100 fuel-gauge percent, no voltage-curve math needed. PEKEY press timing is separately configurable via `setPowerKeyPressOnTime()`/`setPowerKeyPressOffTime()` (both bitfields in `XPOWERS_AXP2101_IRQ_OFF_ON_LEVEL_CTRL`) — press-on options are `128MS/512MS/1S/2S` (`xpowers_press_on_time_t`), press-off (hardware force-off failsafe) options are `4S/6S/8S/10S` (`xpowers_press_off_time_t`). Both confirmed in `XPowersAXP2101.tpp`/`XPowersParams.hpp`, not guessed.
 - PCF85063 (register addresses cross-checked against `examples/arduino/libraries/SensorLib` — Arduino reference, but register addresses are hardware facts): slave `0x51`, 7 contiguous BCD registers `SEC..YEAR` at `0x04..0x0A`, seconds register bit 7 = oscillator-integrity flag (0=good, 1=never set / interrupted) — drives a "set your clock" state on true first boot. No existing ESP-IDF PCF85063 component in this repo; small custom driver required.
-- Palette: only `RaBbLE-Agent/RaBbLE-Palette.md` hex values (magenta `#ff2d78`, cyan `#00f5ff`, void bg `#0a0010`) — matches the idle-face reference image's pink/cyan pill eyes.
+- Palette: only `RaBbLE-Agent/RaBbLE-Palette.md` hex values (magenta `#ff2d9b`, cyan `#00f5ff`, void bg `#0a0010`) — matches the idle-face reference image's pink/cyan pill eyes.
 
 ## Firmware Architecture
 
@@ -87,7 +87,7 @@ bool      rabble_hal_rtc_time_is_valid(void);   // false only on a never-set RTC
 State machine: `APP_STATE_BOOT → APP_STATE_IDLE ⇄ APP_STATE_SETTINGS`. `LISTENING/THINKING/SPEAKING` named as placeholders for the future wake-word epoch, no screens built yet.
 
 - **`screen_boot.c`**: an `lv_gif` object playing the embedded boot animation asset (see below), loop count 1. `LV_EVENT_READY` (gif finished) → transition to `APP_STATE_IDLE`.
-- **`screen_idle.c`**: twin vertical pill eyes (rounded-rect `lv_obj`s, magenta `#ff2d78` left / cyan `#00f5ff` right, thin light ring border, subtle gradient), large centered time label (from `rabble_hal_rtc_get_datetime`, 1Hz refresh), battery-% label (30–60s refresh), "RaBbLE" wordmark. Dark void bg. Long-press (~800ms) on the time label opens Settings.
+- **`screen_idle.c`**: twin vertical pill eyes (rounded-rect `lv_obj`s, magenta `#ff2d9b` left / cyan `#00f5ff` right, thin light ring border, subtle gradient), large centered time label (from `rabble_hal_rtc_get_datetime`, 1Hz refresh), battery-% label (30–60s refresh), "RaBbLE" wordmark. Dark void bg. Long-press (~800ms) on the time label opens Settings.
 - **`screen_settings.c`**: `lv_roller`/`lv_spinbox` for year/month/day/hour/minute, Save (→ `rabble_hal_rtc_set_datetime`, back to Idle) / Cancel.
 - **Sleep trigger** lives entirely in `rabble_power_task`, independent of app state — a click sleeps regardless of which screen is showing (no fade-out needed; the panel sleep-in command handles it, and Tier 2's rail cut is instant regardless).
 

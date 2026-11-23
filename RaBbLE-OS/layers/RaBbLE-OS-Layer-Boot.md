@@ -9,7 +9,7 @@
 GRUB2  →  Plymouth  →  SDDM  →  Hyprland
 ```
 
-Each stage uses the same palette: void bg `#0a0010`, magenta `#ff2d78`, cyan `#00f5ff`.
+Each stage uses the same palette: void bg `#0a0010`, magenta `#ff2d9b`, cyan `#00f5ff`.
 No visual breaks — the boot reads as one continuous performance.
 
 ## Role State

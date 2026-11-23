@@ -10,7 +10,7 @@ tier: opus
 access: read-only
 color_base: #e05c6f
 color_variant: #8b2237
-color_face: #ff2d78 #ff9044
+color_face: #ff2d9b #ff9044
 signature: %CAUGHT%
 ---
 

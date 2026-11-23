@@ -585,3 +585,13 @@ bash spells/blockers.sh open-count [--tag ep1-gate]                             
 ```
 transcribe ~ grimoire >> spells documented // %SPELLS_CURRENT%
 ```
+
+## palette.py
+
+Colour is data. `registry/palette/rabble.palette.json` decides every value.
+
+```bash
+python3 spells/palette.py apply --dry-run   # what a change would touch
+python3 spells/palette.py apply             # carry it to every surface, then regenerate
+python3 spells/palette.py check             # exit 1 if any surface disagrees
+```

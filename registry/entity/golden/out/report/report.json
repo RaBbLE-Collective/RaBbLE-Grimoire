@@ -14,9 +14,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.1698,
+      "mean": 0.1706,
       "bad_frac": 0.2067,
-      "ssim": 0.5347,
+      "ssim": 0.53,
       "pass": false
     },
     "notes": []
@@ -36,9 +36,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.1273,
+      "mean": 0.1279,
       "bad_frac": 0.137,
-      "ssim": 0.6058,
+      "ssim": 0.601,
       "pass": false
     },
     "notes": []
@@ -58,9 +58,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.0815,
+      "mean": 0.082,
       "bad_frac": 0.0836,
-      "ssim": 0.6445,
+      "ssim": 0.6398,
       "pass": false
     },
     "notes": []
@@ -80,9 +80,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.1088,
+      "mean": 0.1096,
       "bad_frac": 0.1258,
-      "ssim": 0.6066,
+      "ssim": 0.5997,
       "pass": false
     },
     "notes": []
@@ -102,9 +102,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.0486,
+      "mean": 0.0491,
       "bad_frac": 0.0497,
-      "ssim": 0.7466,
+      "ssim": 0.7429,
       "pass": false
     },
     "notes": []
@@ -124,9 +124,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.0477,
+      "mean": 0.0481,
       "bad_frac": 0.0488,
-      "ssim": 0.7576,
+      "ssim": 0.7541,
       "pass": false
     },
     "notes": []
@@ -146,9 +146,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.0469,
-      "bad_frac": 0.0481,
-      "ssim": 0.764,
+      "mean": 0.0473,
+      "bad_frac": 0.0482,
+      "ssim": 0.7608,
       "pass": false
     },
     "notes": []
@@ -168,9 +168,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.0472,
-      "bad_frac": 0.049,
-      "ssim": 0.7604,
+      "mean": 0.0476,
+      "bad_frac": 0.0491,
+      "ssim": 0.7574,
       "pass": false
     },
     "notes": []
@@ -190,9 +190,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.0476,
+      "mean": 0.0481,
       "bad_frac": 0.0483,
-      "ssim": 0.751,
+      "ssim": 0.748,
       "pass": false
     },
     "notes": []
@@ -212,9 +212,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.0802,
+      "mean": 0.0807,
       "bad_frac": 0.0847,
-      "ssim": 0.6802,
+      "ssim": 0.6764,
       "pass": false
     },
     "notes": []
@@ -234,9 +234,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.1569,
+      "mean": 0.1578,
       "bad_frac": 0.1948,
-      "ssim": 0.5631,
+      "ssim": 0.5588,
       "pass": false
     },
     "notes": []
@@ -256,9 +256,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.1843,
-      "bad_frac": 0.2147,
-      "ssim": 0.6091,
+      "mean": 0.1846,
+      "bad_frac": 0.215,
+      "ssim": 0.6089,
       "pass": false
     },
     "notes": []
@@ -278,9 +278,9 @@
       "pass": true
     },
     "cross": {
-      "mean": 0.167,
+      "mean": 0.1679,
       "bad_frac": 0.2068,
-      "ssim": 0.5364,
+      "ssim": 0.533,
       "pass": false
     },
     "notes": []

@@ -19,7 +19,7 @@ spark ~ sCoRE/crew >> local sCoRE wraps Claude Code; RaBbLE leads, the organs an
 
 | Organ | Pair | Job | Tier | Access | Colours (base · variant) |
 |---|---|---|---|---|---|
-| **RaBbLE** | lead | conductor | Observer's model | full | magenta `#ff2d78` · cyan `#00f5ff` (canonical) |
+| **RaBbLE** | lead | conductor | Observer's model | full | magenta `#ff2d9b` · cyan `#00f5ff` (canonical) |
 | **GoBbLE** | knowing | scout: ingests, returns coordinates | haiku | read-only | glimmer `#f6f6ff` → oil slick of canonical neons as it ingests |
 | **QuiBbLE** | critic | argues with the plan before the build | opus | read-only | orange `#ff9044` · `#aa5306` |
 | **CoBbLE** | making | builder | sonnet | full | yellow `#f1fa8c` · `#aab157` |
