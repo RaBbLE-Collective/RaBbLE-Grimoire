@@ -1,82 +1,74 @@
 # RaBbLE-Colour-Roles.md: what each colour means and when to use it
 
 ```
-status: DRAFT for Mark, S358. Directions marked RULED are his. Everything else is on trial in the gallery and not in Aether.
+status: applied in Aether S358 on Mark's steer (magenta is active; the VSCode Aether theme is the most on brand). Open points at the end.
 ```
 
-Gallery: **Crew**, **RaBbLE in print**, **Energy axis (proposal)**, and the theme **polarity (trial)** in the Look panel, which applies to every specimen and app page.
+Live: gallery, **How colour is used**. Source of the grammar: `RaBbLE-Aether/themes/vscodium/` (479 interface colours and 68 syntax rules, counted S358).
 
-## RULED by Mark (S358)
+## The grammar
 
-1. RaBbLE contains both poles, cyan and magenta, on purpose. Opposed colours held in an equilibrium of flow.
-2. Cyan is low energy, magenta is high energy.
-3. A Crew face cannot be a mirror of its partner: poles and portals flip, so a face is a set of two colours with no left or right. Partners share a **similar** palette; each entity has **two** colours.
-4. GoBbLE looks white and neutral and becomes an oil spill. The Archivist is neutral.
-5. Yellow and orange have no major meaning yet.
-6. True broken is a deep, pure red.
-
-Leaning, not ruled: cyan as positive, good, stable; magenta as negative, unstable. RaBbLE also reads as 3D glasses, and as cyan and magenta print ink.
-
-Withdrawn: "cyan is the user"; partner colours as mirror images (measured: two mirrored partners are 0.0 apart once sides can swap).
-
-## The Crew, from print (on trial)
-
-RaBbLE is two inks. Printing has four: cyan, magenta, yellow, black, on paper. Mixing two inks makes a family. Each pair of organs is one family; each organ is that family's colour plus the ink it leans to.
-
-| Pair | Family | Organ | Two colours |
+| Colour | Says | Interface | In code |
 |---|---|---|---|
-| lead | both inks | RaBbLE | cyan, magenta |
-| critic | magenta + yellow = orange | QuiBbLE / NiBbLE | yellow, orange / magenta, orange |
-| making | yellow + cyan = green | CoBbLE / CrumBbLE | yellow, green / cyan, green |
-| entropy | magenta + cyan = violet | BaBbLE / DaBbLE | magenta, violet / cyan, violet |
-| knowing | paper and black | GoBbLE / the Archivist | white (spills into every ink) / greys (keeps none) |
+| **magenta** | active | focus, cursor, selected, pressed, progress, the one primary action | keywords, tags |
+| **cyan** | names and points | links, section titles, info, links onward | functions, properties, keys |
+| **violet** | kinds | type labels, selected text, icons | types, classes, storage |
+| **green** | added, passed, running | success, live process | strings |
+| **yellow** | changed, caution | warnings, modified | numbers |
+| **red** | removed, failed | errors, destructive | deleted, invalid |
+| **pink** | magenta, touched | hover of a filled magenta; horizon scenery | parameters |
+| text, muted, border | nothing to say | everything at rest | punctuation, comments |
 
-Why it holds: partners look alike (they share a colour), each has two, a flip changes nothing, and it says what RaBbLE is made of. Checked by OKLab distance between unordered sets: closest partners 10.5 (CoBbLE, CrumBbLE), closest non-partners 11.5 (RaBbLE, DaBbLE: watch this one).
-What it changes: NiBbLE gives up red (red is now only "broken") and BaBbLE gives up pink on its face. `color_base`, which the launcher uses, is untouched, so terminal and face differ for those two until ruled. Orange is still a Palette candidate.
+### The ladder
 
-It also gives yellow a possible job later: the third ink, the one RaBbLE does not have. Left open.
+Activity is **how much** magenta, not which hue. This is the energy idea in a form a stylesheet can apply.
 
-## Interface signals (polarity, on trial)
-
-| Colour | Signal |
-|---|---|
-| cyan | good, stable, holding, ready |
-| magenta | unstable, changing, may tip, look here |
-| deep red | broken. It tipped |
-| neutral | no signal. The default for almost everything |
-| violet | between: thinking, in progress |
-| green, yellow, orange, pink | no interface signal (green was "success": cyan now says that). Crew, terminal and scenery only |
-
-Energy and stability are the same axis: low energy is the stable state. Three signals, then neutral, is also few enough that colour stops feeling scattered.
-
-**The tension to accept or reject:** RaBbLE is half magenta. If magenta means unstable, half of RaBbLE is unstable, always. That may be exactly right (equilibrium, not calm), but then the brand's own accent is a warning, and magenta cannot also be the "primary action" colour.
-
-## Deep red candidates
-
-| Hex | From magenta (OKLab) | On bg | On raised | Reads as text? |
-|---|---|---|---|---|
-| `#e05c6f` today | 8.1 | 5.8 | 4.8 | yes, but pink and too near magenta |
-| `#ff0000` | 10.2 | 5.1 | 4.2 | on bg |
-| `#f00000` (trial default) | 11.1 | 4.6 | 3.8 | on bg, just |
-| `#d60000` | 14.1 | 3.8 | 3.1 | no |
-| `#c00000` | 17.6 | 3.2 | 2.6 | no |
-
-The deeper the red, the clearer it is from magenta and the worse it is as words. So: red is an **edge or a fill with an off-white word on it**, never small red text. In ink, pure red is magenta plus yellow: the unstable pole plus the ink RaBbLE lacks.
-
-## Print
-
-| Palette | Naive CMYK | Note |
+| Rung | Amount | Token |
 |---|---|---|
-| cyan `#00f5ff` | 100, 4, 0, 0 | process cyan ink. Brighter on screen than any ink |
-| magenta `#ff2d78` | 0, 82, 53, 0 | needs yellow: printed with magenta ink alone it loses its warmth |
-| `#f00000` | 0, 100, 100, 6 | |
+| rest | none | neutral |
+| hover | 7% | `--rabble-rung-hover` |
+| selected | 16% | `--rabble-rung-selected` |
+| focus | 38% edge | `--rabble-rung-focus` |
+| active | 100% | `--rabble-accent` |
 
-So a two-ink RaBbLE (pure C and pure M plates) is possible and cheap, with a cooler, purer magenta than the screen. Overlap makes deep blue. Colour-managed proofs were not made.
+Always `color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-X), ...)`. An accent class changes the hue of the ladder for something that *is* that kind, never the rungs.
 
-## For Mark to rule
+### Rules
 
-1. Crew by ink family: yes, or what feels off?
-2. Polarity as the interface signal set?
-3. Magenta as "unstable" while being half of RaBbLE: accept?
-4. Which red?
-5. Is a latched control cyan (stable)? The trial says yes.
+1. At rest, nothing is coloured. A resting marker uses `--rabble-mark`, which is neutral until an accent class says what the thing is.
+2. One filled magenta per view: `.rabble-btn-primary`.
+3. Cyan never means active. `.rabble-btn-cyan` is a key that goes somewhere or connects.
+4. Labels (`.rabble-tag`, pills) are neutral until a tone class gives them a meaning. Status is a coloured dot on a neutral pill.
+5. Both poles together (the conic ring, the wordmark, the entity) mean RaBbLE, or the one region in focus. Not decoration.
+6. Colour is never the only cue: pair verdicts with a word or shape.
+
+Counted in the theme: magenta is the largest colour by use (24%), but almost all of it is tints of 4 to 38 percent. Solid magenta is rare. That is why it reads as on brand and not loud.
+
+## What changed in Aether (S358)
+
+Focus ring and caret magenta everywhere (were split cyan and magenta). Hover, selected and focus use the ladder. Cards, nav and tags neutral at rest (were magenta). Status dot green for running (was cyan), pills neutral. Statusbar values text (were cyan and magenta at random). Inline code green. Text selection violet. RaBbLE's log tag magenta. New `.rabble-btn-primary`, `.rabble-tag-magenta`.
+
+## RaBbLE and the Crew
+
+RaBbLE holds both poles on purpose: opposed colours in an equilibrium of flow; cyan low energy, magenta high (Mark). That is the entity's own body language, not an interface rule: it works in theory and is hard to apply to UI (Mark), so the interface uses the ladder.
+
+The Crew are ink families (Mark: yes, for now). RaBbLE is cyan and magenta ink; each pair is a mix, each member its family plus the ink it leans to. A face is a set of two colours with no side, because portals and poles flip.
+
+| Pair | Family | Members |
+|---|---|---|
+| critic | orange (magenta + yellow) | QuiBbLE yellow, orange / NiBbLE magenta, orange |
+| making | green (yellow + cyan) | CoBbLE yellow, green / CrumBbLE cyan, green |
+| entropy | violet (magenta + cyan) | BaBbLE magenta, violet / DaBbLE cyan, violet |
+| knowing | paper and black | GoBbLE white, becoming an oil spill / the Archivist greys |
+
+## Withdrawn (S358)
+
+Cyan is the user; mirrored partners (identical once sides flip); cyan stable and magenta unstable as interface signals (conflicts with magenta as active).
+
+## Open
+
+1. **Shape.** The VSCode theme that feels most on brand has 8px rounded corners and an animated cyan, violet, magenta ring on the region in focus. Aether since S356 has 2px corners and no ring. They disagree.
+2. **Deep red for truly broken** (Mark wants it): candidates in `RaBbLE-Palette-Candidates.md`. Today red is still `#e05c6f`.
+3. Pocket and Deck hardware still colour caps by decoration (violet d-pad, pink Y, cyan start). Not changed: they are a drawn device.
+4. World account and Pocket companion now follow rules 1 to 3 (primary actions filled, ordinary keys plain, card marks gone; two cyan keys remain because they go somewhere). Nothing else in the Collective has been walked page by page.
+5. Print: naive CMYK of cyan `#00f5ff` is 100, 4, 0, 0; magenta `#ff2d78` is 0, 82, 53, 0. Two-ink RaBbLE is possible; no proofs made.

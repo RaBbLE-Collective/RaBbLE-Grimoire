@@ -7,7 +7,7 @@
 1. **Never type a colour, font or shadow.** Use `var(--rabble-*)`.
 2. **Never style a component that exists.** Use its class. Missing? Add it to Aether, with a gallery specimen, then use it.
 3. **Never draw in a page.** No canvas, no three.js, no `@keyframes`. Missing? Add it to NeBuLA, with a gallery specimen and a tier.
-4. **Glow only on the active thing.** Square corners by default. Colour marks an edge, a chip or a word.
+4. **Glow only on the active thing.** Square corners by default. At rest nothing is coloured; activity is how much magenta (`--rabble-rung-*`).
 5. **RaBbLE is spelled RaBbLE.** Never uppercased by CSS. No em dashes in copy. No Unicode symbols as icons.
 
 ## Find the right part
@@ -16,7 +16,7 @@
 |---|---|
 | To see everything, live | gallery: `bash RaBbLE-Grimoire/spells/dev-serve.sh`, `http://localhost:8080/gallery/` |
 | Class and token names | `RaBbLE-Design-Reference.md` (generated, always current) |
-| Which colour | `RaBbLE-Colour-Roles.md` (proposal), hexes in `RaBbLE-Palette.md` |
+| Which colour | `RaBbLE-Colour-Roles.md`: neutral at rest, magenta ladder for activity, cyan names. Hexes in `RaBbLE-Palette.md` |
 | An entity | `createEntityBody` (any angle) or `<rabble-entity>`; not nimbus unless the page is built around it |
 | A Crew face | `NeBuLA.ui.createEntityMini('quibble')` |
 | The device | `<nebula-pocket>`, `<nebula-deck>` |
@@ -35,7 +35,7 @@
   <section class="rabble-panel">
     <h2 class="rabble-section-header">Pocket</h2>
     <p>Linked over USB.</p>
-    <button class="rabble-btn rabble-btn-cyan">Connect</button>
+    <button class="rabble-btn rabble-btn-primary">Connect</button>
   </section>
 </main>
 ```

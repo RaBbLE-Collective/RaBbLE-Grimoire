@@ -35,7 +35,7 @@ OK = "design-lint: ok"
 
 def files(member):
     out = subprocess.run(["git", "-C", str(ROOT / member), "ls-files"], capture_output=True, text=True, check=True).stdout.split("\n")
-    return [f for f in out if Path(f).suffix in EXT and not SKIP.search(f)]
+    return [f for f in out if Path(f).suffix in EXT and not SKIP.search(f) and (ROOT / member / f).exists()]
 
 
 def strip(text, suffix):

@@ -141,6 +141,13 @@
 | `--rabble-t-med` | `220ms` |
 | `--rabble-t-slow` | `420ms` |
 
+## Tokens: other
+
+- `--rabble-mark`: `var(--rabble-border)`
+- `--rabble-rung-hover`: `7%`
+- `--rabble-rung-selected`: `16%`
+- `--rabble-rung-focus`: `38%`
+
 ## Classes
 
 Modifiers after the class name are extra classes on the same element.
@@ -151,7 +158,7 @@ Modifiers after the class name are extra classes on the same element.
 - **badge**: `.rabble-badge`
 - **border**: `.rabble-border-harmony` (fast slow)
 - **brand**: `.rabble-brand-flow` (fast slow), `.rabble-brand-text`, `.rabble-brand-text-2`
-- **btn**: `.rabble-btn` (is-active is-invalid is-pressed is-secondary), `.rabble-btn-circle` (is-pressed), `.rabble-btn-cyan`, `.rabble-btn-ghost`, `.rabble-btn-lg` (is-pressed), `.rabble-btn-magenta`, `.rabble-btn-pill`, `.rabble-btn-round`, `.rabble-btn-sm` (is-pressed), `.rabble-btn-soft`
+- **btn**: `.rabble-btn` (is-active is-invalid is-pressed is-secondary), `.rabble-btn-circle` (is-pressed), `.rabble-btn-cyan`, `.rabble-btn-ghost`, `.rabble-btn-lg` (is-pressed), `.rabble-btn-magenta`, `.rabble-btn-pill`, `.rabble-btn-primary`, `.rabble-btn-round`, `.rabble-btn-sm` (is-pressed), `.rabble-btn-soft`
 - **card**: `.rabble-card` (is-active is-flat is-raised), `.rabble-card-body`, `.rabble-card-cyan`, `.rabble-card-magenta`, `.rabble-card-title`, `.rabble-card-violet`
 - **chat**: `.rabble-chat`, `.rabble-chat-bubble` (is-entity is-user)
 - **check**: `.rabble-check`
@@ -195,7 +202,7 @@ Modifiers after the class name are extra classes on the same element.
 - **tab**: `.rabble-tab` (is-active)
 - **table**: `.rabble-table`
 - **tabs**: `.rabble-tabs`
-- **tag**: `.rabble-tag`, `.rabble-tag-cyan`, `.rabble-tag-green`, `.rabble-tag-pink`, `.rabble-tag-red`, `.rabble-tag-violet`, `.rabble-tag-yellow`
+- **tag**: `.rabble-tag`, `.rabble-tag-cyan`, `.rabble-tag-green`, `.rabble-tag-magenta`, `.rabble-tag-pink`, `.rabble-tag-red`, `.rabble-tag-violet`, `.rabble-tag-yellow`
 - **tagline**: `.rabble-tagline`
 - **terminal**: `.rabble-terminal`
 - **text**: `.rabble-text-shudder` (is-active)
