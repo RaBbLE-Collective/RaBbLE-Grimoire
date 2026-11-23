@@ -155,7 +155,8 @@ def check():
             why = DATA["retired"][o].split()[0]
             if why in DATA["keep"].get(f"{repo}/{rel}", []):
                 continue
-            n = len(hex_re(o).findall(text)) + len(rgb_re(o).findall(text))
+            live = "\n".join(l for l in text.split("\n") if "(candidates)" not in l)   # a trial page shows old values on purpose
+            n = len(hex_re(o).findall(live)) + len(rgb_re(o).findall(live))
             if n:
                 bad.append(f"{repo}/{rel}: {n} x {o} ({DATA['retired'][o]})")
     for repo, rel, _, text in surfaces():
