@@ -5,7 +5,7 @@ Mark (S358): one theme across VSCodium, web and OS. Qt/KDE and login/boot are fo
 ## How it works now
 - Values: `registry/palette/rabble.palette.json`. Carry: `python3 spells/palette.py apply`; `check` must pass. Never type a hex.
 - Deploy: `RaBbLE-OS/apply-aether.sh` (dotctl, then Ansible `vscode,theming,palette`, then reload). `--no-ansible` needs no sudo.
-- Rules: `RaBbLE-Agent/RaBbLE-Colour-Roles.md`. Magenta `#ff2d9b`, red `#ff2d4d`.
+- Rules: `RaBbLE-Agent/RaBbLE-Colour-Roles.md`. Magenta `#ff2d9b`, red `#ff2d6a`.
 
 ## Session A: Qt and KDE
 1. `config/qt5ct/qt5ct.conf`, `config/qt6ct/qt6ct.conf` and `config/kdeglobals/kdeglobals` select Catppuccin Mocha Mauve. `config/color-schemes/RaBbLE-Aether.colors` exists and is on the palette.
