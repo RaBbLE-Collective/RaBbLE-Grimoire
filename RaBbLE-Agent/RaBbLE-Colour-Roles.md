@@ -100,7 +100,7 @@ Found by the check: Kvantum (every Qt app), `gtk-3.0/gtk.css`, Hyprland and the 
 
 ## Open
 
-1. **Two GTK themes:** the one installed is Aether's own (`RaBbLE-Aether/themes/gtk3` and `gtk4`, by Ansible). `RaBbLE-OS/config/themes` (a 5,343-line third-party base) and `config/gtk-4.0` are stale duplicates: `dotctl apply themes` or `gtk4` would overwrite the good ones. Retire them.
+1. **Qt still reads Catppuccin:** `qt5ct.conf`, `qt6ct.conf` and `kdeglobals` name Catppuccin Mocha Mauve as their palette, with Kvantum's Aether drawn over it. (The stale GTK copies are retired to `RaBbLE-Chrysalis/RaBbLE-OS-retired-S358`; the installed GTK theme is Aether's.) Deploy everything with `RaBbLE-OS/apply-aether.sh`.
 2. **Pictures keep the old magenta** until rebuilt: Plymouth frames, GRUB background, wallpapers, icons, and the Pocket until its next flash.
 3. Red words in VSCodium and terminals are dimmer than before (3.8:1 on void): those formats have no edge to use.
 4. NiBbLE's Crew colour stays `#e05c6f`: red now means broken, and a Crew member should not be that. Its second colour `#8b2237` was derived from it.
