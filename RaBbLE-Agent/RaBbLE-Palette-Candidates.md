@@ -80,3 +80,11 @@ promotion into `RaBbLE-Palette.md` not done yet. Used today only by the `rabble`
 
 The Archivist uses Deep Void + Border (canonical, nothing to promote). GoBbLE's oil slick uses
 canonical neons only.
+
+---
+
+## Source: S358 colour work (Mark's direction, unpicked)
+
+| Hex | Role | Note |
+|---|---|---|
+| `#ff0000` `#f00000` `#d60000` `#c00000` | deep pure red for "truly broken", to replace `#e05c6f` | Mark picks one; figures in `RaBbLE-Colour-Roles.md`. Live in the gallery under the polarity trial |

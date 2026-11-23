@@ -10,7 +10,7 @@ tier: haiku
 access: read-only
 color_base: #f6f6ff
 color_variant: #e8e6f0
-color_pole: #0a0010
+color_face: #f6f6ff #e8e6f0
 color_morph: glimmer to oil slick (canonical neons) as it ingests
 signature: %MAPPED%
 ---

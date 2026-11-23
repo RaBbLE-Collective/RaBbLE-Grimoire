@@ -10,7 +10,7 @@ tier: opus
 access: read-only
 color_base: #ff9044
 color_variant: #aa5306
-color_pole: #e05c6f
+color_face: #f1fa8c #ff9044
 signature: %CONTESTED%
 ---
 

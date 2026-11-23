@@ -10,7 +10,7 @@ tier: sonnet
 access: full
 color_base: #f1fa8c
 color_variant: #aab157
-color_pole: #50fa7b
+color_face: #f1fa8c #50fa7b
 signature: %COBBLED%
 ---
 

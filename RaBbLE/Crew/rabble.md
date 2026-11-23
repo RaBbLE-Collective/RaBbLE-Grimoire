@@ -9,7 +9,7 @@ tier: lead
 access: full
 color_base: #ff2d78
 color_variant: #00f5ff
-color_pole: #00f5ff
+color_face: #00f5ff #ff2d78
 signature: %CONVERGED%
 ---
 
