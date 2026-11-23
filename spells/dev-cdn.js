@@ -39,10 +39,11 @@ function proxyApi(req, res) {
   req.pipe(up);
 }
 
-const server = http.createServer((req, res) => {
+const handler = (req, res) => {
   const parsedUrl = url.parse(req.url, true);
   let filePath;
 
+  if (parsedUrl.pathname === '/gallery') { res.writeHead(302, { Location: '/gallery/' }); return res.end(); }
   if (parsedUrl.pathname.startsWith('/api/') || parsedUrl.pathname === '/health') return proxyApi(req, res);
 
   // Map CDN paths to local directories
@@ -118,12 +119,15 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
     res.end(content);
   });
-});
+};
 
-server.listen(PORT, HOSTNAME, () => {
+// Both loopback addresses: 'localhost' alone binds only ::1 here, so 127.0.0.1 was refused. Never a public address.
+http.createServer(handler).on('error', (e) => console.error(`  127.0.0.1:${PORT} not bound: ${e.code}`)).listen(PORT, '127.0.0.1');
+http.createServer(handler).on('error', (e) => { console.error(`  [::1]:${PORT} not bound: ${e.code}`); if (e.code === 'EADDRINUSE') process.exit(1); }).listen(PORT, '::1', () => {
   console.log(`\x1b[38;2;0;245;255m  ✓ Local CDN mock running at http://${HOSTNAME}:${PORT}/\x1b[0m`);
   console.log(`\x1b[38;2;107;104;128m    Aether:  http://${HOSTNAME}:${PORT}/aether/v0.0.0.0/\x1b[0m`);
   console.log(`\x1b[38;2;107;104;128m    NeBuLA:  http://${HOSTNAME}:${PORT}/nebula/v0.0.0.0/\x1b[0m`);
   console.log(`\x1b[38;2;107;104;128m    World:   http://${HOSTNAME}:${PORT}/\x1b[0m`);
+  console.log(`\x1b[38;2;107;104;128m    Gallery: http://${HOSTNAME}:${PORT}/gallery/\x1b[0m`);
   console.log(`\x1b[38;2;107;104;128m    sCoRE:   /api/* and /health proxied to ${API_UPSTREAM.origin}\x1b[0m`);
 });
