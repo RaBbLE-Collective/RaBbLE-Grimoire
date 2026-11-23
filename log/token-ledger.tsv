@@ -358,3 +358,6 @@ c7c5213a-2b53-42aa-aa05-0350666c6337	unified-entity-orchestration	S353: rulings 
 474e62b6-4e09-4fb5-bc3f-5dd5cd726716	s356-rescue	S357 rescue	claude	anthropic	claude-sonnet-5-5
 d0adac3c-d291-4527-982d-0e2a667f3fa7	aether-nebula-dedupe-gallery	S358 close	claude	anthropic	claude-opus-5-5
 ea8349e8-a4be-4a90-ba08-4d63b7699dd4	aether-native-themes	S359	claude	anthropic	claude-opus-5-5
+767c0996-f987-499b-82b2-a8e8de03e213	score	auto: /model reads the engine's live model list, cache probe	rabble	anthropic	claude-sonnet-5-5
+ab986a60-eb61-463e-a282-e2799b5abc08	nebula	auto: portable entity face: boot (rims, voids, eyes), seamless loop, live in QML; backdrop grid still, Pocket glass without rows	claude	anthropic	claude-opus-5-5
+91328451-c54d-4310-a537-0fcff4e88b81	tmp-rescue-niri-resize	S361: /tmp rescue, niri resize ruled no change	rabble	anthropic	claude-sonnet-5-5

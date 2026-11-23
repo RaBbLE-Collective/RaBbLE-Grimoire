@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-23 · S359 (aether-native-themes)
+## LATEST — 2026-11-23 · S361 (tmp-rescue-niri-resize)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S359: every native theme in Aether with one installer, magenta-cyan keys, old-magenta shades removed and guarded
+**This session:** S361: /tmp crew reports and scripts rescued to Grimoire archive; niri edge-drag resize ruled out, Mod+right-drag stays
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** Mark: apply-aether.sh then log out and in; boot pictures (HANDOFF-S358 B); Aether/NeBuLA release
+**Next:** S359 next stands: Mark runs apply-aether.sh, logs out and in; boot pictures (HANDOFF-S358 B); Aether/NeBuLA release
 
 ---
 
