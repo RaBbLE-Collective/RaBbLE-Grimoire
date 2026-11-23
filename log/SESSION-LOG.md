@@ -8,16 +8,25 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-22 · S356 (pocket-flasher-s356)
+## LATEST — 2026-11-23 · Session S357 (s356-rescue)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S356: flasher screens, Orbit mirror + parity, Settings Orbit rework flashed, NeBuLA/Aether audits and Aether default
+**This session:** S357: committed S356 serial-touch WIP, unbuilt
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** Mark picks glyph set + held Settings items (HANDOFF-S356)
+**Next:** build+test+flash serial touch; HANDOFF-S356
 
 ---
 
 
+
+## 2026-11-23 · Session S357 (s356-rescue)
+
+- **Repos:** NeBuLA, Pocket, Grimoire. `new-horizons`.
+- **Done:** Rescue after the S356 usage limit. Committed the unfinished serial-touch work: NeBuLA `pocket-touch`/`pocket-button` events and intent-driven Orbit slide; Pocket firmware `>orbit=touch:down|move|up:X:Y` (orbit_stouch_*). Swept stray session event logs.
+- **Unverified:** JS syntax-checked only; firmware not built (no IDF here), not flashed; `orbit.playwright.mjs` additions not run.
+- **Next:** build firmware, run the Orbit playwright test, flash in keep mode; then HANDOFF-S356 items.
+
+---
 
 ## 2026-11-22 · Session S356 (pocket-flasher)
 
