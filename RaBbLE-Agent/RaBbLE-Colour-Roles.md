@@ -79,7 +79,7 @@ Cost, 6x CPU throttle, DPR 2: no ring 1 to 3% of the main thread, one ring 19%, 
 
 ## Waybar (S358)
 
-`RaBbLE-OS/config/waybar/style.css` follows this page: neutral modules, magenta active workspace, square modules, 10px tooltip. Agent pills are neutral at rest and keep their own signals (busy, ready, needs you). Busy is still cyan, against rule 3. Rendered in a headless sway; not deployed.
+The exception to neutral at rest: neutral read as too plain on a bar (Mark), so each module keeps its own colour at 82%, and a real state is full colour on an 18% tint. Active workspace magenta, modules square, tooltip 10px. Agent pills keep their own signals (busy is cyan, against rule 3).
 
 ## Colour is data (Mark, S358)
 
