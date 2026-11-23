@@ -5,6 +5,7 @@ transcribe ~ nebula >> every 0.1.0 component rendered and graded for RaBbLE feel
 ```
 
 > Purpose: let a model (or Mark) raise the RaBbLE identity of each NeBuLA component and cut the vibe-coded tells, with grades that say what to change, not only how bad it is.
+> **S358:** both `examples/gallery.html` pages are replaced by `RaBbLE-NeBuLA/gallery/` (`stage.html?c=<id>`, see `RaBbLE-NeBuLA-Gallery.md`). Aether ids `keys` and `hard` folded into `buttons`, `cards`, `inputs`, `tabs`. The `-key`, `-plate` and `-hard` alias classes below were never released and are removed: use `.rabble-btn`, `.rabble-card`, `.rabble-input`.
 > Renders: `RaBbLE-NeBuLA/gallery/0.1.0/*.png`, made with `RaBbLE-NeBuLA/examples/gallery.html?c=<id>` (headless Chromium, software GL, 1280x800, S356).
 > Source rendered: NeBuLA `new-horizons` at `696e904` plus the S356 Deck/orbit work (release tag `v0.1.0` is the baseline; later commits only add `<nebula-pocket>` orbit glass and Deck button changes). Palette: `RaBbLE-Agent/RaBbLE-Palette.md`. Identity rules: `RaBbLE-NeBuLA-Identity.md`, `RaBbLE-NeBuLA-EyeStates.md`, `RaBbLE-Frontend-Guide.md` (rules: palette vars only, no raw hex).
 
@@ -177,7 +178,7 @@ Each card: image, what is RaBbLE, tells found, and **model instructions** (do ex
 
 ```bash
 bash RaBbLE-Grimoire/spells/dev-serve.sh        # serves NeBuLA examples on :8080
-# open http://localhost:8080/examples/gallery.html?c=<id>
+# open http://localhost:8080/gallery/stage.html?c=<id>
 # ids: entity-canvas entity-alive entity-threejs floor graph doors pocket deck ui-mini ui-eye fx-starfield fx-deepfield fx-ambient
 ```
 Re-score after each change: R up, T down, same rubric. A component graduates to A when it has no T5, T9, T10 findings and R is 4.5 or higher.

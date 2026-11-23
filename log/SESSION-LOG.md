@@ -19,6 +19,16 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-23 · Session S358 (aether-nebula-dedupe-gallery)
+
+- **Repos:** NeBuLA, Aether, Grimoire, Collective. `new-horizons`, not pushed.
+- **Done:** NeBuLA: floor and graph share `_graph-scene.js` (1,227 lines to 746), scalar helpers once in `utils/math.js`, label-style id bug fixed. Aether: derived tokens defined once per theme scope, muted theme not repeated, 17 unread keyframes, the unreleased alias classes, `rabble.css` and `npm run cast` removed; `.rabble-brand-flow` reads the poles. New design gallery (`RaBbLE-NeBuLA/gallery/`, doc `RaBbLE-NeBuLA-Gallery.md`) replaces both `examples/gallery.html`.
+- **Verified:** Aether specimens pixel-identical old vs new CSS except the wordmark under a violet pole (intended). Floor and graph API output same in old and new builds except the fixed label. `alive`, `deck`, `gallery` tests pass. `unified`, `effects`, `orbit` fail exactly as before this session.
+- **Found, not fixed:** `orbit.playwright.mjs` throws `FACE is not defined` (since the S357 rescue). `cast-aether.sh` targets a World folder that no longer exists; palette `.json`/`.scss` have no readers; `dev-serve.sh` embeds an old copy of `dev-cdn.js`; `--rabble-gradient-*` has no readers outside one Xperimental demo.
+- **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
+
+---
+
 ## 2026-11-23 · Session S357 (s356-rescue)
 
 - **Repos:** NeBuLA, Pocket, Grimoire. `new-horizons`.

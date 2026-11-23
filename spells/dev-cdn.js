@@ -10,6 +10,7 @@ const AETHER_ROOT = path.join(RABBLE_ROOT, 'RaBbLE-Aether');
 const NEBULA_ROOT = path.join(RABBLE_ROOT, 'RaBbLE-NeBuLA');
 const WORLD_ROOT = path.join(RABBLE_ROOT, 'RaBbLE-World');
 const XPERIMENTAL_ROOT = path.join(RABBLE_ROOT, 'RaBbLE-Xperimental');
+const POCKET_WEB_ROOT = path.join(RABBLE_ROOT, 'RaBbLE-Pocket', 'companion-app', 'web', 'public');
 
 const PORT = parseInt(process.env.DEV_PORT || '8080', 10);
 const HOSTNAME = 'localhost';
@@ -56,6 +57,14 @@ const server = http.createServer((req, res) => {
   } else if (parsedUrl.pathname.startsWith('/examples/')) {
     // NeBuLA dev harnesses (e.g. /examples/alive.html, the entity lab)
     filePath = path.join(NEBULA_ROOT, 'examples', parsedUrl.pathname.replace(/^\/examples\//, ''));
+  } else if (parsedUrl.pathname.startsWith('/gallery/')) {
+    // Design gallery: Aether and NeBuLA specimens plus real app pages under one look panel
+    filePath = path.join(NEBULA_ROOT, 'gallery', parsedUrl.pathname.replace(/^\/gallery\//, '') || 'index.html');
+  } else if (parsedUrl.pathname.startsWith('/apps/pocket/')) {
+    // Pocket web companion with local Aether and NeBuLA (its Worker does the same proxying)
+    const file = parsedUrl.pathname.replace(/^\/apps\/pocket\//, '') || 'index.html';
+    const local = file.match(/^(aether|nebula)-local\/(.+)$/);
+    filePath = local ? path.join(local[1] === 'aether' ? AETHER_ROOT : NEBULA_ROOT, 'dist', local[2]) : path.join(POCKET_WEB_ROOT, file);
   } else if (parsedUrl.pathname.startsWith('/studio/')) {
     const file = parsedUrl.pathname.replace(/^\/studio\//, '');
     filePath = path.join(NEBULA_ROOT, 'studio', file || 'index.html');
@@ -69,7 +78,7 @@ const server = http.createServer((req, res) => {
 
   // Normalize path and prevent directory traversal
   filePath = path.normalize(filePath);
-  if (!filePath.startsWith(AETHER_ROOT) && !filePath.startsWith(NEBULA_ROOT) && !filePath.startsWith(WORLD_ROOT) && !filePath.startsWith(XPERIMENTAL_ROOT)) {
+  if (!filePath.startsWith(AETHER_ROOT) && !filePath.startsWith(NEBULA_ROOT) && !filePath.startsWith(WORLD_ROOT) && !filePath.startsWith(XPERIMENTAL_ROOT) && !filePath.startsWith(POCKET_WEB_ROOT)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
