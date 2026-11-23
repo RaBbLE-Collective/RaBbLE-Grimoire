@@ -19,7 +19,7 @@
 | `--rabble-text` | `#e8e6f0` |
 | `--rabble-muted` | `#6b6880` |
 | `--rabble-dimmer` | `#3d3860` |
-| `--rabble-red` | `#ff2d4d` |
+| `--rabble-red` | `#ff2d6a` |
 | `--rabble-green` | `#50fa7b` |
 | `--rabble-yellow` | `#f1fa8c` |
 | `--rabble-elevation-0` | `var(--rabble-bg)` |

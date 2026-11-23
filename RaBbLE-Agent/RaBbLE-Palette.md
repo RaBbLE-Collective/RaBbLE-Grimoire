@@ -55,7 +55,7 @@ RaBbLE uses a **synthwave outrun** aesthetic. The rules are simple and absolute:
 
 | Role | Variable | Hex | Description |
 |---|---|---|---|
-| **Error / Urgent** | `rabble_color_red` | `#ff2d4d` | Errors, destructive actions, critical alerts. |
+| **Error / Urgent** | `rabble_color_red` | `#ff2d6a` | Errors, destructive actions, critical alerts. |
 | **Success** | `rabble_color_green` | `#50fa7b` | Success states, clean diff, OK status. |
 | **Warning** | `rabble_color_yellow` | `#f1fa8c` | Warnings, staged changes, caution. |
 
@@ -86,7 +86,7 @@ rabble_palette:
   muted:    "#6b6880"   # Secondary, dimmed text
 
   # Semantic
-  red:      "#ff2d4d"   # Error / urgent
+  red:      "#ff2d6a"   # Error / urgent
   green:    "#50fa7b"   # Success / clean
   yellow:   "#f1fa8c"   # Warning / staged
 

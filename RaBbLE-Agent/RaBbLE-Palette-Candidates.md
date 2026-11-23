@@ -87,5 +87,5 @@ canonical neons only.
 
 | Hex | Role | Note |
 |---|---|---|
-| `#ff2d4d` | **promoted S358** as red | Rejected: `#d60000` (used for part of S358, too hard on the eyes), `#ff0000` `#f00000` `#c00000`; measured beside it: `#ff2d5e` `#ff2d55` `#ff2d45` `#ff2d3c` `#ff2d2d` |
+| `#ff2d6a` | **promoted S358** as red | Tried: `#d60000` (too hard on the eyes), `#ff2d4d`. Rejected: `#ff0000` `#f00000` `#c00000`; measured beside it: `#ff2d5e` `#ff2d55` `#ff2d45` |
 | `#ff2d9b` | **promoted S358** as magenta | Rejected: `#ff2d8a` `#ff2dac` `#ff2db9` |

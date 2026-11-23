@@ -25,7 +25,7 @@ PALETTE — use ONLY these exact hex values, no others:
   #6b6880  Muted Text     — secondary, labels
   #50fa7b  Neon Green     — success
   #f1fa8c  Neon Yellow    — warnings
-  #ff2d4d  Error Red      — errors
+  #ff2d6a  Error Red      — errors
 
 TYPOGRAPHY:
   Display/Brand: Exo 2, weight 700–900, uppercase, letter-spacing 0.22em
@@ -87,7 +87,7 @@ Text:
 Semantic:
   #50fa7b  Neon Green     Success, clean status, OK
   #f1fa8c  Neon Yellow    Warnings, caution
-  #ff2d4d  Error Red      Errors, destructive, critical
+  #ff2d6a  Error Red      Errors, destructive, critical
 
 ═══════════════════════════════════════════════════
 TYPOGRAPHY
@@ -207,7 +207,7 @@ NEVER CREATE
 RaBbLE palette (exact hex only):
 bg=#0a0010  surface=#12132a  raised=#1a1b2e  border=#2a2840
 magenta=#ff2d9b  cyan=#00f5ff  violet=#bf5fff  pink=#ff79c6
-text=#e8e6f0  muted=#6b6880  green=#50fa7b  yellow=#f1fa8c  red=#ff2d4d
+text=#e8e6f0  muted=#6b6880  green=#50fa7b  yellow=#f1fa8c  red=#ff2d6a
 font-ui="Exo 2"  font-mono="Share Tech Mono"
 glow: box-shadow 0 0 14px [neon-color]  |  brand: RaBbLE (exact case)
 ```

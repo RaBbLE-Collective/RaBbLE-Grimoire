@@ -43,6 +43,7 @@ Format: date, what was done, where things were left, what's next.
 - **Sixteenth part:** the zsh prompt still used 256-colour `%F{160}` red (the harsh one): now by name, and `check` looks for that form. VSCodium's old lower-case theme file is removed by Ansible; its main process was from 13 November and needs a full quit.
 - **Seventeenth part:** Mark's bar had not reloaded (likely the script was edited while it ran); reloaded at his request, `apply-aether.sh` now reads whole before it starts and reloads before Ansible. VSCodium's 10 stored hashes match the files: the corrupt notice is the old process.
 - **Eighteenth part:** gallery page Red on trial (swatches); unknown commands no longer bold. Public sites are still on Aether 0.1.0 (old colours) until a release.
+- **Nineteenth part:** red is `#ff2d6a` (Mark, by eye beside the magenta). Trial page removed.
 - **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
 
 ---

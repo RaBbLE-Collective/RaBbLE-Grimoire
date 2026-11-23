@@ -22,7 +22,7 @@ The canonical synthwave outrun palette. It is the single source of truth for eve
 | text | `#e8e6f0` | Primary text |
 | muted | `#6b6880` | Secondary text, comments |
 | dimmer | `#3d3860` | Decorative only (1.9:1 on bg): never for text that must be read |
-| red | `#ff2d4d` | Errors, urgent |
+| red | `#ff2d6a` | Errors, urgent |
 | green | `#50fa7b` | Success |
 | yellow | `#f1fa8c` | Warning, staged |
 

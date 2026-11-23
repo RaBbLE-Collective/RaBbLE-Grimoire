@@ -96,7 +96,7 @@ The exception to neutral at rest: neutral read as too plain on a bar (Mark), so 
 
 Found by the check: Kvantum (every Qt app), `gtk-3.0/gtk.css`, Hyprland and the Ansible variables held an older palette (text `#f8f4ff`, muted `#8860aa`, surface `#120025`). Migrated. The Ansible variables were unused.
 
-**S358 values:** magenta `#ff2d9b` (was `#ff2d78`), red `#ff2d4d` (was `#e05c6f`; `#d60000` for a few hours, too hard on the eyes: Mark). Red is the old magenta, a little redder: same brightness, 5.6:1 as text on void and 4.6 on a card, so red words are readable. It is 10.7 from magenta in OKLab (9.9 with red-green colour blindness), closer than `#d60000` was (18.3): always pair it with a word or shape. On a red fill the label is dark (5.6:1). Chips stay outlines, never solid (Mark). Destructive and urgent are red, not magenta (GTK4, niri).
+**S358 values:** magenta `#ff2d9b` (was `#ff2d78`), red `#ff2d6a` (was `#e05c6f`; tried and left: `#d60000` too hard on the eyes, `#ff2d4d`). Mark picked it by eye beside the magenta. It reads as text: 5.7:1 on void, 4.7 on a card. It is only 7.1 from magenta in OKLab (6.6 with red-green colour blindness), so red and magenta are close cousins: an error must always carry a word or a shape, never colour alone. On a red fill the label is dark. Chips stay outlines, never solid (Mark). Destructive and urgent are red, not magenta (GTK4, niri).
 
 ## Open
 
