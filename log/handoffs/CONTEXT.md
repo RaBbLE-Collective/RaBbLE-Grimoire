@@ -29,6 +29,7 @@ Re-triaged S320 from the S318 audit (`log/plans/Collective-Coherency-Audit-S318/
 
 | File | Status | Scope |
 |---|---|---|
+| [HANDOFF-S358-OS-Aether](HANDOFF-S358-OS-Aether.md) | Qt/KDE off Catppuccin; login and boot on the palette | |
 | `HANDOFF-S318-Collective-Coherency.md` | LIVE | **Start here** for the Collective cleanup: D3 Episodes retirement, roadmap, Ansible fixes, plans archive, log split, brand spec (D6 ruled S320) |
 | `HANDOFF-S309-RaBbLE-UI-Micro-Mark-Pills-and-Gaze.md` | LIVE | **Start here** for the Rust shell look: micro mark pills, glance, pointer-exit; never seen live; up-gaze centre shift unanswered |
 | `HANDOFF-S307-RaBbLE-UI-Crew-Views-and-Picker.md` | LIVE | Rust shell picker, crew views, crew rules; tests green, never run live; questions for Mark |
