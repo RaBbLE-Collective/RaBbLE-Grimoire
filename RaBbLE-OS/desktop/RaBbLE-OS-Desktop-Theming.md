@@ -39,7 +39,7 @@ See `RaBbLE-Palette.md` for the full table, design philosophy, Ansible variable 
 | Border (inactive) | `#2a2840` |
 | Primary Text | `#e8e6f0` |
 | Muted Text | `#6b6880` |
-| Error | `#d60000` |
+| Error | `#ff2d4d` |
 | Success | `#50fa7b` |
 | Warning | `#f1fa8c` |
 
@@ -197,7 +197,7 @@ foreground=e8e6f0
 
 # Normals
 regular0=0a0010   # black
-regular1=d60000   # red
+regular1=ff2d4d   # red
 regular2=50fa7b   # green
 regular3=f1fa8c   # yellow
 regular4=bf5fff   # blue → violet
@@ -207,7 +207,7 @@ regular7=e8e6f0   # white
 
 # Brights (neon versions)
 bright0=2a2840
-bright1=d60000
+bright1=ff2d4d
 bright2=50fa7b
 bright3=f1fa8c
 bright4=bf5fff
@@ -225,7 +225,7 @@ Key palette targets in `dotfiles/shell/starship.toml`:
 ```toml
 [character]
 success_symbol = "[❯](bold #ff2d9b)"
-error_symbol = "[❯](bold #d60000)"
+error_symbol = "[❯](bold #ff2d4d)"
 
 [git_branch]
 style = "bold #bf5fff"

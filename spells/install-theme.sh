@@ -21,7 +21,7 @@ CYAN='\033[38;2;0;245;255m'
 VIOLET='\033[38;2;191;95;255m'
 MUTED='\033[38;2;107;104;128m'
 TEXT='\033[38;2;232;230;240m'
-RED='\033[38;2;214;0;0m'
+RED='\033[38;2;255;45;77m'
 GREEN='\033[38;2;80;250;123m'
 YELLOW='\033[38;2;241;250;140m'
 RESET='\033[0m'
@@ -48,14 +48,14 @@ THEME_JSON='{
   "base": "dark",
   "overrides": {
     "claude": "#ff2d9b",
-    "error": "#d60000",
+    "error": "#ff2d4d",
     "success": "#50fa7b",
     "warning": "#f1fa8c",
     "bash": "#00f5ff",
     "text": "#e8e6f0",
     "permission": "#bf5fff",
     "diffAddedDimmed": "#50fa7b",
-    "diffRemovedDimmed": "#d60000"
+    "diffRemovedDimmed": "#ff2d4d"
   }
 }'
 
@@ -237,14 +237,14 @@ fi
 echo ""
 pulse "── Palette"
 muted "  claude      #ff2d9b  magenta   primary neon, active states"
-muted "  error       #d60000  red       errors, destructive actions"
+muted "  error       #ff2d4d  red       errors, destructive actions"
 muted "  success     #50fa7b  green     clean, ok, confirmed"
 muted "  warning     #f1fa8c  yellow    caution, staged, attention"
 muted "  bash        #00f5ff  cyan      shell output, links"
 muted "  text        #e8e6f0  light     primary readable text"
 muted "  permission  #bf5fff  violet    permission prompts"
 muted "  diffAdded   #50fa7b  green     added diff (dimmed)"
-muted "  diffRemoved #d60000  red       removed diff (dimmed)"
+muted "  diffRemoved #ff2d4d  red       removed diff (dimmed)"
 echo ""
 pulse "harmonize ~ aesthetic >> RaBbLE-Theme crystallized // %THEME_LOCKED%"
 echo ""

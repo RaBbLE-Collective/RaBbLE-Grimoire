@@ -33,7 +33,7 @@ Copy these into your design tool's color picker or reference them in prompts.
 | **Dimmer** | `#3d3860` | Decorative only: ornaments, faint timestamps. Never text a user must read |
 | **Neon Green** | `#50fa7b` | Success states, clean status |
 | **Neon Yellow** | `#f1fa8c` | Warnings |
-| **Error Red** | `#d60000` | Errors, destructive actions |
+| **Error Red** | `#ff2d4d` | Errors, destructive actions |
 
 **NEVER invent colors.** If it's not in this table, it doesn't exist in RaBbLE.
 

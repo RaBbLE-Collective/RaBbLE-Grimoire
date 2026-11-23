@@ -9,7 +9,7 @@
 :root{
   --magenta:#ff2d9b;--cyan:#00f5ff;--violet:#bf5fff;--pink:#ff79c6;
   --bg:#0a0010;--surface:#12132a;--raised:#1a1b2e;--border:#2a2840;
-  --text:#e8e6f0;--muted:#6b6880;--red:#d60000;--green:#50fa7b;--yellow:#f1fa8c;--eye:#f8faff;
+  --text:#e8e6f0;--muted:#6b6880;--red:#ff2d4d;--green:#50fa7b;--yellow:#f1fa8c;--eye:#f8faff;
   --ui:"Exo 2","Segoe UI",system-ui,sans-serif;--mono:"Share Tech Mono",ui-monospace,"DejaVu Sans Mono",monospace;--display:"Orbitron","Exo 2",sans-serif;
 }
 *{box-sizing:border-box}
@@ -29,7 +29,7 @@ main{padding:22px 34px 80px;max-width:1180px}
 .badge{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:1px 7px;border-radius:999px;border:1px solid;vertical-align:1px;white-space:nowrap}
 .b-ruled{color:var(--green);border-color:var(--green);background:#50fa7b14}
 .b-open{color:var(--yellow);border-color:var(--yellow);background:#f1fa8c12}
-.b-risk{color:var(--red);border-color:var(--red);background:#d6000014}
+.b-risk{color:var(--red);border-color:var(--red);background:#ff2d4d14}
 .b-seed{color:var(--pink);border-color:var(--pink);background:#ff79c612}
 /* live body */
 .live{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:30px}
@@ -41,7 +41,7 @@ canvas{width:100%;height:440px;display:block;background:radial-gradient(ellipse 
 button{font-family:var(--ui);font-size:13px;color:var(--text);background:var(--raised);border:1px solid var(--border);border-radius:8px;padding:5px 10px;cursor:pointer}
 button:hover{border-color:var(--violet)}
 button[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px #00f5ff33}
-button.fail[aria-pressed="true"]{border-color:var(--red);color:var(--red);box-shadow:0 0 10px #d6000033}
+button.fail[aria-pressed="true"]{border-color:var(--red);color:var(--red);box-shadow:0 0 10px #ff2d4d33}
 .readout{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;margin-top:10px;white-space:pre-wrap}
 .ok{color:var(--green)}.bad{color:var(--red)}.dim{color:var(--muted)}.cy{color:var(--cyan)}.mg{color:var(--magenta)}
 .note{color:var(--muted);font-size:12px;margin-top:8px}

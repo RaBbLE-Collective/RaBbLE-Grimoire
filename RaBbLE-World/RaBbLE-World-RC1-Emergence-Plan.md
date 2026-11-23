@@ -107,7 +107,7 @@ All three member repos are on branch **`new-horizons`**, with this session's wor
 `RaBbLE-NeBuLA.js` (entity bundle loader; `<rabble-entity>` web component) · `RaBbLE-aether.js` (CSS bundle loader + failure banner) · `RaBbLE-config.js` (THE flip point: API/CDN URLs + `RABBLE_GUEST_CHAT*` flags) · `RaBbLE-theme.css` (Aether `--rabble-*` → short-name aliases w/ hex fallbacks; surface=`#12132a`, raised=`#1a1b2e`, border=`#2a2840`) · `RaBbLE-curator*.js` (above).
 
 ### Palette / theme (never invent hex — Aether tokens only)
-Magenta `#ff2d9b` · cyan `#00f5ff` · violet `#bf5fff` · pink `#ff79c6` · green `#50fa7b` · yellow `#f1fa8c` · red `#d60000` · void `#0a0010` · surface `#12132a` · raised `#1a1b2e` · border `#2a2840` · text `#e8e6f0` · muted `#6b6880`. Canonical: `../RaBbLE-Agent/RaBbLE-Palette.md`. VSCode theme JSON is the structural reference for *which accent maps to which role* (e.g. section headers = cyan, focus/active = magenta, types = violet).
+Magenta `#ff2d9b` · cyan `#00f5ff` · violet `#bf5fff` · pink `#ff79c6` · green `#50fa7b` · yellow `#f1fa8c` · red `#ff2d4d` · void `#0a0010` · surface `#12132a` · raised `#1a1b2e` · border `#2a2840` · text `#e8e6f0` · muted `#6b6880`. Canonical: `../RaBbLE-Agent/RaBbLE-Palette.md`. VSCode theme JSON is the structural reference for *which accent maps to which role* (e.g. section headers = cyan, focus/active = magenta, types = violet).
 
 ### Dev + test recipe (gotchas baked in)
 ```bash

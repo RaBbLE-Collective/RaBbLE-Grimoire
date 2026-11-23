@@ -15,7 +15,7 @@ Live: gallery, **How colour is used**. Source of the grammar: `RaBbLE-Aether/the
 | **violet** | kinds | type labels, selected text, icons | types, classes, storage |
 | **green** | added, passed, running | success, live process | strings |
 | **yellow** | changed, caution | warnings, modified | numbers |
-| **red** | removed, failed | errors, destructive: an edge, with the word in text colour | deleted, invalid |
+| **red** | removed, failed | errors, destructive | deleted, invalid |
 | **pink** | magenta, touched | hover of a filled magenta; horizon scenery | parameters |
 | text, muted, border | nothing to say | everything at rest | punctuation, comments |
 
@@ -96,13 +96,12 @@ Cost, 6x CPU throttle, DPR 2: no ring 1 to 3% of the main thread, one ring 19%, 
 
 Found by the check: Kvantum (every Qt app), `gtk-3.0/gtk.css`, Hyprland and the Ansible variables held an older palette (text `#f8f4ff`, muted `#8860aa`, surface `#120025`). Migrated. The Ansible variables were unused.
 
-**S358 values:** magenta `#ff2d9b` (was `#ff2d78`), red `#d60000` (was `#e05c6f`). Red is an edge, never small text (3.1 to 3.8:1) and never a solid chip among outlines (Mark): the word stays in text colour. Destructive and urgent are red, not magenta (GTK4, niri).
+**S358 values:** magenta `#ff2d9b` (was `#ff2d78`), red `#ff2d4d` (was `#e05c6f`; `#d60000` for a few hours, too hard on the eyes: Mark). Red is the old magenta, a little redder: same brightness, 5.6:1 as text on void and 4.6 on a card, so red words are readable. It is 10.7 from magenta in OKLab (9.9 with red-green colour blindness), closer than `#d60000` was (18.3): always pair it with a word or shape. On a red fill the label is dark (5.6:1). Chips stay outlines, never solid (Mark). Destructive and urgent are red, not magenta (GTK4, niri).
 
 ## Open
 
 1. **Qt still reads Catppuccin:** `qt5ct.conf`, `qt6ct.conf` and `kdeglobals` name Catppuccin Mocha Mauve as their palette, with Kvantum's Aether drawn over it. (The stale GTK copies are retired to `RaBbLE-Chrysalis/RaBbLE-OS-retired-S358`; the installed GTK theme is Aether's.) Deploy everything with `RaBbLE-OS/apply-aether.sh`.
 2. **Pictures keep the old magenta** until rebuilt: Plymouth frames, GRUB background, wallpapers, icons, and the Pocket until its next flash. Mark: later.
-3. Red words in VSCodium and terminals are dimmer than before (3.8:1 on void): those formats have no edge to use.
 4. NiBbLE's name colour is still the old red `#e05c6f` (its face is magenta and orange). Mark leans orange, unsure (S358); QuiBbLE's is orange too.
 5. The muted Aether variant has its own dim magenta `#c42060`, made from the old one.
 6. Agent "busy" pill in Waybar is cyan, against rule 3. Deck and Pocket cap colours are separate for now (Mark).
