@@ -73,9 +73,9 @@ Hard rules the compositor enforces (keep them if you add layers):
 
 ---
 
-## Palette Mapping (256-color indexes)
+## Palette
 
-Approximations of `RaBbLE-Palette.md` hex values in the 256-color cube:
+True colour since S358, from `registry/palette` (the 256-colour indexes below were approximations; 197 was redder than either magenta). `spells/palette.py apply` regenerates the art with `spells/fastfetch-face.sh`. Old mapping, for reading old art:
 
 | Palette role | Hex | 256 index | Escape |
 |---|---|---|---|

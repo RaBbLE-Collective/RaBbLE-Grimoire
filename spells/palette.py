@@ -93,7 +93,11 @@ def emit_kitty():
     return f"# {NOTE}\n" + "".join(f"{n:22}{c[k]}\n" for n, k in rows + [(f"color{i}", k) for i, k in enumerate(ansi)])
 
 
-EMIT = {"RaBbLE-OS/config/waybar/rabble-palette.css": emit_waybar, "RaBbLE-OS/config/kitty/rabble-palette.conf": emit_kitty}
+def emit_shell():
+    return f"# {NOTE}\n" + "".join(f"RABBLE_RGB_{k.upper()}='{";".join(map(str, rgb(h)))}'\n" for k, h in COLORS.items())
+
+
+EMIT = {"RaBbLE-OS/config/shell/zsh/rabble-palette.sh": emit_shell, "RaBbLE-OS/config/waybar/rabble-palette.css": emit_waybar, "RaBbLE-OS/config/kitty/rabble-palette.conf": emit_kitty}
 GENERATORS = [["registry/entity/gen/js.py"], ["registry/entity/gen/crew.py"], ["spells/design-ref.py"]]
 
 # ── places that define a colour by name: each must equal the data ───────────
@@ -135,6 +139,9 @@ def apply(dry):
         return
     for rel, fn in EMIT.items():
         (ROOT / rel).write_text(fn())
+    face = ROOT / "RaBbLE-OS/spells/fastfetch-face.sh"   # blended art: regenerated, not swapped
+    if subprocess.run(["bash", str(face)]).returncode:
+        print("WARNING: fastfetch art not regenerated (needs cargo): run", face)
     LOCK.write_text(json.dumps(COLORS, indent=0) + "\n")
     for g in GENERATORS:
         subprocess.run([sys.executable, str(GRIM / g[0]), *g[1:]], check=True)   # needs jsonschema: plain python3 here
@@ -155,6 +162,9 @@ def check():
         for o, k in legacy(repo, rel):
             if hex_re(o).search(text) or rgb_re(o).search(text):
                 bad.append(f"{repo}/{rel}: {o}, the old palette's {k}")
+    for repo, rel, _, text in surfaces():
+        if repo == "RaBbLE-OS" and re.search(r"[34]8;5;\d", text) and not rel.endswith((".md", ".jsonc")):
+            bad.append(f"{repo}/{rel}: a 256-colour code; use 38;2;r;g;b")
     for rel, pat, missing in NAMED:
         text = (ROOT / rel).read_text()
         for n, h in COLORS.items():
