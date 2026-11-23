@@ -40,6 +40,7 @@ Format: date, what was done, where things were left, what's next.
 - **Thirteenth part:** red `#d60000` was too hard on the eyes (Mark: the old magenta, a bit redder). Red is now `#ff2d4d`, one data change. zsh command line: cyan when found, magenta while not (Mark).
 - **Fourteenth part:** Waybar was too plain (Mark): per-module colours back at 82%, states on a tint.
 - **Fifteenth part:** fastfetch is a dotctl bundle (no sudo); the text console palette is reachable (`--tags palette`) and in `apply-aether.sh`; terminal files deployed by the agent at Mark's request (kitty, fastfetch, zsh, bash; files only). Qt/KDE and login/boot: another session, `log/handoffs/HANDOFF-S358-OS-Aether.md`.
+- **Sixteenth part:** the zsh prompt still used 256-colour `%F{160}` red (the harsh one): now by name, and `check` looks for that form. VSCodium's old lower-case theme file is removed by Ansible; its main process was from 13 November and needs a full quit.
 - **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
 
 ---

@@ -163,7 +163,7 @@ def check():
             if hex_re(o).search(text) or rgb_re(o).search(text):
                 bad.append(f"{repo}/{rel}: {o}, the old palette's {k}")
     for repo, rel, _, text in surfaces():
-        if repo == "RaBbLE-OS" and re.search(r"[34]8;5;\d", text) and not rel.endswith((".md", ".jsonc")):
+        if repo == "RaBbLE-OS" and re.search(r"[34]8;5;\d|%[FK]\{\d+\}", text) and not rel.endswith((".md", ".jsonc")):
             bad.append(f"{repo}/{rel}: a 256-colour code; use 38;2;r;g;b")
     for rel, pat, missing in NAMED:
         text = (ROOT / rel).read_text()
