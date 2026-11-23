@@ -91,8 +91,11 @@ Cost, 6x CPU throttle, DPR 2: no ring 1 to 3% of the main thread, one ring 19%, 
 | `#ff2d8a` | 0 | 13.5 | 12.3 | 160 |
 | `#ff2d9b` | 355 | 16.0 | 11.5 | 155 |
 | `#ff2dac` | 350 | 18.5 | 11.1 | 149 |
+| `#ff2db9` | 346 | 20.4 | 11.2 | 146 |
+
+   Mark likes "2db9": to confirm whether that is `#ff2d9b` or `#ff2db9`.
 
    Red sits at hue 29, so today's magenta is 23 degrees from it. Today's red `#e05c6f` is only 8.1 from today's magenta. Moving magenta away from red moves it toward pink and away from cyan's opposite. Candidates only; live in the gallery under Colours on trial.
-2. **Red:** `#f00000` as a fill or edge with a word in text colour; as small text on a card it is about 3.8:1, under the 4.5 target.
+2. **Red:** Mark leans `#d60000`. It is 22.4 from `#ff2db9` and 18.3 from `#ff2d9b`. Light text on it is 4.4:1 (3.6 on `#f00000`), so it is the better fill. As small text it is 3.1 on a card and 3.8 on void, under 4.5: use it as a fill or edge, with the words in text colour.
 3. Deck and Pocket hardware cap colours are separate for now (Mark).
 4. Print: naive CMYK of cyan `#00f5ff` is 100, 4, 0, 0; magenta `#ff2d78` is 0, 82, 53, 0. Two-ink RaBbLE is possible; no proofs made. A bluer magenta needs less yellow ink.

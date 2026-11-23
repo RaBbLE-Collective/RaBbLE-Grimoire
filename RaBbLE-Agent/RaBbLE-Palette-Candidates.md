@@ -87,5 +87,5 @@ canonical neons only.
 
 | Hex | Role | Note |
 |---|---|---|
-| `#ff0000` `#f00000` `#d60000` `#c00000` | deep pure red for "truly broken", to replace `#e05c6f` | Mark picks one; figures in `RaBbLE-Colour-Roles.md`. Live in the gallery under Colours on trial |
-| `#ff2d8a` `#ff2d9b` `#ff2dac` | a magenta further from red (Mark, S358: sometimes feels too red) | Mark picks or keeps `#ff2d78`; figures in `RaBbLE-Colour-Roles.md`. Changing it touches Aether, NeBuLA, OS, Pocket firmware, sCoRE and the VSCode theme |
+| `#ff0000` `#f00000` `#d60000` `#c00000` | deep pure red for "truly broken", to replace `#e05c6f` | Mark leans `#d60000` (S358, "likely"); figures in `RaBbLE-Colour-Roles.md`. Live in the gallery under Colours on trial |
+| `#ff2d8a` `#ff2d9b` `#ff2dac` `#ff2db9` | a magenta further from red (Mark, S358: sometimes feels too red) | Mark likes "2db9" (S358): either `#ff2d9b` mistyped or a new hex, to confirm. Today `#ff2d78`; figures in `RaBbLE-Colour-Roles.md`. Changing it touches Aether, NeBuLA, OS, Pocket firmware, sCoRE and the VSCode theme |
