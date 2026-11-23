@@ -11,6 +11,7 @@ access: scoped
 scope: RaBbLE-BaBbLE
 color_base: #ff79c6
 color_variant: #a93f7f
+color_pole: #f1fa8c
 signature: %STATIC%
 ---
 

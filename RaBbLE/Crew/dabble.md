@@ -11,6 +11,7 @@ access: scoped
 scope: RaBbLE-Xperimental
 color_base: #bf5fff
 color_variant: #7521a6
+color_pole: #00f5ff
 signature: %SKETCHED%
 ---
 

@@ -24,7 +24,7 @@ only — the ESM build exposes the same surface as named exports).
 
 | Element | What | Backend |
 |---|---|---|
-| `<rabble-entity>` | Entity persona — eyes, portal, particle nebula, blink/saccade | Canvas2D (default) or `backend="alive"` (the live entity, 2D and 3D) |
+| `<rabble-entity>` | Entity persona — eyes, portal, particle nebula, blink/saccade | Canvas2D (default) or `backend="nimbus"` (the live entity, 2D and 3D) |
 | `<rabble-graph>` | Grimoire knowledge graph around the canonical entity body | Canvas2D, no Three.js |
 
 Source: `src/element.js`, `src/elements/graph.js`, `src/elements/pocket.js`, `src/elements/deck.js`. All register via `customElements.define(...)`
@@ -44,7 +44,7 @@ as a side effect of importing `src/index.js`.
   <link rel="stylesheet" href="https://aether.joinrabble.world/v0.0.0/aether.min.css">
 </head>
 <body>
-  <!-- Three.js loads by itself for the alive entity's 3D mode -->
+  <!-- Three.js loads by itself for nimbus's 3D mode -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="https://nebula.joinrabble.world/v0.1.0/nebula.iife.js"></script>
 
@@ -79,7 +79,7 @@ import { Canvas2dBackend, ThreeJsBackend } from 'rabble-nebula';
 ```
 
 `peerDependencies` requires `three >= 0.150.0` if you use the Three.js
-alive entity's 3D mode.
+nimbus 3D mode.
 
 ---
 
@@ -93,8 +93,8 @@ RaBbLE entity in a page.
 
 | Attribute | Values | Default | Notes |
 |---|---|---|---|
-| `backend` | `canvas2d` \| `alive` | `canvas2d` | `threejs` was retired in S358: it warns and draws Canvas2D |
-| `elevation` | degrees, -90..90 | 17 | `alive` only, live. Camera angle: 0 head-on, 90 straight down |
+| `backend` | `canvas2d` \| `nimbus` (`alive` is the old name and still works) | `canvas2d` | `threejs` was retired in S358: it warns and draws Canvas2D |
+| `elevation` | degrees, -90..90 | 17 | `nimbus` only, live. Camera angle: 0 head-on, 90 straight down |
 | `mode` | `idle` \| `boot` | `idle` | `boot` triggers the boot sequence on mount (Three.js backend) |
 | `particle-count` | number | `150` | Capped centrally: 150 desktop / 100 mobile, regardless of what's requested |
 | `overscan` | number | `2.35` | Canvas internal-size multiplier for glow bleed; auto-reduced on short viewports / small hosts |
@@ -123,7 +123,7 @@ entity.getSnapshot();               // returns backend.getSnapshot(), or null if
 
 The specific shape of `state`, `cfg`, and the snapshot object are defined by
 whichever backend is mounted (`src/backends/canvas2d-backend.js` or
-`src/backends/alive-backend.js`) — read the backend source for the
+`src/backends/nimbus-backend.js`) — read the backend source for the
 authoritative contract before depending on internal fields.
 
 ### Events

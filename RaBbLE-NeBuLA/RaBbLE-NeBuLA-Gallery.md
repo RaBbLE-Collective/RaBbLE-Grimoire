@@ -4,14 +4,14 @@
 transcribe ~ nebula >> one gallery for Aether, NeBuLA and the apps, with a look panel // %S358_STATE%
 ```
 
-> Built S358. Lives in `RaBbLE-NeBuLA/gallery/`, next to Studio (NeBuLA may depend on Aether; Aether knows no members).
+> Built S358. Lives in `RaBbLE-NeBuLA/gallery/`, (NeBuLA may depend on Aether; Aether knows no members).
 > Run `bash RaBbLE-Grimoire/spells/dev-serve.sh`, open `http://localhost:8080/gallery/`. Local dev tool, not deployed.
 > Replaces `RaBbLE-Aether/examples/gallery.html` and `RaBbLE-NeBuLA/examples/gallery.html`.
 
 ## What it does
 
 - **Specimens:** every Aether component group, every live NeBuLA element, UI factory and effect, two composed screens.
-- **Apps:** real pages in the same frame: World, account, OS, the Pocket companion (local Aether and NeBuLA), the Xperimental Ball, Studio.
+- **Apps:** real pages in the same frame: World, account, OS, the Pocket companion (local Aether and NeBuLA), and High Entropy experiments.
 - **Look panel:** token controls applied live to whatever is framed. The shell itself stays on the source look.
 - **Knobs:** live specimens expose their own (entity state, mood, emotion, poles; starfield activity; floor zoom).
 - **Markup** shows the code of the specimen on screen.
@@ -36,4 +36,4 @@ Test: `PLAYWRIGHT=<playwright-core dir> node test/gallery.playwright.mjs [shots 
 - ScRiBbLE is not framed: it registers a service worker, which would take over the shared dev origin.
 - NeBuLA reads palette tokens when it mounts. Theme changes remount a live specimen; on app pages press Reload.
 - Pages that set their own px values do not follow the tokens. That is a finding about the page.
-- World's Catalog (the Atlas) is merged in here and frozen in Chrysalis; Studio's palette is read from `specimens.js`.
+- World's Catalog (the Atlas) and NeBuLA Studio are retired and frozen in Chrysalis; this is their replacement.

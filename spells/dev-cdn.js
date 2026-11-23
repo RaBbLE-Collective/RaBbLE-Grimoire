@@ -65,9 +65,6 @@ const server = http.createServer((req, res) => {
     const file = parsedUrl.pathname.replace(/^\/apps\/pocket\//, '') || 'index.html';
     const local = file.match(/^(aether|nebula)-local\/(.+)$/);
     filePath = local ? path.join(local[1] === 'aether' ? AETHER_ROOT : NEBULA_ROOT, 'dist', local[2]) : path.join(POCKET_WEB_ROOT, file);
-  } else if (parsedUrl.pathname.startsWith('/studio/')) {
-    const file = parsedUrl.pathname.replace(/^\/studio\//, '');
-    filePath = path.join(NEBULA_ROOT, 'studio', file || 'index.html');
   } else if (parsedUrl.pathname.startsWith('/xperimental/')) {
     // Xperimental sandbox (experiments, Xperimental-Web drops), e.g. /xperimental/experiments/rabble-ball/RaBbLE-Ball.html
     filePath = path.join(XPERIMENTAL_ROOT, decodeURIComponent(parsedUrl.pathname.replace(/^\/xperimental\//, '')));

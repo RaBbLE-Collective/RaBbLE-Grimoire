@@ -1,5 +1,7 @@
 # RaBbLE-NeBuLA-Studio.md
 
+> **Retired by Mark, S358.** The gallery replaces it; code frozen in `RaBbLE-Chrysalis/Chrysalis-Web/entity-renders/nebula-studio/`. The rest of this page is history.
+
 > **Status:** MVP built + verified (S198), approved by Mark 2026-07-06. Live at `RaBbLE-NeBuLA/studio/`, served locally at `http://localhost:8080/studio/` via `dev-cdn.js`.
 > Build decisions + rationale: `log/plans/done/NeBuLA-Studio-Plan.md` (historical record — read this doc for current architecture, that one for *why*).
 > Phase 8 of `RaBbLE-NeBuLA-Roadmap.md` / `CONTEXT.md`.

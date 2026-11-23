@@ -223,8 +223,9 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [RaBbLE-NeBuLA-Identity](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Identity.md) — origin story, consciousness model
 - [RaBbLE-NeBuLA-Architecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Architecture.md) — Layer model, system interface, frame budget, effects layer
 - [Thin-Shells-Plan](log/plans/Thin-Shells-Plan.md) — all rendering in Aether and NeBuLA, apps as thin shells: what moved (S358), what is left
+- [RaBbLE-NeBuLA-Entropy-Tiers](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Entropy-Tiers.md) — stable / in progress / High Entropy: rules and measured cost per renderer (S358)
 - [RaBbLE-NeBuLA-Gallery](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Gallery.md) — design gallery: Aether + NeBuLA specimens and real app pages under one look panel (S358, `RaBbLE-NeBuLA/gallery/`)
-- [RaBbLE-NeBuLA-Studio](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Studio.md) — WYSIWYG drag-drop page builder architecture reference (MVP built S198, `RaBbLE-NeBuLA/studio/`)
+- [RaBbLE-NeBuLA-Studio](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Studio.md) — retired S358, frozen in Chrysalis (was the WYSIWYG page builder)
 - [RaBbLE-NeBuLA-Identity-Audit-0.1.0](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Identity-Audit-0.1.0.md) — every 0.1.0 component rendered and graded for RaBbLE feel vs AI tells, with fix instructions (S356; renders in `RaBbLE-NeBuLA/gallery/0.1.0/`)
 - [RaBbLE-NeBuLA-API](RaBbLE-NeBuLA/RaBbLE-NeBuLA-API.md) — public API reference
 - [RaBbLE-NeBuLA-Effects-Support](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Effects-Support.md) — generated from the entity registry: per-effect, per-surface support (full, reduced, none), moves; do not hand-edit

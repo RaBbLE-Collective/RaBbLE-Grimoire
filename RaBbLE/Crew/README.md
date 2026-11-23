@@ -50,6 +50,7 @@ Flat `key: value`, one per line, no nesting (adapters parse without a YAML libra
 | `access` | `read-only` (no file-edit tools; keeps shell for inspection, told to cause no side effects) · `run` (same tools, its job is executing) · `full` · `scoped` (told to edit only under `scope`; not sandboxed) |
 | `scope` | path under the Collective root, for `access: scoped` |
 | `color_base` / `color_variant` | hexes; see colour status below |
+| `color_pole` | the opposed pole of the member's face, left, with `color_base` right: always a Palette hex. Chosen by hue opposition (108 degrees or more) and by distance from every other member's pair; the two colourless members (GoBbLE, the Archivist) oppose by luminance instead (S358, proposed) |
 | `color_morph` | optional; GoBbLE's ingest morph |
 | `signature` | the `%STATE%` it closes reports with |
 | `order` | position in the roster (build-loop order, then the entropy pair) |
