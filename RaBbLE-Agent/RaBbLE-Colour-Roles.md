@@ -69,7 +69,7 @@ Cyan is the user; mirrored partners (identical once sides flip); cyan stable and
 
 | | Corner | Why |
 |---|---|---|
-| Window: the outermost box | 10px, the cap | Hyprland and niri round windows at 10; the VSCode theme uses 6 to 10 |
+| Window: the outermost box | 10px, the cap | niri draws 12 at the outer edge (config says 10: that is inside its 2px border; measured S358); the VSCode theme uses 6 to 10; a panel stays under the window that holds it |
 | Inside a window: keys, fields, chips, nested boxes | 2px | an inner corner is the outer radius minus the padding; padding (16) exceeds radius (10), so it is square |
 | Circles: radio, status dot, `-circle` key | round | they are dots, not boxes |
 
