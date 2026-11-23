@@ -11,6 +11,7 @@ fresh agent. One file per work thread. When the work is done, move to `done/`.
 
 ## Active (pending implementation)
 
+- `HANDOFF-S358-OS-Aether.md`: Aether on the rest of the OS: Qt and KDE off Catppuccin, then login and boot on the palette.
 - `HANDOFF-S354-Pocket-Deck.md`: Pocket Deck parked: D7 swap retune (0.6 s, less separation), finish the Deck mirror (wip patches), Mark's hand checks, W2-7 effects.
 - `HANDOFF-S350-Mapper-and-Unified-Render.md`: RAM-run board mapper, unified render surface (web + Pocket), boot animation.
 - `HANDOFF-S350-Portal-Chat-and-Pockets-Tab.md`: portal home chat, cross-surface conversations, Pockets tab to workbench, dev proxy.
@@ -29,7 +30,6 @@ Re-triaged S320 from the S318 audit (`log/plans/Collective-Coherency-Audit-S318/
 
 | File | Status | Scope |
 |---|---|---|
-| [HANDOFF-S358-OS-Aether](HANDOFF-S358-OS-Aether.md) | Qt/KDE off Catppuccin; login and boot on the palette | |
 | `HANDOFF-S318-Collective-Coherency.md` | LIVE | **Start here** for the Collective cleanup: D3 Episodes retirement, roadmap, Ansible fixes, plans archive, log split, brand spec (D6 ruled S320) |
 | `HANDOFF-S309-RaBbLE-UI-Micro-Mark-Pills-and-Gaze.md` | LIVE | **Start here** for the Rust shell look: micro mark pills, glance, pointer-exit; never seen live; up-gaze centre shift unanswered |
 | `HANDOFF-S307-RaBbLE-UI-Crew-Views-and-Picker.md` | LIVE | Rust shell picker, crew views, crew rules; tests green, never run live; questions for Mark |
