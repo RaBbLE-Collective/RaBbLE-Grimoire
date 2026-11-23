@@ -100,7 +100,7 @@ Found by the check: Kvantum (every Qt app), `gtk-3.0/gtk.css`, Hyprland and the 
 
 ## Open
 
-1. **Not yet one theme:** the installed GTK3 theme (`RaBbLE-OS/config/themes/RaBbLE-Aether/gtk-3.0`, 5,343 lines) is a third-party base with greys, indigo and other neons. Rebuild it from `RaBbLE-Aether/themes/gtk3`.
+1. **Two GTK themes:** the one installed is Aether's own (`RaBbLE-Aether/themes/gtk3` and `gtk4`, by Ansible). `RaBbLE-OS/config/themes` (a 5,343-line third-party base) and `config/gtk-4.0` are stale duplicates: `dotctl apply themes` or `gtk4` would overwrite the good ones. Retire them.
 2. **Pictures keep the old magenta** until rebuilt: Plymouth frames, GRUB background, wallpapers, icons, and the Pocket until its next flash.
 3. Red words in VSCodium and terminals are dimmer than before (3.8:1 on void): those formats have no edge to use.
 4. NiBbLE's Crew colour stays `#e05c6f`: red now means broken, and a Crew member should not be that. Its second colour `#8b2237` was derived from it.
