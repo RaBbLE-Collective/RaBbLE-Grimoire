@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-23 · Session S357 (s356-rescue)
+## LATEST — 2026-11-23 · S358 (aether-nebula-dedupe-gallery)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S357: committed S356 serial-touch WIP, unbuilt
+**This session:** S358: Aether+NeBuLA deduped, design gallery live
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** build+test+flash serial touch; HANDOFF-S356
+**Next:** Mark reviews gallery; orbit test FACE bug; HANDOFF-S356
 
 ---
 
@@ -22,7 +22,7 @@ Format: date, what was done, where things were left, what's next.
 ## 2026-11-23 · Session S358 (aether-nebula-dedupe-gallery)
 
 - **Repos:** NeBuLA, Aether, Grimoire, Collective. `new-horizons`, not pushed.
-- **Done:** NeBuLA: floor and graph share `_graph-scene.js` (1,227 lines to 746), scalar helpers once in `utils/math.js`, label-style id bug fixed. Aether: derived tokens defined once per theme scope, muted theme not repeated, 17 unread keyframes, the unreleased alias classes, `rabble.css` and `npm run cast` removed; `.rabble-brand-flow` reads the poles. New design gallery (`RaBbLE-NeBuLA/gallery/`, doc `RaBbLE-NeBuLA-Gallery.md`) replaces both `examples/gallery.html`.
+- **Done:** NeBuLA: floor and graph share `_graph-scene.js` (1,250 lines to 746), scalar helpers once in `utils/math.js`, label-style id bug fixed. Aether: derived tokens defined once per theme scope, muted theme not repeated, 17 unread keyframes, the unreleased alias classes, `rabble.css` and `npm run cast` removed; `.rabble-brand-flow` reads the poles. New design gallery (`RaBbLE-NeBuLA/gallery/`, doc `RaBbLE-NeBuLA-Gallery.md`) replaces both `examples/gallery.html`.
 - **Verified:** Aether specimens pixel-identical old vs new CSS except the wordmark under a violet pole (intended). Floor and graph API output same in old and new builds except the fixed label. `alive`, `deck`, `gallery` tests pass. `unified`, `effects`, `orbit` fail exactly as before this session.
 - **Found, not fixed:** `orbit.playwright.mjs` throws `FACE is not defined` (since the S357 rescue). `cast-aether.sh` targets a World folder that no longer exists; palette `.json`/`.scss` have no readers; `dev-serve.sh` embeds an old copy of `dev-cdn.js`; `--rabble-gradient-*` has no readers outside one Xperimental demo.
 - **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
