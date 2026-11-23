@@ -8,16 +8,30 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-23 · S358 (aether-nebula-dedupe-gallery)
+## LATEST — 2026-11-23 · S359 (aether-native-themes)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S358: Aether and NeBuLA deduplicated, design gallery, colour is data (magenta ff2d9b, red ff2d6a), windows and ring, stale OS themes retired
+**This session:** S359: every native theme in Aether with one installer, magenta-cyan keys, old-magenta shades removed and guarded
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** Mark: apply-aether.sh with sudo, quit VSCodium fully; then HANDOFF-S358-OS-Aether (Qt/KDE, login/boot); NiBbLE colour; Renderer-Decision
+**Next:** Mark: apply-aether.sh then log out and in; boot pictures (HANDOFF-S358 B); Aether/NeBuLA release
 
 ---
 
 
+
+## 2026-11-23 · Session S359 (aether-native-themes)
+
+- **Repos:** Aether, NeBuLA, OS, Grimoire, Chrysalis, Collective. Not pushed.
+- **Asked (Mark):** gallery keys showed a red accent on active and no magenta; old magenta and red still about; one cohesive theme; Aether holds native and web themes and installs cleanly on the OS; magenta to cyan and cyan to magenta keys.
+- **Keys:** the gallery's active row never listed magenta (cyan, violet, green, red). Now every accent, red only as a verdict. New `.rabble-btn-magenta-cyan`, `.rabble-btn-cyan-magenta` (edge, active, filled with `-primary`), `--rabble-flow-*` in OKLab (OKLCH bands on a fill). A lit or disabled primary had a dark label on a dark key: fixed.
+- **Why things read red:** (1) shades made from the old magenta, invisible to a hex search: muted `#c42060`, Kvantum `#cc2060`, logo `#bf0050`, SDDM, the Plan app, High Entropy pages. `palette.py check` now refuses the hue band 331 to 341. (2) magenta tints laid over transparent turn maroon on the void: the ladder is over `--rabble-raised` now.
+- **Native themes moved to `RaBbLE-Aether/themes`:** GTK3, GTK4, Qt, KDE, Kvantum, Waybar style, Kitty, Mako, Fuzzel, swayOSD, yazi, Claude, Plan app, SDDM, Plymouth, GRUB (Firefox and VSCodium were there). One list (`manifest`), one installer (`install.sh`: apply, status, diff, remove with restore, `--system`). dotctl bundle `aether` and the Ansible roles run it. Qt, KDE, Claude, Plan, muted theme are generated (`spells/aether_native.py`). Catppuccin and the cyan GTK layer retired to Chrysalis.
+- **Claude Code greys (Mark asked):** not from S358; its theme set 10 keys and the greys were Claude Code's own (same in four versions on disk). Could not confirm they were once darker. Theme now covers them, darker and violet-tinted.
+- **Verified:** gallery tests pass; design-lint 0 errors; palette check; installer in a throwaway home and root; GTK3, GTK4, Dolphin, SDDM, Mako, Fuzzel rendered in a headless compositor; `ansible-playbook --syntax-check`.
+- **Not verified:** nothing deployed on Mark's desktop; Ansible roles not run (sudo); Plymouth and GRUB only re-pathed, not booted; KS install path not run.
+- **Still drawn outside Aether and NeBuLA:** ScRiBbLE's ink (is the app), Pocket portal.js image blits (3, device captures), niri, Hyprland and hyprlock colour lines (synced), fastfetch art (nebula_glyph). World front page still `backend="alive"` until a NeBuLA release.
+
+---
 
 ## 2026-11-23 · Session S358 (aether-nebula-dedupe-gallery)
 

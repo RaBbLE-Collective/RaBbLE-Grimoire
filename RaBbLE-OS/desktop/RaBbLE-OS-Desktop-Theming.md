@@ -47,6 +47,8 @@ See `RaBbLE-Palette.md` for the full table, design philosophy, Ansible variable 
 
 ## Component Locations
 
+> **Since S359 every theme is in `RaBbLE-Aether/themes`**: what goes where is `themes/manifest`, how is `themes/README.md`, deploy with `dotctl apply aether` or `RaBbLE-OS/apply-aether.sh`. Rows below that disagree are history.
+
 | Component | Source | Deployed to | Reload |
 |---|---|---|---|
 | GRUB2 theme | `themes/grub2/rabble/` | `/boot/grub2/themes/rabble/` | `grub2-mkconfig -o /boot/grub2/grub.cfg` |

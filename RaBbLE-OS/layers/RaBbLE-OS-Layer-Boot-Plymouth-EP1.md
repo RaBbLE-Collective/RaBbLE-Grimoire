@@ -56,7 +56,7 @@ Also added Orbitron font path to `install_items` in the same conf (see §3).
 
 Orbitron is not in Fedora package repos. Bundled `Orbitron-Bold.ttf` (~45 KB) in the role:
 ```
-ansible/roles/boot/plymouth/files/rabble-aether/fonts/Orbitron-Bold.ttf
+RaBbLE-Aether/themes/plymouth/fonts/Orbitron-Bold.ttf
 ```
 
 Ansible installs it to `/usr/share/fonts/rabble-fonts/Orbitron-Bold.ttf`, runs `fc-cache -f`, and injects it into the initrd via the dracut conf.
@@ -190,7 +190,7 @@ Whenever `RaBbLE-Boot.html` or the grid design changes:
 bash RaBbLE-Grimoire/spells/dev-serve.sh --world
 
 # Regenerates: frames/entity-*.png + assets/floor-grid.png
-bash RaBbLE-OS/ansible/roles/boot/plymouth/files/rabble-aether/build-assets.sh
+bash RaBbLE-Aether/themes/plymouth/build-assets.sh
 
 # Commit the new assets before applying
 ```

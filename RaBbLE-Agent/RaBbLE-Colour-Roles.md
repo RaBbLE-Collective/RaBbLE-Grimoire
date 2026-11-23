@@ -31,7 +31,7 @@ Activity is **how much** magenta, not which hue. This is the energy idea in a fo
 | focus | 38% edge | `--rabble-rung-focus` |
 | active | 100% | `--rabble-accent` |
 
-Always `color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-X), ...)`. An accent class changes the hue of the ladder for something that *is* that kind, never the rungs.
+Always `color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-X), var(--rabble-raised))`: over the raised surface, never over transparent. Straight on the void a magenta tint turns maroon (16% is `#310726`) and reads as red (S359). An accent class changes the hue of the ladder for something that *is* that kind, never the rungs.
 
 ### Rules
 
@@ -39,8 +39,9 @@ Always `color-mix(in srgb, var(--rabble-accent) var(--rabble-rung-X), ...)`. An 
 2. One filled magenta per view: `.rabble-btn-primary`.
 3. Cyan never means active. `.rabble-btn-cyan` is a key that goes somewhere or connects.
 4. Labels (`.rabble-tag`, pills) are neutral until a tone class gives them a meaning. Status is a coloured dot on a neutral pill.
-5. Both poles together (the conic ring, the wordmark, the entity) mean RaBbLE, or the one region in focus. Not decoration.
-6. Colour is never the only cue: pair verdicts with a word or shape.
+5. Both poles together (the conic ring, the wordmark, the entity, the `-magenta-cyan` and `-cyan-magenta` keys) mean RaBbLE, or the one region in focus. Not decoration. The keys flow on the bottom edge at rest, all round when active, and fill with `-primary`. Blend with `--rabble-flow-*` (OKLab; OKLCH bands on a fill).
+6. Red is a verdict, never an active state: a key that is on is magenta (or its accent), a key that failed is red.
+7. Colour is never the only cue: pair verdicts with a word or shape.
 
 Counted in the theme: magenta is the largest colour by use (24%), but almost all of it is tints of 4 to 38 percent. Solid magenta is rare. That is why it reads as on brand and not loud.
 
@@ -90,19 +91,22 @@ The exception to neutral at rest: neutral read as too plain on a bar (Mark), so 
 | Aether, World, Pocket companion, ScRiBbLE pages | inherit `var(--rabble-x)` |
 | NeBuLA | inherits: page tokens, and the generated registry as fallback |
 | sCoRE, Crew launcher | inherit: read `RaBbLE-Palette.md` |
-| Waybar, Kitty | inherit: import a generated `rabble-palette` file |
 | Pocket firmware | one header, synced; the console ring now refers to it |
-| VSCodium, Firefox, GTK, Kvantum, KDE colours, niri, Hyprland, Mako, Fuzzel, SwayOSD, Yazi, GRUB, Plymouth script, SDDM, fastfetch, shells | synced literals |
+| GTK3, GTK4, Waybar, Kitty, Mako, Fuzzel, shells | inherit: import a generated file of names |
+| Qt, KDE, Claude Code, Plan app, the muted theme | generated whole (`spells/aether_native.py`) |
+| VSCodium, Firefox, Kvantum, SwayOSD, Yazi, SDDM, GRUB, Plymouth, niri, Hyprland, fastfetch | synced literals |
 
 Found by the check: Kvantum (every Qt app), `gtk-3.0/gtk.css`, Hyprland and the Ansible variables held an older palette (text `#f8f4ff`, muted `#8860aa`, surface `#120025`). Migrated. The Ansible variables were unused.
 
 **S358 values:** magenta `#ff2d9b` (was `#ff2d78`), red `#ff2d6a` (was `#e05c6f`; tried and left: `#d60000` too hard on the eyes, `#ff2d4d`). Mark picked it by eye beside the magenta. It reads as text: 5.7:1 on void, 4.7 on a card. It is only 7.1 from magenta in OKLab (6.6 with red-green colour blindness), so red and magenta are close cousins: an error must always carry a word or a shape, never colour alone. On a red fill the label is dark. Chips stay outlines, never solid (Mark). Destructive and urgent are red, not magenta (GTK4, niri).
 
+## Shades of the old magenta (S359)
+
+Searching for a retired hex cannot find a shade made from it. `palette.py check` now also refuses any saturated colour with a hue of 331 to 341 (the old magenta is 339; today's magenta is 328 and red 343), in hex, rgb, float or hsl. It found the muted theme, Kvantum, the portal logo, SDDM, the Plan app and the High Entropy pages. Exceptions are listed in the data (`near.ok`).
+
 ## Open
 
-1. **Qt still reads Catppuccin:** `qt5ct.conf`, `qt6ct.conf` and `kdeglobals` name Catppuccin Mocha Mauve as their palette, with Kvantum's Aether drawn over it. (The stale GTK copies are retired to `RaBbLE-Chrysalis/RaBbLE-OS-retired-S358`; the installed GTK theme is Aether's.) Deploy everything with `RaBbLE-OS/apply-aether.sh`.
 2. **Pictures keep the old magenta** until rebuilt: Plymouth frames, GRUB background, wallpapers, icons, and the Pocket until its next flash. Mark: later.
 4. NiBbLE's name colour is still the old red `#e05c6f` (its face is magenta and orange). Mark leans orange, unsure (S358); QuiBbLE's is orange too.
-5. The muted Aether variant has its own dim magenta `#c42060`, made from the old one.
 6. Agent "busy" pill in Waybar is cyan, against rule 3. Deck and Pocket cap colours are separate for now (Mark).
 7. **Fonts:** Exo 2 is not installed on the OS (it falls back to Noto Sans), so the desktop's UI font is not the web's.

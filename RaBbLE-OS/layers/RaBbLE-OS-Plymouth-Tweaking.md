@@ -4,8 +4,8 @@
 > problems when something looks wrong. Assumes you are on the ProArt P16 running Fedora 43.
 >
 > **Source files** (edit these, not the live ones under `/usr/share/`):
-> - Script: `RaBbLE-OS/ansible/roles/boot/plymouth/files/rabble-aether/rabble-aether.script`
-> - Assets: `RaBbLE-OS/ansible/roles/boot/plymouth/files/rabble-aether/assets/`
+> - Script: `RaBbLE-Aether/themes/plymouth/rabble-aether.script`
+> - Assets: `RaBbLE-Aether/themes/plymouth/assets/`
 > - Dracut conf: `RaBbLE-OS/ansible/roles/boot/plymouth/tasks/config.yml` (the `content:` block)
 
 ---
@@ -129,7 +129,7 @@ next reboot without a full `dracut` rebuild. This is much faster than `apply boo
 
 ```bash
 # From RaBbLE-OS/
-sudo cp ansible/roles/boot/plymouth/files/rabble-aether/rabble-aether.script \
+sudo cp RaBbLE-Aether/themes/plymouth/rabble-aether.script \
         /usr/share/plymouth/themes/rabble-aether/rabble-aether.script
 # Now reboot — Plymouth will read the updated script from /usr/share/,
 # but note: this is overwritten on the NEXT `apply boot` run.
@@ -352,8 +352,8 @@ script — left-quarter centering currently defines where the right section begi
 
 Assets live in:
 ```
-ansible/roles/boot/plymouth/files/rabble-aether/assets/
-ansible/roles/boot/plymouth/files/rabble-aether/frames/      # entity animation frames
+RaBbLE-Aether/themes/plymouth/assets/
+RaBbLE-Aether/themes/plymouth/frames/      # entity animation frames
 ```
 
 After adding a new PNG:
@@ -367,7 +367,7 @@ The frames are pre-captured from `RaBbLE-Boot.html` via `build-assets.sh`:
 
 ```bash
 # From the theme directory:
-cd ansible/roles/boot/plymouth/files/rabble-aether/
+cd RaBbLE-Aether/themes/plymouth/
 bash build-assets.sh   # requires Playwright + ffmpeg; see script header
 ```
 

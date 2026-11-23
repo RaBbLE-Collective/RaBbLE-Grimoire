@@ -227,8 +227,8 @@ spans 25–71%, face at ~39–55% — cleanly in the void zone.
 
 ### S156 Changes
 
-- `roles/boot/session_manager/files/sddm-theme/Main.qml`: `verticalCenterOffset` -0.08 → -0.02
-- `roles/boot/plymouth/files/rabble-aether/rabble-aether.script`: `wm_y` 0.28 → 0.42; dialog `panel_y` 0.70 → 0.58
+- `RaBbLE-Aether/themes/sddm/Main.qml`: `verticalCenterOffset` -0.08 → -0.02
+- `RaBbLE-Aether/themes/plymouth/rabble-aether.script`: `wm_y` 0.28 → 0.42; dialog `panel_y` 0.70 → 0.58
 - `roles/core/tasks/config.yml`: mask `NetworkManager-wait-online.service` + `var-lib-machines.mount`
 
 ### S156 Verification
@@ -276,7 +276,7 @@ is unavoidable until `GRUB_TIMEOUT_STYLE=hidden` is set post-EP1.
 
 ### Track B — Plymouth void zone y-anchors + entity slide-to-center
 
-**Changes in `ansible/roles/boot/plymouth/files/rabble-aether/rabble-aether.script`:**
+**Changes in `RaBbLE-Aether/themes/plymouth/rabble-aether.script`:**
 
 | Constant | Was | Now | Reason |
 |---|---|---|---|
@@ -296,7 +296,7 @@ holds the centered entity until `plymouth-quit.service` fires — SDDM takes ove
 already in the SDDM hand-off position. The handoff reads as a continuation, not a cut.
 
 New files added:
-- `ansible/roles/boot/plymouth/files/rabble-aether/measure-void-zone.py` — void zone measurement pre-step
+- `RaBbLE-Aether/themes/plymouth/measure-void-zone.py` — void zone measurement pre-step
 
 ### Track C — Plymouth→SDDM gap fix + SDDM layout
 
@@ -311,7 +311,7 @@ New files added:
    disappears, increase to 0.5s if still visible.
    Deployed to `/etc/systemd/system/plymouth-quit.service.d/sddm-first-frame.conf` via Ansible.
 
-2. **`ansible/roles/boot/session_manager/files/sddm-theme/Main.qml`** — entity fade-in:
+2. **`RaBbLE-Aether/themes/sddm/Main.qml`** — entity fade-in:
    `entityArea.opacity: 0` + `Behavior on opacity { NumberAnimation { duration: 500 } }` +
    `Component.onCompleted: entityArea.opacity = 1`. Entity fades in over 500ms, masking any
    residual gap between Plymouth and SDDM.

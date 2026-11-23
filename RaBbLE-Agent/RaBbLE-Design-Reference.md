@@ -149,6 +149,8 @@
 - `--rabble-rung-hover`: `7%`
 - `--rabble-rung-selected`: `16%`
 - `--rabble-rung-focus`: `38%`
+- `--rabble-flow-magenta-cyan`: `linear-gradient(90deg in oklab, var(--rabble-magenta), var(--rabble-violet) 50%, var(--rab`
+- `--rabble-flow-cyan-magenta`: `linear-gradient(90deg in oklab, var(--rabble-cyan), var(--rabble-violet) 50%, var(--rabble`
 
 ## Classes
 
@@ -160,7 +162,7 @@ Modifiers after the class name are extra classes on the same element.
 - **badge**: `.rabble-badge`
 - **border**: `.rabble-border-harmony` (fast slow)
 - **brand**: `.rabble-brand-flow` (fast slow), `.rabble-brand-text`, `.rabble-brand-text-2`
-- **btn**: `.rabble-btn` (is-active is-invalid is-pressed is-secondary), `.rabble-btn-circle` (is-pressed), `.rabble-btn-cyan`, `.rabble-btn-ghost`, `.rabble-btn-lg` (is-pressed), `.rabble-btn-magenta`, `.rabble-btn-pill`, `.rabble-btn-primary`, `.rabble-btn-round`, `.rabble-btn-sm` (is-pressed), `.rabble-btn-soft`
+- **btn**: `.rabble-btn` (is-active is-invalid is-pressed is-secondary), `.rabble-btn-circle` (is-pressed), `.rabble-btn-cyan`, `.rabble-btn-cyan-magenta`, `.rabble-btn-ghost`, `.rabble-btn-lg` (is-pressed), `.rabble-btn-magenta`, `.rabble-btn-magenta-cyan`, `.rabble-btn-pill`, `.rabble-btn-primary`, `.rabble-btn-round`, `.rabble-btn-sm` (is-pressed), `.rabble-btn-soft`
 - **card**: `.rabble-card` (is-active is-flat is-raised), `.rabble-card-body`, `.rabble-card-cyan`, `.rabble-card-magenta`, `.rabble-card-title`, `.rabble-card-violet`
 - **chat**: `.rabble-chat`, `.rabble-chat-bubble` (is-entity is-user)
 - **check**: `.rabble-check`
