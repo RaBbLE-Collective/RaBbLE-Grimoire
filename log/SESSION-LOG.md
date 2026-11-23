@@ -41,6 +41,7 @@ Format: date, what was done, where things were left, what's next.
 - **Fourteenth part:** Waybar was too plain (Mark): per-module colours back at 82%, states on a tint.
 - **Fifteenth part:** fastfetch is a dotctl bundle (no sudo); the text console palette is reachable (`--tags palette`) and in `apply-aether.sh`; terminal files deployed by the agent at Mark's request (kitty, fastfetch, zsh, bash; files only). Qt/KDE and login/boot: another session, `log/handoffs/HANDOFF-S358-OS-Aether.md`.
 - **Sixteenth part:** the zsh prompt still used 256-colour `%F{160}` red (the harsh one): now by name, and `check` looks for that form. VSCodium's old lower-case theme file is removed by Ansible; its main process was from 13 November and needs a full quit.
+- **Seventeenth part:** Mark's bar had not reloaded (likely the script was edited while it ran); reloaded at his request, `apply-aether.sh` now reads whole before it starts and reloads before Ansible. VSCodium's 10 stored hashes match the files: the corrupt notice is the old process.
 - **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
 
 ---
