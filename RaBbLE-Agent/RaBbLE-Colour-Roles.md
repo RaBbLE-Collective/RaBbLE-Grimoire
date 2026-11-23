@@ -101,8 +101,9 @@ Found by the check: Kvantum (every Qt app), `gtk-3.0/gtk.css`, Hyprland and the 
 ## Open
 
 1. **Qt still reads Catppuccin:** `qt5ct.conf`, `qt6ct.conf` and `kdeglobals` name Catppuccin Mocha Mauve as their palette, with Kvantum's Aether drawn over it. (The stale GTK copies are retired to `RaBbLE-Chrysalis/RaBbLE-OS-retired-S358`; the installed GTK theme is Aether's.) Deploy everything with `RaBbLE-OS/apply-aether.sh`.
-2. **Pictures keep the old magenta** until rebuilt: Plymouth frames, GRUB background, wallpapers, icons, and the Pocket until its next flash.
+2. **Pictures keep the old magenta** until rebuilt: Plymouth frames, GRUB background, wallpapers, icons, and the Pocket until its next flash. Mark: later.
 3. Red words in VSCodium and terminals are dimmer than before (3.8:1 on void): those formats have no edge to use.
-4. NiBbLE's Crew colour stays `#e05c6f`: red now means broken, and a Crew member should not be that. Its second colour `#8b2237` was derived from it.
+4. NiBbLE's name colour is still the old red `#e05c6f` (its face is magenta and orange). Mark leans orange, unsure (S358); QuiBbLE's is orange too.
 5. The muted Aether variant has its own dim magenta `#c42060`, made from the old one.
 6. Agent "busy" pill in Waybar is cyan, against rule 3. Deck and Pocket cap colours are separate for now (Mark).
+7. **Fonts:** Exo 2 is not installed on the OS (it falls back to Noto Sans), so the desktop's UI font is not the web's.
