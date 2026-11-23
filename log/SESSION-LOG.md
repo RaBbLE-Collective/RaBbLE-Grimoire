@@ -44,6 +44,7 @@ Format: date, what was done, where things were left, what's next.
 - **Seventeenth part:** Mark's bar had not reloaded (likely the script was edited while it ran); reloaded at his request, `apply-aether.sh` now reads whole before it starts and reloads before Ansible. VSCodium's 10 stored hashes match the files: the corrupt notice is the old process.
 - **Eighteenth part:** gallery page Red on trial (swatches); unknown commands no longer bold. Public sites are still on Aether 0.1.0 (old colours) until a release.
 - **Nineteenth part:** red is `#ff2d6a` (Mark, by eye beside the magenta). Trial page removed.
+- **Close:** dev server checked in a browser: gallery, World and the Pocket page with `?nebula=local&aether=local` use `#ff2d6a` and `#ff2d9b`; the Pocket page opened directly loads released Aether 0.1.0 (old colours). Mark's dotfiles match the repo. Not done: `apply-aether.sh` with sudo after the last red (VSCodium, GTK, text console), then quit VSCodium fully. Nothing pushed. Open: NiBbLE (leaning orange), Qt/KDE, login/boot, Exo 2, yazi, bat.
 - **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
 
 ---
