@@ -107,6 +107,7 @@
 | `--rabble-radius-pill` | `9999px` |
 | `--rabble-radius-hard` | `0` |
 | `--rabble-radius-edge` | `2px` |
+| `--rabble-radius-window` | `10px` |
 | `--rabble-edge-w` | `1px` |
 | `--rabble-edge-press` | `3px` |
 
@@ -143,7 +144,8 @@
 
 ## Tokens: other
 
-- `--rabble-mark`: `var(--rabble-border)`
+- `--rabble-ring-w`: `2px`
+- `--rabble-mark`: `transparent`
 - `--rabble-rung-hover`: `7%`
 - `--rabble-rung-selected`: `16%`
 - `--rabble-rung-focus`: `38%`

@@ -65,10 +65,34 @@ The Crew are ink families (Mark: yes, for now). RaBbLE is cyan and magenta ink; 
 
 Cyan is the user; mirrored partners (identical once sides flip); cyan stable and magenta unstable as interface signals (conflicts with magenta as active).
 
+## Shape: round outside, hard inside (Mark, S358: rounded panels and windows with the flowing ring)
+
+| | Corner | Why |
+|---|---|---|
+| Window: the outermost box | 10px, the cap | Hyprland and niri round windows at 10; the VSCode theme uses 6 to 10 |
+| Inside a window: keys, fields, chips, nested boxes | 2px | an inner corner is the outer radius minus the padding; padding (16) exceeds radius (10), so it is square |
+| Circles: radio, status dot, `-circle` key | round | they are dots, not boxes |
+
+What reads as generated is one radius on everything, rounded boxes inside rounded boxes, and a gradient border on boxes at rest (Identity-Audit T7, T17). So the radius appears once per nesting and the ring only on the window under the pointer or holding keyboard focus (so at most two). Others get a faint violet edge, like Hyprland's inactive border. `.is-focused` pins the ring. Above 10 a corner looks like a phone app; the gallery's Windows page shows 4 to 16.
+
+Cost, 6x CPU throttle, DPR 2: no ring 1 to 3% of the main thread, one ring 19%, six 34%; 60 fps in all three. The ring steps 15 times a second, down from 27% for one when it moved every frame. Panels lost their backdrop blur: the ring needs an opaque fill.
+
+## Waybar (S358)
+
+`RaBbLE-OS/config/waybar/style.css` follows this page: neutral modules, magenta active workspace, square modules, 10px tooltip. Agent pills are neutral at rest and keep their own signals (busy, ready, needs you). Busy is still cyan, against rule 3. Rendered in a headless sway; not deployed.
+
 ## Open
 
-1. **Shape.** The VSCode theme that feels most on brand has 8px rounded corners and an animated cyan, violet, magenta ring on the region in focus. Aether since S356 has 2px corners and no ring. They disagree.
-2. **Deep red for truly broken** (Mark wants it): candidates in `RaBbLE-Palette-Candidates.md`. Today red is still `#e05c6f`.
-3. Pocket and Deck hardware still colour caps by decoration (violet d-pad, pink Y, cyan start). Not changed: they are a drawn device.
-4. World account and Pocket companion now follow rules 1 to 3 (primary actions filled, ordinary keys plain, card marks gone; two cyan keys remain because they go somewhere). Nothing else in the Collective has been walked page by page.
-5. Print: naive CMYK of cyan `#00f5ff` is 100, 4, 0, 0; magenta `#ff2d78` is 0, 82, 53, 0. Two-ink RaBbLE is possible; no proofs made.
+1. **Magenta leans red** (Mark). Measured in OKLCH and OKLab x100:
+
+| Magenta | Hue | From `#f00000` | From pink | Opposite cyan (180 is exact) |
+|---|---|---|---|---|
+| `#ff2d78` today | 6 | 11.1 | 13.5 | 166 |
+| `#ff2d8a` | 0 | 13.5 | 12.3 | 160 |
+| `#ff2d9b` | 355 | 16.0 | 11.5 | 155 |
+| `#ff2dac` | 350 | 18.5 | 11.1 | 149 |
+
+   Red sits at hue 29, so today's magenta is 23 degrees from it. Today's red `#e05c6f` is only 8.1 from today's magenta. Moving magenta away from red moves it toward pink and away from cyan's opposite. Candidates only; live in the gallery under Colours on trial.
+2. **Red:** `#f00000` as a fill or edge with a word in text colour; as small text on a card it is about 3.8:1, under the 4.5 target.
+3. Deck and Pocket hardware cap colours are separate for now (Mark).
+4. Print: naive CMYK of cyan `#00f5ff` is 100, 4, 0, 0; magenta `#ff2d78` is 0, 82, 53, 0. Two-ink RaBbLE is possible; no proofs made. A bluer magenta needs less yellow ink.

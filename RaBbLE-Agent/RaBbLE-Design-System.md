@@ -7,7 +7,7 @@
 1. **Never type a colour, font or shadow.** Use `var(--rabble-*)`.
 2. **Never style a component that exists.** Use its class. Missing? Add it to Aether, with a gallery specimen, then use it.
 3. **Never draw in a page.** No canvas, no three.js, no `@keyframes`. Missing? Add it to NeBuLA, with a gallery specimen and a tier.
-4. **Glow only on the active thing.** Square corners by default. At rest nothing is coloured; activity is how much magenta (`--rabble-rung-*`).
+4. **Glow only on the active thing.** **Round outside, hard inside:** the outermost box (`.rabble-panel`, `.rabble-card`, `.rabble-terminal`, login, whisper) is a window with a 10px corner, `--rabble-radius-window`, never above 10; everything inside it is square. The window in focus carries the flowing ring by itself: never add a ring to a resting box. At rest nothing is coloured; activity is how much magenta (`--rabble-rung-*`).
 5. **RaBbLE is spelled RaBbLE.** Never uppercased by CSS. No em dashes in copy. No Unicode symbols as icons.
 
 ## Find the right part

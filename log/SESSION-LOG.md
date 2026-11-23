@@ -32,6 +32,7 @@ Format: date, what was done, where things were left, what's next.
 - **Fifth part (Mark's rulings):** cyan low energy, magenta high, RaBbLE in equilibrium (Colour-Roles rewritten around it; "cyan is you" withdrawn). Crew second colour = partner, on trial. Deck display blank when nothing is slotted, `screen="off"` blanks it.
 - **Sixth part:** Crew faces as ink families (`color_face`, a set of two, flip-safe), GoBbLE oil slick (`setSlick`), print specimen, polarity trial theme (gallery only), deep-red candidates. Colour-Roles rewritten with Mark's directions; mirrored partners withdrawn.
 - **Seventh part:** colour grammar extracted from the VSCode Aether theme (Mark: most on brand, magenta is active) and applied in Aether: ladder tokens, neutral at rest, cyan names, `.rabble-btn-primary`. Polarity trial and energy specimen withdrawn. Crew ink families kept for now.
+- **Eighth part:** round outside, hard inside: windows 10px (cap) with the flowing cyan and magenta ring on the one in focus, everything inside square. Waybar moved to the colour grammar (headless render only, not deployed). Magenta and red candidates measured and put on trial in the gallery.
 - **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
 
 ---
