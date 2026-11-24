@@ -8,16 +8,20 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-23 · S361 (tmp-rescue-niri-resize)
+## LATEST — 2026-11-24 · S363 (pocket-deck-portal-park)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S361: /tmp crew reports and scripts rescued to Grimoire archive; niri edge-drag resize ruled out, Mod+right-drag stays
+**This session:** S363: Orbit chip RaBbLE + side colour flashed, mock glass battery, parity tools + findings, portal plan; parked at rate limit
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** S360 closed after S361 and did the boot pictures: Mark runs `RaBbLE-OS/apply-aether.sh --boot`, reboots, tries the lock; renderer ruling; Aether/NeBuLA release
+**Next:** Deck UI usability plan for Mark, then portal slice 1; see HANDOFF-S363
 
 ---
 
 
+
+## 2026-11-24 · Session S363 (pocket-deck-portal-park)
+
+**Repos:** Pocket, NeBuLA, Grimoire. **Work:** Orbit back chip says RaBbLE and takes the side colour (cyan Applets, magenta Settings), flashed keep mode; mock glass battery bolt and Wi-Fi size, mirror feeds battery; real docked parity capture and findings (mean diff about 11.5, mesh nodes and ring weight left); Portal plan written (new portal.html in World, guest demo, Collective/Grimoire right column). Palette already in 0.1.4. **Left:** Deck UI usability (Home, Settings, FW manager) and the portal are not started in code; Mark picks both up in a new session. **Handoff:** `log/handoffs/HANDOFF-S363-Deck-Parity-Portal.md`, plan `log/plans/Portal-Plan.md`. Dev servers :8799 and :8080 left running.
 
 ## 2026-11-23 · Session S362 (boot-login-tty-pocket-0.1.4)
 
