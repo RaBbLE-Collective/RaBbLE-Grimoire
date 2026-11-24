@@ -19,6 +19,18 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-23 · Session S362 (boot-login-tty-pocket-0.1.4)
+
+- **Repos:** OS, Pocket, Grimoire. OS and Pocket committed locally, nothing pushed.
+- **Asked (Mark):** GRUB never shows, black screen boot to login, login crashed, themed pre-login TTY, TTY glyphs wrong, bigger TTY text, publish latest Pocket firmware to R2.
+- **Login crash, root cause:** greeter sway lost the Plymouth DRM-master race (journal: libseat "Device or resource busy", session closed 11 ms later). `rabble-sddm-compositor-wait` never retried: Fedora `start-sway` runs sway under `systemd-cat`, so sway's output goes to the journal and the wrapper's EBUSY grep read an empty file. Wrapper now retries on a non-zero exit within 5 s (20 tries, 0.5 s). Not deployed, not tested on a real greeter start.
+- **GRUB:** installed grub.cfg is `timeout_style=hidden timeout=3` (any key in that window shows the menu; Esc or Shift). Mark ruled: keep hidden. Deck theme and fonts are installed. A Windows entry exists.
+- **TTY:** `rabble-console-font.service` now also paints the Aether palette on tty1-6 before getty (RABBLE_TTY=1 mode of `rabble-tty-palette.sh`); new themed `/etc/issue` template; zsh prompt uses `┌ └ >` on `TERM=linux`. A logoless fastfetch on TTY was tried and reverted at Mark's call. Font size is at the kernel ceiling (ter-v32b, 16x32, 240x75); the sextant logo glyphs need kmscon (Fedora 44 has 10.1.1) or a custom font: proposed, not started.
+- **Pocket 0.1.4:** rebuilt all four images (175b and 175c, RaBbLE and Foundling), staged, uploaded with `release-firmware.py 0.1.4 --upload remote`; manifest and all 16 parts verified by size and sha256. Builds not run on hardware (includes S357 serial-touch commit, unflashed, and S358 palette commits). 0.1.3 stays in the manifest.
+- **Answered, not built:** cage is wlroots too, same race, no gain; niri can run the greeter via CompositorCommand (architecture call, kept sway for now).
+- **Left uncommitted, not mine:** `ansible/roles/boot/plymouth/tasks/config.yml`, `config/niri/config.kdl`.
+- **Mark to run:** `layerctl apply boot` (check `grep -c min_live_s /usr/libexec/rabble-sddm-compositor-wait` is 1), `dotctl apply zsh`, reboot; then `journalctl -b -t sway` for busy-then-retry.
+
 ## 2026-11-23 · Session S361 (tmp-rescue-niri-resize)
 
 - **Repos:** Grimoire, OS. Nothing pushed, nothing committed in OS.
