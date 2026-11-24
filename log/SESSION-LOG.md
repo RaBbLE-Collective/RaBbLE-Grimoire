@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-24 · S363 (pocket-deck-portal-park)
+## LATEST — 2026-11-24 · S364 (rabble-onboarding-coherence)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S363: Orbit chip RaBbLE + side colour flashed, mock glass battery, parity tools + findings, portal plan; parked at rate limit
+**This session:** S364: rules block in every door with checks, doors 59 to 0 findings, Firefox rebuilt, Pocket renderer commented (machine code identical)
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** Deck UI usability plan for Mark, then portal slice 1; see HANDOFF-S363
+**Next:** Mark installs the Firefox theme; Drift-Audit-S364 queue (rest of firmware comments, rc_get race, old docs ruling)
 
 ---
 
