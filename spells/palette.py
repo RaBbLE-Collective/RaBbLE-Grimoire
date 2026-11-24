@@ -7,10 +7,10 @@ Usage:
   python3 spells/palette.py report              where each colour lives, per repo
 
 How a surface gets its colours:
-  inherits   the format can refer to a name: Aether var(--rabble-x), NeBuLA and sCoRE read the registry, GTK, Waybar, Kitty, Mako
-             and Fuzzel import a generated file. Prefer this; emitters are in aether_native.py.
+  inherits   the format can refer to a name: Aether var(--rabble-x), NeBuLA and sCoRE read the registry, GTK, Waybar, Kitty, Mako,
+             Fuzzel and Firefox import a generated file. Prefer this; emitters are in aether_native.py.
   generated  the format takes only values and is nothing but colour (Qt, KDE, Claude Code, the muted theme): written whole.
-  synced     the format only takes literals (VSCode JSON, Kvantum SVG, Firefox, niri, firmware headers). `apply` rewrites the
+  synced     the format only takes literals (VSCode JSON, Kvantum SVG, niri, firmware headers). `apply` rewrites the
              old value to the new one in place, as #hex, 0xhex, bare hex with or without alpha, r,g,b and r;g;b.
 Every tracked text file in `repos` is a surface unless `skip` names it, so a new file is covered without being listed
 (`include` names living files inside a skipped folder).

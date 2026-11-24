@@ -17,6 +17,8 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 
 | Plan | Status |
 |---|---|
+| `Drift-Audit-S364.md` | 🟡 S364: why the rules were not followed, what was fixed, and the ordered queue before v0.1.1 |
+| `Portal-Plan.md` | 🟡 S363: the new portal page in World; not started |
 | `Unified-Entity/` | 🟡 S321 (2026-11-10): one puppet and render schema for every surface. Spec `Unified-Entity-Puppet-Spec.md` (draft 10b, 38 rulings; S323: Pocket's occlusion is canonical, emotion states are to exist); **read `Unified-Entity-Canon.md` first** (the rules in force, one page); live 3D rig in `live/`, rebuild with `./build.sh`. Rig baseline accepted; expression layer, spec consolidation and registry are next |
 | `EP1-Staging-and-Grimoire-Audit.md` | 🟡 S248 — the path to air: gate truth, roadmap rewrite (done), de-bloat, public face, post-air user scaffold. Supersedes Entity-Face W3 |
 | `EP1-Entity-Face-Plan.md` | 🟡 S234 — W0–W2 done + live on dev (five-beat face, "wake RaBbLE"); G10 sign-off pending; W3 → Staging plan; W4 (accounts direction) open |

@@ -28,7 +28,7 @@ The canonical synthwave outrun palette. It is the single source of truth for eve
 
 **Retired (S320):** Deepest Void `#03000b`. Use `bg` everywhere; Aether keeps `--rabble-void` as an alias of `--rabble-bg`.
 
-**Deployment:** The Ansible block is in `ansible/inventory/group_vars/all.yml`.
+**Values are data:** `registry/palette/rabble.palette.json`, carried everywhere by `spells/palette.py`. Never type one.
 
 **Glow:** Glow comes from application config, not hex changes. Examples:
 - Hyprland active border is a gradient `#ff2d9b → #bf5fff`.

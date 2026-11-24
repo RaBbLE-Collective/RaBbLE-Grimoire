@@ -596,6 +596,18 @@ bash spells/boot-art.sh build     # redraw what is stale (--all: everything, 45 
 bash spells/boot-art.sh shots     # the real GRUB, Plymouth, login and lock, in VMs and a headless compositor
 ```
 
+## rules-check.py
+
+Every check that enforces `RaBbLE-Agent/RaBbLE-Rules.md`. The pre-commit hook runs it with `--staged` (warns, never blocks).
+
+```bash
+python3 spells/rules-check.py [Member]       # all of the below
+python3 spells/sync-rules.py check | apply   # the rules block in every AGENT.md
+python3 spells/door-check.py [--docs]        # do the doors lead somewhere, is anything in them retired
+python3 spells/code-lint.py [--list]         # uncommented, packed or long C; `check` is a ratchet, `ratchet` lowers it
+python3 spells/code-lint.py same --object    # Pocket: is the machine code the same as HEAD's
+```
+
 ## palette.py
 
 Colour is data. `registry/palette/rabble.palette.json` decides every value.

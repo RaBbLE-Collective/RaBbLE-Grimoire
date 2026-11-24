@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 AETHER, NEBULA = ROOT / "RaBbLE-Aether", ROOT / "RaBbLE-NeBuLA"
-MEMBERS = ["RaBbLE-Aether", "RaBbLE-NeBuLA", "RaBbLE-World", "RaBbLE-Pocket", "RaBbLE-ScRiBbLE", "RaBbLE-OS"]
+MEMBERS = ["RaBbLE-Aether", "RaBbLE-NeBuLA", "RaBbLE-World", "RaBbLE-Pocket", "RaBbLE-ScRiBbLE", "RaBbLE-OS", "RaBbLE-sCoRE"]
 EXT = {".html", ".css", ".js", ".mjs"}
 SKIP = re.compile(r"(^|/)(node_modules|dist|vendor|test|tests|sim|firmware|planning|hardware|specs|examples|templates)/|\.generated\.js$"
                   r"|high-entropy/|effects/_palette\.js$|assets/palette/|assets/theme/|themes/|three-fatlines|config/(themes|gtk|waybar|swayosd|vscodium|firefox)|roles/|/plymouth/|sddm")

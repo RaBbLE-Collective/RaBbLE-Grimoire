@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 # RaBbLE-Grimoire — sync-symlinks.sh
-# Creates CLAUDE.md, CODEX.md, GEMINI.md → AGENT.md symlinks in every member
+# Creates CLAUDE.md, AGENTS.md, CODEX.md, GEMINI.md → AGENT.md symlinks in every member
 # repo and ensures those names are gitignored.
 #
 # Usage:
@@ -37,8 +37,9 @@ YELLOW='\033[38;2;241;250;140m'
 MUTED='\033[38;2;107;104;128m'
 RESET='\033[0m'
 
-SYMLINK_NAMES=("CLAUDE.md" "CODEX.md" "GEMINI.md")
-GITIGNORE_ENTRIES=("CLAUDE.md" "CODEX.md" "GEMINI.md" ".claude/")
+# AGENTS.md is the name Codex and most other agents read; CODEX.md is read by none of them and stays for old links
+SYMLINK_NAMES=("CLAUDE.md" "AGENTS.md" "CODEX.md" "GEMINI.md")
+GITIGNORE_ENTRIES=("CLAUDE.md" "AGENTS.md" "CODEX.md" "GEMINI.md" ".claude/")
 
 created=0
 skipped=0

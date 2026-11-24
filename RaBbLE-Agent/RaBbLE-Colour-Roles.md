@@ -92,9 +92,9 @@ The exception to neutral at rest: neutral read as too plain on a bar (Mark), so 
 | NeBuLA | inherits: page tokens, and the generated registry as fallback |
 | sCoRE, Crew launcher | inherit: read `RaBbLE-Palette.md` |
 | Pocket firmware | one header, synced; the console ring now refers to it |
-| GTK3, GTK4, Waybar, Kitty, Mako, Fuzzel, shells | inherit: import a generated file of names |
+| GTK3, GTK4, Waybar, Kitty, Mako, Fuzzel, Firefox (S364), shells | inherit: import a generated file of names |
 | Qt, KDE, Claude Code, Plan app, the muted theme | generated whole (`spells/aether_native.py`) |
-| VSCodium, Firefox, Kvantum, SwayOSD, Yazi, SDDM, GRUB, Plymouth, niri, Hyprland, fastfetch | synced literals |
+| VSCodium, Kvantum, SwayOSD, Yazi, SDDM, GRUB, Plymouth, niri, Hyprland, fastfetch | synced literals |
 
 Found by the check: Kvantum (every Qt app), `gtk-3.0/gtk.css`, Hyprland and the Ansible variables held an older palette (text `#f8f4ff`, muted `#8860aa`, surface `#120025`). Migrated. The Ansible variables were unused.
 

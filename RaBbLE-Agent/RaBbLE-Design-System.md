@@ -1,6 +1,7 @@
 # RaBbLE-Design-System.md: how to build anything RaBbLE looks at
 
 > **Read this first for any UI or visual work.** Aether owns CSS. NeBuLA owns drawing. Your page owns structure and state, nothing else.
+> **All UI means all:** web pages, the account and companion apps, desktop and browser themes, login, lock and boot, the device mocks. A surface that cannot load the bundles follows them instead: the Pocket takes its colours from the palette header and its poses from the entity registry, both generated; the `rabble` terminal reads the palette.
 
 ## Six rules
 
@@ -23,6 +24,7 @@
 | The device | `<nebula-pocket>`, `<nebula-deck>` |
 | What is safe to build on | `../RaBbLE-NeBuLA/RaBbLE-NeBuLA-Entropy-Tiers.md` |
 | JS API | `../RaBbLE-NeBuLA/RaBbLE-NeBuLA-API.md` |
+| A theme for another program | `../RaBbLE-Aether/themes/README.md`. Map Aether roles onto the program's own tokens where it has them (Firefox: `themes/firefox/rabble-tokens.css`), so its parts follow instead of being painted one by one |
 | How pages load the bundles, theming | `RaBbLE-Theme-System.md`; recipes in `RaBbLE-Frontend-Guide.md` |
 
 ## A thin shell

@@ -553,7 +553,7 @@ injection). Update as surfaces improve.
 | swayOSD | **At standard** | Gradient ring + flowing text/progress, within GTK4's limits |
 | fastfetch | **At standard** | Palette-clean ANSI art |
 | Hyprland / Waybar / Kitty / Foot | Solid | Palette-aligned, core daily surfaces |
-| Firefox chrome | **Mediocre** | Theme execution needs rework (see Firefox theme memory: about: cards still flat) |
+| Firefox chrome and about: pages | **Good** (S364) | Rebuilt on Firefox's own design tokens; `RaBbLE-Aether/themes/firefox` |
 | GTK (3/4 apps) | **Needs work** | Personality layer exists but not yet at Aether standard |
 | Kvantum / Qt / KDE | **Needs work** | Most effort still required for visual parity |
 

@@ -46,3 +46,4 @@ __pycache__/
 registry/entity/.venv/
 registry/entity/**/__pycache__/
 registry/entity/.pytest_cache/
+AGENTS.md

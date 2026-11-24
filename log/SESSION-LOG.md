@@ -19,6 +19,14 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-24 · Session S364 (onboarding-coherence)
+
+- **Repos:** all doors; code in Aether, Pocket, OS, Grimoire. Committed locally, nothing pushed, nothing installed or flashed.
+- **Asked (Mark):** rules ignored or not findable; audit onboarding, docs pass, more comments and readable code (C first), all UI is Aether and NeBuLA, Firefox rebuilt, drift down towards v0.1.1.
+- **Work:** `RaBbLE-Rules.md` synced into 11 doors, `RaBbLE-Code-Style.md`, `rules-check.py` (sync-rules, door-check, code-lint, design-lint, palette) in the pre-commit hook of every repo, `AGENTS.md` for Codex; doors 59 findings to 0; Firefox on its own tokens; Pocket renderer, motion and ADPCM commented and 57 sources laid out, machine code identical (68 compared, 0 differ), host suite 39/39.
+- **Found, not fixed:** race in `raster.c` `rc_get` (both cores, one slot). Queue: `log/plans/Drift-Audit-S364.md`.
+- **Mark to run:** `bash RaBbLE-Aether/themes/install.sh apply firefox`, `dotctl apply firefox` (blank-page colour), restart Firefox.
+
 ## 2026-11-24 · Session S363 (pocket-deck-portal-park)
 
 **Repos:** Pocket, NeBuLA, Grimoire. **Work:** Orbit back chip says RaBbLE and takes the side colour (cyan Applets, magenta Settings), flashed keep mode; mock glass battery bolt and Wi-Fi size, mirror feeds battery; real docked parity capture and findings (mean diff about 11.5, mesh nodes and ring weight left); Portal plan written (new portal.html in World, guest demo, Collective/Grimoire right column). Palette already in 0.1.4. **Left:** Deck UI usability (Home, Settings, FW manager) and the portal are not started in code; Mark picks both up in a new session. **Handoff:** `log/handoffs/HANDOFF-S363-Deck-Parity-Portal.md`, plan `log/plans/Portal-Plan.md`. Dev servers :8799 and :8080 left running.

@@ -4,4 +4,4 @@
 
 Gists: Identity, Entity (hand-written), Collective, Roadmap, Versioning, Palette, CommitStyle, Integration-Map. Each header names its source. sCoRE's chat persona loads Identity, Collective, Entity and Roadmap by filename (`RaBbLE-sCoRE/server/grimoire.py`): rename one only together with that list.
 
-Any UI or visual work: read `RaBbLE-Agent/RaBbLE-Design-System.md` first (one page).
+**Rules every change obeys:** `RaBbLE-Agent/RaBbLE-Rules.md` (also in every `AGENT.md`). All UI is Aether and NeBuLA: `RaBbLE-Agent/RaBbLE-Design-System.md`. How code is commented: `RaBbLE-Agent/RaBbLE-Code-Style.md`.

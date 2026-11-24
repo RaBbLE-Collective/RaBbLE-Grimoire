@@ -222,6 +222,9 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - **[RaBbLE-NeBuLA-Rearchitecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Rearchitecture.md)** — **Active plan:** 7-phase modular decomposition, frame budgeting, effects systems (supersedes Perf-Fix-Plan)
 - [RaBbLE-NeBuLA-Identity](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Identity.md) — origin story, consciousness model
 - [RaBbLE-NeBuLA-Architecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Architecture.md) — Layer model, system interface, frame budget, effects layer
+- [RaBbLE-Rules](RaBbLE-Agent/RaBbLE-Rules.md): the rules every change obeys; the one source of the block in every AGENT.md (S364)
+- [RaBbLE-Code-Style](RaBbLE-Agent/RaBbLE-Code-Style.md): comments, names, C, and how a refactor for reading proves it changed nothing (S364)
+- Context history, moved out of the doors in S364: [World](RaBbLE-World/RaBbLE-World-Context-History.md) · [NeBuLA](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Context-History.md) · [Pocket](RaBbLE-Pocket/RaBbLE-Pocket-Context-History.md) · [sCoRE](RaBbLE-sCoRE/RaBbLE-sCoRE-Context-History.md) · [Grimoire](RaBbLE-Collective/RaBbLE-Grimoire-Context-History.md)
 - [RaBbLE-Design-System](RaBbLE-Agent/RaBbLE-Design-System.md) — START HERE for any UI or visual work: rules, where things are, lint, releases (S358)
 - [RaBbLE-Design-Reference](RaBbLE-Agent/RaBbLE-Design-Reference.md) — generated list of every Aether token and class
 - [RaBbLE-Colour-Roles](RaBbLE-Agent/RaBbLE-Colour-Roles.md) — what each colour means and when to use it (ruled S358); values are data in [registry/palette](registry/palette/rabble.palette.json), carried by spells/palette.py

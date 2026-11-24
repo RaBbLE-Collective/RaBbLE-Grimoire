@@ -47,6 +47,15 @@ def emitters(c, muted):
     def gtk_names():
         return f"/* {NOTE} */\n" + "".join(f"@define-color {k} {h};\n" for k, h in c.items())
 
+    def firefox():
+        # userChrome.css is also read by Firefox's own pages, and userContent.css by every site on the web. A name declared on a
+        # site's :root would replace that site's own --rabble-*, joinrabble.world's included, so the names exist only in Firefox.
+        rows = "".join(f"    --rabble-{k}: {h};\n" for k, h in {**c, "read": read}.items())
+        return (f"/* {NOTE} */\n"
+                f"@-moz-document url-prefix(\"chrome:\"), url-prefix(\"about:\"), url-prefix(\"moz-extension:\") {{\n  :root {{\n{rows}  }}\n}}\n"
+                "/* Sites: the scrollbar only, at rest and so neutral. Values, because the names above do not exist there. */\n"
+                f"@-moz-document url-prefix(\"http:\"), url-prefix(\"https:\"), url-prefix(\"file:\") {{\n  * {{ scrollbar-width: thin !important; scrollbar-color: {c['dimmer']} {c['bg']} !important; }}\n}}\n")
+
     def kitty():
         rows = [("foreground", "text"), ("background", "bg"), ("selection_foreground", "bg"), ("selection_background", "violet"), ("cursor", "magenta"), ("cursor_text_color", "bg"), ("url_color", "cyan")]
         ansi = ["surface", "red", "green", "yellow", "violet", "magenta", "cyan", "text", "border", "magenta", "green", "yellow", "violet", "pink", "cyan", "text"]
@@ -172,6 +181,6 @@ def emitters(c, muted):
 {rows}}}
 """
 
-    return {T + "waybar/rabble-palette.css": gtk_names, T + "gtk3/palette.css": gtk_names, T + "gtk4/palette.css": gtk_names, T + "kitty/rabble-palette.conf": kitty, T + "zsh/rabble-palette.sh": shell,
+    return {T + "waybar/rabble-palette.css": gtk_names, T + "gtk3/palette.css": gtk_names, T + "gtk4/palette.css": gtk_names, T + "kitty/rabble-palette.conf": kitty, T + "firefox/rabble-palette.css": firefox, T + "zsh/rabble-palette.sh": shell,
             T + "mako/rabble-aether": mako, T + "fuzzel/rabble-aether.ini": fuzzel, T + "plans/aether-theme-override.css": plans, T + "claude/rabble-theme.json": claude, T + "qml/Aether.qml": qml, T + "qt/RaBbLE-Aether.conf": qtct,
             T + "kde/RaBbLE-Aether.colors": kde_colors, T + "kde/kdeglobals": kdeglobals, "RaBbLE-Aether/assets/theme/rabble-theme.css": muted_css}
