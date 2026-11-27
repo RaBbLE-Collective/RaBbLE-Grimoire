@@ -30,6 +30,7 @@ Format: date, what was done, where things were left, what's next.
 - **Docs:** 7 plans to `log/plans/done/`, 15 hub docs to `historical/`; `door-check.py --docs` resolves hub docs against their member and skips records: about 1,010 dead paths to 391. Agent Protocols' NeBuLA build rule (copy into World) and Plymouth rule (frame player) were wrong: rewritten. Capture spells wrote to an unignored BaBbLE path: fixed.
 - **Not verified:** the Pocket companion on the RC in a browser (its deck suite passes on the same NeBuLA); real-hardware boot of `rabble-static`.
 - **Next:** MCP gates; Mark rules on ScRiBbLE's mark (RaBbLE now) and BaBbLE's remote; Drift-Audit-S364 § Queue after S367; boot polish session.
+- **Onboarding cost (S364's question):** a Claude session loads the root door (about 1.4k tokens) and the memory index `MEMORY.md` (about 4.3k); a member door adds 2k to 3.5k. The memory index is the largest fixed cost and many lines repeat Grimoire rulings: it could be pruned (move anything durable into the Grimoire first, then cut the line).
 
 ## 2026-11-27 · Session S368 (p1-wards)
 

@@ -60,3 +60,4 @@ S364 ran out of session at Mark's last message (2026-11-24): fix the hook, archi
 4. Pocket `portal.js` drawing into `<nebula-pocket>`/`<nebula-deck>` (item 4), and ScRiBbLE's ink into NeBuLA (new, from the ruling).
 5. NeBuLA tests that are stale, not broken: `unified.playwright` (expects the 0.4 s swap; D7 made it 0.6 s; `backdrop()` energy) and `effects.playwright` (stars never enable); unchanged since S356. Update them to the rulings.
 6. Items 6, 7, 9 unchanged.
+7. Prune the Claude memory index (`MEMORY.md`, about 4.3k tokens loaded every session, three times the root door): many lines repeat Grimoire rulings. Durable content into the Grimoire first, then cut.
