@@ -8,25 +8,26 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-27 · S354 (lifeos-prior-art)
+## LATEST — 2026-11-27 · S366 (lifeos-prior-art)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S354: LifeOS ideas as a clean-room spec; Horizons, Wards, murmurs and ripples named
+**This session:** S366: LifeOS ideas as a clean-room spec; Horizons, Wards, murmurs and ripples named
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** P1 Wards from HANDOFF-S354 (fresh session); S353 W2-5/6 unchanged
+**Next:** P1 Wards from HANDOFF-S366 (fresh session); S353 W2-5/6 unchanged
 
 ---
 
 
 
-## 2026-11-27 · Session S354 (lifeos-prior-art)
+## 2026-11-27 · Session S366 (lifeos-prior-art)
 
+- **Number:** relabelled from S354 (S367, 2026-11-27): S354 is the 2026-11-21 Pocket Deck session. Its commits still say S354.
 - **Repos:** Grimoire only (docs). Branch `claude/fervent-darwin-24bo93` (cloud session). LifeOS read from a scratch clone outside every repo; no other member touched.
 - **Asked:** look into cloning or porting danielmiessler/LifeOS (MIT) into RaBbLE-OS and the Collective. Mark chose route B: ideas into the Collective, implementation kept clean.
 - **Done:** `log/plans/Prior-Art-LifeOS-Ideas-Spec.md`, a behaviour spec under the Dependency Policy's Behaviour-Spec Isolation: 14 ideas (I-1 to I-14, including about 30 skills described by job only), slices P1 to P8, rulings table. Cold-start `log/handoffs/HANDOFF-S354-P1-Wards.md`.
 - **Rulings (Mark):** spec is the only bridge; names **Horizons**, **Wards** (was "proof lines"), signals: murmurs (gut: GruMbLE, ChuCkLE) and ripples (felt: TreMbLE, SpaRkLE); Horizons are their own Cosmos space, linked from Grimoire roadmap and goal items; rebuilt skills get A/B tested against the LifeOS originals, which may then be integrated directly or ported more closely; port the best skills; P1 first, docs only, in a fresh session clean of LifeOS context. The Personal Cosmos is everything that is one human's (Grimoire, Horizons, EnGrAm, ScRiBbLEs, BaBbLE, Xperimental, rablets); `RaBbLE-Personal-Cosmos.md` lags that and is in P3.
 - **Signals, final:** the Pulse log holds murmurs (GruMbLE, ChuCkLE), ripples (TreMbLE, SpaRkLE) and WhimPuLsEs (wishes, typed with the commit impulse they would become: mend, spark, harmonize and so on; a granted WhimPuLsE's commit names its entry). Nothing open.
-- **Next:** P1 from HANDOFF-S354 in a fresh session; the S353 thread (W2-5/6) is unchanged.
+- **Next:** P1 from HANDOFF-S366 in a fresh session; the S353 thread (W2-5/6) is unchanged.
 
 ---
 
