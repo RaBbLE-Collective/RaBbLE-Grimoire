@@ -55,7 +55,7 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 | `Collective-Architecture-Audit-2026-07-04.md` | reference — S193 findings; open items tracked in the PROGRESS ledger below |
 | `Collective-Architecture-Audit-PROGRESS.md` | 🟡 S196 ledger — Batch 1 landed; decisions + restructures deferred |
 | `Collective-Context-Diet-S322.md` | 🟡 S322: context-cost audit and fixes (log rotation, lean door, hub indexing), entity-definition drift map, D3 proposal, ambient-loop proposals. Decisions for Mark listed at the top |
-| `Prior-Art-LifeOS-Ideas-Spec.md` | 🟡 S354: ideas from LifeOS (MIT) as a behaviour spec only; implementing agents never see the LifeOS source (Behaviour-Spec Isolation). Horizons, Wards, Misfire log, skills by job (I-14); slices P1-P8. P1 next via `HANDOFF-S354-P1-Wards.md`; decision 3 open |
+| `Prior-Art-LifeOS-Ideas-Spec.md` | 🟡 S354: ideas from LifeOS (MIT) as a behaviour spec only; implementing agents never see the LifeOS source (Behaviour-Spec Isolation). Horizons (own Cosmos space), Wards, Murmurs (GruMbLE, TreMbLE), skills by job (I-14) with A/B against the originals; slices P1-P8. P1 next via `HANDOFF-S354-P1-Wards.md` |
 
 ## Completed plans
 

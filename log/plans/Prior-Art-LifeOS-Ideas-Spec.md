@@ -44,7 +44,7 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Why it fits.** RaBbLE is a behavioural learning engine: observe, find patterns, infer intent, act. Intent inference has nothing to aim at without a stated ideal. This gives sCoRE a target, and makes "infer intent" mean "infer which part of the horizon this moment serves."
 
-**Lands in.** The Personal Cosmos, which holds everything that is one human's: their Grimoire, Horizons, EnGrAm, ScRiBbLEs, BaBbLE, Xperimental and rablets. Horizons are the Pair's own space there, linked both ways to Grimoire pages and EnGrAm traces, so a habit entry or a note can point at the horizon it serves. (Placement is section 5, decision 3.) sCoRE reads it when routing intent. The human writes and approves it; the entity proposes edits and never writes it alone (matches the Personal Grimoire rule: "the human approves what enters").
+**Lands in.** The Personal Cosmos, which holds everything that is one human's: their Grimoire, Horizons, EnGrAm, ScRiBbLEs, BaBbLE, Xperimental and rablets. Horizons are the Pair's own space there, linked both ways to Grimoire pages and EnGrAm traces, so a habit entry or a note can point at the horizon it serves. Grimoire roadmap and goal items link to the horizon they serve (section 5, decision 3). sCoRE reads it when routing intent. The human writes and approves it; the entity proposes edits and never writes it alone (matches the Personal Grimoire rule: "the human approves what enters").
 
 ### I-2. Freshness and the check-in — strong
 
@@ -104,9 +104,19 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Lands in.** TaskViSoR and Pocket. Pairs with I-7.
 
-### I-9. Misfire log: a feedback ledger — good
+### I-9. Murmurs: a feedback ledger — good
 
 **Behaviour.** A complaint, bug, wish or bit of praise can be filed in one line during any session, with its context captured automatically, and triaged later. Filing costs nothing, so it actually happens.
+
+**Names (Mark, S354).** The ledger is **Murmurs**; each entry is a murmur. Kinds, by weight:
+
+| Kind | What it is |
+|---|---|
+| **GruMbLE** | A small miss or annoyance: worth recording, not urgent. |
+| **TreMbLE** | A heavier one: a shake that warns of a bigger fault. Triaged first, and a TreMbLE usually earns a ward (I-6). |
+| **Ripple** | Proposed, not yet ruled: wishes and praise, the murmurs that are not complaints. |
+
+"Misfire" was dropped because it only names failure, and murmurs also carry wishes and praise.
 
 **Why it fits.** BLOCKERS covers what stops work; nothing captures the smaller "that was wrong" moments that feed I-6.
 
@@ -183,6 +193,14 @@ LifeOS ships about a hundred skills. These are the ones whose *job* is general a
 | Diagram | Sketch an idea as a hand-drawn diagram on a live canvas. |
 | Voice check | Find the patterns that make writing read as machine-made and rewrite them out, keeping the author's voice. |
 
+**Proving a rebuilt skill (Mark, S354).** Once a RaBbLE skill exists, A/B it against the original LifeOS skill on the same tasks. If the original wins clearly and at once, Mark decides between integrating it directly or porting it more closely. The test is set up so it does not taint the rebuild:
+
+1. A separate evaluating agent installs and runs the original skill as a black box. It is the only agent that touches LifeOS for the test.
+2. Both skills get the same inputs. Outputs are judged blind (the judge does not know which is which), against wards written before the run, plus Mark's own scores.
+3. The implementing agent sees scores and its own skill's failures only, never the original's outputs or text. Improvements come from its own misses, not from imitation.
+4. **Integrate directly:** allowed, because LifeOS is MIT (Dependency Policy, Tier 1). The skill goes into its own third-party directory, keeps its MIT notice and gets a NOTICES entry. It stays recognisably the original and is never mixed into RaBbLE-written files.
+5. **Port more closely:** that is no longer clean-room. Mark rules on it per skill, and the ported files carry the MIT notice too.
+
 **Not carried:** skills tied to one person's life or services (local health data, restaurants, finances, specific shops and feeds), macOS-only skills, and LifeOS's own upkeep skills. **Fabric** (the author's separate prompt library, also MIT) is out of scope here; if wanted, it gets its own spec under the same rules.
 
 ---
@@ -204,13 +222,13 @@ Ordered by fit and cost. Each slice is designed fresh in its owning member; none
 | Slice | Ideas | Owner | Size | Gate |
 |---|---|---|---|---|
 | P1 | I-4, I-6 | Grimoire docs (list below) | small, docs only | Mark approves wording |
-| P2 | I-9 | Grimoire spell | small | P1 |
-| P3 | I-1, I-2 | Personal Cosmos + EnGrAm design; also bring `RaBbLE-Personal-Cosmos.md` up to Mark's S354 definition (the Cosmos is everything that is one human's) | design doc | decision 3 |
+| P2 | I-9 | Murmurs spell in the Grimoire | small | P1 |
+| P3 | I-1, I-2 | Horizons as a Cosmos space + EnGrAm links; bring `RaBbLE-Personal-Cosmos.md` up to Mark's S354 definition (the Cosmos is everything that is one human's); add horizon links to the roadmap and goal templates | design doc | P1 |
 | P4 | I-10 | sCoRE Crew | medium | P1 (each mode ships with its proof lines) |
 | P5 | I-3 | Pocket, ScRiBbLE, EnGrAm | medium | P3 |
 | P6 | I-5 | Grimoire spell | medium | P1 |
 | P7 | I-11, I-12 | Protocols, RaBbLE-OS installer | small | none |
-| P8 | I-14 | sCoRE Crew (thinking) and Grimoire spells (upkeep), one skill per slice | medium each | P1 |
+| P8 | I-14 | sCoRE Crew (thinking) and Grimoire spells (upkeep), one skill per slice, each A/B tested against its original | medium each | P1 |
 | later | I-7, I-8, I-13 | TaskViSoR, Pocket, Grimoire | large | Echo 1 |
 
 **P1 covers these docs** (all in the Grimoire; nothing in member repos):
@@ -229,12 +247,12 @@ Existing plans are not retrofitted; they gain wards when next touched.
 
 | # | Decision | Ruling |
 |---|---|---|
-| 1 | Is this spec the only bridge? | ✅ S354: yes, it "reads relatively well". Port the best skills (added as I-14). |
-| 2 | Names | ✅ S354: **Horizons**, **Wards**, **Misfire log**. |
-| 3 | Where Horizons live | 🟡 open. Agent's recommendation below. |
+| 1 | Is this spec the only bridge? | ✅ S354: yes, it "reads relatively well". Port the best skills (added as I-14), then A/B them against the originals (I-14, "Proving a rebuilt skill"). |
+| 2 | Names | ✅ S354: **Horizons**, **Wards**, **Murmurs** (kinds GruMbLE, TreMbLE; Ripple proposed). |
+| 3 | Where Horizons live | ✅ S354: their own Cosmos space; Grimoire roadmap and goal items link to them. |
 | 4 | First slice | ✅ S354: P1, docs first, in a fresh session clean of LifeOS context. |
 | 5 | Drop or add ideas | ✅ S354: add the best skills (I-14). |
 
-**Decision 3, recommendation: Horizons get their own space in the Cosmos.** The Personal Grimoire is a manual: what the human knows, has learned and has built, mostly settled, reviewed occasionally. Horizons are aims: what the human wants, checked against evidence, going stale and getting re-confirmed, and read by sCoRE on nearly every turn. Different job, different rhythm, different reader. That gives the Cosmos three clean tenses: **EnGrAm** is what happened, the **Grimoire** is what is known, **Horizons** are what is wanted. They link to each other freely.
+**Decision 3, ruled (Mark, S354): Horizons get their own space in the Cosmos.** The Personal Grimoire is a manual: what the human knows, has learned and has built, mostly settled. Horizons are aims: what the human wants, checked against evidence, going stale and re-confirmed, read by sCoRE on nearly every turn. The Cosmos then has three tenses: **EnGrAm** is what happened, the **Grimoire** is what is known, **Horizons** are what is wanted.
 
-The Collective already has the same split without naming it: its Grimoire holds the manual, and its horizons are the Roadmap and `registry/epochs/current.epoch.yml` (each member's milestone). Mark's alternative, each Grimoire page carrying its own horizons as goals and roadmap ideas, matches that Collective pattern and works for project-shaped aims. It fits life-shaped aims (health, relationships, money) less well, because those have no Grimoire page to hang from.
+**Links run from the Grimoire to Horizons.** A roadmap or goal item in a Grimoire names the horizon it serves, so project-shaped aims stay with their docs while life-shaped aims (health, relationships, money) need no page to hang from. In the Collective Grimoire the same pattern applies: a member's roadmap and goal items link to their horizons.
