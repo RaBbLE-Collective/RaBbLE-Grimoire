@@ -25,7 +25,7 @@ Format: date, what was done, where things were left, what's next.
 - **Asked:** look into cloning or porting danielmiessler/LifeOS (MIT) into RaBbLE-OS and the Collective. Mark chose route B: ideas into the Collective, implementation kept clean.
 - **Done:** `log/plans/Prior-Art-LifeOS-Ideas-Spec.md`, a behaviour spec under the Dependency Policy's Behaviour-Spec Isolation: 14 ideas (I-1 to I-14, including about 30 skills described by job only), slices P1 to P8, rulings table. Cold-start `log/handoffs/HANDOFF-S354-P1-Wards.md`.
 - **Rulings (Mark):** spec is the only bridge; names **Horizons**, **Wards** (was "proof lines"), signals: murmurs (gut: GruMbLE, ChuCkLE) and ripples (felt: TreMbLE, SpaRkLE); Horizons are their own Cosmos space, linked from Grimoire roadmap and goal items; rebuilt skills get A/B tested against the LifeOS originals, which may then be integrated directly or ported more closely; port the best skills; P1 first, docs only, in a fresh session clean of LifeOS context. The Personal Cosmos is everything that is one human's (Grimoire, Horizons, EnGrAm, ScRiBbLEs, BaBbLE, Xperimental, rablets); `RaBbLE-Personal-Cosmos.md` lags that and is in P3.
-- **Open:** what a wish is and its name; (the ledger is the Pulse log).
+- **Signals, final:** the Pulse log holds murmurs (GruMbLE, ChuCkLE), ripples (TreMbLE, SpaRkLE) and impulses (wishes, typed mend, spark, harmonize and so on; a granted impulse's commit names its entry). Nothing open.
 - **Next:** P1 from HANDOFF-S354 in a fresh session; the S353 thread (W2-5/6) is unchanged.
 
 ## 2026-11-18 · Session S353 (unified-entity-orchestration)
