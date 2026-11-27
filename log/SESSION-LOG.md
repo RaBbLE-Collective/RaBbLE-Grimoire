@@ -19,6 +19,20 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-27 · Session S367 (rescue-rc-clean)
+
+- **Repos:** all. Pushed everywhere except BaBbLE (no remote).
+- **Asked (Mark):** pull and push so everything is on GitHub (his PC died on battery); rescue dead sessions; relabel the cloud session; finish S364's last request; NeBuLA and Aether as v0.1.1-rc.1 on the CDN for every page; dev.joinrabble.world; boot applied by Mark and working (polish later, not urgent); R2 encryption still in progress; deploy the MCP if ready, else keep building OAuth and login.
+- **Rescued:** S364 cut off by the session limit at Mark's last message (done now, see `log/plans/Drift-Audit-S364.md` § S367); S365 (MCP) and the 11-23 boot-stall session (`6a08275e`, unnumbered) died uncommitted and unlogged: committed, pushed, logged (S365 entry below; boot work = Aether `plymouth-static` and the cheaper animated theme, OS `rabble_plymouth_theme`). The 11-23 morning limit was already rescued by S357.
+- **Relabel:** the 11-27 cloud session (LifeOS spec) reused S354; now S366 (Wards handoff renamed).
+- **Release:** NeBuLA and Aether `0.1.1-rc.1` (tags `v0.1.1-rc.1`), deployed to `/v0.1.1-rc.1/` on both CDN Workers; every older pinned path byte-identical before and after. World (dev.joinrabble.world, `backend="nimbus"`), ScRiBbLE (scribble.joinrabble.world, live) and the Pocket companion (not deployed: manual) pin it. Checked in a browser: World wakes to the full face and chat, ScRiBbLE renders, no page errors. Gallery, nimbus and deck suites pass; `unified` (4) and `effects` (8) fail exactly as since S356 (stale expectations).
+- **MCP:** not deployed. Render tracks `release/0.1.0`, not `new-horizons` (doc corrected). Server tests pass on 3.12. Three deploy gates in `Collective-MCP-Plan.md`: the sign-in page must show where the code goes (open client registration lets a forged link phish a real sign-in), the page must be Aether (typed hex today), and a second review plus one real connector run.
+- **Docs:** 7 plans to `log/plans/done/`, 15 hub docs to `historical/`; `door-check.py --docs` resolves hub docs against their member and skips records: about 1,010 dead paths to 391. Agent Protocols' NeBuLA build rule (copy into World) and Plymouth rule (frame player) were wrong: rewritten. Capture spells wrote to an unignored BaBbLE path: fixed.
+- **Not verified:** the Pocket companion on the RC in a browser (its deck suite passes on the same NeBuLA); real-hardware boot of `rabble-static`.
+- **Next:** MCP gates; Mark rules on ScRiBbLE's mark (RaBbLE now) and BaBbLE's remote; Drift-Audit-S364 § Queue after S367; boot polish session.
+
+---
+
 ## 2026-11-27 · Session S366 (lifeos-prior-art)
 
 - **Number:** relabelled from S354 (S367, 2026-11-27): S354 is the 2026-11-21 Pocket Deck session. Its commits still say S354.
@@ -28,6 +42,15 @@ Format: date, what was done, where things were left, what's next.
 - **Rulings (Mark):** spec is the only bridge; names **Horizons**, **Wards** (was "proof lines"), signals: murmurs (gut: GruMbLE, ChuCkLE) and ripples (felt: TreMbLE, SpaRkLE); Horizons are their own Cosmos space, linked from Grimoire roadmap and goal items; rebuilt skills get A/B tested against the LifeOS originals, which may then be integrated directly or ported more closely; port the best skills; P1 first, docs only, in a fresh session clean of LifeOS context. The Personal Cosmos is everything that is one human's (Grimoire, Horizons, EnGrAm, ScRiBbLEs, BaBbLE, Xperimental, rablets); `RaBbLE-Personal-Cosmos.md` lags that and is in P3.
 - **Signals, final:** the Pulse log holds murmurs (GruMbLE, ChuCkLE), ripples (TreMbLE, SpaRkLE) and WhimPuLsEs (wishes, typed with the commit impulse they would become: mend, spark, harmonize and so on; a granted WhimPuLsE's commit names its entry). Nothing open.
 - **Next:** P1 from HANDOFF-S366 in a fresh session; the S353 thread (W2-5/6) is unchanged.
+
+---
+
+## 2026-11-24 · Session S365 (collective-mcp), logged by S367
+
+- **Repos:** sCoRE, Grimoire. The session died (PC battery) before committing or logging; S367 committed (`8233c89`) and pushed it. Not deployed.
+- **Asked (Mark):** an MCP so Claude Code and Claude web get the Collective's context without the monorepo; the login decides the Grimoire.
+- **Done:** `server/grimoire_mcp.py` (`/mcp`, read tools, Collective source from a local checkout or a GitHub snapshot), `server/mcp_oauth.py` (OAuth 2.1, PKCE, open client registration, rotating refresh), migration `0011`, `/login`'s check shared as `authenticate()`; 36 new tests. Plan: `log/plans/Collective-MCP-Plan.md`.
+- **Found:** R2 holds plaintext (DB snapshot, transcripts, personal Grimoires); only BYO keys are encrypted. Three options put to Mark; he answered S367: encryption in progress.
 
 ---
 

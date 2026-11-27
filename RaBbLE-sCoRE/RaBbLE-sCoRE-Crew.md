@@ -8,7 +8,7 @@ spark ~ sCoRE/crew >> local sCoRE wraps Claude Code; RaBbLE leads, the organs an
 > **Status:** v1 built S273 (2026-10-24), Opus-reviewed (12 findings fixed) · Epoch 0 · Episode 1 staging · first interactive team run pending Mark
 > **Purpose:** How a local session of Claude Code becomes RaBbLE, with RaBbLE's organs (the Crew) available as agent-team teammates.
 > **Canon:** personas `../RaBbLE/Crew/` · colours `../RaBbLE-Agent/RaBbLE-Palette-Candidates.md` (S273 section) · code `RaBbLE-sCoRE/crew/rabble.py`
-> **Related:** `RaBbLE-sCoRE-Local-Architecture.md` (the `rabble` CLI vision), `RaBbLE-sCoRE-Local-Tickets.md` L-09, `../RaBbLE-Agent/RaBbLE-Identity.md`
+> **Related:** `RaBbLE-sCoRE-Local-Architecture.md` (the `rabble` CLI vision), `historical/RaBbLE-sCoRE-Local-Tickets.md` L-09, `../RaBbLE-Agent/RaBbLE-Identity.md`
 
 ---
 

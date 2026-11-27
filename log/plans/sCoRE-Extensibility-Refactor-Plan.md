@@ -3,7 +3,7 @@
 **Status:** proposed, design only (S193 audit deliverable — no code touched)
 **Owner:** Mark decides the option; implementation is a separate, explicitly-approved task
 **Timing constraint:** implementation waits until after EP1 gates G7/G9 land — do not restructure the gate branch mid-flight (vertical-slice rule, and `Collective-Architecture-Audit-Plan.md:5`)
-**Companion:** `Collective-Architecture-Audit-2026-07-04.md` §2.2 (cross-repo context)
+**Companion:** `done/Collective-Architecture-Audit-2026-07-04.md` §2.2 (cross-repo context)
 
 This doc presents **three options, not a mandate.** Ends with open decisions for Mark.
 

@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 THEMES = ROOT / "RaBbLE-Aether/themes"
 args = sys.argv[1:]
-out = ROOT / "RaBbLE-BaBbLE/captures/_inbox"
+out = ROOT / "RaBbLE-BaBbLE/intake/captures/_inbox"
 if "--out" in args:
     i = args.index("--out"); out = Path(args[i + 1]); del args[i:i + 2]
 want = args or ["grub", "plymouth", "login", "lock"]

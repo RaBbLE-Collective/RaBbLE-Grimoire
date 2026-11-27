@@ -70,7 +70,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 
 - **[RaBbLE-GTM-Content-Strategy](RaBbLE-Collective/RaBbLE-GTM-Content-Strategy.md)** — **GTM canon.** Three audience personas, five content pillars, five GTM plays, Instagram strategy, anti-vanity metrics. The entity broadcasts before it sells.
 - **[EP1-AIR-CHECKLIST](log/EP1-AIR-CHECKLIST.md)** — **canonical EP1 scope + air state**: gate table, member readiness, OS FLOOR, tag procedure. (Older EP1 scope docs retired here S206; pointer stubs remain.)
-- **[RaBbLE-Integration-Ethos-Plan](RaBbLE-Collective/RaBbLE-Integration-Ethos-Plan.md)** — **ACTIVE PLAN.** Four-phase integration: New-Designs → Ethos layer → BaBbLE member → Landing transformation. Agent handoff doc.
+- **[RaBbLE-Integration-Ethos-Plan](RaBbLE-Collective/historical/RaBbLE-Integration-Ethos-Plan.md)** — **ACTIVE PLAN.** Four-phase integration: New-Designs → Ethos layer → BaBbLE member → Landing transformation. Agent handoff doc.
 - [RaBbLE-Collective-Plan](RaBbLE-Collective/RaBbLE-Collective-Plan.md) — Collective bootstrap architecture and coordination plan
 - [RaBbLE-Deployment-Architecture](RaBbLE-Collective/RaBbLE-Deployment-Architecture.md) — environments (local/staging/prod), CDN distribution, versioning, build pipeline
 - [RaBbLE-Cloudflare-Integration](RaBbLE-Collective/RaBbLE-Cloudflare-Integration.md) — Cloudflare setup, R2 buckets, Wrangler configuration, deployment workflow
@@ -195,7 +195,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [RaBbLE-sCoRE-Quota-Router](RaBbLE-sCoRE/RaBbLE-sCoRE-Quota-Router.md) — EP2: quota-aware routing; fcc correction (fcc ≠ Anthropic client); pressure model + thresholds; Claude routing table; fcc backend selection by task class
 - [RaBbLE-sCoRE-Agent-State](RaBbLE-sCoRE/RaBbLE-sCoRE-Agent-State.md) — EP2: shared agent context across harnesses; `AgentContext` + `TaskRecord` data model; context handoff format; decision extraction heuristic
 - [RaBbLE-sCoRE-Entropy-Tracker](RaBbLE-sCoRE/RaBbLE-sCoRE-Entropy-Tracker.md) — EP2: session entropy tracking; weighted event table; STABLE→UNSTABLE bands; `decisions_at_risk`; self-healing protocol; Grimoire Learning Loop integration
-- [RaBbLE-sCoRE-Local-Tickets](RaBbLE-sCoRE/RaBbLE-sCoRE-Local-Tickets.md) — EP2 work tickets: 14 tickets across 5 parallel tracks (L-01–L-14); dependency graph; 6-week implementation order; Claude Code handoff notes per ticket
+- [RaBbLE-sCoRE-Local-Tickets](RaBbLE-sCoRE/historical/RaBbLE-sCoRE-Local-Tickets.md) — EP2 work tickets: 14 tickets across 5 parallel tracks (L-01–L-14); dependency graph; 6-week implementation order; Claude Code handoff notes per ticket
 - [RaBbLE-sCoRE-Local-Pocket-Beam](RaBbLE-sCoRE/RaBbLE-sCoRE-Local-Pocket-Beam.md): Pocket beam routes: laptop Claude, cloud, and the way between
 - [RaBbLE-sCoRE-Crew](RaBbLE-sCoRE/RaBbLE-sCoRE-Crew.md) — S273: `rabble` launcher wraps Claude Code as RaBbLE with the Crew as agent-team teammates; decisions C1–C7, limits, colours
 - **Internal:** [sCoRE System Prompt](../RaBbLE-sCoRE/system-prompt-sCoRE.md) — loaded only when running as sCoRE entity
@@ -208,18 +208,18 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [RaBbLE-World-Architecture](RaBbLE-World/RaBbLE-World-Architecture.md) — layer stack, module map, boot timeline
 - [RaBbLE-World-Page-Template](RaBbLE-World/RaBbLE-World-Page-Template.md) — minimal page template, CDN integration pattern
 - [RaBbLE-World-README](RaBbLE-World/RaBbLE-World-README.md) — World member overview (joinrabble.world)
-- **[RaBbLE-World-EP1-Unification](RaBbLE-World/RaBbLE-World-EP1-Unification.md)** — **EP1 site spine (prior canon):** liminal as front door, door→surface map, shared threshold nav, Aether-first alignment
-- [RaBbLE-World-RC1-Emergence-Plan](RaBbLE-World/RaBbLE-World-RC1-Emergence-Plan.md) — Superseded (prior canon) — S190's liminal passage (`log/plans/done/EP1-Liminal-Experience-Plan.md`) is the ACTIVE build; this plan's chrysalis-archive/RC1 approach was carried forward there.
-- [RaBbLE-Grimoire-Browser-Plan](RaBbLE-World/RaBbLE-Grimoire-Browser-Plan.md) — agent handoff: grimoire summoning-circle applet integration into World
-- [RaBbLE-World-MAINTAINING](RaBbLE-World/RaBbLE-World-MAINTAINING.md) — RaBbLE-Chat maintenance map: where the chat surface lives and how to keep it running
-- [REGRESSION-AUDIT-2026-05-15](RaBbLE-World/REGRESSION-AUDIT-2026-05-15.md) — Aether CDN regression post-mortem (resolved)
+- **[RaBbLE-World-EP1-Unification](RaBbLE-World/historical/RaBbLE-World-EP1-Unification.md)** — **EP1 site spine (prior canon):** liminal as front door, door→surface map, shared threshold nav, Aether-first alignment
+- [RaBbLE-World-RC1-Emergence-Plan](RaBbLE-World/historical/RaBbLE-World-RC1-Emergence-Plan.md) — Superseded (prior canon) — S190's liminal passage (`log/plans/done/EP1-Liminal-Experience-Plan.md`) is the ACTIVE build; this plan's chrysalis-archive/RC1 approach was carried forward there.
+- [RaBbLE-Grimoire-Browser-Plan](RaBbLE-World/historical/RaBbLE-Grimoire-Browser-Plan.md) — agent handoff: grimoire summoning-circle applet integration into World
+- [RaBbLE-World-MAINTAINING](RaBbLE-World/historical/RaBbLE-World-MAINTAINING.md) — RaBbLE-Chat maintenance map: where the chat surface lives and how to keep it running
+- [REGRESSION-AUDIT-2026-05-15](RaBbLE-World/historical/REGRESSION-AUDIT-2026-05-15.md) — Aether CDN regression post-mortem (resolved)
 
 ---
 
 ## RaBbLE-NeBuLA
 
 - **[RaBbLE-NeBuLA-Roadmap](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Roadmap.md)** — **Episode 1 commitment:** Canvas2D Layer 1 rendering (60 FPS) + effects engine
-- **[RaBbLE-NeBuLA-Rearchitecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Rearchitecture.md)** — **Active plan:** 7-phase modular decomposition, frame budgeting, effects systems (supersedes Perf-Fix-Plan)
+- **[RaBbLE-NeBuLA-Rearchitecture](RaBbLE-NeBuLA/historical/RaBbLE-NeBuLA-Rearchitecture.md)** — **Active plan:** 7-phase modular decomposition, frame budgeting, effects systems (supersedes Perf-Fix-Plan)
 - [RaBbLE-NeBuLA-Identity](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Identity.md) — origin story, consciousness model
 - [RaBbLE-NeBuLA-Architecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Architecture.md) — Layer model, system interface, frame budget, effects layer
 - [RaBbLE-Rules](RaBbLE-Agent/RaBbLE-Rules.md): the rules every change obeys; the one source of the block in every AGENT.md (S364)
@@ -234,16 +234,16 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [RaBbLE-NeBuLA-Entropy-Tiers](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Entropy-Tiers.md) — stable / in progress / High Entropy: rules and measured cost per renderer (S358)
 - [RaBbLE-NeBuLA-Gallery](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Gallery.md) — design gallery: Aether + NeBuLA specimens and real app pages under one look panel (S358, `RaBbLE-NeBuLA/gallery/`)
 - [RaBbLE-NeBuLA-Studio](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Studio.md) — retired S358, frozen in Chrysalis (was the WYSIWYG page builder)
-- [RaBbLE-NeBuLA-Identity-Audit-0.1.0](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Identity-Audit-0.1.0.md) — every 0.1.0 component rendered and graded for RaBbLE feel vs AI tells, with fix instructions (S356; renders in `RaBbLE-NeBuLA/gallery/0.1.0/`)
+- [RaBbLE-NeBuLA-Identity-Audit-0.1.0](RaBbLE-NeBuLA/historical/RaBbLE-NeBuLA-Identity-Audit-0.1.0.md) — every 0.1.0 component rendered and graded for RaBbLE feel vs AI tells, with fix instructions (S356; renders in `RaBbLE-NeBuLA/gallery/0.1.0/`)
 - [RaBbLE-NeBuLA-API](RaBbLE-NeBuLA/RaBbLE-NeBuLA-API.md) — public API reference
 - [RaBbLE-NeBuLA-Effects-Support](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Effects-Support.md) — generated from the entity registry: per-effect, per-surface support (full, reduced, none), moves; do not hand-edit
-- [RaBbLE-NeBuLA-Plan](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Plan.md) — agent implementation plan (step-by-step)
+- [RaBbLE-NeBuLA-Plan](RaBbLE-NeBuLA/historical/RaBbLE-NeBuLA-Plan.md) — agent implementation plan (step-by-step)
 - [RaBbLE-NeBuLA-FlatChaos](RaBbLE-NeBuLA/RaBbLE-NeBuLA-FlatChaos.md) — Flat-Chaos pattern spec
 - [RaBbLE-NeBuLA-EyeStates](RaBbLE-NeBuLA/RaBbLE-NeBuLA-EyeStates.md) — idle eye-state schema (3-bit cell word), group algebra, tensor form, level orders
 - [RaBbLE-NeBuLA-Ideas](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Ideas.md) — enhancement proposals (Episodes 3+)
 - [RaBbLE-NeBuLA-Refinement-Backlog](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Refinement-Backlog.md) — near-term entity polish + Studio unification (S107 notes)
 - [RaBbLE-NeBuLA-Perf-Fix-Plan](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Perf-Fix-Plan.md) — performance root-cause analysis (superseded by Rearchitecture)
-- [RaBbLE-NeBuLA-Perf-Handoff](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Perf-Handoff.md) — S54 perf handoff: three targeted fixes, ctx.filter as primary bottleneck (superseded by Rearchitecture)
+- [RaBbLE-NeBuLA-Perf-Handoff](RaBbLE-NeBuLA/historical/RaBbLE-NeBuLA-Perf-Handoff.md) — S54 perf handoff: three targeted fixes, ctx.filter as primary bottleneck (superseded by Rearchitecture)
 - [RaBbLE-NeBuLA-Canvas2D-Perf](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Canvas2D-Perf.md) — S55c measured perf baselines (Fedora 43 / mid-range GPU, historical reference)
 - [RaBbLE-NeBuLA-RABL](RaBbLE-NeBuLA/RaBbLE-NeBuLA-RABL.md) — scene serialization format (legacy reference)
 - [RaBbLE-NeBuLA-RBCNS](RaBbLE-NeBuLA/RaBbLE-NeBuLA-RBCNS.md) — historical naming spec (**archived, do not follow**)
@@ -259,8 +259,8 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [RaBbLE-Aether-Design-Guide](RaBbLE-Aether/RaBbLE-Aether-Design-Guide.md) — palette, component prompts, and animation vocabulary for any AI design/image tool
 - [SYSTEM-PROMPT](RaBbLE-Aether/SYSTEM-PROMPT.md) — three-tier system prompt for pasting into Claude Design (quick card / short / full)
 - [RaBbLE-Aether-Effects-Bank](RaBbLE-Aether/RaBbLE-Aether-Effects-Bank.md) — saved CSS effects discovered accidentally, pending integration (cotton candy swirl, etc.)
-- [RaBbLE-Aether-Identity-Audit-0.1.0](RaBbLE-Aether/RaBbLE-Aether-Identity-Audit-0.1.0.md) — every 0.1.0 component group rendered and graded for RaBbLE feel vs AI tells, with fix instructions (S356; renders in `RaBbLE-Aether/gallery/0.1.0/`)
-- [DEBUG-SESSION-2026-05-15](RaBbLE-Aether/DEBUG-SESSION-2026-05-15.md) — session debug log (ephemeral reference)
+- [RaBbLE-Aether-Identity-Audit-0.1.0](RaBbLE-Aether/historical/RaBbLE-Aether-Identity-Audit-0.1.0.md) — every 0.1.0 component group rendered and graded for RaBbLE feel vs AI tells, with fix instructions (S356; renders in `RaBbLE-Aether/gallery/0.1.0/`)
+- [DEBUG-SESSION-2026-05-15](RaBbLE-Aether/historical/DEBUG-SESSION-2026-05-15.md) — session debug log (ephemeral reference)
 - [Visual Assets](RaBbLE-Aether/assets/) — SVG, logos, icons
 
 ---
@@ -309,10 +309,10 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [RaBbLE-Pocket-Capture-Plan](RaBbLE-Pocket/RaBbLE-Pocket-Capture-Plan.md): Converse/Capture modes (swipe up/down), notes beamed back from sCoRE into an on-device Pocket Grimoire (LittleFS or SD), USB offload into Personal-Grimoire; plus the S264 face-freeze root cause and fixes and the tilt rework
 - [RaBbLE-Pocket-Entity-Port-Plan](RaBbLE-Pocket/RaBbLE-Pocket-Entity-Port-Plan.md): 60 fps procedural entity renderer ("NeBuLA-lite") for the CO5300 panel: band rendering + chord flush + TE pacing, half-res soft glow layer, gravity lock, 7 phases each with a gate; mock in Pocket `planning/mock/`
 - [RaBbLE-Pocket-ZNP-Badge-Research](RaBbLE-Pocket/RaBbLE-Pocket-ZNP-Badge-Research.md): S352 research note on the ZNP Z01 BLE badge as a thinner Pocket-tier surface (znp-re protocol, unknowns, app-first path) plus the privacy and key notes feeding the EP2 encryption spec
-- [RaBbLE-Pocket-V1-Firmware-Plan](RaBbLE-Pocket/RaBbLE-Pocket-V1-Firmware-Plan.md) — first custom firmware: idle face (eyes/time/battery %), GIF-frame boot animation, touch settings, two-tier PMIC-gated sleep/wake; BSP/HAL file layout + 7-slice incremental verification plan
+- [RaBbLE-Pocket-V1-Firmware-Plan](RaBbLE-Pocket/historical/RaBbLE-Pocket-V1-Firmware-Plan.md) — first custom firmware: idle face (eyes/time/battery %), GIF-frame boot animation, touch settings, two-tier PMIC-gated sleep/wake; BSP/HAL file layout + 7-slice incremental verification plan
 
 ---
-- [RaBbLE-Pocket-Muse-Bringup](RaBbLE-Pocket/RaBbLE-Pocket-Muse-Bringup.md) — personal-use bring-up of Meta's Muse Gadget SDK on the Pocket board, with hard rules (recovered 2026-09-24)
+- [RaBbLE-Pocket-Muse-Bringup](RaBbLE-Pocket/historical/RaBbLE-Pocket-Muse-Bringup.md) — personal-use bring-up of Meta's Muse Gadget SDK on the Pocket board, with hard rules (recovered 2026-09-24)
 - [RaBbLE-Pocket-Boot-Latency-and-Power-Session](RaBbLE-Pocket/RaBbLE-Pocket-Boot-Latency-and-Power-Session.md) — 1.5 s cold boot diagnosis, power modes, ambient-capture test scope, NXP DSP path shelved (recovered 2026-08-09)
 
 ## RaBbLE-EnGrAm
@@ -342,9 +342,9 @@ Status lives in each plan; the one-line status table is [log/plans/CONTEXT.md](l
 
 - [Unified-Entity-Canon](log/plans/Unified-Entity/Unified-Entity-Canon.md): **the entity's body, the rules in force** (one page, S322 digest of the draft 10b puppet spec); read before the 65 KB spec beside it
 
-- [EP1-Staging-and-Grimoire-Audit](log/plans/EP1-Staging-and-Grimoire-Audit.md) — path to air: gate truth, roadmap rewrite, de-bloat, public face, post-air user scaffold
-- [EP1-Entity-Face-Plan](log/plans/EP1-Entity-Face-Plan.md) — the five-beat "alive" World face + NeBuLA entity (W0–W4)
-- [EP1-Air-Push-Plan](log/plans/EP1-Air-Push-Plan.md) — S202 air push: deploy wrapper, CI, key inventory, reliquary garden
+- [EP1-Staging-and-Grimoire-Audit](log/plans/done/EP1-Staging-and-Grimoire-Audit.md) — path to air: gate truth, roadmap rewrite, de-bloat, public face, post-air user scaffold
+- [EP1-Entity-Face-Plan](log/plans/done/EP1-Entity-Face-Plan.md) — the five-beat "alive" World face + NeBuLA entity (W0–W4)
+- [EP1-Air-Push-Plan](log/plans/done/EP1-Air-Push-Plan.md) — S202 air push: deploy wrapper, CI, key inventory, reliquary garden
 - [Unified-Entity-NeBuLA-Unification-Plan](log/plans/Unified-Entity/Unified-Entity-NeBuLA-Unification-Plan.md) — S352: one registry JSON + native renderers across Portal, Pocket web and nebula_lite; Pocket-page additions move into NeBuLA; per-surface effect support table
 - [HANDOFF-S352-Unified-Entity-and-Encryption](log/handoffs/HANDOFF-S352-Unified-Entity-and-Encryption.md) — S352 state: docs written, U1 repro, owed rulings (the Opus handoff below is the cold start)
 - [HANDOFF-S352-Opus-Unified-Entity-Orchestration](log/handoffs/HANDOFF-S352-Opus-Unified-Entity-Orchestration.md) — Opus cold-start: what Opus decides itself, Sonnet/Haiku fan-out waves with briefs, rules, preflight
@@ -360,8 +360,8 @@ Status lives in each plan; the one-line status table is [log/plans/CONTEXT.md](l
 - [Collective-Coherency-Audit-S318](log/plans/Collective-Coherency-Audit-S318/Collective-Coherency-Audit-S318.md) — whole-Collective audit: pushes, decisions owed, cleanup order; evidence reports alongside
 - [Collective-Context-Diet-S322](log/plans/Collective-Context-Diet-S322.md): S322 follow-on: context-cost fixes (log rotation, lean door, hub indexing), entity-definition drift, D3 proposal, first ambient loop (A1-A8); decisions M1-M7 for Mark · older session entries: `log/archive/sessions/` (one file per month)
 - [HANDOFF-S318-Collective-Coherency](log/handoffs/HANDOFF-S318-Collective-Coherency.md): cold start for the coherency cleanup after the S318 audit
-- [Collective-Architecture-Audit-2026-07-04](log/plans/Collective-Architecture-Audit-2026-07-04.md) — S193 cross-repo audit findings, per-member plans
-- [Collective-Architecture-Audit-PROGRESS](log/plans/Collective-Architecture-Audit-PROGRESS.md) — ledger of which S193 findings landed
+- [Collective-Architecture-Audit-2026-07-04](log/plans/done/Collective-Architecture-Audit-2026-07-04.md) — S193 cross-repo audit findings, per-member plans
+- [Collective-Architecture-Audit-PROGRESS](log/plans/done/Collective-Architecture-Audit-PROGRESS.md) — ledger of which S193 findings landed
 - [sCoRE-Extensibility-Refactor-Plan](log/plans/sCoRE-Extensibility-Refactor-Plan.md) — sCoRE `server/` restructure, options A/B/C
 - [Subdomain-Registry-and-Maintenance](log/plans/Subdomain-Registry-and-Maintenance.md) — subdomain registry spec + maintenance backlog
 - [Sovereign-Accord-v2-Brand-and-Entity](log/plans/Sovereign-Accord-v2-Brand-and-Entity.md): Accord v2 proposal: code with limits, entity and brand protected as marks and art; decisions pending Mark
@@ -369,8 +369,8 @@ Status lives in each plan; the one-line status table is [log/plans/CONTEXT.md](l
 - [OS-Display-Manager-Plan](log/plans/OS-Display-Manager-Plan.md) — `rdisplay`: display layout manager (CLI, GTK4 editor, overlay, daemon)
 - [OS-Settings-App-Plan](log/plans/OS-Settings-App-Plan.md) — first-party settings app sketch
 - [OS-ProArt-Power-Stack-Plan](log/plans/OS-ProArt-Power-Stack-Plan.md) — ProArt power: asusd modes, waybar, GPU/D3cold
-- [OS-Boot-Chain-Seamless-Plan](log/plans/OS-Boot-Chain-Seamless-Plan.md) — GRUB→Plymouth→SDDM seamless handoff
-- [OS-Plymouth-Black-Screen](log/plans/OS-Plymouth-Black-Screen.md) — Plymouth black-screen root cause
+- [OS-Boot-Chain-Seamless-Plan](log/plans/done/OS-Boot-Chain-Seamless-Plan.md) — GRUB→Plymouth→SDDM seamless handoff
+- [OS-Plymouth-Black-Screen](log/plans/done/OS-Plymouth-Black-Screen.md) — Plymouth black-screen root cause
 - [OS-VM-Dev-Flow](log/plans/OS-VM-Dev-Flow.md) — VM dev loop on the RaBbLE-VM partition
 - [OS-Theming-Variants-Plan](log/plans/OS-Theming-Variants-Plan.md) — theme variants + profiles + contrast QA
 - [OS-Install-Editions-Plan](log/plans/OS-Install-Editions-Plan.md) — core/user/dev/creative/full editions, manifest `edition:` field, installer `--edition`, disk reclaim + backup actions (S283 design)
@@ -386,7 +386,7 @@ Status: [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md).
 - [HANDOFF-S350-Portal-Chat-and-Pockets-Tab](log/handoffs/HANDOFF-S350-Portal-Chat-and-Pockets-Tab.md): portal home chat with saved cross-surface conversations, Pockets tab linking to the workbench (handoff contract), dev proxy
 - [HANDOFF-S343-Neon-AC1-Accounts-Next](log/handoffs/HANDOFF-S343-Neon-AC1-Accounts-Next.md): Neon live, AC1 store built, Neon junk cleanup, Resend investigation, AC2 sign-in, Pocket device pairing, encrypted R2 sandboxes
 - [RaBbLE-TUI-MCP-Scope](log/plans/RaBbLE-TUI-MCP-Scope.md): native `/mcp` for the RaBbLE UI (list, reconnect, toggle, authenticate by hand-off); parallel-session scope
-- [Collective-MCP-Plan](log/plans/Collective-MCP-Plan.md): the Collective MCP inside sCoRE (`/mcp`): slices 1-2 built (tools, OAuth login connector, Architect gets the Collective, everyone else a personal R2 Grimoire); next Collective writes and remote Claude Code (S365)
+- [Collective-MCP-Plan](log/plans/Collective-MCP-Plan.md): the Collective MCP inside sCoRE (`/mcp`): slices 1-2 built and pushed (tools, OAuth login connector, Architect gets the Collective, everyone else a personal R2 Grimoire); not deployed: three deploy gates (S367); then Collective writes and remote Claude Code (S365)
 - [HANDOFF-S341-Pocket-Guest-TapWake-About](log/handoffs/HANDOFF-S341-Pocket-Guest-TapWake-About.md): guest limit fix, automatic guest key on flash, tap-wake toggle, About page; next deploy sCoRE and clear B-31
 - Finished and superseded handoffs: listed once, with status, in [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md) (files in `log/handoffs/done/`). Not repeated here (S322).
 - [HANDOFF-S276-EP1-Face-V1](log/handoffs/HANDOFF-S276-EP1-Face-V1.md): EP1 web face V1 on dev; next iPhone check, CF binding + Render env, first main deploy

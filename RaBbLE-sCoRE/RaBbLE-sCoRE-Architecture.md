@@ -155,7 +155,7 @@ Database persistence across Render's ephemeral disk (R2 snapshots, transcripts, 
 |---|---|
 | Service | `RaBbLE-sCoRE` (`srv-d8kdmam47okc739pqu90`) |
 | URL | `https://rabble-score-x7qq.onrender.com` |
-| Tracks branch | `new-horizons` (pre-episode convergence → `main` at Ep1 air) |
+| Tracks branch | `release/0.1.0` (checked S367 with `render-ctl.sh status`; a push there deploys, `new-horizons` does not) |
 | Root dir / runtime | `server/` · Python 3.12 · autoDeploy on push |
 | Plan | free — **no persistent disk**, ephemeral storage only |
 

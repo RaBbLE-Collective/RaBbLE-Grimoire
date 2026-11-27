@@ -3,7 +3,7 @@
 # HANDOFF-S234 — EP1 Entity Face
 
 > Cold start for any agent picking up the EP1 face push. Plan of record:
-> `log/plans/EP1-Entity-Face-Plan.md` (read it first; this file is the "where are we" layer).
+> `log/plans/done/EP1-Entity-Face-Plan.md` (read it first; this file is the "where are we" layer).
 > **Next up: Mark reviews dev.joinrabble.world (G10).** W0, W1, W2 done and live on dev; W3/W4 not started.
 
 ## State at handoff (S234 close, 2026-09-26)

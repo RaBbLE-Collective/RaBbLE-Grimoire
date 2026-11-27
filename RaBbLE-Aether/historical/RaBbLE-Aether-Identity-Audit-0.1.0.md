@@ -4,7 +4,7 @@
 transcribe ~ aether >> every 0.1.0 component group rendered and graded for RaBbLE feel vs AI tells // %AUDIT_S356%
 ```
 
-> Purpose: let a model (or Mark) raise the RaBbLE identity of each Aether component and cut the vibe-coded tells, so anyone who uses the library gets the RaBbLE design language without trying hard. Same method as `RaBbLE-NeBuLA/RaBbLE-NeBuLA-Identity-Audit-0.1.0.md` (rubric, tells T1..T12, grades, card format), with Aether-specific tells added as T13+.
+> Purpose: let a model (or Mark) raise the RaBbLE identity of each Aether component and cut the vibe-coded tells, so anyone who uses the library gets the RaBbLE design language without trying hard. Same method as `RaBbLE-NeBuLA/historical/RaBbLE-NeBuLA-Identity-Audit-0.1.0.md` (rubric, tells T1..T12, grades, card format), with Aether-specific tells added as T13+.
 > **S358:** both `examples/gallery.html` pages are replaced by `RaBbLE-NeBuLA/gallery/` (`stage.html?c=<id>`, see `RaBbLE-NeBuLA-Gallery.md`). Aether ids `keys` and `hard` folded into `buttons`, `cards`, `inputs`, `tabs`. The `-key`, `-plate` and `-hard` alias classes below were never released and are removed: use `.rabble-btn`, `.rabble-card`, `.rabble-input`.
 > Renders: `RaBbLE-Aether/gallery/0.1.0/*.png`, made with `RaBbLE-Aether/examples/gallery.html?c=<id>` (headless Chromium, 1280x800, S356).
 > Source rendered: Aether `new-horizons`, `package.json` 0.1.0, `dist/aether.css` banner `0.1.0+253dd63`. Palette: `RaBbLE-Agent/RaBbLE-Palette.md`. Rules: `RaBbLE-Theme-System.md`, `RaBbLE-Frontend-Guide.md` (palette vars only, no raw hex).

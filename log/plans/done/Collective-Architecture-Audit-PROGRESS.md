@@ -1,6 +1,6 @@
 # Collective Architecture Audit — Implementation Progress
 
-**Tracks:** `Collective-Architecture-Audit-2026-07-04.md` + `sCoRE-Extensibility-Refactor-Plan.md`
+**Tracks:** `done/Collective-Architecture-Audit-2026-07-04.md` + `sCoRE-Extensibility-Refactor-Plan.md`
 **Opened:** 2026-07-05 (S196) · **Status:** Batch 1 (safe doc/drift fixes) in flight; all decisions + restructures deferred
 
 This ledger records which audit findings have been actioned and which are parked. The audit doc proposes;

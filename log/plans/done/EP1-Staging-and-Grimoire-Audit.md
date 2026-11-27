@@ -1,10 +1,10 @@
 # EP1 Staging + Grimoire Audit — S248
 
 > **Status:** 🟡 ACTIVE (S248, 2026-10-13) — Phase 1 + most of Phase 2.1/2.3 **done S248**. Mark's answers: D6 = rewrite (done); D2 + D5 deferred; D1 open (NeBuLA visibility not decided); D3 = not signed off, face needs more work (S249); D4 = remove `/chrysalis/` (done + deployed S249).
-> Supersedes the unexecuted W3 ("Grimoire truth-alignment") in `EP1-Entity-Face-Plan.md`.
+> Supersedes the unexecuted W3 ("Grimoire truth-alignment") in `done/EP1-Entity-Face-Plan.md`.
 > Air gate of record stays `log/EP1-AIR-CHECKLIST.md`; this plan is how we get it green and stay coherent after.
 
-**Cold-start prompt for a fresh agent:** *"Read `log/plans/EP1-Staging-and-Grimoire-Audit.md`. Check the
+**Cold-start prompt for a fresh agent:** *"Read `log/plans/done/EP1-Staging-and-Grimoire-Audit.md`. Check the
 Decisions table for Mark's answers, then execute the next unchecked phase. Phases 1–2 are doc-only and
 safe; Phase 3 touches live infra and every step there is Mark-confirmed."*
 
@@ -143,6 +143,6 @@ Phase 3.1/3.2/3.3/3.5 are serial and Mark-attended.
 
 ## 5. Sources
 `log/EP1-AIR-CHECKLIST.md` · `registry/epochs/current.epoch.yml` · `log/BLOCKERS.md` · `log/SESSION-LOG.md` (S234–S246) ·
-`RaBbLE-Agent/RaBbLE-Roadmap.md` · `RaBbLE-Agent/RaBbLE-Post-EP1-Roadmap.md` · `log/plans/EP1-Entity-Face-Plan.md` (W3/W4) ·
+`RaBbLE-Agent/RaBbLE-Roadmap.md` · `RaBbLE-Agent/RaBbLE-Post-EP1-Roadmap.md` · `log/plans/done/EP1-Entity-Face-Plan.md` (W3/W4) ·
 `log/plans/EP2-Accounts-Encryption-Spec.md` · RaBbLE-World `_redirects`, `.assetsignore`, `.github/workflows/deploy.yml` ·
 `registry/manifests/*.yml` · `spells/setup.sh` · live `curl`/`git ls-remote` probes (S248).

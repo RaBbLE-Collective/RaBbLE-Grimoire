@@ -420,4 +420,4 @@ The biggest risk is the QSPI clock: if the GPIO matrix pins won't run reliably a
 - [Waveshare ESP32-S3-Touch-AMOLED-1.75 wiki](https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.75)
 - [ESP-IDF SPI Master driver, ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/spi_master.html)
 - [esp-hal issue 6330: CO5300 QSPI board support](https://github.com/esp-rs/esp-hal/issues/6330)
-- RaBbLE-Grimoire (new-horizons): RaBbLE-Pocket-V1-Firmware-Plan.md, RaBbLE-Pocket-Firmware-BuildFlash.md, NeBuLA-Pocket-Puppet-Rendering-Pipeline.md
+- RaBbLE-Grimoire (new-horizons): historical/RaBbLE-Pocket-V1-Firmware-Plan.md, RaBbLE-Pocket-Firmware-BuildFlash.md, NeBuLA-Pocket-Puppet-Rendering-Pipeline.md

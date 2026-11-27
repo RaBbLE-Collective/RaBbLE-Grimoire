@@ -7,13 +7,13 @@
 **Steward:** Agents of the Collective
 **Spell Integration:** `spells/visual-screenshot.sh`
 
-> **Location updated S92:** Captures moved from `RaBbLE-BaBbLE/captures/` (standalone) → `RaBbLE-BaBbLE/captures/` (BaBbLE layer). All paths below reflect the new location.
+> **Location updated S92:** Captures moved from `RaBbLE-BaBbLE/captures/` (standalone) → `RaBbLE-BaBbLE/captures/` (BaBbLE layer). All paths below reflect the new location. Since 2026-11-06 the folder is `RaBbLE-BaBbLE/intake/captures/` (S367 fixed the docs and spells). <!-- door-check: ok -->
 
 ---
 
 ## Overview
 
-The captures layer (`~/RaBbLE-Collective/RaBbLE-BaBbLE/captures/`) is the visual intake layer within BaBbLE — the central archive for:
+The captures layer (`~/RaBbLE-Collective/RaBbLE-BaBbLE/intake/captures/`) is the visual intake layer within BaBbLE — the central archive for:
 - **Page snapshots** — finished World pages, Grimoire interfaces, Aether/NeBuLA demos
 - **UI states & effects** — entity rendering, liminal states, visual iterations
 - **Component details** — Portal, Boot, Entity closeups
@@ -42,7 +42,7 @@ bash RaBbLE-Grimoire/spells/visual-screenshot.sh \
 # With custom output location
 bash RaBbLE-Grimoire/spells/visual-screenshot.sh \
   --url http://localhost:8000 \
-  --out RaBbLE-BaBbLE/captures/World/Pages/chat/world-chat-new-state_$(date +%Y%m%d).png \
+  --out RaBbLE-BaBbLE/intake/captures/World/Pages/chat/world-chat-new-state_$(date +%Y%m%d).png \
   --playwright
 ```
 
@@ -89,7 +89,7 @@ In swappy: `Ctrl+S` saves to `~/Screenshots/` (default, set in
 discards without saving. The app auto-closes after save/copy (`early_exit`).
 
 If a capture is destined for the Captures system (e.g. World UI iteration
-work), move it into `RaBbLE-BaBbLE/captures/` manually via the popup's "Move
+work), move it into `RaBbLE-BaBbLE/intake/captures/` manually via the popup's "Move
 to other folder…" action or the `visual-screenshot.sh` spell below — it is no
 longer the default landing spot. There is no standalone `RaBbLE-Captures/`
 directory; captures live under RaBbLE-BaBbLE.
@@ -99,7 +99,7 @@ directory; captures live under RaBbLE-BaBbLE.
 ## Directory Structure
 
 ```
-RaBbLE-BaBbLE/captures/
+RaBbLE-BaBbLE/intake/captures/
 ├── _inbox/                             # Raw spell output — triage within same session (target: <20 files)
 ├── World/                              # World app captures
 │   ├── Pages/                          # Finished page screenshots
@@ -206,13 +206,13 @@ The spell outputs `visual-YYYYMMDD-HHMMSS.png` by default. After capture, move a
 
 ```bash
 # After capturing with spell:
-mv RaBbLE-BaBbLE/captures/visual-20260609-143022.png \
-   RaBbLE-BaBbLE/captures/World/Pages/chat/world-chat-new-feature_20260609.png
+mv RaBbLE-BaBbLE/intake/captures/visual-20260609-143022.png \
+   RaBbLE-BaBbLE/intake/captures/World/Pages/chat/world-chat-new-feature_20260609.png
 
 # Or use the --out flag to name it immediately:
 bash spells/visual-screenshot.sh \
   --url http://localhost:8000/world/Chat.html \
-  --out RaBbLE-BaBbLE/captures/World/Pages/chat/world-chat-new-feature_$(date +%Y%m%d).png \
+  --out RaBbLE-BaBbLE/intake/captures/World/Pages/chat/world-chat-new-feature_$(date +%Y%m%d).png \
   --playwright
 ```
 
@@ -270,7 +270,7 @@ world-chat-entity-fix_20260610.png          # Updated version later
 
 ### Start of session:
 ```bash
-ls -la RaBbLE-BaBbLE/captures/World/Pages/
+ls -la RaBbLE-BaBbLE/intake/captures/World/Pages/
 # Quick visual reference of what's been captured
 ```
 
@@ -281,7 +281,7 @@ ls -la RaBbLE-BaBbLE/captures/World/Pages/
 # Capture with spell, then rename
 bash RaBbLE-Grimoire/spells/visual-screenshot.sh \
   --url http://localhost:8000/world/Chat.html \
-  --out RaBbLE-BaBbLE/captures/World/Pages/chat/world-chat-feature-test_$(date +%Y%m%d).png \
+  --out RaBbLE-BaBbLE/intake/captures/World/Pages/chat/world-chat-feature-test_$(date +%Y%m%d).png \
   --playwright
 ```
 
@@ -290,7 +290,7 @@ bash RaBbLE-Grimoire/spells/visual-screenshot.sh \
 bash RaBbLE-Grimoire/spells/visual-screenshot.sh \
   --url http://localhost:8000 \
   --workspace 9
-# Then move from ~/RaBbLE-Collective/RaBbLE-BaBbLE/captures/visual-* to proper category
+# Then move from ~/RaBbLE-Collective/RaBbLE-BaBbLE/intake/captures/visual-* to proper category
 ```
 
 ### End of session:
@@ -315,22 +315,22 @@ find RaBbLE-Captures -name "*20260609*" -type f | sort
 
 ### Find all chat interface captures:
 ```bash
-find RaBbLE-BaBbLE/captures/World/Pages/chat -name "*.png" | sort
+find RaBbLE-BaBbLE/intake/captures/World/Pages/chat -name "*.png" | sort
 ```
 
 ### Find all liminal effect variants:
 ```bash
-find RaBbLE-BaBbLE/captures/World/States/liminal -name "*.png"
+find RaBbLE-BaBbLE/intake/captures/World/States/liminal -name "*.png"
 ```
 
 ### Find design iteration history:
 ```bash
-ls RaBbLE-BaBbLE/captures/Design-Iterations/by-date/design-iteration-20260609-* | sort
+ls RaBbLE-BaBbLE/intake/captures/Design-Iterations/by-date/design-iteration-20260609-* | sort
 ```
 
 ### Find Entity UI variants:
 ```bash
-find RaBbLE-BaBbLE/captures/Entity-UI -name "*variant*"
+find RaBbLE-BaBbLE/intake/captures/Entity-UI -name "*variant*"
 ```
 
 ---
@@ -385,7 +385,7 @@ bash spells/visual-screenshot.sh --url file:///path/to/index.html
 ### Output format:
 
 ```
-SCREENSHOT: /home/rabble/RaBbLE-Collective/RaBbLE-BaBbLE/captures/visual-20260610-143022.png
+SCREENSHOT: /home/rabble/RaBbLE-Collective/RaBbLE-BaBbLE/intake/captures/visual-20260610-143022.png
 ```
 
 Agents can parse the `SCREENSHOT: ` line to retrieve the path programmatically.
@@ -399,7 +399,7 @@ Agents can parse the `SCREENSHOT: ` line to retrieve the path programmatically.
 - **Naming:** No spaces, special chars, or CamelCase
 - **Dates:** Always YYYYMMDD (sortable by filename)
 - **Git:** RaBbLE-Captures is .gitignored — captures are ephemeral; document important ones in Grimoire
-- **Spell output:** Default path is `~/RaBbLE-Collective/RaBbLE-BaBbLE/captures/visual-TIMESTAMP.png`
+- **Spell output:** Default path is `~/RaBbLE-Collective/RaBbLE-BaBbLE/intake/captures/visual-TIMESTAMP.png`
 
 ---
 
@@ -415,7 +415,7 @@ If a new visual idea emerges:
 
 Example: If Entity-AI voice states emerge:
 ```bash
-mkdir -p RaBbLE-BaBbLE/captures/Entity-UI/Voice
+mkdir -p RaBbLE-BaBbLE/intake/captures/Entity-UI/Voice
 # Files: entity-voice-speaking_YYYYMMDD.png
 # Update this doc with new category
 ```

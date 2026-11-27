@@ -45,7 +45,7 @@ Worked example (hello_world smoke test + vendor LVGL demo) with gotchas hit duri
 
 `APP_STATE_BOOT → APP_STATE_IDLE ⇄ APP_STATE_SETTINGS`, driven by a simple pair of mutually-referencing callbacks in `app_main.c` (no formal state-machine struct yet — two screens don't need one). `LISTENING/THINKING/SPEAKING` are named as placeholders for the future wake-word epoch; no screens exist for them yet. Boot fades into idle via `lv_screen_load_anim(..., LV_SCREEN_LOAD_ANIM_FADE_IN, 250, 0, true)`; idle↔settings is a hard `lv_scr_load()` cut, triggered by an 800ms long-press on the idle screen's time label.
 
-Full build history (boot-timing measurements, the GIF→native-LVGL boot animation pivot, eye/portal geometry tuning, the white-flash/backlight-timing fixes) lives in `RaBbLE-Pocket-V1-Firmware-Plan.md`, not duplicated here.
+Full build history (boot-timing measurements, the GIF→native-LVGL boot animation pivot, eye/portal geometry tuning, the white-flash/backlight-timing fixes) lives in `historical/RaBbLE-Pocket-V1-Firmware-Plan.md`, not duplicated here.
 
 ### Power Management
 

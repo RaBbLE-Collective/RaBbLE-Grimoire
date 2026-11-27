@@ -12,7 +12,7 @@ spark ~ sCoRE >> pocket reaches claude through the paired laptop or the cloud, w
 > **Supersedes:** v0.1 (S269 addendum), which assumed a LAN listener on `:8000` and a shared token as pairing.
 > **Related docs:**
 > - `RaBbLE-Pocket/RaBbLE-Pocket-Beam-Protocol.md` — beam wire format (`rabble-beam/0`)
-> - `RaBbLE-sCoRE-Local-Architecture.md` — local sCoRE service (`127.0.0.1:8083`), tickets in `RaBbLE-sCoRE-Local-Tickets.md`
+> - `RaBbLE-sCoRE-Local-Architecture.md` — local sCoRE service (`127.0.0.1:8083`), tickets in `historical/RaBbLE-sCoRE-Local-Tickets.md`
 > - `sCoRE-Local-AI-Layer.md` — provider registry and chains
 > - `RaBbLE-OS/layers/RaBbLE-OS-Layer-AI-Harnesses.md` — Claude Code install
 > - `RaBbLE-Pocket/RaBbLE-Pocket-Roadmap.md` — EP2 local beam checklist

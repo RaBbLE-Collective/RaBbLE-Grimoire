@@ -24,7 +24,7 @@ Open questions and next steps. Source: Mark's project rundown, 2026-08-07. Updat
 - [ ] **Backplate v4.2 print run** (Pocket note 2026-10-22): print v4.2 in PETG, check fit on the 51 mm case, try a 0.2 mm looser rim if it binds, order more M2 screws. See `RaBbLE-Pocket-Backplate-CAD.md`.
 - [ ] **Boot: rotating portal edges** (Mark, S265): the Pocket boot sequence should have the rotating portal edges of the RaBbLE-OS boot (Plymouth / SDDM boot, rendered from NeBuLA `Boot.html`). Reference it, don't hand-port it blind: match its portal-arc rotation in the entity renderer's boot (`in.boot`, `rabble_entity_lit`).
 
-- [x] v1 firmware (idle face, boot animation, settings, two-tier sleep/wake) — built + hardware-verified end to end 2026-08-08. See `RaBbLE-Pocket-V1-Firmware-Plan.md` and `RaBbLE-Pocket-Architecture.md`.
+- [x] v1 firmware (idle face, boot animation, settings, two-tier sleep/wake) — built + hardware-verified end to end 2026-08-08. See `historical/RaBbLE-Pocket-V1-Firmware-Plan.md` and `RaBbLE-Pocket-Architecture.md`.
 - [ ] Root-cause the I2C transmit error seen once at a Tier 1 sleep entry (touch controller IRQ poll likely racing light-sleep transition) — non-fatal, not blocking, noted in `planning/decisions/2026-08-08-two-tier-sleep.md`
 - [ ] LVGL drag-and-drop UI simulator (Mark's ask, deferred out of v1) — build once real screen needs beyond idle/settings/boot become clearer
 - [ ] NeBuLA/Aether → LVGL asset-translation pipeline (Mark's ask, deferred out of v1) — mock in NeBuLA, render on Pocket

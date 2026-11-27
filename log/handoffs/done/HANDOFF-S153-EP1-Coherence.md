@@ -2,7 +2,7 @@
 
 > Cold-start handoff for a fresh agent session. Read this top-to-bottom, then
 > `head -20 log/SESSION-LOG.md` and `bash spells/blockers.sh ls`.
-> Companion docs: `log/EP1-AIR-CHECKLIST.md` (live gate), `RaBbLE-World/RaBbLE-World-RC1-Emergence-Plan.md` (prior art — the plan that put `chrysalis/` into World).
+> Companion docs: `log/EP1-AIR-CHECKLIST.md` (live gate), `RaBbLE-World/historical/RaBbLE-World-RC1-Emergence-Plan.md` (prior art — the plan that put `chrysalis/` into World).
 
 **Session date:** 2026-06-22 (S153). **Branch:** `new-horizons` (Grimoire + Collective root).
 

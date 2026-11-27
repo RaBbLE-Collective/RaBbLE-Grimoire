@@ -259,5 +259,5 @@ W/H, so they scale 720p→4K):
 ---
 
 *Companion: `RaBbLE-OS-Fix-BootChain.md` (chronological fix log) · `RaBbLE-OS-KnownIssues.md` ·
-`log/plans/OS-Plymouth-Black-Screen.md`. Cross-link, don't duplicate — this file is the model;
+`log/plans/done/OS-Plymouth-Black-Screen.md`. Cross-link, don't duplicate — this file is the model;
 those are the work.*

@@ -1,7 +1,7 @@
 # Drift-Audit-S364.md: why the rules were not being followed, and what is left before v0.1.1
 
 ```
-status: slice 1 done (S364, 2026-11-24). Queue below. Asked by Mark.
+status: slice 1 done (S364, 2026-11-24); S364's last request finished by S367 (2026-11-27, below). Queue below. Asked by Mark.
 ```
 
 ## Why the rules were not found
@@ -17,7 +17,7 @@ status: slice 1 done (S364, 2026-11-24). Queue below. Asked by Mark.
 | 7 | `distill-gists.sh` told its model the Collective is at "Episode 1 pilot (v0.0.0.0)", so each regeneration put retired words back | the prompt | Prompt fixed |
 | 8 | `design-lint` skipped sCoRE | `MEMBERS` | Added, 0 errors |
 
-Not changed: the Collective's `.claude/settings.json` memory hook still names `RaBbLE-Grimoire/common/`, a folder that is gone (harness config, gitignored: Mark's to change).
+The Collective's `.claude/settings.json` memory hook named `RaBbLE-Grimoire/common/`, a folder that is gone: fixed S367 at Mark's word (points at `RaBbLE-Rules.md` and `RaBbLE-Agent-Protocols.md`; gitignored, so no commit).
 
 ## Done in S364
 
@@ -35,3 +35,28 @@ Not changed: the Collective's `.claude/settings.json` memory hook still names `R
 7. **Gists** CommitStyle, Entity, Identity, Roadmap are older than their sources: read and sync.
 8. **Leftovers from S360 to S362, uncommitted and not this session's:** Aether `themes/boot`, `plymouth-static`, `grub`, `qml`; NeBuLA `nimbus-backend.js`; OS plymouth `config.yml` and niri `config.kdl`; BaBbLE `captures/`. Someone should claim or drop them before a release is cut.
 9. **Exo 2 is not installed on the OS** (Colour-Roles, open 7): the desktop, Firefox included, shows Noto Sans.
+
+## S367: S364's last request, finished
+
+S364 ran out of session at Mark's last message (2026-11-24): fix the hook, archive dead paths and old plans, log the firmware, commit everything but sCoRE, answer three questions. S367 did it:
+
+- **Hook:** fixed (above).
+- **Old plans:** seven plans to `log/plans/done/` (the three EP1 plans, the two pre-S360 boot plans, the S193/S196 architecture audit pair), rows moved to Completed with a reason each. Fifteen hub docs to `<hub>/historical/` (World RC1, EP1 unification, MAINTAINING, the May regression and debug notes, Grimoire browser plan, Integration-Ethos plan, the NeBuLA Episode plan, perf handoff and rearchitecture, both 0.1.0 identity audits, sCoRE local tickets, Pocket V1 firmware plan and Muse bring-up). Every reference repointed; archived logs, session logs and Context-History files left verbatim.
+- **Dead paths:** `door-check.py --docs` now skips `historical/` and Context-History (records) and resolves a hub doc's paths against the member repo it describes (it used to resolve them against the Grimoire, so `src/index.js` in the NeBuLA API doc counted as dead). Count: about 1,010 in 142 docs, now 391 in 93. `RaBbLE-NeBuLA-API.md` 0, `RaBbLE-Agent-Protocols.md` 0 (its NeBuLA build rule still said to copy the bundle into World, and its Plymouth rule described the retired frame player: both rewritten). World's README and Architecture carry a stale banner; rewrite queued below.
+- **Leftovers (item 8):** committed and pushed S367: Aether boot (`plymouth-static`, cheaper animated theme, QML cooperative canvas), OS plymouth selector and niri note, NeBuLA nimbus grid colour, sCoRE MCP. BaBbLE `captures/` was capture spells writing to a path the repo stopped ignoring; spells repointed to `intake/captures/_inbox`, files moved there.
+- **World `alive` (item 5):** done. NeBuLA and Aether v0.1.1-rc.1 released to the CDN; World pins it (dev.joinrabble.world) with `backend="nimbus"`; ScRiBbLE pins it (live); Pocket companion pins it (deploy is manual, not done).
+- **Rulings recorded:** dead docs are archived, not stamped (Mark: "archive"). ScRiBbLE ink: rendered by NeBuLA, the drawing is the user's artifact (Thin-Shells-Plan row). Firefox theme applied by Mark.
+
+### Firmware: done and left
+
+- Done (S364): 57 sources one statement a line; renderer (`raster`, `compose`, `scene`, `luts`, `orbit`, `nl_list.h`, haze, store), motion and ADPCM commented; 68 objects byte-identical; host suite 39 of 39. Nothing flashed.
+- Left: queue items 1 and 2 above (466 functions without a comment, biggest `rabble_orbit_logic.c`; the `rc_get` race). Not touched S367.
+
+### Queue after S367 (replaces items 3, 5 and 8 above)
+
+1. Firmware comments (item 1), the `rc_get` race (item 2): unchanged.
+2. Rewrite `RaBbLE-World-README.md` and `RaBbLE-World-Architecture.md` from World's `CONTEXT.md` (both describe the pre-face boot and chat pages).
+3. The next dead paths: `RaBbLE-Pocket-Entity-Format.md` (26: firmware paths from before the core/apps reorg), `RaBbLE-Pocket-Capture-Plan.md` (19), `RaBbLE-OS-DevHistory.md` (16), `RaBbLE-DistilledNonZense.md` (16), `RaBbLE-OS-Fix-BootChain.md` (12), `RaBbLE-NeBuLA-Roadmap.md` (12). `python3 spells/door-check.py --docs` lists them all.
+4. Pocket `portal.js` drawing into `<nebula-pocket>`/`<nebula-deck>` (item 4), and ScRiBbLE's ink into NeBuLA (new, from the ruling).
+5. NeBuLA tests that are stale, not broken: `unified.playwright` (expects the 0.4 s swap; D7 made it 0.6 s; `backdrop()` energy) and `effects.playwright` (stars never enable); unchanged since S356. Update them to the rulings.
+6. Items 6, 7, 9 unchanged.

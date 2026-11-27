@@ -205,7 +205,7 @@ Not actually a repo — an untracked directory inside the Collective root's git 
 
 ## Deliverables from this audit (for Mark to add to INDEX.md — not self-added, per plan)
 
-- `log/plans/Collective-Architecture-Audit-2026-07-04.md` (this doc) — under "Plans (active)"
+- `log/plans/done/Collective-Architecture-Audit-2026-07-04.md` (this doc) — under "Plans (active)"
 - `log/plans/sCoRE-Extensibility-Refactor-Plan.md` — under "Plans (active)"
 
 Raw sub-agent findings live in the session scratchpad (ephemeral); everything load-bearing is cited inline above.

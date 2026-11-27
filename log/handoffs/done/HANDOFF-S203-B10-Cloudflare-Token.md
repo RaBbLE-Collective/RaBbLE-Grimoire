@@ -53,7 +53,7 @@ curl -sI https://dev.joinrabble.world | head -1   # 200
 ## Then
 
 - Mark B-10 resolved in `log/BLOCKERS.md`.
-- Unblocked follow-on (agent work, plan A5 in `log/plans/EP1-Air-Push-Plan.md`): Chrysalis
+- Unblocked follow-on (agent work, plan A5 in `log/plans/done/EP1-Air-Push-Plan.md`): Chrysalis
   `deploy.yml` + chrysalis.joinrabble.world binding, all-members CI audit, `spells/deploy.sh` wrapper,
   key inventory alongside `RaBbLE-Secrets-and-Identity.md`.
 - Move this file to `log/handoffs/done/` and update `INDEX.md` + `log/handoffs/CONTEXT.md`.

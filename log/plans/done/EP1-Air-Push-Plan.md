@@ -9,8 +9,8 @@ spark ~ collective >> S202: EP1 air-push plan — contradictions, reliquary, dep
 > **S203 revision:** A4 REVERSED (entity-forward face, agent-built to Mark's brief — passage
 > retires), C1 domain locked (chrysalis.joinrabble.world), new A5 (deploy wrapper + CI
 > completion + key inventory). See "Decisions locked S203" below.
-> **Companions:** `Collective-Architecture-Audit-2026-07-04.md` (the "contradictions Fable found"),
-> `Collective-Architecture-Audit-PROGRESS.md` (implementation ledger — this plan continues it),
+> **Companions:** `done/Collective-Architecture-Audit-2026-07-04.md` (the "contradictions Fable found"),
+> `done/Collective-Architecture-Audit-PROGRESS.md` (implementation ledger — this plan continues it),
 > `NeBuLA-Studio-Plan.md` (Studio MVP; C5 builds its deferred phases),
 > `EP1-Liminal-Experience-Plan.md` (the passage; superseded as the *target* design — see below).
 
@@ -116,7 +116,7 @@ The audit's #1 finding is "docs outrun code." Fix canon first so everything down
 ### A4. World entity-forward face (REVISED S203 — replaces "keep passage") — ⛔ SUPERSEDED S234
 
 > **S234:** never deployed (B-12 blocked every World Action), and now replaced by
-> `EP1-Entity-Face-Plan.md` (W1 alive entity in NeBuLA + W2 guided Arrive→Boot→Meet→Summon→Enter).
+> `done/EP1-Entity-Face-Plan.md` (W1 alive entity in NeBuLA + W2 guided Arrive→Boot→Meet→Summon→Enter).
 > The S203 build freezes to Chrysalis as "the face that never aired". Kept below for history.
 Build the new EP1 face to Mark's brief; the liminal passage retires to Chrysalis (C1/C2).
 - **The brief:** single surface, no scroll. Entity centered, awake, ambient — RaBbLE is *present

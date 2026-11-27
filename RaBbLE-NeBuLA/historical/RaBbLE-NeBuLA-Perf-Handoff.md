@@ -225,7 +225,7 @@ Rule for all future visual effects in NeBuLA:
 ## Session files for orientation
 
 ```bash
-cat RaBbLE-Grimoire/RaBbLE-NeBuLA/RaBbLE-NeBuLA-Rearchitecture.md   # full phase log
+cat RaBbLE-Grimoire/RaBbLE-NeBuLA/historical/RaBbLE-NeBuLA-Rearchitecture.md   # full phase log
 cat RaBbLE-NeBuLA/src/backends/canvas2d/index.js                     # main render loop
 cat RaBbLE-NeBuLA/src/backends/canvas2d/particle-system.js           # draw() + update()
 cat RaBbLE-NeBuLA/src/element.js                                      # canvas creation, 3rd canvas goes here

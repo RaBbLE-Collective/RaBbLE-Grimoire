@@ -12,7 +12,7 @@
 # Change what they look like:   RaBbLE-Aether/themes/boot/boot.json (sizes, places, speeds), bootlog.json (the log)
 #                               RaBbLE-NeBuLA/src/ui/entity-face.js (the entity; FACE_BOOT is its timeline)
 # shots runs the real thing: GRUB and plymouthd in QEMU, the greeter and the lock in a headless sway with its own runtime
-# folder. Your session, your lock and your boot are not touched. Pictures go to RaBbLE-BaBbLE/captures/_inbox.
+# folder. Your session, your lock and your boot are not touched. Pictures go to RaBbLE-BaBbLE/intake/captures/_inbox.
 #
 # spark ~ grimoire >> boot pictures drawn, checked and seen by one spell // %BOOT_ART%
 # =============================================================================

@@ -17,7 +17,7 @@ nearest is a neutral but the source is clearly chromatic, the swap stays in the 
 ## Source: the "alive" entity (S233 intake → S234 port)
 
 `RaBbLE-BaBbLE/reliquary/2026-09-26-entity-harness/RaBbLE · The Entity (alive).html`, the renderer
-being ported into NeBuLA `<rabble-entity>` (`log/plans/EP1-Entity-Face-Plan.md` W1).
+being ported into NeBuLA `<rabble-entity>` (`log/plans/done/EP1-Entity-Face-Plan.md` W1).
 
 ### Entity core + boot log (near-twins: low loss)
 

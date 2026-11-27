@@ -1,6 +1,6 @@
 # Collective MCP plan (S365)
 
-Status: slices 1 and 2 built in `RaBbLE-sCoRE` (uncommitted at time of writing, 673 tests pass bar one unrelated orchestra failure). Mark's asks (2026-11-24): an MCP that gives Claude context into the Collective so Claude Code can manage and implement features without being local or in the monorepo, and so Claude web sessions can read and write context and plans in the Grimoire.
+Status (S367, 2026-11-27): slices 1 and 2 committed and pushed on `new-horizons` (sCoRE `8233c89`), **not deployed**: Render tracks `release/0.1.0`. Under Python 3.12 (Render) every server test passes (538, the MCP ones included); the 7 collection errors and the one failure (`test_models_event_marks_the_newest_of_each_family`, needs `claude_agent_sdk`) are the local engine (`orchestra/`, `ui/`), which Render never runs. Mark (S367): deploy when ready, otherwise keep building the OAuth and login flow; R2 encryption is still in progress. Held back by the gates below. Mark's asks (2026-11-24): an MCP that gives Claude context into the Collective so Claude Code can manage and implement features without being local or in the monorepo, and so Claude web sessions can read and write context and plans in the Grimoire.
 
 Rulings (Mark, S365):
 - The MCP lives inside the sCoRE server (`/mcp`), with its own OAuth login page that uses the portal's accounts.
@@ -28,6 +28,16 @@ Rulings (Mark, S365):
 - Claude web: Settings, Connectors, add a custom connector with the URL `https://score.joinrabble.world/mcp`. It registers itself, opens the login page, and you sign in with the portal account. Sign in as RaBbLE-Architect for the Collective Grimoire, or a personal account for a personal one.
 - Claude Code: `claude mcp add --transport http rabble https://score.joinrabble.world/mcp`, then `/mcp` to authenticate. Fallback without OAuth: `--header "X-API-Key: <key>"`.
 - Neither works until this is deployed to Render (a push to the release branch auto-deploys; Mark's call).
+
+## Deploy gates (S367)
+
+Ship to Render (merge sCoRE `new-horizons` into `release/0.1.0`, which auto-deploys) once all three hold:
+
+1. **The sign-in page names where the code goes.** Registration is open (RFC 7591): anyone can register a client called "Claude" with any https redirect, then send a link to the real `/oauth/authorize`. The page shows only the client's chosen name, so a member can sign in on the genuine page and hand a code to a stranger, who swaps it for a token with their own PKCE verifier. Fix: show the redirect host on the page, prominently; and either allowlist redirect hosts for known MCP clients (Claude web's callback, loopback for Claude Code) or mark unknown hosts as unverified.
+2. **The sign-in page is Aether** (rules 1 and 2). It carries its own `<style>` with typed hex values. Load the pinned Aether bundle (CSP `style-src` must then allow `aether.joinrabble.world`) and use Aether classes; no colour typed.
+3. **A second look and a real connector.** A review by someone who did not write `mcp_oauth.py`, then one end-to-end run with Claude Code (`claude mcp add --transport http ...`) against a staging or local server, sign-in to tool call.
+
+Also open, not a gate (Mark: R2 encryption in progress): personal Grimoires sit in R2 as plaintext, like transcripts and the DB snapshot. Option 1 in the S365 notes (per-user keys wrapped by a server key inside `PersonalSource`) is the recommendation on the table.
 
 ## Slice 3: writes
 Collective writes (personal Grimoires already have `grimoire_write`). Tools `grimoire_write_note` and `grimoire_propose_plan`: commit to an `agent-inbox` branch of RaBbLE-Grimoire through the GitHub API (a GitHub App or fine-grained token, contents write on that branch only), path-limited to `log/plans/`, `log/handoffs/` and an `inbox/` folder, one commit per call, author recorded as the member and the client. Mark merges. Never writes to `new-horizons` or `main`. Later: an R2 `Source` behind the same interface for personal Grimoires; `set_source()` already exists for the swap.

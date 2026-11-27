@@ -3,7 +3,7 @@
 
 Usage:
   python3 spells/door-check.py [Member]     findings per door; exit 1 if any
-  python3 spells/door-check.py --docs       also every Grimoire doc (a report, exit 0): old plans name old files
+  python3 spells/door-check.py --docs       also every Grimoire hub doc (a report, exit 0), skipping historical/ and Context-History records
 
 A door is what an agent reads before it works: AGENT.md, CONTEXT.md, README.md of each repo, the Collective's REFERENCES.md, the gists.
   path     a path in backticks or a link that exists nowhere it could mean (member, Grimoire, Collective root)
@@ -63,7 +63,12 @@ def exists(ref, door, names):
         return True   # an absolute path or a URL path on a server: not ours to judge
     if re.match(r"[\w-]+\.joinrabble\.world/|(config|\.config)/", ref):
         return True
+    if ref.split("/")[-1] in BUILT:
+        return True   # build output (dist/...): gitignored, named on purpose
     member = door.relative_to(ROOT).parts[0] if door.parent != ROOT else ""
+    # a Grimoire hub doc (RaBbLE-Grimoire/RaBbLE-NeBuLA/...) describes the member repo of the same name (S367)
+    if member == GRIM.name and door.parent != GRIM:
+        member = door.relative_to(GRIM).parts[0]
     bases = [door.parent, ROOT, GRIM, GRIM / "RaBbLE-Agent", ROOT / member, GRIM / member]
     return any((b / ref).exists() for b in bases) or any(p.exists() for b in (ROOT / member,) if member for p in b.glob("*/" + ref))
 
@@ -96,6 +101,9 @@ def main():
     print(f"doors: {bad} findings" if bad else "doors: every path resolves, nothing retired")
     if "--docs" in sys.argv:
         for doc in sorted(GRIM.glob("RaBbLE-*/**/*.md")):
+            # historical/ and Context-History are records of what was true: old paths in them are expected (S367)
+            if "historical" in doc.parts or "Context-History" in doc.name:
+                continue
             n = sum(1 for _, rule, _ in check(doc, names) if rule == "path")
             if n:
                 print(f"  {n:3} dead paths  {doc.relative_to(GRIM)}")
