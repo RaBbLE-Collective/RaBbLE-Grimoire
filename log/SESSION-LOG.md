@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-27 · S366 (lifeos-prior-art)
+## LATEST — 2026-11-27 · S368 (p1-wards)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S366: LifeOS ideas as a clean-room spec; Horizons, Wards, murmurs and ripples named
-**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** P1 Wards from HANDOFF-S366 (fresh session); S353 W2-5/6 unchanged
+**This session:** S368: Wards landed in Methodology, DocTemplates, Protocols; one ward awaits a cold reader
+**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46 open.
+**Next:** cold reader checks the open P1 ward; Mark rules B-46; then P2 Pulse log
 
 ---
 
