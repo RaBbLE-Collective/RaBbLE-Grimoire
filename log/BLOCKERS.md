@@ -4,7 +4,7 @@
 > Do not hand-edit — use `blockers.sh add` / `resolve`. This is the durable
 > home for blockers so they survive the rewrite of the SESSION-LOG `## LATEST` box.
 >
-> Last synced: 2026-11-17  ·  add: `bash spells/blockers.sh add "…" --tag ep1-gate`
+> Last synced: 2026-11-27  ·  add: `bash spells/blockers.sh add "…" --tag ep1-gate`
 
 ## OPEN
 
@@ -29,6 +29,7 @@
 - **B-38** — No real mailer: signup without an invite returns 503 and email reset/verify send nothing until ResendMailer is built and Resend (account, DNS, API key) is set up. Invite signup works without mail.  ·  owner:Mark  ·  since:2026-11-17  ·  [accounts]
 - **B-43** — Pocket firmware shows 'Dial failed' for a refused key; sCoRE close reason (code 4401) is not visible to the device over a real upgrade (HTTP 403). Needs the beam to accept then close, plus a 'key not accepted, pair again' screen  ·  owner:Mark  ·  since:2026-11-17  ·  [pocket,accounts]
 - **B-44** — After the S347 deploys: Mark re-mints his 1.75b (flash-pocket.sh --mode account --no-flash), runs tools/revoke_guests.py in his terminal (dry-run first), and checks Neon has the 0006/0007 tables (pocket_*, usage_events, account_limits, account_events). Optional: unset GUEST_ISSUE_SECRET and BEAM_DEVICE_TOKEN on Render and the Worker secret GUEST_ISSUE_SECRET to close guest minting. The dad's 1.75c is cut off until paired to an account  ·  owner:Mark  ·  since:2026-11-17  ·  [accounts,pocket]
+- **B-46** — distill-gists.sh maps 7 gists only: Entity is hand-written, and the agent-rule docs (Rules, Agent-Protocols, Development-Methodology, DocTemplates) have no gist, so a rule change there never reaches the orientation read. Decide which get gists, then extend the map  ·  owner:Mark  ·  since:2026-11-27  ·  [gists, todo]
 
 ## RESOLVED
 
@@ -55,4 +56,5 @@
 - **B-40** — resolved: S346: pairing slice live: devices API (sCoRE release 7f6dbbe, migration 0005) + My Pockets tab (World dev). Remaining: flasher sign-in tab (needs portal.js), firmware 'key not accepted' state, device code. Tracked in Pocket-Pairing-Plan.md
 - **B-41** — resolved: S347: flasher gated behind member sign-in and mints on flash (Pocket 2715027, eeac38f, cb96d75); not deployed; the Pocket Worker still needs wrangler deploy and ACCESS_SIGNING_KEY
 - **B-42** — resolved: S347: sCoRE 6a731fa deployed via release 739ec37, Pocket Worker deployed (766232c3). Remaining: re-mint the 1.75b, revoke_guests.py, Neon check
+- **B-45** — resolved: Half fixed upstream (84a2e07 line): the distill prompt no longer says Episode 1; the coverage gap is re-logged narrower
 

@@ -32,6 +32,20 @@ During long sessions (especially Ansible/provisioning work or multi-repo integra
 
 ---
 
+## Wards
+
+> What a ward is: `RaBbLE-Development-Methodology.md`, Wards (Adopted).
+
+### A ward that was not checked is not holding
+
+Report every ward as holds, broken or not checked. A ward whose check did not run is not checked, however finished the work looks; never round it up to holds.
+
+### A miss adds a ward, the same session
+
+When Mark rejects work that held every ward, name the ward that would have caught it and add it to the plan or handoff before the session ends. The fix is a new check, not a longer prompt.
+
+---
+
 ## RaBbLE-OS / Ansible Conventions
 
 ### Verify Fedora package names before landing in YAML

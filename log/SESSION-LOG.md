@@ -12,8 +12,8 @@ Format: date, what was done, where things were left, what's next.
 
 **Phase:** Epoch 0 · Foundation.
 **This session:** S367: dead sessions rescued (S364 tail, S365 MCP, boot), v0.1.1-rc.1 live on dev and ScRiBbLE, old plans archived, MCP held at three gates
-**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** MCP deploy gates (redirect host, Aether page, review + real connector); Mark: ScRiBbLE mark, BaBbLE remote; Drift-Audit-S364 queue after S367; boot polish
+**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46 open.
+**Next:** MCP deploy gates (redirect host, Aether page, review + real connector); Mark: ScRiBbLE mark, BaBbLE remote; Drift-Audit-S364 queue after S367; boot polish. S368: cold reader for the open P1 ward, Mark rules B-46, then P2 Pulse log
 
 ---
 
@@ -30,6 +30,15 @@ Format: date, what was done, where things were left, what's next.
 - **Docs:** 7 plans to `log/plans/done/`, 15 hub docs to `historical/`; `door-check.py --docs` resolves hub docs against their member and skips records: about 1,010 dead paths to 391. Agent Protocols' NeBuLA build rule (copy into World) and Plymouth rule (frame player) were wrong: rewritten. Capture spells wrote to an unignored BaBbLE path: fixed.
 - **Not verified:** the Pocket companion on the RC in a browser (its deck suite passes on the same NeBuLA); real-hardware boot of `rabble-static`.
 - **Next:** MCP gates; Mark rules on ScRiBbLE's mark (RaBbLE now) and BaBbLE's remote; Drift-Audit-S364 § Queue after S367; boot polish session.
+
+## 2026-11-27 · Session S368 (p1-wards)
+
+- **Repos:** Grimoire only (docs). Cloud session, branch `claude/p1-wards-documentation-hquqnq`, merged into `new-horizons`. Worked from `HANDOFF-S366-P1-Wards.md` and the spec sections it names; the outside project was not opened.
+- **Done:** P1. `RaBbLE-Development-Methodology.md` gains Wards (Adopted); `RaBbLE-DocTemplates.md` gains plan and handoff templates, each with `## Wards`; `RaBbLE-Agent-Protocols.md` gains two rules (an unchecked ward is not holding; a miss adds a ward the same session); one line each in `log/plans/CONTEXT.md` and `log/handoffs/CONTEXT.md`. Mark approved the wording.
+- **Not done:** `distill-gists.sh` not run: no gist covers these docs, and running it would only rewrite the seven it maps. B-45 opened, then narrowed to B-46 when upstream fixed the stale Episode prompt.
+- **Wards:** four hold, one not checked (a cold reader learns wards from the Methodology section and template alone). States recorded in the handoff.
+- **Found:** `session-number.sh` offered S367, already Mark's (named in the S366 entry, not as a heading); this session took S368 by hand.
+- **Next:** a cold reader checks the open ward; Mark rules B-46 (which docs get gists); then P2 (Pulse log spell).
 
 ---
 
