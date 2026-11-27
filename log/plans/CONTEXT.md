@@ -55,6 +55,7 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 | `Collective-Architecture-Audit-2026-07-04.md` | reference — S193 findings; open items tracked in the PROGRESS ledger below |
 | `Collective-Architecture-Audit-PROGRESS.md` | 🟡 S196 ledger — Batch 1 landed; decisions + restructures deferred |
 | `Collective-Context-Diet-S322.md` | 🟡 S322: context-cost audit and fixes (log rotation, lean door, hub indexing), entity-definition drift map, D3 proposal, ambient-loop proposals. Decisions for Mark listed at the top |
+| `Prior-Art-LifeOS-Ideas-Spec.md` | 🔵 2026-11-27: 13 ideas from LifeOS (MIT) as a behaviour spec only; implementing agents work from this file, never the LifeOS source (Dependency Policy, Behaviour-Spec Isolation). Slices P1-P7, 5 decisions for Mark. Nothing built |
 
 ## Completed plans
 
