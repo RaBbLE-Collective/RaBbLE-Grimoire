@@ -104,17 +104,22 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Lands in.** TaskViSoR and Pocket. Pairs with I-7.
 
-### I-9. Murmurs: a feedback ledger — good
+### I-9. The feedback ledger: murmurs, ripples and wishes — good
 
 **Behaviour.** A complaint, bug, wish or bit of praise can be filed in one line during any session, with its context captured automatically, and triaged later. Filing costs nothing, so it actually happens.
 
-**Names (Mark, S354).** The ledger is **Murmurs**; each entry is a murmur. Kinds, by weight:
+**Names (Mark, S354).** Signals sort by how deep they run and which way they point:
 
-| Kind | What it is |
-|---|---|
-| **GruMbLE** | A small miss or annoyance: worth recording, not urgent. |
-| **TreMbLE** | A heavier one: a shake that warns of a bigger fault. Triaged first, and a TreMbLE usually earns a ward (I-6). |
-| **Ripple** | Proposed, not yet ruled: wishes and praise, the murmurs that are not complaints. |
+| | Negative | Positive |
+|---|---|---|
+| **Murmur**: a quick gut reaction | **GruMbLE** | **ChuCkLE** |
+| **Ripple**: a felt frustration or elation that spreads | **TreMbLE** | **SpaRkLE** |
+
+Ripples are triaged before murmurs. A TreMbLE usually earns a ward (I-6); a SpaRkLE marks something to protect and build on.
+
+**Wishes** are a separate signal: they look forward, not back. Concept and name are open (section 5).
+
+**The whole ledger:** Mark leans to **Pulse log**, so that entries can feed Pulse Protocol commits (a `mend` that resolves a TreMbLE names it). Open (section 5).
 
 "Misfire" was dropped because it only names failure, and murmurs also carry wishes and praise.
 
@@ -222,7 +227,7 @@ Ordered by fit and cost. Each slice is designed fresh in its owning member; none
 | Slice | Ideas | Owner | Size | Gate |
 |---|---|---|---|---|
 | P1 | I-4, I-6 | Grimoire docs (list below) | small, docs only | Mark approves wording |
-| P2 | I-9 | Murmurs spell in the Grimoire | small | P1 |
+| P2 | I-9 | Feedback ledger spell in the Grimoire | small | P1, decisions 6 and 7 |
 | P3 | I-1, I-2 | Horizons as a Cosmos space + EnGrAm links; bring `RaBbLE-Personal-Cosmos.md` up to Mark's S354 definition (the Cosmos is everything that is one human's); add horizon links to the roadmap and goal templates | design doc | P1 |
 | P4 | I-10 | sCoRE Crew | medium | P1 (each mode ships with its proof lines) |
 | P5 | I-3 | Pocket, ScRiBbLE, EnGrAm | medium | P3 |
@@ -248,7 +253,9 @@ Existing plans are not retrofitted; they gain wards when next touched.
 | # | Decision | Ruling |
 |---|---|---|
 | 1 | Is this spec the only bridge? | ✅ S354: yes, it "reads relatively well". Port the best skills (added as I-14), then A/B them against the originals (I-14, "Proving a rebuilt skill"). |
-| 2 | Names | ✅ S354: **Horizons**, **Wards**, **Murmurs** (kinds GruMbLE, TreMbLE; Ripple proposed). |
+| 2 | Names | ✅ S354: **Horizons**, **Wards**; signals **Murmur** (GruMbLE, ChuCkLE) and **Ripple** (TreMbLE, SpaRkLE). |
+| 6 | Wishes: concept and name | 🟡 open |
+| 7 | Name of the whole ledger | 🟡 leaning **Pulse log** |
 | 3 | Where Horizons live | ✅ S354: their own Cosmos space; Grimoire roadmap and goal items link to them. |
 | 4 | First slice | ✅ S354: P1, docs first, in a fresh session clean of LifeOS context. |
 | 5 | Drop or add ideas | ✅ S354: add the best skills (I-14). |

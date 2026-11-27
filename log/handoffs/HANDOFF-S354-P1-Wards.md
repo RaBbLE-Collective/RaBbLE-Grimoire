@@ -33,4 +33,4 @@ Add **Wards** to how the Collective plans and hands off work, and the rule that 
 
 ## After P1
 
-Next slices, in the spec's section 4: P2 (Murmurs spell), P3 (Horizons as their own Cosmos space, the Personal Cosmos doc), P8 (skills from I-14, one per slice, each A/B tested against its original by a separate agent).
+Next slices, in the spec's section 4: P2 (the feedback ledger spell; wish and ledger names still open), P3 (Horizons as their own Cosmos space, the Personal Cosmos doc), P8 (skills from I-14, one per slice, each A/B tested against its original by a separate agent).
