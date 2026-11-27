@@ -19,6 +19,17 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-27 · Session S368 (p1-wards)
+
+- **Repos:** Grimoire only (docs). Cloud session, branch `claude/p1-wards-documentation-hquqnq`, merged into `new-horizons`. Worked from `HANDOFF-S366-P1-Wards.md` and the spec sections it names; the outside project was not opened.
+- **Done:** P1. `RaBbLE-Development-Methodology.md` gains Wards (Adopted); `RaBbLE-DocTemplates.md` gains plan and handoff templates, each with `## Wards`; `RaBbLE-Agent-Protocols.md` gains two rules (an unchecked ward is not holding; a miss adds a ward the same session); one line each in `log/plans/CONTEXT.md` and `log/handoffs/CONTEXT.md`. Mark approved the wording.
+- **Not done:** `distill-gists.sh` not run: no gist covers these docs, and running it would only rewrite the seven it maps. B-45 opened, then narrowed to B-46 when upstream fixed the stale Episode prompt.
+- **Wards:** four hold, one not checked (a cold reader learns wards from the Methodology section and template alone). States recorded in the handoff.
+- **Found:** `session-number.sh` offered S367, already Mark's (named in the S366 entry, not as a heading); this session took S368 by hand.
+- **Next:** a cold reader checks the open ward; Mark rules B-46 (which docs get gists); then P2 (Pulse log spell).
+
+---
+
 ## 2026-11-27 · Session S366 (lifeos-prior-art)
 
 - **Number:** relabelled from S354 (S367, 2026-11-27): S354 is the 2026-11-21 Pocket Deck session. Its commits still say S354.

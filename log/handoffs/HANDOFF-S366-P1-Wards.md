@@ -25,11 +25,13 @@ Add **Wards** to how the Collective plans and hands off work, and the rule that 
 
 | Ward | Check that would break it | State |
 |---|---|---|
-| A new agent can learn what a ward is from the Grimoire alone | Read only the methodology section and the template; can you write wards for a sample plan? If not, it is broken | not checked |
-| No outside project is named in the changed docs except via a link to the spec | `git diff` and grep the changed files for the outside project's name | not checked |
-| The rules are short | Each new protocol rule is three sentences or fewer | not checked |
-| Nothing outside the Grimoire changed | `git status` in each member repo is clean | not checked |
-| Mark approved the wording | Mark said so | not checked |
+| A new agent can learn what a ward is from the Grimoire alone | Read only the methodology section and the template; can you write wards for a sample plan? If not, it is broken | not checked (S368: the writer had read the spec, so could not run it fairly; needs a cold reader) |
+| No outside project is named in the changed docs except via a link to the spec | `git diff` and grep the changed files for the outside project's name | holds (S368: one hit, the spec link in Methodology) |
+| The rules are short | Each new protocol rule is three sentences or fewer | holds (S368: two sentences each) |
+| Nothing outside the Grimoire changed | `git status` in each member repo is clean | holds (S368: Collective, OS, sCoRE clean; other members were not in the session, and none were touched) |
+| Mark approved the wording | Mark said so | holds (S368: "commit this") |
+
+**S368 close:** changes 1 to 4 landed (`58b822c`). Change 5 was not run: the spell's map has no gist for these docs, logged as B-46.
 
 ## After P1
 
