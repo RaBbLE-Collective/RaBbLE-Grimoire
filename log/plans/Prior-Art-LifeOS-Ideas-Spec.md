@@ -1,10 +1,11 @@
-# Prior Art: LifeOS ideas for the Collective (behaviour spec, 2026-11-27)
+# Prior Art: LifeOS ideas for the Collective (behaviour spec, S354, 2026-11-27)
 
 ```
 transcribe ~ grimoire >> prior-art ideas from LifeOS, spec only, implementation kept clean // %PRIOR_ART_SPEC%
 ```
 
-> **Status:** 🔵 spec only, nothing built. Awaits Mark's review (Dependency Policy, Behaviour-Spec Isolation step 2).
+> **Status:** 🔵 spec reviewed by Mark (S354: "reads relatively well"), names ruled, nothing built. P1 is next, in a fresh session: `log/handoffs/HANDOFF-S354-P1-Wards.md`.
+> **"Prior art"** is the patent and licensing term for existing work that already shows an idea. Naming LifeOS as prior art records where the ideas were first seen, which is what keeps a later RaBbLE design honest about its lineage.
 > **Asked by Mark (2026-11-27):** "add ideas to the collective but keep implementation untainted."
 > **Prior art:** [danielmiessler/LifeOS](https://github.com/danielmiessler/LifeOS), MIT, read at commit `94bd8f2` (2026-11-18). Credit for the ideas below goes to its author. Ideas are not owned by anyone; the wording, structure and code of LifeOS are, and none of them are carried here.
 > **Related:** [Personal Cosmos](../../RaBbLE-Collective/RaBbLE-Personal-Cosmos.md) · [EnGrAm Architecture](../../RaBbLE-EnGrAm/RaBbLE-EnGrAm-Architecture.md) · [sCoRE Architecture](../../RaBbLE-sCoRE/RaBbLE-sCoRE-Architecture.md) · [Dependency Policy](../../RaBbLE-Agent/RaBbLE-Dependency-Policy.md) · [Novel Ideas](../../RaBbLE-Agent/RaBbLE-NovelIdeas.md)
@@ -37,17 +38,17 @@ RaBbLE already has its own answer to most of the scaffolding (Grimoire, sCoRE Cr
 
 Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is rated **strong**, **good** or **later**.
 
-### I-1. Horizon: the stated ideal against the observed now — strong
+### I-1. Horizons: the stated ideal against the observed now — strong
 
 **Behaviour.** The Pair keeps a short, living statement of what the human is reaching for: purpose, a few goals, the problems in the way, the bets they are making. For each area of life the entity holds two things: where the human says they want to be, and where the evidence says they are. The gap between them is the thing RaBbLE works on, between conversations as well as during them.
 
 **Why it fits.** RaBbLE is a behavioural learning engine: observe, find patterns, infer intent, act. Intent inference has nothing to aim at without a stated ideal. This gives sCoRE a target, and makes "infer intent" mean "infer which part of the horizon this moment serves."
 
-**Lands in.** Personal Cosmos (as a fifth space or a part of the Personal Grimoire) and EnGrAm (as linked items, so a habit entry or a note can point at the goal it serves). sCoRE reads it when routing intent. The human writes and approves it; the entity proposes edits and never writes it alone (matches the Personal Grimoire rule: "the human approves what enters").
+**Lands in.** The Personal Cosmos, which holds everything that is one human's: their Grimoire, Horizons, EnGrAm, ScRiBbLEs, BaBbLE, Xperimental and rablets. Horizons are the Pair's own space there, linked both ways to Grimoire pages and EnGrAm traces, so a habit entry or a note can point at the horizon it serves. (Placement is section 5, decision 3.) sCoRE reads it when routing intent. The human writes and approves it; the entity proposes edits and never writes it alone (matches the Personal Grimoire rule: "the human approves what enters").
 
 ### I-2. Freshness and the check-in — strong
 
-**Behaviour.** Every claim in the Horizon carries when it was last confirmed. When a claim is old, or when observed evidence disagrees with it (activity, captures, Pocket conversations), the entity drafts a correction and asks the human to ratify it. It never silently rewrites what the human said about themselves.
+**Behaviour.** Every claim in a Horizon carries when it was last confirmed. When a claim is old, or when observed evidence disagrees with it (activity, captures, Pocket conversations), the entity drafts a correction and asks the human to ratify it. It never silently rewrites what the human said about themselves.
 
 **Why it fits.** This is the learning loop made visible and consensual. It is also the Anti-Assistant stance: a peer who notices "you said X in August, you have been doing Y since" and says so.
 
@@ -61,13 +62,15 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Lands in.** Pocket and ScRiBbLE capture, EnGrAm storage. RaBbLE picks its own dimensions and shorthand.
 
-### I-4. Done-criteria before the work, each with its own disproof — strong
+### I-4. Wards: done-criteria before the work, each with its own disproof — strong
 
 **Behaviour.** Before non-trivial work starts, write down what done looks like as short statements that can each be checked on their own, and for each, the check that would show it is *not* true. The direction is confirmed with Mark before building. The work is judged against those statements, not against how it feels.
 
 **Why it fits.** The Collective already has epoch gates with exit evidence. This pushes the same habit down into every plan and handoff, where most drift happens (S353 found three idle models and three proportion sets coexisting).
 
-**Lands in.** `RaBbLE-Development-Methodology.md` and the plan template in `RaBbLE-DocTemplates.md`: a "Proof" section with one line per criterion and its check.
+**Name (Mark, S354):** **Wards.** Each ward guards one thing "done" means and names the check that would break it.
+
+**Lands in.** P1 (section 4).
 
 ### I-5. One front door for every judgment — good
 
@@ -77,13 +80,13 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Lands in.** A Grimoire spell plus a short protocol section in `RaBbLE-Agent-Protocols.md`. sCoRE's capability benchmarks would report through it later.
 
-### I-6. Misses sharpen the checks — strong
+### I-6. Misses sharpen the wards — strong
 
 **Behaviour.** When Mark rejects something that passed every check, that is the most useful signal the system gets. In the same session, name the check that would have caught it and add it. The system improves by adding checks, not by growing its prompts.
 
 **Why it fits.** Cheap, cultural and immediate. It also stops AGENT.md and the gists from bloating, which the S322 context diet worked to undo.
 
-**Lands in.** One rule in `RaBbLE-Agent-Protocols.md`, linked to I-5.
+**Lands in.** P1 (section 4).
 
 ### I-7. One append-only record of what happened — later
 
@@ -101,7 +104,7 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Lands in.** TaskViSoR and Pocket. Pairs with I-7.
 
-### I-9. A feedback ledger — good
+### I-9. Misfire log: a feedback ledger — good
 
 **Behaviour.** A complaint, bug, wish or bit of praise can be filed in one line during any session, with its context captured automatically, and triaged later. Filing costs nothing, so it actually happens.
 
@@ -135,6 +138,53 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Lands in.** A Grimoire spell feeding `RaBbLE-Agent/RaBbLE-References.md`; pairs with `ingest-capabilities.sh`.
 
+### I-14. Skills worth rebuilding — good
+
+LifeOS ships about a hundred skills. These are the ones whose *job* is general and worth having in RaBbLE. Each line is the whole brief: what the skill is for. Rebuild each from its line in RaBbLE's voice. Where a line names a method (Five Whys, Iceberg model), that method is public and decades older than LifeOS; learn it from its own sources, not from LifeOS. I read the skills' one-paragraph summaries only, not their bodies.
+
+**Thinking (Crew modes, see I-10)**
+
+| Job | Brief |
+|---|---|
+| Debate | Several agents with different briefs argue a question over a few rounds, disagree for real, and the transcript is shown. Ends with the best path and where they still disagree. |
+| Attack | Agents break a plan into its claims, attack each, steelman the plan, then rank the weaknesses by severity with a fix for each. |
+| First principles | Break a problem down to what is physically or logically fixed, label everything else as a soft limit or an assumption, and rebuild the answer from the fixed parts. |
+| Systems view | Explain a recurring problem by its structure: feedback loops, known system patterns, and the points where a small push changes the most. |
+| Root cause | Investigate a failure without blame using standard methods (Five Whys, fishbone, fault tree) until the cause is a system, not a person. |
+| Scientific method | Fix the goal before looking at evidence, hold several hypotheses that could each be wrong, and gather the cheapest evidence that tells them apart. Scales from a ten-minute debug to a real investigation. |
+| Many angles | Look at the same problem several times, each time through a different lens, to find requirements and edge cases no single pass shows. |
+| Zoom | Hold one question fixed and look at it close up, then from far out, then reconcile the two; surfaces scope mistakes. |
+| Smarter solver | Ask how a far more capable mind with none of our habits would approach a large problem, and turn each difference into a change we can make. |
+| Diverge | Produce several genuinely different candidate ideas in one pass and pick the strongest, instead of one safe idea. |
+| Harmony check | Read a set of rules, plans or members, find where they reinforce, duplicate or fight each other, and recommend changes. Read-only. |
+
+**Reading and research**
+
+| Job | Brief |
+|---|---|
+| Research | Search the web with several agents at a chosen depth. Every claim carries a working link and a confidence mark. |
+| Extract | Pull the ideas that are actually new out of a long source (video, podcast, article), ranked, with at least one contrarian take. |
+| Bias check | Check a source and the studies it cites for skewed data, conflicts of interest and misleading framing. |
+| Frontier map | For a topic, say what the old consensus was, what most people think now, and where the leading thinkers are heading, with links. |
+| Papers | Search and summarise recent academic papers by topic or id. |
+
+**Making and keeping the Collective healthy**
+
+| Job | Brief |
+|---|---|
+| Simplify | For a file, tool or subsystem, map everything that depends on it, label each part as needed, duplicated, dead or over-built, and cut only what no dependent needs, proven by a before-and-after check. |
+| Over-instruction audit | Read an instruction file (AGENT.md, a prompt) and ask of each rule whether a more capable model would make it unnecessary; mark each to cut or keep. Natural partner to the context diet. |
+| Context trim | Shrink an always-loaded file with the human approving each cut: drop what is stale, merge what repeats, move what belongs elsewhere, never lose a directive. |
+| Threat model | Map where the sensitive data is, where the trust boundaries are and what happens if each piece is compromised, kept as a scored risk register. Defensive, own systems only. |
+| Property tests | Strengthen tests by stating rules that must hold for all inputs and letting a tool hunt for counterexamples. |
+| Taste calibration | Show the human a batch of real outputs, collect a score for each, and tune the judge in I-5 until it agrees with the human. |
+| Skill gaps | Read recent work and frustration signals and suggest which new skill or spell would help most. |
+| Teach me | Explain the fundamentals of what is going on in a project, check understanding with questions, and remember what was missed. |
+| Diagram | Sketch an idea as a hand-drawn diagram on a live canvas. |
+| Voice check | Find the patterns that make writing read as machine-made and rewrite them out, keeping the author's voice. |
+
+**Not carried:** skills tied to one person's life or services (local health data, restaurants, finances, specific shops and feeds), macOS-only skills, and LifeOS's own upkeep skills. **Fabric** (the author's separate prompt library, also MIT) is out of scope here; if wanted, it gets its own spec under the same rules.
+
 ---
 
 ## 3. Not carried
@@ -153,21 +203,38 @@ Ordered by fit and cost. Each slice is designed fresh in its owning member; none
 
 | Slice | Ideas | Owner | Size | Gate |
 |---|---|---|---|---|
-| P1 | I-4, I-6 | Grimoire (methodology, plan template, protocols) | small, docs only | Mark approves wording |
+| P1 | I-4, I-6 | Grimoire docs (list below) | small, docs only | Mark approves wording |
 | P2 | I-9 | Grimoire spell | small | P1 |
-| P3 | I-1, I-2 | Personal Cosmos + EnGrAm design | design doc | Mark's calls in section 5 |
+| P3 | I-1, I-2 | Personal Cosmos + EnGrAm design; also bring `RaBbLE-Personal-Cosmos.md` up to Mark's S354 definition (the Cosmos is everything that is one human's) | design doc | decision 3 |
 | P4 | I-10 | sCoRE Crew | medium | P1 (each mode ships with its proof lines) |
 | P5 | I-3 | Pocket, ScRiBbLE, EnGrAm | medium | P3 |
 | P6 | I-5 | Grimoire spell | medium | P1 |
 | P7 | I-11, I-12 | Protocols, RaBbLE-OS installer | small | none |
+| P8 | I-14 | sCoRE Crew (thinking) and Grimoire spells (upkeep), one skill per slice | medium each | P1 |
 | later | I-7, I-8, I-13 | TaskViSoR, Pocket, Grimoire | large | Echo 1 |
+
+**P1 covers these docs** (all in the Grimoire; nothing in member repos):
+
+1. `RaBbLE-Agent/RaBbLE-Development-Methodology.md`: a new "Wards (Adopted)" section beside Drift Prevention: what a ward is, when work needs them (anything past a one-line fix), and that direction is confirmed with Mark before building.
+2. `RaBbLE-Agent/RaBbLE-DocTemplates.md`: it has AGENT.md and CONTEXT.md templates but **no plan or handoff template**. Add both, each with a `## Wards` section (one line per ward, the check that breaks it, and its state: holds, broken, not checked).
+3. `RaBbLE-Agent/RaBbLE-Agent-Protocols.md`: two rules. A ward that could not be checked is reported as not checked, never as holding. When Mark rejects work that held every ward, name and add the ward that would have caught it, in the same session (I-6).
+4. `log/plans/CONTEXT.md` and `log/handoffs/CONTEXT.md`: one line each saying new plans and handoffs carry Wards.
+5. Regenerate gists (`spells/distill-gists.sh`) so every agent sees the rule.
+
+Existing plans are not retrofitted; they gain wards when next touched.
 
 ---
 
 ## 5. Decisions for Mark
 
-1. **Approve this spec** as the only bridge (isolation rules, section 0)? Or ask for a rewrite where it reads too close.
-2. **Names.** Proposed: **Horizon** for I-1 (it echoes `new-horizons`), **Proof lines** for I-4, **Misfire log** for I-9. Your call; nothing is named yet.
-3. **Where Horizon lives.** A fifth Personal Cosmos space, or a part of the Personal Grimoire?
-4. **First slice.** P1 is docs-only and touches every future plan. Start there?
-5. **Anything to drop or add** from section 2.
+| # | Decision | Ruling |
+|---|---|---|
+| 1 | Is this spec the only bridge? | ✅ S354: yes, it "reads relatively well". Port the best skills (added as I-14). |
+| 2 | Names | ✅ S354: **Horizons**, **Wards**, **Misfire log**. |
+| 3 | Where Horizons live | 🟡 open. Agent's recommendation below. |
+| 4 | First slice | ✅ S354: P1, docs first, in a fresh session clean of LifeOS context. |
+| 5 | Drop or add ideas | ✅ S354: add the best skills (I-14). |
+
+**Decision 3, recommendation: Horizons get their own space in the Cosmos.** The Personal Grimoire is a manual: what the human knows, has learned and has built, mostly settled, reviewed occasionally. Horizons are aims: what the human wants, checked against evidence, going stale and getting re-confirmed, and read by sCoRE on nearly every turn. Different job, different rhythm, different reader. That gives the Cosmos three clean tenses: **EnGrAm** is what happened, the **Grimoire** is what is known, **Horizons** are what is wanted. They link to each other freely.
+
+The Collective already has the same split without naming it: its Grimoire holds the manual, and its horizons are the Roadmap and `registry/epochs/current.epoch.yml` (each member's milestone). Mark's alternative, each Grimoire page carrying its own horizons as goals and roadmap ideas, matches that Collective pattern and works for project-shaped aims. It fits life-shaped aims (health, relationships, money) less well, because those have no Grimoire page to hang from.

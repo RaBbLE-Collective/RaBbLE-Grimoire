@@ -11,6 +11,7 @@ fresh agent. One file per work thread. When the work is done, move to `done/`.
 
 ## Active (pending implementation)
 
+- `HANDOFF-S354-P1-Wards.md`: **start here** for Wards (P1 of the LifeOS prior-art spec): docs only, Grimoire only, and do not open LifeOS.
 - `HANDOFF-S350-Mapper-and-Unified-Render.md`: RAM-run board mapper, unified render surface (web + Pocket), boot animation.
 - `HANDOFF-S350-Portal-Chat-and-Pockets-Tab.md`: portal home chat, cross-surface conversations, Pockets tab to workbench, dev proxy.
 
