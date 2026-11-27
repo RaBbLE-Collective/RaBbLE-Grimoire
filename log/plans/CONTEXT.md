@@ -18,6 +18,8 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 
 | Plan | Status |
 |---|---|
+| `Drift-Audit-S364.md` | 🟡 S364: why the rules were not followed, what was fixed, and the ordered queue before v0.1.1 |
+| `Portal-Plan.md` | 🟡 S363: the new portal page in World; not started |
 | `Unified-Entity/` | 🟡 S321 (2026-11-10): one puppet and render schema for every surface. Spec `Unified-Entity-Puppet-Spec.md` (draft 10b, 38 rulings; S323: Pocket's occlusion is canonical, emotion states are to exist); **read `Unified-Entity-Canon.md` first** (the rules in force, one page); live 3D rig in `live/`, rebuild with `./build.sh`. Rig baseline accepted; expression layer, spec consolidation and registry are next |
 | `EP1-Staging-and-Grimoire-Audit.md` | 🟡 S248 — the path to air: gate truth, roadmap rewrite (done), de-bloat, public face, post-air user scaffold. Supersedes Entity-Face W3 |
 | `EP1-Entity-Face-Plan.md` | 🟡 S234 — W0–W2 done + live on dev (five-beat face, "wake RaBbLE"); G10 sign-off pending; W3 → Staging plan; W4 (accounts direction) open |
@@ -27,7 +29,9 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 | `Pocket-Foundling-Open-App-Plan.md` | 🟡 S308 — open entity default built + flashed (panel unverified); Foundling app (SDK only; SA for now, Apache flip later) next; done/not-done ledger and roadmap inside |
 | `Pocket-Release-Entities-Companion-Plan.md` | 🟡 v0.3 (S288), Opus-reviewed twice: releasable firmware, Entity-transplant, desktop companion, dad's WillowClone first. Gated by B-24/B-25/B-27 |
 | `Pocket-Web-Flasher-Plan.md` | 🟡 S325 v0.2: 1.75C board + web companion (`RaBbLE-Pocket/companion-app/web`, pocket.joinrabble.world, early-access gate, firmware in private R2) built and tested locally; not deployed, not on hardware yet; durable sCoRE accounts still wait on Accounts A1 |
+| `Pocket-Deck/` | 🟡 S354 (2026-11-21): Pocket Deck page on NeBuLA (deck + mock Pocket mirror), device parity, wave 2 progress; rulings D1-D7; parked, next in HANDOFF-S354 |
 | `Pocket-Pairing-Plan.md` | 🟡 S346 (2026-11-17) v0.1: Pocket account pairing (R6/AC7): mint-and-write via the companion Worker `/api/pair` (built, page UI is a proposed patch, not on hardware, not deployed), device-code flow and firmware 401 state designed; guest keys and `BEAM_DEVICE_TOKEN` untouched; open questions for Mark inside |
+| `Collective-MCP-Plan.md` | 🟡 S365 (2026-11-24): Collective MCP in sCoRE `/mcp`; tools and OAuth login connector built and tested (Architect gets the Collective Grimoire, other accounts a personal R2 one); undeployed; next Collective writes (agent-inbox branch) |
 | `Pocket-Seam-Slot-LVGL-Design-Note.md` | 🔵 2026-11-05: panel/touch split adopted by Mark (LVGL types leave the board contract); companion to the Reorg plan; nothing implemented |
 | `Pocket-Parity-Sim-Spec.md` | 🔵 S281 v0.1: sim must run the device's own LVGL code (time, sCoRE, icons, fonts) before promo renders |
 | `OS-Settings-App-Plan.md` | 🔵 sketch — the display manager is its first piece |
@@ -56,7 +60,7 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 | `Collective-Architecture-Audit-2026-07-04.md` | reference — S193 findings; open items tracked in the PROGRESS ledger below |
 | `Collective-Architecture-Audit-PROGRESS.md` | 🟡 S196 ledger — Batch 1 landed; decisions + restructures deferred |
 | `Collective-Context-Diet-S322.md` | 🟡 S322: context-cost audit and fixes (log rotation, lean door, hub indexing), entity-definition drift map, D3 proposal, ambient-loop proposals. Decisions for Mark listed at the top |
-| `Prior-Art-LifeOS-Ideas-Spec.md` | 🟡 S354: ideas from LifeOS (MIT) as a behaviour spec only; implementing agents never see the LifeOS source (Behaviour-Spec Isolation). Horizons (own Cosmos space), Wards, the Pulse log (murmurs, ripples, WhimPuLsEs), skills by job (I-14) with A/B against the originals; slices P1-P8. P1 next via `HANDOFF-S354-P1-Wards.md` |
+| `Prior-Art-LifeOS-Ideas-Spec.md` | 🟡 S366: ideas from LifeOS (MIT) as a behaviour spec only; implementing agents never see the LifeOS source (Behaviour-Spec Isolation). Horizons (own Cosmos space), Wards, the Pulse log (murmurs, ripples, WhimPuLsEs), skills by job (I-14) with A/B against the originals; slices P1-P8. P1 next via `HANDOFF-S366-P1-Wards.md` |
 
 ## Completed plans
 

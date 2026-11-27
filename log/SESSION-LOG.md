@@ -8,25 +8,159 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-27 · S354 (lifeos-prior-art)
+## LATEST — 2026-11-27 · S366 (lifeos-prior-art)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S354: LifeOS ideas as a clean-room spec; Horizons, Wards, murmurs and ripples named
+**This session:** S366: LifeOS ideas as a clean-room spec; Horizons, Wards, murmurs and ripples named
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44 open.
-**Next:** P1 Wards from HANDOFF-S354 (fresh session); S353 W2-5/6 unchanged
+**Next:** P1 Wards from HANDOFF-S366 (fresh session); S353 W2-5/6 unchanged
 
 ---
 
 
 
-## 2026-11-27 · Session S354 (lifeos-prior-art)
+## 2026-11-27 · Session S366 (lifeos-prior-art)
 
+- **Number:** relabelled from S354 (S367, 2026-11-27): S354 is the 2026-11-21 Pocket Deck session. Its commits still say S354.
 - **Repos:** Grimoire only (docs). Branch `claude/fervent-darwin-24bo93` (cloud session). LifeOS read from a scratch clone outside every repo; no other member touched.
 - **Asked:** look into cloning or porting danielmiessler/LifeOS (MIT) into RaBbLE-OS and the Collective. Mark chose route B: ideas into the Collective, implementation kept clean.
 - **Done:** `log/plans/Prior-Art-LifeOS-Ideas-Spec.md`, a behaviour spec under the Dependency Policy's Behaviour-Spec Isolation: 14 ideas (I-1 to I-14, including about 30 skills described by job only), slices P1 to P8, rulings table. Cold-start `log/handoffs/HANDOFF-S354-P1-Wards.md`.
 - **Rulings (Mark):** spec is the only bridge; names **Horizons**, **Wards** (was "proof lines"), signals: murmurs (gut: GruMbLE, ChuCkLE) and ripples (felt: TreMbLE, SpaRkLE); Horizons are their own Cosmos space, linked from Grimoire roadmap and goal items; rebuilt skills get A/B tested against the LifeOS originals, which may then be integrated directly or ported more closely; port the best skills; P1 first, docs only, in a fresh session clean of LifeOS context. The Personal Cosmos is everything that is one human's (Grimoire, Horizons, EnGrAm, ScRiBbLEs, BaBbLE, Xperimental, rablets); `RaBbLE-Personal-Cosmos.md` lags that and is in P3.
 - **Signals, final:** the Pulse log holds murmurs (GruMbLE, ChuCkLE), ripples (TreMbLE, SpaRkLE) and WhimPuLsEs (wishes, typed with the commit impulse they would become: mend, spark, harmonize and so on; a granted WhimPuLsE's commit names its entry). Nothing open.
-- **Next:** P1 from HANDOFF-S354 in a fresh session; the S353 thread (W2-5/6) is unchanged.
+- **Next:** P1 from HANDOFF-S366 in a fresh session; the S353 thread (W2-5/6) is unchanged.
+
+---
+
+## 2026-11-24 · Session S364 (onboarding-coherence)
+
+- **Repos:** all doors; code in Aether, Pocket, OS, Grimoire. Committed locally, nothing pushed, nothing installed or flashed.
+- **Asked (Mark):** rules ignored or not findable; audit onboarding, docs pass, more comments and readable code (C first), all UI is Aether and NeBuLA, Firefox rebuilt, drift down towards v0.1.1.
+- **Work:** `RaBbLE-Rules.md` synced into 11 doors, `RaBbLE-Code-Style.md`, `rules-check.py` (sync-rules, door-check, code-lint, design-lint, palette) in the pre-commit hook of every repo, `AGENTS.md` for Codex; doors 59 findings to 0; Firefox on its own tokens; Pocket renderer, motion and ADPCM commented and 57 sources laid out, machine code identical (68 compared, 0 differ), host suite 39/39.
+- **Found, not fixed:** race in `raster.c` `rc_get` (both cores, one slot). Queue: `log/plans/Drift-Audit-S364.md`.
+- **Mark to run:** `bash RaBbLE-Aether/themes/install.sh apply firefox`, `dotctl apply firefox` (blank-page colour), restart Firefox.
+
+## 2026-11-24 · Session S363 (pocket-deck-portal-park)
+
+**Repos:** Pocket, NeBuLA, Grimoire. **Work:** Orbit back chip says RaBbLE and takes the side colour (cyan Applets, magenta Settings), flashed keep mode; mock glass battery bolt and Wi-Fi size, mirror feeds battery; real docked parity capture and findings (mean diff about 11.5, mesh nodes and ring weight left); Portal plan written (new portal.html in World, guest demo, Collective/Grimoire right column). Palette already in 0.1.4. **Left:** Deck UI usability (Home, Settings, FW manager) and the portal are not started in code; Mark picks both up in a new session. **Handoff:** `log/handoffs/HANDOFF-S363-Deck-Parity-Portal.md`, plan `log/plans/Portal-Plan.md`. Dev servers :8799 and :8080 left running.
+
+## 2026-11-23 · Session S362 (boot-login-tty-pocket-0.1.4)
+
+- **Repos:** OS, Pocket, Grimoire. OS and Pocket committed locally, nothing pushed.
+- **Asked (Mark):** GRUB never shows, black screen boot to login, login crashed, themed pre-login TTY, TTY glyphs wrong, bigger TTY text, publish latest Pocket firmware to R2.
+- **Login crash, root cause:** greeter sway lost the Plymouth DRM-master race (journal: libseat "Device or resource busy", session closed 11 ms later). `rabble-sddm-compositor-wait` never retried: Fedora `start-sway` runs sway under `systemd-cat`, so sway's output goes to the journal and the wrapper's EBUSY grep read an empty file. Wrapper now retries on a non-zero exit within 5 s (20 tries, 0.5 s). Not deployed, not tested on a real greeter start.
+- **GRUB:** installed grub.cfg is `timeout_style=hidden timeout=3` (any key in that window shows the menu; Esc or Shift). Mark ruled: keep hidden. Deck theme and fonts are installed. A Windows entry exists.
+- **TTY:** `rabble-console-font.service` now also paints the Aether palette on tty1-6 before getty (RABBLE_TTY=1 mode of `rabble-tty-palette.sh`); new themed `/etc/issue` template; zsh prompt uses `┌ └ >` on `TERM=linux`. A logoless fastfetch on TTY was tried and reverted at Mark's call. Font size is at the kernel ceiling (ter-v32b, 16x32, 240x75); the sextant logo glyphs need kmscon (Fedora 44 has 10.1.1) or a custom font: proposed, not started.
+- **Pocket 0.1.4:** rebuilt all four images (175b and 175c, RaBbLE and Foundling), staged, uploaded with `release-firmware.py 0.1.4 --upload remote`; manifest and all 16 parts verified by size and sha256. Builds not run on hardware (includes S357 serial-touch commit, unflashed, and S358 palette commits). 0.1.3 stays in the manifest.
+- **Answered, not built:** cage is wlroots too, same race, no gain; niri can run the greeter via CompositorCommand (architecture call, kept sway for now).
+- **Left uncommitted, not mine:** `ansible/roles/boot/plymouth/tasks/config.yml`, `config/niri/config.kdl`.
+- **Mark to run:** `layerctl apply boot` (check `grep -c min_live_s /usr/libexec/rabble-sddm-compositor-wait` is 1), `dotctl apply zsh`, reboot; then `journalctl -b -t sway` for busy-then-retry.
+
+## 2026-11-23 · Session S361 (tmp-rescue-niri-resize)
+
+- **Repos:** Grimoire, OS. Nothing pushed, nothing committed in OS.
+- **Asked (Mark):** triage `/tmp` before a reboot and keep what is worth keeping; then make niri windows resizable by dragging an edge.
+- **/tmp rescue:** Crew reports S333 to AC2 (NiBbLE reviews 1 to 5, AC1/AC2 reviews, CoBbLE/CrumBbLE notes, crosstalk, Hermes survey) and five one-shot scripts copied to `log/archive/crew-reports-S333-AC2/` with a README index. gitleaks clean (one test-secret false positive allowlisted in `crumble-smoke.sh`). AC2 findings (refresh race `accounts.py:276-289`, silent console mailer) were not re-checked against current code. Left in `/tmp`: `pocket-deploy` (stale copy of `RaBbLE-Pocket/companion-app/web`), screenshots, logs, venvs, probe scratch, `claude-1000/`.
+- **Niri resize:** built in already: Mod+right-drag resizes, Mod+left-drag moves, double-click an edge for full width or auto height. Plain edge-drag is not possible with `prefer-no-csd` (niri FAQ: no resize handles then, and niri draws none). Options were drop `prefer-no-csd` (loses niri border and uniform corners on CSD apps) or write a niri patch or upstream PR (few hundred lines of Rust, recurring rebase). **Mark ruled: accept the quirk. No change.**
+- **Touched:** a three-line comment above the resize binds in `RaBbLE-OS/config/niri/config.kdl` documenting the mouse gestures. Uncommitted: the OS tree already carries S359's uncommitted edits, including that file.
+- **Not verified:** the Mod+right-drag behaviour on Mark's desktop (no live-desktop testing).
+
+---
+
+## 2026-11-23 · Session S360 (boot-chain-render)
+
+- **Repos:** NeBuLA, Aether, OS, Grimoire, Collective. Committed, not pushed. Not deployed: `apply-aether.sh --boot` is Mark's to run.
+- **Asked (Mark):** lock screen like the login; login with a new entity (rendered, or live NeBuLA in Quickshell); Plymouth redrawn (brandmark, entity with portal outlines first and then the eyes, new log); a process to redraw all this when NeBuLA or Aether change; GRUB reworked, perhaps as the Deck; can the Claude crab have several colours.
+- **NeBuLA:** `ui/entity-face.js`, the face on any 2D context (no DOM): `FACE_BOOT` (rims, voids, eyes), a loop that closes, live poses; runs inside QML's Canvas (`adaptQmlContext`). `rig-face` got a `reveal` hook; 19 of 19 web renders pixel-identical.
+- **Process:** `RaBbLE-Aether/themes/boot` (`boot.json`, `bootlog.json`, `build.mjs` with a stamp of every input) and the spell `boot-art.sh check | build | shots`. NeBuLA and Aether builds say when pictures are behind; `apply-aether.sh --boot` refuses old ones. Guide: `RaBbLE-OS/layers/RaBbLE-OS-Boot-Art.md`.
+- **GRUB:** the Deck, menu, countdown, console and editor in its screen. Found: theme fonts were named "Regular Regular" and never matched; console text was black on black.
+- **Plymouth:** runs on the system's clock, frames skipped when slow; found its magenta was still the old one (a float `palette.py` cannot see; now generated).
+- **Login and lock:** one QML picture (`themes/qml`), entity live. Lock is Quickshell (Fedora's); `rabble-lock` hands over to hyprlock on any failure.
+- **Verified:** GRUB and plymouthd in QEMU (4K), greeter and lock in headless sway, lock with PAM allow and deny, killed, missing, broken, never-locking, called twice; installer in a throwaway root; `ansible-playbook --syntax-check`; design-lint 0; palette check.
+- **Not verified:** real hardware boot, real PAM stack, niri and Hyprland taking over a dead locker (sway does), CPU of the lock on the real GPU (software GL: 45% of a core in use, 20% quiet, then still).
+- **Crab:** two colours is all its theme has: body, and eyes (`clawd_background`). Now magenta with cyan eyes.
+
+## 2026-11-23 · Session S359 (aether-native-themes)
+
+- **Repos:** Aether, NeBuLA, OS, Grimoire, Chrysalis, Collective. Not pushed.
+- **Asked (Mark):** gallery keys showed a red accent on active and no magenta; old magenta and red still about; one cohesive theme; Aether holds native and web themes and installs cleanly on the OS; magenta to cyan and cyan to magenta keys.
+- **Keys:** the gallery's active row never listed magenta (cyan, violet, green, red). Now every accent, red only as a verdict. New `.rabble-btn-magenta-cyan`, `.rabble-btn-cyan-magenta` (edge, active, filled with `-primary`), `--rabble-flow-*` in OKLab (OKLCH bands on a fill). A lit or disabled primary had a dark label on a dark key: fixed.
+- **Why things read red:** (1) shades made from the old magenta, invisible to a hex search: muted `#c42060`, Kvantum `#cc2060`, logo `#bf0050`, SDDM, the Plan app, High Entropy pages. `palette.py check` now refuses the hue band 331 to 341. (2) magenta tints laid over transparent turn maroon on the void: the ladder is over `--rabble-raised` now.
+- **Native themes moved to `RaBbLE-Aether/themes`:** GTK3, GTK4, Qt, KDE, Kvantum, Waybar style, Kitty, Mako, Fuzzel, swayOSD, yazi, Claude, Plan app, SDDM, Plymouth, GRUB (Firefox and VSCodium were there). One list (`manifest`), one installer (`install.sh`: apply, status, diff, remove with restore, `--system`). dotctl bundle `aether` and the Ansible roles run it. Qt, KDE, Claude, Plan, muted theme are generated (`spells/aether_native.py`). Catppuccin and the cyan GTK layer retired to Chrysalis.
+- **Claude Code greys (Mark asked):** not from S358; its theme set 10 keys and the greys were Claude Code's own (same in four versions on disk). Could not confirm they were once darker. Theme now covers them, darker and violet-tinted.
+- **Verified:** gallery tests pass; design-lint 0 errors; palette check; installer in a throwaway home and root; GTK3, GTK4, Dolphin, SDDM, Mako, Fuzzel rendered in a headless compositor; `ansible-playbook --syntax-check`.
+- **Not verified:** nothing deployed on Mark's desktop; Ansible roles not run (sudo); Plymouth and GRUB only re-pathed, not booted; KS install path not run.
+- **Still drawn outside Aether and NeBuLA:** ScRiBbLE's ink (is the app), Pocket portal.js image blits (3, device captures), niri, Hyprland and hyprlock colour lines (synced), fastfetch art (nebula_glyph). World front page still `backend="alive"` until a NeBuLA release.
+
+---
+
+## 2026-11-23 · Session S358 (aether-nebula-dedupe-gallery)
+
+- **Repos:** NeBuLA, Aether, Grimoire, Collective. `new-horizons`, not pushed.
+- **Done:** NeBuLA: floor and graph share `_graph-scene.js` (1,250 lines to 746), scalar helpers once in `utils/math.js`, label-style id bug fixed. Aether: derived tokens defined once per theme scope, muted theme not repeated, 17 unread keyframes, the unreleased alias classes, `rabble.css` and `npm run cast` removed; `.rabble-brand-flow` reads the poles. New design gallery (`RaBbLE-NeBuLA/gallery/`, doc `RaBbLE-NeBuLA-Gallery.md`) replaces both `examples/gallery.html`.
+- **Verified:** Aether specimens pixel-identical old vs new CSS except the wordmark under a violet pole (intended). Floor and graph API output same in old and new builds except the fixed label. `alive`, `deck`, `gallery` tests pass. `unified`, `effects`, `orbit` fail exactly as before this session.
+- **Found, not fixed:** `orbit.playwright.mjs` throws `FACE is not defined` (since the S357 rescue). `cast-aether.sh` targets a World folder that no longer exists; palette `.json`/`.scss` have no readers; `dev-serve.sh` embeds an old copy of `dev-cdn.js`; `--rabble-gradient-*` has no readers outside one Xperimental demo.
+- **Second half (Mark's review):** Atlas merged into the gallery (markup view; Studio reads the same list). Rounded keys (`-soft`, `-round`, `-circle`). Gradient contrast: primary stops were 1.07:1, now 3.15:1 and 8.3:1 through `--aether-grad-mid`, plus `--aether-grad-hold`. Doors, floor, Three.js backend, Grimoire ring, old minis retired to Chrysalis; `<rabble-graph>` rewritten in Canvas2D; Crew minis and `createEntityBody` (infinity, any angle) on `rig-face.js`; `elevation` attribute on the alive entity; World's 13 dead files removed. NeBuLA bundle 365 to 311 kB. Plan for the rest: `log/plans/Thin-Shells-Plan.md`.
+- **Third part (Mark's rulings):** `alive` renamed **nimbus** (alias kept); tiers stable / in progress / High Entropy with measured cost; `nebula.high-entropy` bundle with Ball, Rave, Body rig, Fourier, Matrix; Studio to Chrysalis; Crew faces have opposed poles (`color_pole`, proposed); nimbus stroke pass about 10 percent faster, pixel-identical. Correction: the S353 U8 row calling drop `entity-rig` older than `specs/rig/entity-rig-demo.html` is wrong, they are different programs.
+- **Wordmark:** `.rabble-brand-flow` blends pole to pole in OKLCH through violet; the pole hold added earlier this session had left a flat magenta block (Mark caught it).
+- **Fourth part:** Pocket mirror no longer zooms in on load. Gallery: 41 controls to 26, each with a measured effect, plain labels, changed parts outlined, Compare. `design-lint.py` (251 errors to 0 across six members), World's OS page and legacy layer, ScRiBbLE fallback bug. Docs: Design-System, generated Design-Reference, Colour-Roles proposal, Cohesion audit, Renderer decision.
+- **Fifth part (Mark's rulings):** cyan low energy, magenta high, RaBbLE in equilibrium (Colour-Roles rewritten around it; "cyan is you" withdrawn). Crew second colour = partner, on trial. Deck display blank when nothing is slotted, `screen="off"` blanks it.
+- **Sixth part:** Crew faces as ink families (`color_face`, a set of two, flip-safe), GoBbLE oil slick (`setSlick`), print specimen, polarity trial theme (gallery only), deep-red candidates. Colour-Roles rewritten with Mark's directions; mirrored partners withdrawn.
+- **Seventh part:** colour grammar extracted from the VSCode Aether theme (Mark: most on brand, magenta is active) and applied in Aether: ladder tokens, neutral at rest, cyan names, `.rabble-btn-primary`. Polarity trial and energy specimen withdrawn. Crew ink families kept for now.
+- **Eighth part:** round outside, hard inside: windows 10px (cap) with the flowing cyan and magenta ring on the one in focus, everything inside square. Waybar moved to the colour grammar (headless render only, not deployed). Magenta and red candidates measured and put on trial in the gallery.
+- **Ninth part:** colour became data (Mark): `registry/palette` + `spells/palette.py` (apply, check, report). Magenta `#ff2d9b`, red `#d60000` carried through eight repos. Waybar, Kitty, NeBuLA and the console ring now inherit. An older palette found and removed from Kvantum, GTK3, Hyprland and Ansible. Entity goldens and the sCoRE face fixture re-recorded (colour only). Red is an edge, not a fill (Mark).
+- **Tenth part:** RaBbLE-OS's stale GTK themes and Waybar `.ref` retired to Chrysalis (local, not pushed); dotctl `gtk4` and `themes` bundles removed, so `apply all` is safe; Waybar reload keeps its config; `RaBbLE-OS/apply-aether.sh` deploys the look in one command.
+- **Eleventh part:** Mark's first run of it applied the dotfiles, VSCodium and GTK files, then stopped at `papirus-folders` (it calls sudo itself). Fixed: that task runs as root, gsettings uses the user's own bus (facts gave uid 0), Bibata is only selected if installed, and an Ansible failure no longer skips the reload. Not rerun yet. Boot art and wallpaper: later (Mark). NiBbLE: leaning orange, unruled.
+- **Twelfth part:** Mark reran it: desktop good. fastfetch had kept the old magenta (own Ansible tag, blended art, 256-colour codes). Art regenerated by `palette.py apply`, generators read the data, shells use true colour from a generated `rabble-palette.sh`, `check` refuses 256-colour codes in RaBbLE-OS, `apply-aether.sh` runs the fastfetch tag. `ls` archives are yellow, not red.
+- **Thirteenth part:** red `#d60000` was too hard on the eyes (Mark: the old magenta, a bit redder). Red is now `#ff2d4d`, one data change. zsh command line: cyan when found, magenta while not (Mark).
+- **Fourteenth part:** Waybar was too plain (Mark): per-module colours back at 82%, states on a tint.
+- **Fifteenth part:** fastfetch is a dotctl bundle (no sudo); the text console palette is reachable (`--tags palette`) and in `apply-aether.sh`; terminal files deployed by the agent at Mark's request (kitty, fastfetch, zsh, bash; files only). Qt/KDE and login/boot: another session, `log/handoffs/HANDOFF-S358-OS-Aether.md`.
+- **Sixteenth part:** the zsh prompt still used 256-colour `%F{160}` red (the harsh one): now by name, and `check` looks for that form. VSCodium's old lower-case theme file is removed by Ansible; its main process was from 13 November and needs a full quit.
+- **Seventeenth part:** Mark's bar had not reloaded (likely the script was edited while it ran); reloaded at his request, `apply-aether.sh` now reads whole before it starts and reloads before Ansible. VSCodium's 10 stored hashes match the files: the corrupt notice is the old process.
+- **Eighteenth part:** gallery page Red on trial (swatches); unknown commands no longer bold. Public sites are still on Aether 0.1.0 (old colours) until a release.
+- **Nineteenth part:** red is `#ff2d6a` (Mark, by eye beside the magenta). Trial page removed.
+- **Close:** dev server checked in a browser: gallery, World and the Pocket page with `?nebula=local&aether=local` use `#ff2d6a` and `#ff2d9b`; the Pocket page opened directly loads released Aether 0.1.0 (old colours). Mark's dotfiles match the repo. Not done: `apply-aether.sh` with sudo after the last red (VSCodium, GTK, text console), then quit VSCodium fully. Nothing pushed. Open: NiBbLE (leaning orange), Qt/KDE, login/boot, Exo 2, yazi, bat.
+- **Next:** Mark reviews in a headed browser (restart dev-serve first); rule on the items above and on merging World's Catalog into `specimens.js`.
+
+---
+
+## 2026-11-23 · Session S357 (s356-rescue)
+
+- **Repos:** NeBuLA, Pocket, Grimoire. `new-horizons`.
+- **Done:** Rescue after the S356 usage limit. Committed the unfinished serial-touch work: NeBuLA `pocket-touch`/`pocket-button` events and intent-driven Orbit slide; Pocket firmware `>orbit=touch:down|move|up:X:Y` (orbit_stouch_*). Swept stray session event logs.
+- **Unverified:** JS syntax-checked only; firmware not built (no IDF here), not flashed; `orbit.playwright.mjs` additions not run.
+- **Next:** build firmware, run the Orbit playwright test, flash in keep mode; then HANDOFF-S356 items.
+
+---
+
+## 2026-11-22 · Session S356 (pocket-flasher)
+
+- **Repos:** NeBuLA, Pocket (companion-app/web + firmware), Aether, Grimoire. `new-horizons` everywhere.
+- **Asked:** Mark's sketch: Deck shell hardware (shoulders, power, volume wheel, Start/Select, D-pad left), six flasher screens, Orbit control over serial and a mock Orbit that matches the device; then audits of NeBuLA and Aether against RaBbLE feel vs AI tells, and a Settings Orbit rework.
+- **Done:** Deck shell; flasher tabs + serial Orbit + status strip; `>orbit=view` firmware and mock Orbit renderer (device parity 5 to 7 mean diff on Home/Volume/Applets); firmware 0.1.4 flashed in keep mode; NeBuLA and Aether identity audits with renders; Aether hard-edge look made the default on dev; Settings Orbit regrouped (Sound, Sleep & wake, System; Level becomes Calibrate).
+- **Also done:** Settings additions built and flashed (Clock, Battery, Shake to wake, Wi-Fi power; 3fc5aaa), parity on all new pages 4.3 to 4.5; NeBuLA identity pass (re-graded); Aether default promotion checked on World, Pocket, ScRiBbLE, BaBbLE.
+- **Not done:** glyph set not picked (proposal page built), mid-slide mesh mirror, Text page device capture, battery in the strip, release/publish (nothing published).
+- **Next:** HANDOFF-S356-Pocket-Flasher.md.
+---
+
+## 2026-11-22 · Session S355 (pocket-deck-parity)
+
+- **Repos:** Pocket (companion-app/web), NeBuLA (backends, elements, registry output), Grimoire (registry, golden baselines, plan). `new-horizons` everywhere.
+- **Asked:** pick up the parked Pocket work: D7 swap retune, finish the Deck mirror, then Parity (mock must match the real Pocket), Deck/flasher cleanup.
+- **Done:** Deck mirror finished and committed (state poll, no dock on connect, Parity docks only for the capture, `portal_test.py` green). D7: swap 0.6 s, `arc_fu` 75 to 30 (bow about 15 px; min well gap 27.8 px, no touch), swap baselines re-recorded, Pocket flashed twice in keep mode (wifi connected, key present after). Deck: one display (status + screen share a frame), outlines no longer fold at the cradle corner, wider spacing on face buttons and D-pad, D-pad up/down walk controls and left/right change tab, magenta palette, tall layout status strip fixed. Mock Pocket: two small side buttons + USB-C slot, no IMU rotation, glass (clock, mode icon, Wi-Fi/sCoRE row, ring, two badges), device look on `pocket_web` (flat backdrop, no soft glows, thin mesh, no scanline overlays). Parity run headless against a real frame (verified sha256): mean pixel diff in the circle 24 to 14.
+- **Fixed:** the unified backend fast-forwarded the sim on the host's `t: Date.now()` (eyes vanished, `thinking` flashed the screen); NeBuLA styles never reached the mock's shadow root, so at DPR 2 the entity was double size and off-centre.
+- **Not done:** web lag unmeasured; Parity score on Mark's GPU not seen; mesh node look, eye and portal size/crispness, ring colour split and Wi-Fi icon size still differ from the real frame; battery not fed to the glass; NeBuLA Playwright tests not run (no Node playwright here); swap depth fade ruling, hands-on checks, listening fps, W2-7 effects port, W2-10/11 untouched.
+- **Next:** Mark runs Parity (Y) and reads the fps line; then HANDOFF-S355 (mesh/eye match, lag profile), W2-7.
+---
+
+## 2026-11-21 · Session S354 (pocket-deck-unified-entity)
+
+- **Repos:** Pocket (companion-app/web, firmware, sim), NeBuLA (backends, elements, effects), Grimoire (registry, golden, spells, plan, evidence). `new-horizons`.
+- **Asked:** redesign the Pocket page from Mark's sketch as a NeBuLA-drawn handheld "Pocket Deck" whose mock Pocket mirrors the real one, and fold in the NeBuLA/entity wave 2, with a Sonnet fan-out; agents may flash and shoot (keep mode, never Wi-Fi or key).
+- **Done:** plan + rulings D1-D7 in `log/plans/Pocket-Deck/`. Web: unified 2D backend with profiles (W2-5), `<nebula-deck>` and `<nebula-pocket>`, the Deck page (panels, drawer, Captures, Entity, Parity, Debug as a panel), effect host + yield ladder and 13 registry keys (W2-6), old pocket-entity.js deleted. Device: generated header, Canon swap and turn, `>entity.*` console with a 5 s dock lease and full state (W2-3/W2-12), cached rotated glass sprites (the 30 fps cause), tilt + reduced infinity in NeBuLA lite (W2-14), golden head-on retune (W2-4b). Pocket flashed in keep mode (Wi-Fi, key, Linked kept; NVS backed up). `flash-pocket.sh` token check fixed for the nested status. Dev path: `:8799/?nebula=local` proxies the NeBuLA watcher.
+- **Rulings (Mark):** Deck as the Pocket manager; state mirror + shot parity; device gate cleared; agents may flash (keep); the Pocket runs undocked (dock only for a capture); swap 1.45 → 0.7 → 0.4 s built, then 0.6 s with less eye separation (D7, not built).
+- **Not done:** D7; the Deck mirror page work is uncommitted and untested (tree + `wip/*.patch`); W2-7 effects, W2-10, W2-11; listening still 30-34 fps on the device; Mark's hand checks (tilt, roll, voice turn).
+- **Next:** HANDOFF-S354: D7 swap retune, finish the mirror, depth-fade ruling, W2-7.
+---
 
 ## 2026-11-18 · Session S353 (unified-entity-orchestration)
 

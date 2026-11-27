@@ -1,0 +1,2 @@
+{"ts":"2026-11-24T18:11:19Z","type":"start","key":"103e7bdd-72c6-4015-83f9-b67b4e72dbc6","harness":"rabble","provider":"anthropic","model":"claude-sonnet-5-5","confidence":"exact","label":"S365","pid":167550,"cwd":"/home/rabble/RaBbLE-Collective","started":1795542488,"native_id":"103e7bdd-72c6-4015-83f9-b67b4e72dbc6"}
+{"ts":"2026-11-24T18:11:19Z","type":"label","key":"103e7bdd-72c6-4015-83f9-b67b4e72dbc6","harness":"rabble","provider":"anthropic","model":"claude-sonnet-5-5","confidence":"exact","label":"S365","topic":"collective-mcp-oauth"}

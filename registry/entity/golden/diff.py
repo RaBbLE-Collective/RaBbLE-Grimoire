@@ -57,11 +57,14 @@ def sheet(a, b, d, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default=str(HERE / "out/device")); ap.add_argument("--web", default=str(HERE / "out/web"))
-    ap.add_argument("--out", default=str(HERE / "out/report")); ap.add_argument("--only", nargs="*")
+    ap.add_argument("--out", default=str(HERE / "out/report")); ap.add_argument("--set", default="head_on", choices=["head_on", "tilt17"], help="head_on: Pocket vs web at 0 deg; tilt17: web-only at 17 deg, no cross compare")
+    ap.add_argument("--only", nargs="*")
     ap.add_argument("--update", action="store_true", help="rewrite baselines/ from the captured frames")
     a = ap.parse_args()
     fx = json.loads((HERE / "fixtures.json").read_text())["fixtures"]
-    exp = json.loads((HERE / "expected.json").read_text())
+    web_only = a.set == "tilt17"
+    wb = "web-tilt17" if web_only else "web"
+    exp = json.loads((HERE / ("expected.tilt17.json" if web_only else "expected.json")).read_text())
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     report, bad = {}, 0
     for f in fx:
@@ -71,11 +74,14 @@ def main():
         res, notes = {}, []
         if a.update:
             for s, p in (("device", dev), ("web", web)):
+                if web_only and s == "device": continue
+                d = wb if s == "web" else s
                 if p.exists():
-                    (HERE / "baselines" / s).mkdir(parents=True, exist_ok=True); shutil.copy(p, HERE / "baselines" / s / f"{n}.png")
+                    (HERE / "baselines" / d).mkdir(parents=True, exist_ok=True); shutil.copy(p, HERE / "baselines" / d / f"{n}.png")
         # baseline self-regression
         for s, p in (("device", dev), ("web", web)):
-            b = HERE / "baselines" / s / f"{n}.png"
+            if web_only and s == "device": continue
+            b = HERE / "baselines" / (wb if s == "web" else s) / f"{n}.png"
             if not p.exists() or not b.exists():
                 if (p.exists() != b.exists()) and not (s == "web" and not f["rig"]) and not (s == "device" and not f["device"]):
                     notes.append(f"{s}: capture or baseline missing")
@@ -84,7 +90,9 @@ def main():
             if not m["pass"]: notes.append(f"{s} baseline drifted {m}")
         # cross-surface
         status = "n/a"
-        if dev.exists() and web.exists():
+        if web_only:
+            status = "n/a"
+        elif dev.exists() and web.exists():
             A, B = load(dev, "device"), load(web, "web")
             m, d = metrics(A, B, TOL); res["cross"] = m; sheet(A, B, d, out / f"{n}.png")
             e = exp["fixtures"].get(n, {"expect": "must_pass"})
@@ -100,7 +108,7 @@ def main():
                     if ref and (abs(m["ssim"] - ref["ssim"]) > band or abs(m["mean"] - ref["mean"]) > band / 2):
                         status = "DRIFT"; notes.append(f"differs from recorded {ref} by more than the band: the difference changed")
         else:
-            for s, p, ok in (("device", dev, f["device"]), ("web", web, f["rig"])):
+            for s, p, ok in (("device", dev, f["device"] and not web_only), ("web", web, f["rig"])):
                 if ok and not p.exists(): notes.append(f"{s} frame missing")
         report[n] = {"status": status, **res, "notes": notes}
         line = f"{n:16s} {status:6s}" + (f" ssim={res['cross']['ssim']:.3f} mean={res['cross']['mean']:.3f} bad={res['cross']['bad_frac']:.3f}" if "cross" in res else " (single surface)")

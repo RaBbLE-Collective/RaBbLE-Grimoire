@@ -16,8 +16,9 @@ stm = {"idle": 0, "listening": 1, "thinking": 2, "speaking": 3, "error": 4}
 for f in json.load(open("fixtures.json"))["fixtures"]:
     if not f["device"]: continue
     env = dict(os.environ)
-    env.pop("FLIP", None); env.pop("BOOT", None)
+    env.pop("FLIP", None); env.pop("BOOT", None); env.pop("TURN", None)
     if f["move"] == "portal_swap": env["FLIP"] = str(f["progress"])
+    if f["move"] == "turn": env["TURN"] = str(f["progress"])
     if f["boot"] is not None: env["BOOT"] = str(f["boot"])
     t = f["time"] if f["name"].startswith("blink") else 6.0   # device blink phase is its own; same clock as the rig
     ppm = f"{out}/{f['name']}.ppm"

@@ -1,0 +1,9 @@
+swap: 88 frames, min well gap 59.2 px at progress 0.77, eyes drawn on the plateau (0.40..0.60): 0, portal order changes: 0, eye slot changes: 0
+turn: 85 frames, eyes traded sides: yes (start x 192 / 277), list order changes with both eyes drawn: 0
+turn end: 0 of 217156 pixels differ between the last turn frame and rest (sides traded, same picture)
+host cost (simulate + render, per frame):
+  idle                   avg 0.27 ms  worst 0.78 ms  (budget 14.0 ms, 60 fps period 16.7)
+  swap sweep             avg 0.19 ms  worst 0.26 ms  (budget 14.0 ms, 60 fps period 16.7)
+  turn sweep             avg 0.20 ms  worst 0.29 ms  (budget 14.0 ms, 60 fps period 16.7)
+  listening              avg 0.40 ms  worst 0.94 ms  (budget 14.0 ms, 60 fps period 16.7)
+ALL PASS

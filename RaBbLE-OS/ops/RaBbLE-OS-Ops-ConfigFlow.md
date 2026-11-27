@@ -1,5 +1,9 @@
 # RaBbLE-OS-Ops-ConfigFlow.md — Config Symlink + Template Map
 
+## Themes
+
+All in `RaBbLE-Aether/themes` (`manifest` is the list), installed by `dotctl apply aether`. Not in `config/` since S359.
+
 ## Symlinked (dotctl manages)
 
 | Repo path | Deployed to |
@@ -13,7 +17,6 @@
 | `config/shell/kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
 | `config/shell/mako.conf` | `~/.config/mako/config` |
 | `config/waybar/config.jsonc` | `~/.config/waybar/config.jsonc` |
-| `config/waybar/style.css` | `~/.config/waybar/style.css` |
 | `config/fuzzel/fuzzel.ini` | `~/.config/fuzzel/fuzzel.ini` |
 | `config/hypridle/hypridle.conf` | `~/.config/hypr/hypridle.conf` |
 | `config/hyprlock/hyprlock.conf` | `~/.config/hypr/hyprlock.conf` |

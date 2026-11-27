@@ -47,9 +47,8 @@ Rules:
 - End with "→ Full doc for: [3-5 things the gist omits]"
 - No headers except the title — use bold for section labels
 - Preserve all hex values, version strings, commands exactly
-- Versioning: current position is Epoch 0 · Evolution 0 · Echo 0 · Episode 1 pilot (v0.0.0.0)
-- The sequence after Episode 1 is: more Episodes → Echo 1 (first big stable release) → Evolutions → eventually Epoch 1 (far future)
-- Do NOT say "Epoch 1" when describing near-future goals; say "Echo 1" or "Episode 2+"
+- Versioning: Epoch 0. Members carry semver; Genesis is 0.1.0 (Echo 1). Episodes are retired (S322): never use the word for current or future work
+- Do NOT say "Epoch 1" when describing near-future goals; say the milestone
 
 Output format (use exactly):
 # {DocTitle} — gist

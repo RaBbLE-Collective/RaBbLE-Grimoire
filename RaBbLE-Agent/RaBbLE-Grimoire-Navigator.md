@@ -7,10 +7,10 @@
 ## Reading Paths
 
 ### Orient (~3,000 tokens)
-1. `gist/*.md` — every key doc distilled: identity, Collective, roadmap, EP1 gates, versioning, palette, commits, integration
+1. `gist/*.md` — every key doc distilled: identity, Collective, roadmap, versioning, palette, commits, integration
 2. `head -20 log/SESSION-LOG.md` — the `## LATEST` box (last session, next step)
 
-You'll know: what RaBbLE is, where every member stands, what blocks Episode 1.
+You'll know: what RaBbLE is, where every member stands, what blocks it. The rules are already in the `AGENT.md` you loaded (`RaBbLE-Agent/RaBbLE-Rules.md`).
 
 ### Build something (+ ~5,000 tokens)
 3. `CONTEXT.md` — active tracks, where each kind of work lives
@@ -39,7 +39,8 @@ You'll know: what RaBbLE is, where every member stands, what blocks Episode 1.
 | Working on a specific member | That member's `AGENT.md` + `CONTEXT.md` · `RaBbLE-<Member>/` |
 | How members connect | `RaBbLE-Agent/RaBbLE-Integration-Map.md` |
 | Deployment and CDN | `RaBbLE-Collective/RaBbLE-Deployment-Architecture.md` + `RaBbLE-Collective/RaBbLE-Cloudflare-Integration.md` |
-| Visual language and colors | `RaBbLE-Agent/RaBbLE-Palette.md` + `RaBbLE-Aether/RaBbLE-Aether-Architecture.md` |
+| **Anything visual** | `RaBbLE-Agent/RaBbLE-Design-System.md` |
+| **Writing code** | `RaBbLE-Agent/RaBbLE-Code-Style.md` |
 | Setup and coordination scripts | `SPELLS.md` → `spells/` |
 | Member registry, epoch status | `registry/manifests/` · `registry/epochs/current.epoch.yml` |
 | Agent behavioral rules, do's/don'ts | `RaBbLE-Agent/RaBbLE-Agent-Protocols.md` |

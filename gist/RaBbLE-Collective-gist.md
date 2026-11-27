@@ -11,10 +11,10 @@ The Collective is the unified ecosystem of independent projects (organs of one o
 |---|---|---|
 | Grimoire | Source of truth: identity, lore, registry, spells | Active |
 | sCoRE | FastAPI coordination server, intent → action | LIVE on Render (`score.joinrabble.world`) |
-| OS | Fedora 44 + Hyprland substrate | Developer Preview |
-| NeBuLA | Entity renderer, `<rabble-entity>` (2D + 3D) | CDN rc.1 |
+| OS | Fedora 44 + niri / Hyprland substrate | Developer Preview |
+| NeBuLA | Everything drawn: entity, devices, effects | CDN 0.1.0 |
 | World | Web presence, entity chat (joinrabble.world) | Live, deploys from `main` |
-| Aether | Design system + asset library | CDN rc.2 |
+| Aether | Everything styled: CSS, tokens, every native theme | CDN 0.1.0 |
 | BaBbLE | Intake: concept art, prototypes, captures | Active |
 | Chrysalis | Genesis archive, reliquary | Genesis-archive |
 | Xperimental | Sandbox for rablets, experiments | Active |
@@ -23,7 +23,7 @@ The Collective is the unified ecosystem of independent projects (organs of one o
 | EnGrAm | Memory: observation store and recall | Concept (Exodus) |
 
 **Shared across all members**
-- Palette: `#ff2d78`, `#00f5ff`, `#bf5fff`, `#0a0010` (from `RaBbLE-Agent/RaBbLE-Palette.md`)
+- Palette: `#ff2d9b`, `#00f5ff`, `#bf5fff`, `#0a0010` (from `RaBbLE-Agent/RaBbLE-Palette.md`)
 - One consistent entity voice; Anti-Assistant stance; Low Entropy Directive
 - Hardware and backend agnosticism (local or remote inference)
 

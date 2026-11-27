@@ -16,12 +16,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 COLLECTIVE_ROOT="$(dirname "$SCRIPT_DIR")"
 
-MAGENTA='\033[38;2;255;45;120m'
+MAGENTA='\033[38;2;255;45;155m'
 CYAN='\033[38;2;0;245;255m'
 VIOLET='\033[38;2;191;95;255m'
 MUTED='\033[38;2;107;104;128m'
 TEXT='\033[38;2;232;230;240m'
-RED='\033[38;2;224;92;111m'
+RED='\033[38;2;255;45;106m'
 GREEN='\033[38;2;80;250;123m'
 YELLOW='\033[38;2;241;250;140m'
 RESET='\033[0m'
@@ -47,15 +47,15 @@ THEME_JSON='{
   "name": "RaBbLE-Theme",
   "base": "dark",
   "overrides": {
-    "claude": "#ff2d78",
-    "error": "#e05c6f",
+    "claude": "#ff2d9b",
+    "error": "#ff2d6a",
     "success": "#50fa7b",
     "warning": "#f1fa8c",
     "bash": "#00f5ff",
     "text": "#e8e6f0",
     "permission": "#bf5fff",
     "diffAddedDimmed": "#50fa7b",
-    "diffRemovedDimmed": "#e05c6f"
+    "diffRemovedDimmed": "#ff2d6a"
   }
 }'
 
@@ -236,15 +236,15 @@ fi
 
 echo ""
 pulse "── Palette"
-muted "  claude      #ff2d78  magenta   primary neon, active states"
-muted "  error       #e05c6f  red       errors, destructive actions"
+muted "  claude      #ff2d9b  magenta   primary neon, active states"
+muted "  error       #ff2d6a  red       errors, destructive actions"
 muted "  success     #50fa7b  green     clean, ok, confirmed"
 muted "  warning     #f1fa8c  yellow    caution, staged, attention"
 muted "  bash        #00f5ff  cyan      shell output, links"
 muted "  text        #e8e6f0  light     primary readable text"
 muted "  permission  #bf5fff  violet    permission prompts"
 muted "  diffAdded   #50fa7b  green     added diff (dimmed)"
-muted "  diffRemoved #e05c6f  red       removed diff (dimmed)"
+muted "  diffRemoved #ff2d6a  red       removed diff (dimmed)"
 echo ""
 pulse "harmonize ~ aesthetic >> RaBbLE-Theme crystallized // %THEME_LOCKED%"
 echo ""

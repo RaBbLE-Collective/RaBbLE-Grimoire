@@ -107,7 +107,7 @@ function cssVar(name, fallback) {
 }
 
 export const PALETTE = {
-  magenta: () => cssVar('--rabble-magenta', '#ff2d78'),
+  magenta: () => cssVar('--rabble-magenta', '#ff2d9b'),
   cyan:    () => cssVar('--rabble-cyan',    '#00f5ff'),
   violet:  () => cssVar('--rabble-violet',  '#bf5fff'),
   pink:    () => cssVar('--rabble-pink',    '#ff79c6'),
@@ -130,7 +130,7 @@ export function resolvePalette() {
 }
 ```
 
-**Done when:** File exists. No other file in `src/` contains a raw hex string like `#ff2d78`.
+**Done when:** File exists. No other file in `src/` contains a raw hex string like `#ff2d9b`.
 
 ---
 
@@ -1221,7 +1221,7 @@ Create `RaBbLE-NeBuLA/src/styles/aether-bridge.css`. This file is **not included
 
 :root {
   /* Palette — primary spectrum (from RaBbLE-Palette.md) */
-  --rabble-magenta: #ff2d78;
+  --rabble-magenta: #ff2d9b;
   --rabble-cyan:    #00f5ff;
   --rabble-violet:  #bf5fff;
   --rabble-pink:    #ff79c6;

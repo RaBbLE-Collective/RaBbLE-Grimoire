@@ -16,7 +16,7 @@ Wiring diagram of the Collective: how members exchange data, assets, and intent.
 | Voice beam | Pocket → sCoRE | `/api/v1/beam`: STT → LLM → TTS | Live (S243) |
 | Knowledge | Grimoire → All | In-place filesystem reference, no copying | Live |
 | Intake | BaBbLE → target | Manual triage | Active |
-| System observation | OS → sCoRE | Ambient state | Post-Ep1 |
+| System observation | OS → sCoRE | Ambient state | Not started (Exodus) |
 | Pattern store | sCoRE ↔ Memory | Observe → store → retrieve | Concept (Echo 1+) |
 
 **CDN chain:** Aether/NeBuLA `src/` → esbuild → Cloudflare Workers (versioned paths, pinned in World's `RaBbLE-config.js`) → World `<link>`/`<script>` loaders. Local: `spells/dev-serve.sh` serves both `dist/` folders; no copying into World.

@@ -1,5 +1,7 @@
 # RaBbLE-OS · Boot Layer — Plymouth EP1 Refinement
 
+> **Superseded for pictures, layout and animation by `RaBbLE-OS-Boot-Art.md` (S360).** What follows about files, frames and constants is history; the debugging and GPU notes still hold.
+
 > Feature map and implementation record for the Episode 1 boot-chain polish pass.
 > Built from: S89 session, phone-captured reboot video (IMG_8949.mov).
 > See `RaBbLE-OS-Layer-Boot.md` for the full boot layer overview.
@@ -56,7 +58,7 @@ Also added Orbitron font path to `install_items` in the same conf (see §3).
 
 Orbitron is not in Fedora package repos. Bundled `Orbitron-Bold.ttf` (~45 KB) in the role:
 ```
-ansible/roles/boot/plymouth/files/rabble-aether/fonts/Orbitron-Bold.ttf
+RaBbLE-Aether/themes/plymouth/fonts/Orbitron-Bold.ttf
 ```
 
 Ansible installs it to `/usr/share/fonts/rabble-fonts/Orbitron-Bold.ttf`, runs `fc-cache -f`, and injects it into the initrd via the dracut conf.
@@ -94,7 +96,7 @@ Color cycle (magenta → violet → cyan → magenta, 48 steps, every 3 ticks) u
 
 **Geometry:** ported from `NeBuLA/src/effects/ambient-field.js → _bakeGrid()`.
 - Vanishing point: `(W/2, H * 0.74)` — matches web version exactly
-- 18 radial fan lines alternating **cyan** (#00f5ff, α=0.28) and **magenta** (#ff2d78, α=0.28) — upgraded from web's all-violet to interlaced cyan/magenta
+- 18 radial fan lines alternating **cyan** (#00f5ff, α=0.28) and **magenta** (#ff2d9b, α=0.28) — upgraded from web's all-violet to interlaced cyan/magenta
 - 11 horizontal power-curved lines (`pow(j/11, 1.65)`) alternating magenta/cyan, α=0.22, edge-fading to transparent
 - Fully transparent background PNG → composited over void by Plymouth
 
@@ -190,7 +192,7 @@ Whenever `RaBbLE-Boot.html` or the grid design changes:
 bash RaBbLE-Grimoire/spells/dev-serve.sh --world
 
 # Regenerates: frames/entity-*.png + assets/floor-grid.png
-bash RaBbLE-OS/ansible/roles/boot/plymouth/files/rabble-aether/build-assets.sh
+bash RaBbLE-Aether/themes/plymouth/build-assets.sh
 
 # Commit the new assets before applying
 ```

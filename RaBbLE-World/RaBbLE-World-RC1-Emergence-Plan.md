@@ -21,7 +21,7 @@ The current RaBbLE-World is a set of individually-decent but **disjointed pages*
 1. **Architecture:** *One living surface* — single page, entity always present, content morphs through **movements** (no hard page jumps). **Vanilla JS state machine, no framework** (World rule).
 2. **Archive:** Snapshot the **entire current site** into a self-contained, still-hostable `chrysalis/` (served at `/chrysalis/`). Nothing deleted.
 3. **Centerpiece:** *Hybrid by movement* (default — **confirm with Mark**): the grimoire floor is centerpiece for the "explore the Collective" movement; other movements use focused Aether panels; the **entity is present throughout**.
-4. **Feel:** the **VSCode Aether theme** structure — void `#0a0010` grounds, elevated `#1a1b2e` surfaces, `#2a2840`/magenta `#ff2d78` borders, **cyan `#00f5ff` section headers**, full-palette semantic accents — expressed as **tinted glass with gentle blur (5–6px)**, echoing Hyprland transparency on RaBbLE-OS. *Not* heavy frosted glass. Aether tokens only — never raw hex.
+4. **Feel:** the **VSCode Aether theme** structure — void `#0a0010` grounds, elevated `#1a1b2e` surfaces, `#2a2840`/magenta `#ff2d9b` borders, **cyan `#00f5ff` section headers**, full-palette semantic accents — expressed as **tinted glass with gentle blur (5–6px)**, echoing Hyprland transparency on RaBbLE-OS. *Not* heavy frosted glass. Aether tokens only — never raw hex.
 
 ## 3. The living surface — movements
 
@@ -107,7 +107,7 @@ All three member repos are on branch **`new-horizons`**, with this session's wor
 `RaBbLE-NeBuLA.js` (entity bundle loader; `<rabble-entity>` web component) · `RaBbLE-aether.js` (CSS bundle loader + failure banner) · `RaBbLE-config.js` (THE flip point: API/CDN URLs + `RABBLE_GUEST_CHAT*` flags) · `RaBbLE-theme.css` (Aether `--rabble-*` → short-name aliases w/ hex fallbacks; surface=`#12132a`, raised=`#1a1b2e`, border=`#2a2840`) · `RaBbLE-curator*.js` (above).
 
 ### Palette / theme (never invent hex — Aether tokens only)
-Magenta `#ff2d78` · cyan `#00f5ff` · violet `#bf5fff` · pink `#ff79c6` · green `#50fa7b` · yellow `#f1fa8c` · red `#e05c6f` · void `#0a0010` · surface `#12132a` · raised `#1a1b2e` · border `#2a2840` · text `#e8e6f0` · muted `#6b6880`. Canonical: `../RaBbLE-Agent/RaBbLE-Palette.md`. VSCode theme JSON is the structural reference for *which accent maps to which role* (e.g. section headers = cyan, focus/active = magenta, types = violet).
+Magenta `#ff2d9b` · cyan `#00f5ff` · violet `#bf5fff` · pink `#ff79c6` · green `#50fa7b` · yellow `#f1fa8c` · red `#ff2d6a` · void `#0a0010` · surface `#12132a` · raised `#1a1b2e` · border `#2a2840` · text `#e8e6f0` · muted `#6b6880`. Canonical: `../RaBbLE-Agent/RaBbLE-Palette.md`. VSCode theme JSON is the structural reference for *which accent maps to which role* (e.g. section headers = cyan, focus/active = magenta, types = violet).
 
 ### Dev + test recipe (gotchas baked in)
 ```bash

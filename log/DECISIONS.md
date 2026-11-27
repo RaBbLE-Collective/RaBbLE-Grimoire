@@ -415,3 +415,16 @@ Ruled by Mark in S353 (answers to the S352 plan's four open questions). The U8 i
 | **Mid-swap rule confirmed; the z-order never swaps mid-transition** (fixed at the move's start, held to its end; swap, turn, blink, every surface) | plan ruling 25 |
 | **Backend names: NeBuLA lite (device, C) and NeBuLA glyph (terminal, Rust; crate `rabble-face` renamed `nebula_glyph`)** | plan ruling 26 |
 | **Pocket renders head-on (elevation 0, Canon's 2D reference); no infinity on Pocket until tilt is ported to NeBuLA lite** (W2-14); device turn and swap are head-on 2D forms until then | plan ruling 27 |
+
+## S354 rulings: Pocket Deck, device parity, swap speed (2026-11-20/21)
+
+Ruled by Mark in S354 (plan: `log/plans/Pocket-Deck/Pocket-Deck-Plan.md`, rulings D1 to D7).
+
+| Decision | Where |
+|---|---|
+| **The Pocket page becomes the Pocket Deck**, a NeBuLA-drawn handheld (`<nebula-deck>`) with a round mock Pocket (`<nebula-pocket>`) in its cradle; controls move from the round Orbit screen to the Deck screen; Captures, Debug, Wi-Fi and Setup are Deck panels; paired Pockets live in a drawer and dock into the cradle on connect | plan, "What Mark asked for" |
+| **Mirror = one state to both renderers + a `>shot` parity check** (no live framebuffer stream) | D2 |
+| **Device gate cleared:** the Pocket core/apps reorg no longer blocks device registry work | D3 |
+| **Agents may flash and shoot, only with `flash-pocket.sh --mode keep`**; never Wi-Fi or the sCoRE key | D4 |
+| **The Pocket runs undocked (live IMU).** Dock is only for a Parity capture, a 5 s lease, and drops when the console host goes away | D6 (narrows D1) |
+| **Swap duration: 0.6 s with less eye separation** (1.45 s, then 0.7 s, then 0.4 s were tried on the device; 0.4 s is built, 0.6 s is not yet) | D5, D7 |

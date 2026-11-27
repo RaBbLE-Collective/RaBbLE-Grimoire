@@ -1,7 +1,7 @@
 # RaBbLE Front-End Guide — Modifying World / Building New Apps
 
 > See `RaBbLE-Agent/RaBbLE-Theme-System.md` for the full Aether + NeBuLA API reference.
-> The Atlas (`RaBbLE-World/world/RaBbLE-Catalog.html`) is the living palette — browse it before writing any markup.
+> Start at `RaBbLE-Design-System.md`. The gallery (`RaBbLE-NeBuLA/gallery/`, dev-serve `/gallery/`) shows every part.
 
 ---
 
@@ -14,7 +14,7 @@ World is not a framework. It is a thin assembler that:
 3. Mounts `<rabble-*>` custom elements (registered by NeBuLA on load).
 4. Writes minimal page-layout and glue JS (data binding, event wiring).
 
-**Apply, don't redefine.** If an Aether component or NeBuLA effect already does something, use it from the framework — never re-implement it inside a page or app. A component is not done until it renders correctly using only framework classes or elements and appears in the Atlas.
+**Apply, don't redefine.** If an Aether component or NeBuLA effect already does something, use it from the framework — never re-implement it inside a page or app. A component is not done until it renders correctly using only framework classes or elements and appears in the gallery.
 
 **Member responsibilities:**
 - Aether owns CSS — all visual classes and design tokens.
@@ -28,13 +28,13 @@ World is not a framework. It is a thin assembler that:
 > Violating these creates drift. If a rule conflicts with a new idea, bring it to the Grimoire first.
 
 - **Palette vars only.** Never use raw hex values. All colors reference `var(--rabble-*)` tokens from Aether.
-- **Brand name casing is exact.** `RaBbLE`, `NeBuLA`, `sCoRE`, `sCoRE`, `ScRibLE`. Any element displaying a brand name with `--rabble-font-hero` must also have `text-transform: none` to prevent inheriting uppercase from a parent.
+- **Brand name casing is exact.** `RaBbLE`, `NeBuLA`, `sCoRE`, `sCoRE`, `ScRiBbLE`. Any element displaying a brand name with `--rabble-font-hero` must also have `text-transform: none` to prevent inheriting uppercase from a parent.
 - **No bundler in World.** Files are opened directly in a browser. No build step, no npm run start.
 - **No React/Vue/Svelte.** Vanilla JS only. NeBuLA.ui factory pattern for components.
 - **Frameworks build, apps don't.** Aether and NeBuLA have build steps. World and standalone apps do not.
 - **New Aether classes or NeBuLA effects go in the framework repo, not in a page.** If you need a CSS effect that doesn't exist, add it to Aether. If you need a rendered effect, add it to NeBuLA.
 - **Dev workflow:** always `bash ../RaBbLE-Grimoire/spells/dev-serve.sh`. Never run `esbuild watch` or `dev-cdn.js` directly. Pages link to `aether.css` (dev), not `aether.min.css` (prod).
-- **Build before committing NeBuLA changes:** `npm run build:iife && cp dist/nebula.iife.js ../RaBbLE-World/world/js/RaBbLE-NeBuLA.js`
+- **Build before testing NeBuLA:** `npm run build` (dev-serve serves `dist/`; nothing is copied into World).
 
 ---
 
@@ -59,7 +59,6 @@ Place it at `RaBbLE-World/world/<page-slug>.html`. Copy the head wiring from an 
   <script src="js/RaBbLE-aether.js"></script>
 
   <!-- 3. Page-specific CSS (no hex; Aether vars only) -->
-  <link rel="stylesheet" href="css/RaBbLE-theme.css">
   <link rel="stylesheet" href="css/RaBbLE-chrome.css">
   <link rel="stylesheet" href="css/my-page.css">
 </head>
@@ -88,23 +87,13 @@ Place it at `RaBbLE-World/world/<page-slug>.html`. Copy the head wiring from an 
 - `RaBbLE-NeBuLA.js` reads `window.RABBLE_NEBULA_URL` and injects the bundle — place before any page JS that uses NeBuLA.
 - `data-page-id` on `<body>` is reserved for the global nav runtime. `RaBbLE-page-runtime.js` was removed in the RC1 prune; set `data-page-id` anyway so the attribute is wired when the runtime ships.
 
-### 2. Register in RaBbLE-pages.js
+### 2. (removed)
 
-Add an entry to `world/js/RaBbLE-pages.js`:
+The page registry was retired with the Atlas (S358). Nothing to register.
 
-```js
-{
-  id:    'my-page',         // matches <body data-page-id="…">
-  title: 'My Page',
-  href:  'my-page.html',
-  icon:  '◇',
-  tags:  ['my-category']
-}
-```
+### 3. Build the markup from the gallery
 
-### 3. Build the markup from the Atlas
-
-Browse `world/RaBbLE-Catalog.html`. Find the components you need; copy their markup snippet. Do not invent new classes — use what exists in Aether. If you need something new, add it to Aether first (see "Add a new component" below).
+Open the gallery, find the components you need, copy their markup. Do not invent new classes — use what exists in Aether. If you need something new, add it to Aether first (see "Add a new component" below).
 
 **Minimal page skeleton using Aether:**
 
@@ -151,7 +140,7 @@ After NeBuLA loads, any `<rabble-*>` tag in HTML auto-registers:
 3. Use only `var(--rabble-*)` tokens. No raw hex.
 4. If it needs animation keyframes, add them to `assets/motion/rabble-motion.css`.
 5. Add a catalog entry to `RaBbLE-World/world/RaBbLE-Catalog.html` — the component is not done until it renders there.
-6. Run `dev-serve.sh`, confirm in the Atlas.
+6. Run `dev-serve.sh`, confirm in the gallery.
 
 ### Adding a rendered effect (NeBuLA)
 
@@ -210,8 +199,8 @@ No bundler needed. No npm. Files open directly in any browser.
 
 ### 2. Apply classes and mount elements
 
-- Use `.rabble-*` classes from the Atlas for all visual components.
-- Mount `<rabble-entity>`, `<rabble-floor>`, etc. by putting the tag in HTML — NeBuLA registers them on load.
+- Use `.rabble-*` classes from the gallery for all visual components.
+- Mount `<rabble-entity>`, `<rabble-graph>`, etc. by putting the tag in HTML — NeBuLA registers them on load.
 - Use `NeBuLA.effects.*` for canvas effects; always mount on a `position:relative` container div.
 - Use `NeBuLA.ui.*` factories for SVG sub-components.
 

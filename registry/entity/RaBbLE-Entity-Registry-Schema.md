@@ -103,7 +103,7 @@ Names are `snake_case` ids; display labels live beside them. Every surface uses 
 
 ### 4.7 `moves`
 Each move is a timeline: `{ "duration": s, "clock": easing, "curves": { channel: easing }, "params": {...} }`.
-- `portal_swap`: `duration 1.45`, clock `smoothstep`, `plateau: { "k": 1.6, "ease": "smootherstep" }`, `arc_fu: 75`, `eye_squash_floor: 0.0`, `width_bulge: 0.18`, `ghosts: { "n": 3, "dt": 0.05 }`.
+- `portal_swap`: `duration 0.6` (Mark, S354 D7), clock `smoothstep`, `plateau: { "k": 1.6, "ease": "smootherstep" }`, `arc_fu: 30`, `eye_squash_floor: 0.0`, `width_bulge: 0.18`, `ghosts: { "n": 3, "dt": 0.05 }`.
 - `turn`: `duration 1.4`, `smoothstep`, `kind: "yaw"`.
 - `blink`: as `idle.blink` (the pattern) plus `squash_to_portal: true`.
 - `withdraw`: `duration` from the swap, no flip.

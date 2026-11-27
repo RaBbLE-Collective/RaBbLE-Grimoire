@@ -11,7 +11,7 @@ The canonical synthwave outrun palette. It is the single source of truth for eve
 
 | Key | Hex | Role |
 |---|---|---|
-| magenta | `#ff2d78` | Primary signature: borders, active elements, prompt |
+| magenta | `#ff2d9b` | Primary signature: borders, active elements, prompt |
 | cyan | `#00f5ff` | Secondary: links, git clean, info |
 | violet | `#bf5fff` | Tertiary: taglines, decoration |
 | pink | `#ff79c6` | Grid/horizon, untracked files, soft warnings |
@@ -22,16 +22,16 @@ The canonical synthwave outrun palette. It is the single source of truth for eve
 | text | `#e8e6f0` | Primary text |
 | muted | `#6b6880` | Secondary text, comments |
 | dimmer | `#3d3860` | Decorative only (1.9:1 on bg): never for text that must be read |
-| red | `#e05c6f` | Errors, urgent |
+| red | `#ff2d6a` | Errors, urgent |
 | green | `#50fa7b` | Success |
 | yellow | `#f1fa8c` | Warning, staged |
 
 **Retired (S320):** Deepest Void `#03000b`. Use `bg` everywhere; Aether keeps `--rabble-void` as an alias of `--rabble-bg`.
 
-**Deployment:** The Ansible block is in `ansible/inventory/group_vars/all.yml`.
+**Values are data:** `registry/palette/rabble.palette.json`, carried everywhere by `spells/palette.py`. Never type one.
 
 **Glow:** Glow comes from application config, not hex changes. Examples:
-- Hyprland active border is a gradient `#ff2d78 → #bf5fff`.
-- Waybar uses `text-shadow: 0 0 8px #ff2d78`.
+- Hyprland active border is a gradient `#ff2d9b → #bf5fff`.
+- Waybar uses `text-shadow: 0 0 8px #ff2d9b`.
 
 → Full doc for: per-layer glow methods (GRUB, Plymouth, SDDM, Starship), full component mapping per color, the complete Ansible YAML block, cross-reference doc paths

@@ -8,8 +8,7 @@ transcribe ~ nebula >> api doc rewritten against real source (createPuppet purge
 > document described a `window.NeBuLA.createPuppet()` factory function. That
 > function has never existed in `src/` — zero matches for `createPuppet`
 > anywhere in the NeBuLA source tree. The real public API is a set of custom
-> elements (`<rabble-entity>`, `<rabble-floor>`, `<rabble-graph>`,
-> `<rabble-doors>`) plus the `window.NeBuLA` namespace they populate. This
+> elements (`<rabble-entity>`, `<rabble-graph>`, `<nebula-pocket>`, `<nebula-deck>`) plus the `window.NeBuLA` namespace they populate. This
 > rewrite documents what is actually in `src/` as of this pass — verify
 > against source before relying on any signature below if more time has
 > passed.
@@ -25,13 +24,10 @@ only — the ESM build exposes the same surface as named exports).
 
 | Element | What | Backend |
 |---|---|---|
-| `<rabble-entity>` | Entity persona — eyes, portal, particle nebula, blink/saccade | Canvas2D (default) or Three.js (opt-in `backend="threejs"`, falls back to Canvas2D silently) |
-| `<rabble-floor>` | Cosmic Grimoire floor — entity eye, portal arcs, knowledge-graph edges, bilinear color field | Three.js (lazy-loaded from CDN) |
-| `<rabble-graph>` | Cosmic Grimoire knowledge graph — entity eyes + portals + force-directed graph | Three.js (lazy-loaded from CDN) |
-| `<rabble-doors>` | N threshold doors on elliptical orbits around a central core | DOM/CSS transforms, no canvas |
+| `<rabble-entity>` | Entity persona — eyes, portal, particle nebula, blink/saccade | Canvas2D (default) or `backend="nimbus"` (the live entity, 2D and 3D) |
+| `<rabble-graph>` | Grimoire knowledge graph around the canonical entity body | Canvas2D, no Three.js |
 
-Source: `src/element.js`, `src/elements/floor.js`, `src/elements/graph.js`,
-`src/elements/doors.js`. All four register via `customElements.define(...)`
+Source: `src/element.js`, `src/elements/graph.js`, `src/elements/pocket.js`, `src/elements/deck.js`. All register via `customElements.define(...)`
 as a side effect of importing `src/index.js`.
 
 ---
@@ -48,7 +44,7 @@ as a side effect of importing `src/index.js`.
   <link rel="stylesheet" href="https://aether.joinrabble.world/v0.0.0/aether.min.css">
 </head>
 <body>
-  <!-- Three.js is only needed if you use backend="threejs", <rabble-floor>, or <rabble-graph> -->
+  <!-- Three.js loads by itself for nimbus's 3D mode -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="https://nebula.joinrabble.world/v0.1.0/nebula.iife.js"></script>
 
@@ -83,7 +79,7 @@ import { Canvas2dBackend, ThreeJsBackend } from 'rabble-nebula';
 ```
 
 `peerDependencies` requires `three >= 0.150.0` if you use the Three.js
-backend, `<rabble-floor>`, or `<rabble-graph>`.
+nimbus 3D mode.
 
 ---
 
@@ -97,7 +93,8 @@ RaBbLE entity in a page.
 
 | Attribute | Values | Default | Notes |
 |---|---|---|---|
-| `backend` | `canvas2d` \| `threejs` | `canvas2d` | `threejs` silently falls back to Canvas2D if WebGL is unavailable or Three.js fails to load |
+| `backend` | `canvas2d` \| `nimbus` (`alive` is the old name and still works) | `canvas2d` | `threejs` was retired in S358: it warns and draws Canvas2D |
+| `elevation` | degrees, -90..90 | 17 | `nimbus` only, live. Camera angle: 0 head-on, 90 straight down |
 | `mode` | `idle` \| `boot` | `idle` | `boot` triggers the boot sequence on mount (Three.js backend) |
 | `particle-count` | number | `150` | Capped centrally: 150 desktop / 100 mobile, regardless of what's requested |
 | `overscan` | number | `2.35` | Canvas internal-size multiplier for glow bleed; auto-reduced on short viewports / small hosts |
@@ -126,7 +123,7 @@ entity.getSnapshot();               // returns backend.getSnapshot(), or null if
 
 The specific shape of `state`, `cfg`, and the snapshot object are defined by
 whichever backend is mounted (`src/backends/canvas2d-backend.js` or
-`src/backends/threejs-backend.js`) — read the backend source for the
+`src/backends/nimbus-backend.js`) — read the backend source for the
 authoritative contract before depending on internal fields.
 
 ### Events
@@ -152,85 +149,13 @@ authoritative contract before depending on internal fields.
 
 ---
 
-## `<rabble-floor>` — Grimoire floor (Three.js)
+## `<rabble-graph>`: knowledge graph (Canvas2D)
 
-Source: `src/elements/floor.js`.
+Source: `src/elements/graph.js`. Replaces `<rabble-floor>` and the Three.js graph (S358). `<rabble-doors>` is retired with no successor. Frozen copies: `RaBbLE-Chrysalis/Chrysalis-Web/entity-renders/`.
 
-**Attributes:** `zoom`, `pan-x`, `pan-y`
-
-**Methods:**
-
-```js
-const floor = document.querySelector('rabble-floor');
-floor.setData({ docs, kinds, seals, memberUV });
-floor.focusOwner(ownerKey);
-floor.traceOwner(ownerKey);
-floor.narrateRandom(ownerKey);   // ownerKey optional
-floor.ownerScreenPos(ownerKey);
-floor.resetView();
-floor.owners();
-floor.centerScreenPos();
-floor.onSelect(cb);              // cb(ownerKey) fires on node selection
-```
-
-**Events:** `rabble-floor-ready` (after the Three.js scene mounts),
-`rabble-floor-select` (detail: `{ owner }`).
-
----
-
-## `<rabble-graph>` — knowledge graph (Three.js)
-
-Source: `src/elements/graph.js`. Self-contained — entity eyes + portals +
-force-directed graph, no external DOM hooks required.
-
-**Methods:**
-
-```js
-const graph = document.querySelector('rabble-graph');
-graph.setData({ docs, kinds, seals, memberUV });
-graph.zoomIn();
-graph.zoomOut();
-graph.resetView();
-graph.focusOwner(ownerKey);
-graph.narrateRandom(ownerKey);   // ownerKey optional
-graph.owners();
-```
-
-**Events:** `rabble-graph-ready`, `rabble-graph-select` (detail: `{ doc, kind, seal, col }`),
-`rabble-graph-deselect`.
-
-`floor.js` and `graph.js` are near-duplicate implementations (same
-eye/portal suite, independently maintained) — flagged in the architecture
-audit as a unification candidate, not yet actioned.
-
----
-
-## `<rabble-doors>` — threshold orbit engine
-
-Source: `src/elements/doors.js`. N doors on elliptical paths around a
-central core, passing behind/in front of it. Self-contained: builds its own
-DOM doors, animates them, accents pull from Aether palette CSS vars
-(never raw hex).
-
-**Attributes:** `count` (default `6`, ignored once `setDoors()` supplies a
-set), `speed` (default `1.0`)
-
-**Methods:**
-
-```js
-const doors = document.querySelector('rabble-doors');
-doors.setDoors([{ id, name, url, glyph, accent, organ }]);
-doors.setSpeed(0.2);
-doors.setEntityState('glitch');   // 'idle' | 'resonant' | 'glitch'
-```
-
-**Events:** `rabble-doors-enter` (detail: `{ id, name, url }`),
-`rabble-doors-leave`, `rabble-doors-trace` (detail: `{ count }`, fires once
-every door has been visited).
-
-```html
-<rabble-doors count="6" speed="1"></rabble-doors>
-```
+`setData({docs, kinds, seals, memberUV?, edges})`, `owners()`, `focusOwner(k)`, `traceOwner(k)` and `narrateRandom(k?)` (both return the doc), `ownerScreenPos(k)`, `centerScreenPos()`, `resetView()`, `zoomIn()`, `zoomOut()`. Attribute `zoom`.
+Events: `rabble-graph-ready`, `rabble-graph-select` `{doc, kind, seal, col}` (col is a hex string), `rabble-graph-deselect`.
+The layout is seeded and opens settled; the loop stops when nothing moves.
 
 ---
 
@@ -268,11 +193,13 @@ they are a convenience for the common single-entity case, not a registry.
 Source: `src/ui/index.js`.
 
 ```js
-window.NeBuLA.ui.createEntityMini(...)
-window.NeBuLA.ui.ENTITY_PALETTES
+window.NeBuLA.ui.createEntityBody({ size, poles, elevation, animate, frame })  // eyes, portals, infinity flow, any angle
+window.NeBuLA.ui.createEntityFace({ poles, glow, motes })   // the face on any 2D context, no DOM: step/draw, drawBoot(t), drawLoop(u), drawLight, setPose, look, shake. Boot splash, login, lock; FACE_BOOT is the boot's timeline
+window.NeBuLA.ui.createEntityMini(slug, { size, active, elevation })            // a Crew member; unknown ids draw RaBbLE
+window.NeBuLA.ui.CREW            // generated from RaBbLE/Crew/*.md by registry/entity/gen/crew.py
+window.NeBuLA.ui.ENTITY_PALETTES // { slug: { left, right } }
 window.NeBuLA.ui.createGrimoireEye(...)
 window.NeBuLA.ui.createAmbientEye(...)
-window.NeBuLA.ui.createGrimoireRing(...)
 ```
 
 ### `window.NeBuLA.effects.*` — parameterized rendering effects
@@ -352,7 +279,7 @@ Named states accepted by the Canvas2D and Three.js backends via
 | `speaking` | Active output — bright glow, intense shimmer |
 
 Exact entropy values and transition timing are internal to each backend —
-read `src/backends/canvas2d-backend.js` / `src/backends/threejs-backend.js`
+read `src/backends/canvas2d-backend.js`
 for current numbers before depending on them; they are tuning constants, not
 part of the frozen contract.
 

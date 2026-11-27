@@ -13,7 +13,7 @@ You are generating designs for RaBbLE — a synthwave outrun visual identity.
 AESTHETIC: Neon ideograms on deep void. Everything glows. Nothing greys.
 
 PALETTE — use ONLY these exact hex values, no others:
-  #ff2d78  Hot Magenta    — primary, borders, CTAs, active states
+  #ff2d9b  Hot Magenta    — primary, borders, CTAs, active states
   #00f5ff  Electric Cyan  — secondary, links, info, hover
   #bf5fff  Soft Violet    — tertiary, inactive, decorative
   #ff79c6  Outrun Pink    — grid/horizon, warnings
@@ -25,7 +25,7 @@ PALETTE — use ONLY these exact hex values, no others:
   #6b6880  Muted Text     — secondary, labels
   #50fa7b  Neon Green     — success
   #f1fa8c  Neon Yellow    — warnings
-  #e05c6f  Error Red      — errors
+  #ff2d6a  Error Red      — errors
 
 TYPOGRAPHY:
   Display/Brand: Exo 2, weight 700–900, uppercase, letter-spacing 0.22em
@@ -43,7 +43,7 @@ NEVER:
   - Use pastel, warm grey, or earth tones
   - Use a light background
   - Use pure #ffffff text (use #e8e6f0)
-  - Use #00ffff or #ff00ff (use #00f5ff and #ff2d78)
+  - Use #00ffff or #ff00ff (use #00f5ff and #ff2d9b)
   - Write "RaBbLE" as "RABBLE" or "Rabble" — the mixed case is intentional
 
 The brand name is always: RaBbLE
@@ -68,7 +68,7 @@ The system is the character — visual language expresses the entity.
 PALETTE — EXACT HEX ONLY. NEVER DEVIATE.
 ═══════════════════════════════════════════════════
 Neons:
-  #ff2d78  Hot Magenta    Primary — borders, active, CTAs, left-eye glow
+  #ff2d9b  Hot Magenta    Primary — borders, active, CTAs, left-eye glow
   #00f5ff  Electric Cyan  Secondary — links, info, hover, right-eye glow
   #bf5fff  Soft Violet    Tertiary — inactive borders, taglines, decorative
   #ff79c6  Outrun Pink    Grid/horizon, warnings, soft highlights
@@ -87,14 +87,14 @@ Text:
 Semantic:
   #50fa7b  Neon Green     Success, clean status, OK
   #f1fa8c  Neon Yellow    Warnings, caution
-  #e05c6f  Error Red      Errors, destructive, critical
+  #ff2d6a  Error Red      Errors, destructive, critical
 
 ═══════════════════════════════════════════════════
 TYPOGRAPHY
 ═══════════════════════════════════════════════════
 Display / Brand:  Exo 2 (or Rajdhani)  weight 700–900
                   Uppercase, letter-spacing: 0.22em
-                  Drop shadow: 0 0 18px rgba(255,45,120,0.3)
+                  Drop shadow: 0 0 18px rgba(255,45,155,0.3)
 
 Body / UI:        Exo 2 (or Rajdhani)  weight 400–600
                   Normal case, readable line-height
@@ -135,7 +135,7 @@ Two white orbs (eyes) floating above a particle nebula cloud.
 LEFT ORB (magenta eye):
   Shape: tall vertical oval, roughly 1:3.7 width-to-height ratio
   Fill: #f8faff (near-white, slight cool tint)
-  Glow: magenta (#ff2d78) border + halo, blur 20–28px, pulsing
+  Glow: magenta (#ff2d9b) border + halo, blur 20–28px, pulsing
   Portal ring: thin horizontal ellipse, magenta, centered ~25px BELOW orb center
   Portal ring intersects lower third of orb (orb appears to emerge upward)
 
@@ -163,10 +163,10 @@ Background: #0a0010 with slight radial gradient toward #1a0030 at center.
 COMPONENTS
 ═══════════════════════════════════════════════════
 Button primary:
-  background: linear-gradient(135deg, #ff2d78, #bf5fff)
+  background: linear-gradient(135deg, #ff2d9b, #bf5fff)
   text: #fff, Exo 2 600, uppercase, letter-spacing: 0.08em
   padding: 12px 24px, border-radius: 8px
-  box-shadow: 0 0 20px rgba(255,45,120,0.25)
+  box-shadow: 0 0 20px rgba(255,45,155,0.25)
   hover: shadow intensifies + translateY(-2px)
 
 Card:
@@ -192,7 +192,7 @@ NEVER CREATE
 - Colors outside the palette (no inventing hex values)
 - Light mode / white backgrounds
 - Pastel, warm grey, earth tones
-- Pure #00ffff or #ff00ff (use #00f5ff and #ff2d78)
+- Pure #00ffff or #ff00ff (use #00f5ff and #ff2d9b)
 - Warm-toned shadows
 - Rounded bubbly UI (keep corners minimal and precise)
 - Corporate gradient (light-grey to white)
@@ -206,8 +206,8 @@ NEVER CREATE
 ```
 RaBbLE palette (exact hex only):
 bg=#0a0010  surface=#12132a  raised=#1a1b2e  border=#2a2840
-magenta=#ff2d78  cyan=#00f5ff  violet=#bf5fff  pink=#ff79c6
-text=#e8e6f0  muted=#6b6880  green=#50fa7b  yellow=#f1fa8c  red=#e05c6f
+magenta=#ff2d9b  cyan=#00f5ff  violet=#bf5fff  pink=#ff79c6
+text=#e8e6f0  muted=#6b6880  green=#50fa7b  yellow=#f1fa8c  red=#ff2d6a
 font-ui="Exo 2"  font-mono="Share Tech Mono"
 glow: box-shadow 0 0 14px [neon-color]  |  brand: RaBbLE (exact case)
 ```

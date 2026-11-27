@@ -10,6 +10,7 @@ tier: sonnet
 access: run
 color_base: #50fa7b
 color_variant: #08ac46
+color_face: #00f5ff #50fa7b
 signature: %HOLDS%
 ---
 

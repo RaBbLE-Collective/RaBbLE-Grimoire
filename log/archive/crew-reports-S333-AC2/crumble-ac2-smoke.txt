@@ -1,0 +1,28 @@
+pid 2958023
+SIGNUP
+{"user_id":"seEzlrUfEJN9F5oP","username":"smoker","email_verified":false,"verification_sent":true,"message":"Account created. Check your email for the verification link."} [201]
+verify token captured: 43 chars
+1
+LOGIN-before-verify
+{"detail":"Verify your email first: check your inbox for the link.","code":"email_not_verified"} [403]
+VERIFY
+{"message":"Email verified. You can sign in."} [200]
+LOGIN
+{"token":"<jwt>","expires_in":28800,"user_id":"seEzlrUfEJN9F5oP","name":"smoker","username":"smoker","tier":"free","email_verified":true} [200]
+cookie-lines: 1
+REFRESH
+{"token":"<jwt>","expires_in":28800,"user_id":"seEzlrUfEJN9F5oP","name":"smoker","username":"smoker","tier":"free","email_verified":true} [200]
+REPLAY-OLD-COOKIE
+{"detail":"Session expired. Sign in again."} [401]
+FORGOT
+{"message":"If that email has an account, a reset link is on its way."} [200]
+reset token captured 43
+RESET
+{"message":"Password changed. Sign in again."} [200]
+REFRESH-pre-reset-cookie
+{"detail":"Session expired. Sign in again."} [401]
+LOGIN-old-pw
+{"detail":"Invalid username or password."} [401]
+LOGIN-new-pw
+{"token":"<jwt>","expires_in":28800,"user_id":"seEzlrUfEJN9F5oP","name":"smoker","username":"smoker","tier":"free","email_verified":true} [200]
+server-stopped

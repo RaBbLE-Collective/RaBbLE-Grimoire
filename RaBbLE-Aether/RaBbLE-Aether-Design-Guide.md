@@ -20,7 +20,7 @@ Copy these into your design tool's color picker or reference them in prompts.
 
 | Name | Hex | Use |
 |---|---|---|
-| **Hot Magenta** | `#ff2d78` | Primary identity — borders, active elements, CTA, left-eye glow |
+| **Hot Magenta** | `#ff2d9b` | Primary identity — borders, active elements, CTA, left-eye glow |
 | **Electric Cyan** | `#00f5ff` | Secondary — links, info, right-eye glow, hover states |
 | **Soft Violet** | `#bf5fff` | Tertiary — taglines, inactive borders, decorative |
 | **Outrun Pink** | `#ff79c6` | Grid/horizon, warnings, soft highlights |
@@ -33,7 +33,7 @@ Copy these into your design tool's color picker or reference them in prompts.
 | **Dimmer** | `#3d3860` | Decorative only: ornaments, faint timestamps. Never text a user must read |
 | **Neon Green** | `#50fa7b` | Success states, clean status |
 | **Neon Yellow** | `#f1fa8c` | Warnings |
-| **Error Red** | `#e05c6f` | Errors, destructive actions |
+| **Error Red** | `#ff2d6a` | Errors, destructive actions |
 
 **NEVER invent colors.** If it's not in this table, it doesn't exist in RaBbLE.
 
@@ -103,7 +103,7 @@ See `assets/logos/rabble-portal-glyphs-spec.md` for the complete eye anatomy spe
 
 **Quick reference:**
 - Two tall narrow white ovals (30px × 56px semi-axes on a 460×320 canvas)
-- Left eye glows magenta (`#ff2d78`), right eye glows cyan (`#00f5ff`)
+- Left eye glows magenta (`#ff2d9b`), right eye glows cyan (`#00f5ff`)
 - Each eye has an orbital ring (portal ellipse) intersecting at 44% of eye height
 - Left portal ring is magenta, positioned below the eye center
 - Right portal ring is cyan, positioned above the eye center
@@ -119,13 +119,13 @@ Background: near-black void, hex #0a0010, slight deep purple gradient.
 
 Two orbs (the entity's eyes), floating side by side:
 - Both orbs: tall vertical oval shape, roughly 1:3.7 width-to-height ratio
-- Left orb: white fill (#f8faff), glowing magenta border and halo (#ff2d78), glow blur ~20–28px
+- Left orb: white fill (#f8faff), glowing magenta border and halo (#ff2d9b), glow blur ~20–28px
 - Right orb: white fill (#f8faff), glowing cyan border and halo (#00f5ff), glow blur ~20–28px
 - Orbs separated by approximately 2.4× their own width
 - Orb centers sit very slightly above true canvas center
 
 Portal rings (one per orb, thin horizontal ellipses):
-- Left portal: magenta (#ff2d78), centered below the left orb's midpoint
+- Left portal: magenta (#ff2d9b), centered below the left orb's midpoint
 - Right portal: cyan (#00f5ff), centered above the right orb's midpoint
 - Each portal ring appears to intersect the orb, suggesting the orb is partially behind it
 - Portal ring glow: strong, matching its neon color
@@ -161,11 +161,11 @@ Text color: #00f5ff. A 5×5px dot left of text, glowing cyan, subtly pulsing.
 
 ### Button (Primary)
 ```
-Button with magenta-to-violet gradient (135deg, #ff2d78 → #bf5fff).
+Button with magenta-to-violet gradient (135deg, #ff2d9b → #bf5fff).
 White text, Exo 2 font, 600 weight, uppercase, letter-spacing 0.08em.
 Padding 12px 24px, border-radius 8px.
-Box shadow: 0 0 20px rgba(255,45,120,0.25).
-On hover: shadow intensifies to 0 0 32px #ff2d78, slight upward translate.
+Box shadow: 0 0 20px rgba(255,45,155,0.25).
+On hover: shadow intensifies to 0 0 32px #ff2d9b, slight upward translate.
 Optional: sweep animation — diagonal light flash moving left-to-right on hover.
 ```
 
@@ -173,7 +173,7 @@ Optional: sweep animation — diagonal light flash moving left-to-right on hover
 ```
 Card surface: #1a1b2e background. Border: 1px #2a2840.
 Border-radius 12px. Slight shadow.
-On hover: 2px neon top-edge bar (left-to-right scan gradient #ff2d78→#00f5ff),
+On hover: 2px neon top-edge bar (left-to-right scan gradient #ff2d9b→#00f5ff),
 border-color shifts to rgba(191,95,255,0.3), slight upward float.
 ```
 
@@ -189,7 +189,7 @@ Font: Share Tech Mono, 12px, 1.8 line height.
 Background: #0a0010. Bordered with #2a2840.
 Log lines appear with a brief fade-in from below.
 Columns: timestamp (dimmer grey #3d3860), tag (color-coded by type), message (muted grey #6b6880).
-Tag colors: OK=#50fa7b, ERR=#ff2d78, INFO=#00f5ff, RBL=#bf5fff, WARN=#f1fa8c
+Tag colors: OK=#50fa7b, ERR=#ff2d9b, INFO=#00f5ff, RBL=#bf5fff, WARN=#f1fa8c
 ```
 
 ---
@@ -237,7 +237,7 @@ Examples:
 - Rounded "bubbly" UI — corners are minimal, forms are precise
 - Shadows cast in warm tones — all shadows are cool or colored
 - "Corporate" aesthetics — no gradients going light-grey to white
-- Pure `#00ffff` or `#ff00ff` — always use the canonical values (`#00f5ff`, `#ff2d78`)
+- Pure `#00ffff` or `#ff00ff` — always use the canonical values (`#00f5ff`, `#ff2d9b`)
 - Mixing vendor color systems (Tailwind's purple-500, etc.) with RaBbLE palette
 
 ---

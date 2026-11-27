@@ -37,9 +37,9 @@ for a in "$@"; do
   [[ "$a" == "--quiet" ]] && QUIET=1
 done
 
-MAGENTA='\033[38;2;255;45;120m'; CYAN='\033[38;2;0;245;255m'
+MAGENTA='\033[38;2;255;45;155m'; CYAN='\033[38;2;0;245;255m'
 GREEN='\033[38;2;80;250;123m'; YELLOW='\033[38;2;241;250;140m'
-RED='\033[38;2;224;92;111m'; MUTED='\033[38;2;107;104;128m'; RESET='\033[0m'
+RED='\033[38;2;255;45;106m'; MUTED='\033[38;2;107;104;128m'; RESET='\033[0m'
 
 ERRORS=0; WARNINGS=0
 say()  { [[ $QUIET -eq 1 ]] || echo -e "$@"; }
@@ -139,7 +139,7 @@ while IFS= read -r f; do
     wrn "$rel"
     ((unindexed++)) || true
   fi
-done < <(find "$GRIMOIRE_ROOT" -name '*.md' -type f \
+done < <(find "$GRIMOIRE_ROOT" -name '*.md' -type f ! -path '*/.venv/*' \
             ! -path '*/.git/*' ! -path "$GRIMOIRE_ROOT/generated/*" ! -name INDEX.md | sort)   # generated/ is gitignored build output
 [[ $unindexed -eq 0 ]] && ok "every doc is reachable from INDEX.md"
 [[ $unindexed -gt 0 ]] && say "  ${MUTED}fix: add a line under the right section in INDEX.md${RESET}"

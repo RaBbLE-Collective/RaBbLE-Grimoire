@@ -11,7 +11,7 @@
 # This hook exits non-zero to abort the commit if any are staged.
 # =============================================================================
 
-BLOCKED=(CLAUDE.md CODEX.md GEMINI.md)
+BLOCKED=(CLAUDE.md AGENTS.md CODEX.md GEMINI.md)
 FOUND=()
 
 for f in "${BLOCKED[@]}"; do
@@ -45,6 +45,16 @@ if [[ -x "$ROOT/spells/grimoire-doctor.sh" ]] \
    && git diff --cached --name-only | grep -qE '\.md$|^gist/'; then
   "$ROOT/spells/grimoire-doctor.sh" --quiet || true
 fi
+
+# ── The rules (RaBbLE-Agent/RaBbLE-Rules.md) ─────────────────────────────────
+# Warn-only, and only the checks the staged files call for. A hook that blocks gets
+# bypassed with --no-verify, and then it warns nobody.
+for _p in "$ROOT" "$ROOT/RaBbLE-Grimoire" "$ROOT/../RaBbLE-Grimoire"; do
+  if [[ -f "$_p/spells/rules-check.py" ]] && command -v python3 &>/dev/null; then
+    timeout 30 python3 "$_p/spells/rules-check.py" --staged >&2 || true
+    break
+  fi
+done
 
 # ── Anti-clobber backstop (auto-register + warn) ─────────────────────────────
 # Built from spec: log/HANDOFF-PreCommit-AntiClobber.md

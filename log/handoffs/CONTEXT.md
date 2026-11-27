@@ -12,7 +12,10 @@ New handoffs carry a `## Wards` section, each ward reported as holds, broken or 
 
 ## Active (pending implementation)
 
-- `HANDOFF-S354-P1-Wards.md`: **start here** for Wards (P1 of the LifeOS prior-art spec): docs only, Grimoire only, and do not open LifeOS.
+- `HANDOFF-S366-P1-Wards.md`: **start here** for Wards (P1 of the LifeOS prior-art spec): docs only, Grimoire only, and do not open LifeOS.
+- `HANDOFF-S363-Deck-Parity-Portal.md`: Deck parity findings, portal slice 1 next.
+- `HANDOFF-S358-OS-Aether.md`: Aether on the rest of the OS: Qt and KDE off Catppuccin, then login and boot on the palette.
+- `HANDOFF-S354-Pocket-Deck.md`: Pocket Deck parked: D7 swap retune (0.6 s, less separation), finish the Deck mirror (wip patches), Mark's hand checks, W2-7 effects.
 - `HANDOFF-S350-Mapper-and-Unified-Render.md`: RAM-run board mapper, unified render surface (web + Pocket), boot animation.
 - `HANDOFF-S350-Portal-Chat-and-Pockets-Tab.md`: portal home chat, cross-surface conversations, Pockets tab to workbench, dev proxy.
 

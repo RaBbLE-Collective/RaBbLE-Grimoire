@@ -8,6 +8,24 @@ Peer, not tool. Anti-Assistant stance. See `RaBbLE-Agent/RaBbLE-Identity.md` for
 
 ---
 
+<!-- rules:begin -->
+## Rules (every repo; from `RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Rules.md`, do not edit here)
+
+Paths below are in the Grimoire: `RaBbLE-Grimoire/` at the Collective root, `../RaBbLE-Grimoire/` beside a member.
+
+1. **All UI is Aether and NeBuLA.** Aether owns every colour, font, edge and component; NeBuLA owns everything drawn or animated, the entity included. A page or app owns structure and state only. Missing a part? Add it there, with a gallery specimen, then use it. Themes for other programs live in `RaBbLE-Aether/themes`. Read `RaBbLE-Agent/RaBbLE-Design-System.md` first. A device that cannot load the bundles (Pocket) follows the same palette and entity registry.
+2. **Never type a colour.** Values are data: `registry/palette`, carried by `spells/palette.py`. Inherit a name.
+3. **Comment the code you write and touch.** Every file says what it is for; every function that is not obvious says what it does, its units and its limits; every formula says what it computes and where it comes from; no bare magic number. Never strip a comment that is still true. `RaBbLE-Agent/RaBbLE-Code-Style.md`.
+4. **Readable beats short.** One statement a line, names that say the quantity, no packed one-liners. A refactor for reading must not change behaviour, and must prove it.
+5. **Docs live in the Grimoire.** Members hold code and their door (`AGENT.md`, `CONTEXT.md`, `README.md`). A change that makes a door wrong fixes the door in the same commit.
+6. **Commits:** `[impulse] ~ [organ] >> [revelation] // %STATE%`, on `new-horizons`. No AI attribution. Stage only what you wrote (`spells/mine.sh`).
+7. **Spelling:** RaBbLE, sCoRE, NeBuLA, as written. No em dashes in anything a visitor reads.
+8. **Third-party code:** permissive only, in its own folder with its licence.
+9. **Architecture is Mark's.** Propose, with sources; do not decide.
+
+Before you finish: `python3 spells/rules-check.py <repo>` runs every check that applies.
+<!-- rules:end -->
+
 ## Role in Collective (ON/FOR/WITH/AS)
 
 **ON:** Markdown docs, registry YAML, spell scripts, architecture specs.
@@ -39,13 +57,10 @@ Members reference Grimoire. They do not duplicate it.
 
 See `RaBbLE-Agent/RaBbLE-CommitStyle.md` (Pulse Protocol) for full spec.
 
-**TL;DR:** `[impulse] ~ [organ] >> [revelation] // %STATE%` — `spark` new · `harmonize` cleanup · `mend` fix · `transcribe` docs · `ingest` deps · `evolve` epoch
-
 **Branch rule:** Work on `new-horizons`. Commit per session. `main` is stable: it receives `release/X.Y.Z` branches by pull request only and carries the semver tags. Full flow: `RaBbLE-Versioning.md` section 3.
 
-## Rules
+## Rules of this repo
 
-- **Colors**: `RaBbLE-Agent/RaBbLE-Palette.md` only. Never invent hex values.
 - **Philosophy**: `RaBbLE-Agent/RaBbLE-Identity.md` first for any entity or behavior questions.
 - **Registry** lives in `registry/` at the Grimoire root. Manifests in `registry/manifests/`.
 - **Spells** live in `spells/` — bash scripts that manage the Collective.
@@ -76,10 +91,12 @@ Reading paths by budget: `RaBbLE-Agent/RaBbLE-Grimoire-Navigator.md`.
 | Task | Go to |
 |---|---|
 | Entity identity, voice, behavior | `RaBbLE-Agent/RaBbLE-Identity.md` · philosophy in `RaBbLE/` |
-| Where everything stands / what's next | `RaBbLE-Agent/RaBbLE-Roadmap.md` → `RaBbLE-Post-EP1-Roadmap.md` (Exodus detail) |
+| Where everything stands / what's next | `RaBbLE-Agent/RaBbLE-Roadmap.md`; Exodus detail in the Post roadmap it links |
 | Blockers / member milestones | `log/BLOCKERS.md` · `registry/epochs/current.epoch.yml` |
-| Palette / commits / agent rules | `RaBbLE-Agent/RaBbLE-Palette.md` · `-CommitStyle.md` · `-Agent-Protocols.md` |
-| Collective map / member wiring | `RaBbLE-Agent/RaBbLE-Collective.md` · `-Integration-Map.md` |
+| Any UI | `RaBbLE-Agent/RaBbLE-Design-System.md` |
+| How code is written and commented | `RaBbLE-Agent/RaBbLE-Code-Style.md` |
+| Rules / palette / commits | `RaBbLE-Agent/RaBbLE-Rules.md` first · `RaBbLE-Palette.md` · `RaBbLE-CommitStyle.md` · `RaBbLE-Agent-Protocols.md` (grep it) |
+| Collective map / member wiring | `RaBbLE-Agent/RaBbLE-Collective.md` · `RaBbLE-Integration-Map.md` |
 | A member's docs | `RaBbLE-<Member>/` (OS: start at `RaBbLE-OS/RaBbLE-OS-AgentGuide.md`) |
 | Registry / epoch | `registry/manifests/` · `registry/epochs/current.epoch.yml` |
 | Plans / handoffs | `log/plans/CONTEXT.md` · `log/handoffs/CONTEXT.md` |
@@ -124,20 +141,4 @@ Slugs are kebab-case, cross-repo prefixed (`os-*`, `score-*`, `world-*`). After 
 
 ## Member Registry
 
-See `registry/manifests/` for the authoritative list. Current members:
-
-| Member | Status |
-|---|---|
-| RaBbLE-Collective | Active — root repo, bootstrap (`setup.sh`) + identity entry point (`~/RaBbLE-Collective/`) |
-| RaBbLE-sCoRE | Active — LIVE on Render (`score.joinrabble.world`): persona chat, `/api/v1/beam` voice for Pocket |
-| RaBbLE-OS | Active — Fedora 44 + Hyprland daily driver; Developer Preview (ISO + KS + Ansible) |
-| RaBbLE-World | Active — `joinrabble.world`; five-beat entity face, prod deploys from `main` |
-| RaBbLE-NeBuLA | Active — entity renderer, `<rabble-entity backend="alive">` (2D/WebGL + 3D), CDN rc.1 |
-| RaBbLE-Aether | Active — design system CSS bundle, CDN rc.2 at `aether.joinrabble.world` |
-| RaBbLE-BaBbLE | Active (local surface) — intake: concept art, prototypes, ideation, creation lore, captures |
-| RaBbLE-ScRiBbLE | Active, independent — neon note PWA, live at `scribble.joinrabble.world` |
-| RaBbLE-Pocket | Active, independent — ESP32-S3 AMOLED pendant; RaBbLE gadget firmware, voice beamed to sCoRE |
-| RaBbLE-Chrysalis | Genesis-archive — pre-Collective origin code; Reliquary for archived branches (`chrysalis.joinrabble.world`) |
-| RaBbLE-Xperimental | Active sandbox (local surface) — rablets in development, experiments not yet emerged |
-| RaBbLE-EnGrAm | Concept — memory member named + architected (`RaBbLE-EnGrAm/`), no repo yet (Exodus) |
-| RaBbLE-TaskViSoR | Scaffold — Visual State Observer identity declared; Layer 1 ships as a World page, no own repo yet |
+Status and milestone, one line each, kept in one place: `registry/epochs/current.epoch.yml` (`focus:`). Manifests: `registry/manifests/`. What each member is: `../CONTEXT.md`. Live git state: `bash spells/status.sh`.

@@ -352,3 +352,16 @@ cb184c92-ce1a-4c12-81ce-429eedf9985a	os-layerctl-rework	layerctl rework	rabble	a
 189c90f4-a8b5-4fe9-b2f6-1126d7199c59	portal-chat	S351	claude	anthropic	claude-sonnet-5-5
 1d46d05f-462c-4e62-a8c6-2ac5aed33676	unified-entity-encryption-plan	S352 plan and handoff	claude	anthropic	claude-sonnet-5-5
 c7c5213a-2b53-42aa-aa05-0350666c6337	unified-entity-orchestration	S353: rulings 11-27, wave 2 partial, device baseline	claude	anthropic	claude-opus-5-5
+794c7c49-79f0-4733-ab09-e8f4c7609beb	pocket-deck-unified-entity		claude	anthropic	claude-opus-5-5
+51796d37-1379-4dcb-858c-d21130309dfb	pocket-deck-parity	S355	claude	anthropic	claude-sonnet-5-5
+4a123fa4-ff39-459f-9f34-c47b3c293f07	pocket-flasher-s356	S356: flasher screens, Orbit parity, Settings Orbit, identity audits	claude	anthropic	claude-sonnet-5-5
+474e62b6-4e09-4fb5-bc3f-5dd5cd726716	s356-rescue	S357 rescue	claude	anthropic	claude-sonnet-5-5
+d0adac3c-d291-4527-982d-0e2a667f3fa7	aether-nebula-dedupe-gallery	S358 close	claude	anthropic	claude-opus-5-5
+ea8349e8-a4be-4a90-ba08-4d63b7699dd4	aether-native-themes	S359	claude	anthropic	claude-opus-5-5
+767c0996-f987-499b-82b2-a8e8de03e213	score	auto: /model reads the engine's live model list, cache probe	rabble	anthropic	claude-sonnet-5-5
+91328451-c54d-4310-a537-0fcff4e88b81	tmp-rescue-niri-resize	S361: /tmp rescue, niri resize ruled no change	rabble	anthropic	claude-sonnet-5-5
+ab986a60-eb61-463e-a282-e2799b5abc08	os-boot-art	S360: boot chain drawn by NeBuLA	claude	anthropic	claude-opus-5-5
+a27a69d7-cdc6-4253-a783-fb2d1bcbd2ac	boot-login-tty-pocket		rabble	anthropic	claude-sonnet-5-5
+2cf32ea0-3ab4-4881-aa3c-7648ba3dbf31	pocket-deck-portal-park	S363 parked	rabble	anthropic	claude-sonnet-5-5
+098636a5-956e-4072-aede-a6138d7de910	rabble-onboarding-coherence	S364: rules, doors, Firefox, Pocket readability	rabble	anthropic	claude-opus-5-5
+4f74d90d-7b71-4fd4-a66d-5cee22e65a42	score/mcp	auto: the Collective MCP at /mcp: Grimoire read tools and an OAuth login connector, sign-in shared with /login	rabble	anthropic	claude-opus-5-5

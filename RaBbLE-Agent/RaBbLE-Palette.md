@@ -4,9 +4,8 @@
 spark ~ visual-substrate >> neon crystallized, the grid lives // %PALETTE_LOCKED%
 ```
 
-> **This is the single source of truth for all RaBbLE color values.**
-> All docs, dotfiles, themes, and Ansible variables derive from this table.
-> Change it here first. Propagate everywhere second.
+> **The values are data:** `registry/palette/rabble.palette.json`. Change a hex there, run `python3 spells/palette.py apply`, and this page and every
+> surface follow. `python3 spells/palette.py check` fails if anything disagrees. This page says what each colour is for; `RaBbLE-Colour-Roles.md` says when.
 
 ---
 
@@ -28,7 +27,7 @@ RaBbLE uses a **synthwave outrun** aesthetic. The rules are simple and absolute:
 
 | Role | Variable | Hex | Description |
 |---|---|---|---|
-| **Hot Magenta** | `rabble_color_magenta` | `#ff2d78` | Primary neon — the RaBbLE signature. Borders, highlights, active elements, prompt accent. |
+| **Hot Magenta** | `rabble_color_magenta` | `#ff2d9b` | Primary neon — the RaBbLE signature. Borders, highlights, active elements, prompt accent. |
 | **Electric Cyan** | `rabble_color_cyan` | `#00f5ff` | Secondary neon — links, git status, info, secondary highlights. |
 | **Soft Violet** | `rabble_color_violet` | `#bf5fff` | Tertiary neon — taglines, decorative elements, mild accents. |
 | **Outrun Pink** | `rabble_color_pink` | `#ff79c6` | Grid/horizon color — untracked files, warnings, soft highlights. |
@@ -56,7 +55,7 @@ RaBbLE uses a **synthwave outrun** aesthetic. The rules are simple and absolute:
 
 | Role | Variable | Hex | Description |
 |---|---|---|---|
-| **Error / Urgent** | `rabble_color_red` | `#e05c6f` | Errors, destructive actions, critical alerts. |
+| **Error / Urgent** | `rabble_color_red` | `#ff2d6a` | Errors, destructive actions, critical alerts. |
 | **Success** | `rabble_color_green` | `#50fa7b` | Success states, clean diff, OK status. |
 | **Warning** | `rabble_color_yellow` | `#f1fa8c` | Warnings, staged changes, caution. |
 
@@ -71,7 +70,7 @@ This block lives in `ansible/inventory/group_vars/all.yml` and is the deployment
 # Single source of truth — all themed layers derive from these values
 rabble_palette:
   # Core neons
-  magenta:  "#ff2d78"   # Hot magenta — primary identity color
+  magenta:  "#ff2d9b"   # Hot magenta — primary identity color
   cyan:     "#00f5ff"   # Electric cyan — secondary neon
   violet:   "#bf5fff"   # Soft violet — tertiary neon
   pink:     "#ff79c6"   # Outrun pink — grid/horizon
@@ -87,7 +86,7 @@ rabble_palette:
   muted:    "#6b6880"   # Secondary, dimmed text
 
   # Semantic
-  red:      "#e05c6f"   # Error / urgent
+  red:      "#ff2d6a"   # Error / urgent
   green:    "#50fa7b"   # Success / clean
   yellow:   "#f1fa8c"   # Warning / staged
 
@@ -109,8 +108,8 @@ The "glowing core" effect is achieved at the application level through configura
 
 | Layer | Glow Method |
 |---|---|
-| **Hyprland borders** | Active border: gradient `#ff2d78 → #bf5fff`, `col.active_border` |
-| **Waybar / Quickshell** | CSS `text-shadow: 0 0 8px #ff2d78` on active neon elements |
+| **Hyprland borders** | Active border: gradient `#ff2d9b → #bf5fff`, `col.active_border` |
+| **Waybar / Quickshell** | CSS `text-shadow: 0 0 8px #ff2d9b` on active neon elements |
 | **Terminal (Foot/Kitty)** | Font rendering + background darkness creates natural perceived glow |
 | **GRUB** | Magenta text on void background — contrast is the glow |
 | **Plymouth** | Script plugin renders text with outline pass for perceived glow |

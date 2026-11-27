@@ -1,10 +1,10 @@
-# Prior Art: LifeOS ideas for the Collective (behaviour spec, S354, 2026-11-27)
+# Prior Art: LifeOS ideas for the Collective (behaviour spec, S366, 2026-11-27)
 
 ```
 transcribe ~ grimoire >> prior-art ideas from LifeOS, spec only, implementation kept clean // %PRIOR_ART_SPEC%
 ```
 
-> **Status:** 🔵 spec reviewed by Mark (S354: "reads relatively well"), names ruled, nothing built. P1 is next, in a fresh session: `log/handoffs/HANDOFF-S354-P1-Wards.md`.
+> **Status:** 🔵 spec reviewed by Mark (S366: "reads relatively well"), names ruled, nothing built. P1 is next, in a fresh session: `log/handoffs/HANDOFF-S366-P1-Wards.md`.
 > **"Prior art"** is the patent and licensing term for existing work that already shows an idea. Naming LifeOS as prior art records where the ideas were first seen, which is what keeps a later RaBbLE design honest about its lineage.
 > **Asked by Mark (2026-11-27):** "add ideas to the collective but keep implementation untainted."
 > **Prior art:** [danielmiessler/LifeOS](https://github.com/danielmiessler/LifeOS), MIT, read at commit `94bd8f2` (2026-11-18). Credit for the ideas below goes to its author. Ideas are not owned by anyone; the wording, structure and code of LifeOS are, and none of them are carried here.
@@ -68,7 +68,7 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Why it fits.** The Collective already has epoch gates with exit evidence. This pushes the same habit down into every plan and handoff, where most drift happens (S353 found three idle models and three proportion sets coexisting).
 
-**Name (Mark, S354):** **Wards.** Each ward guards one thing "done" means and names the check that would break it.
+**Name (Mark, S366):** **Wards.** Each ward guards one thing "done" means and names the check that would break it.
 
 **Lands in.** P1 (section 4).
 
@@ -108,7 +108,7 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 **Behaviour.** A complaint, bug, wish or bit of praise can be filed in one line during any session, with its context captured automatically, and triaged later. Filing costs nothing, so it actually happens.
 
-**Names (Mark, S354).** Signals sort by how deep they run and which way they point:
+**Names (Mark, S366).** Signals sort by how deep they run and which way they point:
 
 | | Negative | Positive |
 |---|---|---|
@@ -117,7 +117,7 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 Ripples are triaged before murmurs. A TreMbLE usually earns a ward (I-6); a SpaRkLE marks something to protect and build on.
 
-**WhimPuLsEs (Mark, S354)** are the third signal: wishes, a whim with a push toward change. Murmurs and ripples look back at something that happened; a WhimPuLsE pushes toward something that does not exist yet. Each WhimPuLsE is typed with the Pulse Protocol impulse it would become, and links to what it came from:
+**WhimPuLsEs (Mark, S366)** are the third signal: wishes, a whim with a push toward change. Murmurs and ripples look back at something that happened; a WhimPuLsE pushes toward something that does not exist yet. Each WhimPuLsE is typed with the Pulse Protocol impulse it would become, and links to what it came from:
 
 | Typed | Usually born from |
 |---|---|
@@ -128,7 +128,7 @@ Ripples are triaged before murmurs. A TreMbLE usually earns a ward (I-6); a SpaR
 
 **Pending versus done.** A WhimPuLsE is a change someone wants; a commit's impulse is a change that was made. The separate name keeps the two from being confused. When a WhimPuLsE is granted, its commit carries the same impulse and names the log entry, so a TreMbLE traces to a `mend` WhimPuLsE to a `mend` commit. Typing carries weight the name does not: a `mend` WhimPuLsE with repeated TreMbLEs behind it is serious, whatever "whim" suggests. An accepted WhimPuLsE bigger than one change graduates into a Horizon, a roadmap item or a slice.
 
-**The whole ledger (Mark, S354): the Pulse log.** Entries feed Pulse Protocol commits: a `mend` that resolves a TreMbLE names it, a `spark` that builds on a SpaRkLE names it. LifeOS also has a "Pulse" (a dashboard); the meanings differ and RaBbLE's Pulse Protocol is its own, so the overlap is accepted.
+**The whole ledger (Mark, S366): the Pulse log.** Entries feed Pulse Protocol commits: a `mend` that resolves a TreMbLE names it, a `spark` that builds on a SpaRkLE names it. LifeOS also has a "Pulse" (a dashboard); the meanings differ and RaBbLE's Pulse Protocol is its own, so the overlap is accepted.
 
 "Misfire" was dropped because it only names failure, and murmurs also carry wishes and praise.
 
@@ -207,7 +207,7 @@ LifeOS ships about a hundred skills. These are the ones whose *job* is general a
 | Diagram | Sketch an idea as a hand-drawn diagram on a live canvas. |
 | Voice check | Find the patterns that make writing read as machine-made and rewrite them out, keeping the author's voice. |
 
-**Proving a rebuilt skill (Mark, S354).** Once a RaBbLE skill exists, A/B it against the original LifeOS skill on the same tasks. If the original wins clearly and at once, Mark decides between integrating it directly or porting it more closely. The test is set up so it does not taint the rebuild:
+**Proving a rebuilt skill (Mark, S366).** Once a RaBbLE skill exists, A/B it against the original LifeOS skill on the same tasks. If the original wins clearly and at once, Mark decides between integrating it directly or porting it more closely. The test is set up so it does not taint the rebuild:
 
 1. A separate evaluating agent installs and runs the original skill as a black box. It is the only agent that touches LifeOS for the test.
 2. Both skills get the same inputs. Outputs are judged blind (the judge does not know which is which), against wards written before the run, plus Mark's own scores.
@@ -237,7 +237,7 @@ Ordered by fit and cost. Each slice is designed fresh in its owning member; none
 |---|---|---|---|---|
 | P1 | I-4, I-6 | Grimoire docs (list below) | small, docs only | Mark approves wording |
 | P2 | I-9 | Pulse log spell in the Grimoire, plus one line in `RaBbLE-CommitStyle.md`: a commit may name the Pulse log entry it answers | small | P1 |
-| P3 | I-1, I-2 | Horizons as a Cosmos space + EnGrAm links; bring `RaBbLE-Personal-Cosmos.md` up to Mark's S354 definition (the Cosmos is everything that is one human's); add horizon links to the roadmap and goal templates | design doc | P1 |
+| P3 | I-1, I-2 | Horizons as a Cosmos space + EnGrAm links; bring `RaBbLE-Personal-Cosmos.md` up to Mark's S366 definition (the Cosmos is everything that is one human's); add horizon links to the roadmap and goal templates | design doc | P1 |
 | P4 | I-10 | sCoRE Crew | medium | P1 (each mode ships with its proof lines) |
 | P5 | I-3 | Pocket, ScRiBbLE, EnGrAm | medium | P3 |
 | P6 | I-5 | Grimoire spell | medium | P1 |
@@ -261,14 +261,14 @@ Existing plans are not retrofitted; they gain wards when next touched.
 
 | # | Decision | Ruling |
 |---|---|---|
-| 1 | Is this spec the only bridge? | ✅ S354: yes, it "reads relatively well". Port the best skills (added as I-14), then A/B them against the originals (I-14, "Proving a rebuilt skill"). |
-| 2 | Names | ✅ S354: **Horizons**, **Wards**; signals **Murmur** (GruMbLE, ChuCkLE) and **Ripple** (TreMbLE, SpaRkLE). |
-| 6 | Wishes: concept and name | ✅ S354: **WhimPuLsE**, typed with the commit impulses (`mend`, `spark`, `harmonize`, ...) |
-| 7 | Name of the whole ledger | ✅ S354: **Pulse log** |
-| 3 | Where Horizons live | ✅ S354: their own Cosmos space; Grimoire roadmap and goal items link to them. |
-| 4 | First slice | ✅ S354: P1, docs first, in a fresh session clean of LifeOS context. |
-| 5 | Drop or add ideas | ✅ S354: add the best skills (I-14). |
+| 1 | Is this spec the only bridge? | ✅ S366: yes, it "reads relatively well". Port the best skills (added as I-14), then A/B them against the originals (I-14, "Proving a rebuilt skill"). |
+| 2 | Names | ✅ S366: **Horizons**, **Wards**; signals **Murmur** (GruMbLE, ChuCkLE) and **Ripple** (TreMbLE, SpaRkLE). |
+| 6 | Wishes: concept and name | ✅ S366: **WhimPuLsE**, typed with the commit impulses (`mend`, `spark`, `harmonize`, ...) |
+| 7 | Name of the whole ledger | ✅ S366: **Pulse log** |
+| 3 | Where Horizons live | ✅ S366: their own Cosmos space; Grimoire roadmap and goal items link to them. |
+| 4 | First slice | ✅ S366: P1, docs first, in a fresh session clean of LifeOS context. |
+| 5 | Drop or add ideas | ✅ S366: add the best skills (I-14). |
 
-**Decision 3, ruled (Mark, S354): Horizons get their own space in the Cosmos.** The Personal Grimoire is a manual: what the human knows, has learned and has built, mostly settled. Horizons are aims: what the human wants, checked against evidence, going stale and re-confirmed, read by sCoRE on nearly every turn. The Cosmos then has three tenses: **EnGrAm** is what happened, the **Grimoire** is what is known, **Horizons** are what is wanted.
+**Decision 3, ruled (Mark, S366): Horizons get their own space in the Cosmos.** The Personal Grimoire is a manual: what the human knows, has learned and has built, mostly settled. Horizons are aims: what the human wants, checked against evidence, going stale and re-confirmed, read by sCoRE on nearly every turn. The Cosmos then has three tenses: **EnGrAm** is what happened, the **Grimoire** is what is known, **Horizons** are what is wanted.
 
 **Links run from the Grimoire to Horizons.** A roadmap or goal item in a Grimoire names the horizon it serves, so project-shaped aims stay with their docs while life-shaped aims (health, relationships, money) need no page to hang from. In the Collective Grimoire the same pattern applies: a member's roadmap and goal items link to their horizons.

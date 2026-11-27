@@ -12,9 +12,9 @@ All three stages use the same source image: **`RaBbLE-BaBbLE/RaBbLE_boot_Liminal
 
 | Stage | File | Size | Notes |
 |---|---|---|---|
-| GRUB | `grub2/files/theme/grub-bg.png` | 1920×1200 RGB | 24bpp, no alpha |
-| Plymouth | `plymouth/files/rabble-aether/assets/bg-liminal.png` | 1920×1200 RGBA | compositing-ready |
-| SDDM | `session_manager/files/sddm-theme/assets/bg.png` | 1920×1200 RGB | `PreserveAspectCrop` in QML |
+| GRUB | `RaBbLE-Aether/themes/grub/grub-bg.png` | 1920×1200 RGB | 24bpp, no alpha |
+| Plymouth | `RaBbLE-Aether/themes/plymouth/assets/bg-liminal.png` | 1920×1200 RGBA | compositing-ready |
+| SDDM | `RaBbLE-Aether/themes/sddm/assets/bg.png` | 1920×1200 RGB | `PreserveAspectCrop` in QML |
 
 ### Void Zone (pixel-measured, S167)
 
@@ -34,18 +34,18 @@ floor grid (bottom). **All content must sit in the void.**
 
 ```bash
 # Plymouth — dedicated script already exists:
-cd RaBbLE-OS/ansible/roles/boot/plymouth/files/rabble-aether
+cd RaBbLE-Aether/themes/plymouth
 python3 measure-void-zone.py                        # uses assets/bg-liminal.png
 python3 measure-void-zone.py /path/to/other-bg.png  # custom path
 
 # SDDM — same logic, point at sddm assets/bg.png:
 python3 measure-void-zone.py \
-  ../../session_manager/files/sddm-theme/assets/bg.png
+  ../sddm/assets/bg.png
 ```
 
 ---
 
-## SDDM — `session_manager/files/sddm-theme/`
+## SDDM — `RaBbLE-Aether/themes/sddm/`
 
 SDDM uses QML with `parent.height`-relative anchors. All values are percentages of
 the live screen height — they adapt to any resolution automatically.
@@ -197,7 +197,7 @@ sudo ./RaBbLE-OS-layerctl.sh apply boot
 
 ---
 
-## Plymouth — `plymouth/files/rabble-aether/rabble-aether.script`
+## Plymouth — `RaBbLE-Aether/themes/plymouth/rabble-aether.script`
 
 Plymouth runs before a GPU driver is fully up, so layout uses absolute pixel math with a
 `scale` factor (`screen_w / 1920`). All positions are calculated at the top of the script.
@@ -244,7 +244,7 @@ bash RaBbLE-OS-vmctl.sh start
 
 ---
 
-## GRUB — `grub2/files/theme/theme.txt`
+## GRUB — `RaBbLE-Aether/themes/grub/theme.txt`
 
 GRUB themes use simple percentage-based layout in `theme.txt`. Values are `top = X%`,
 `left = X%`, `width = X%`, `height = X%` — all relative to screen size.
