@@ -386,6 +386,7 @@ Status: [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md).
 - [HANDOFF-S350-Portal-Chat-and-Pockets-Tab](log/handoffs/HANDOFF-S350-Portal-Chat-and-Pockets-Tab.md): portal home chat with saved cross-surface conversations, Pockets tab linking to the workbench (handoff contract), dev proxy
 - [HANDOFF-S343-Neon-AC1-Accounts-Next](log/handoffs/HANDOFF-S343-Neon-AC1-Accounts-Next.md): Neon live, AC1 store built, Neon junk cleanup, Resend investigation, AC2 sign-in, Pocket device pairing, encrypted R2 sandboxes
 - [RaBbLE-TUI-MCP-Scope](log/plans/RaBbLE-TUI-MCP-Scope.md): native `/mcp` for the RaBbLE UI (list, reconnect, toggle, authenticate by hand-off); parallel-session scope
+- [Collective-MCP-Plan](log/plans/Collective-MCP-Plan.md): the Collective MCP inside sCoRE (`/mcp`): slices 1-2 built (tools, OAuth login connector, Architect gets the Collective, everyone else a personal R2 Grimoire); next Collective writes and remote Claude Code (S365)
 - [HANDOFF-S341-Pocket-Guest-TapWake-About](log/handoffs/HANDOFF-S341-Pocket-Guest-TapWake-About.md): guest limit fix, automatic guest key on flash, tap-wake toggle, About page; next deploy sCoRE and clear B-31
 - Finished and superseded handoffs: listed once, with status, in [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md) (files in `log/handoffs/done/`). Not repeated here (S322).
 - [HANDOFF-S276-EP1-Face-V1](log/handoffs/HANDOFF-S276-EP1-Face-V1.md): EP1 web face V1 on dev; next iPhone check, CF binding + Render env, first main deploy

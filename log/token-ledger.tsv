@@ -361,3 +361,7 @@ ea8349e8-a4be-4a90-ba08-4d63b7699dd4	aether-native-themes	S359	claude	anthropic	
 767c0996-f987-499b-82b2-a8e8de03e213	score	auto: /model reads the engine's live model list, cache probe	rabble	anthropic	claude-sonnet-5-5
 91328451-c54d-4310-a537-0fcff4e88b81	tmp-rescue-niri-resize	S361: /tmp rescue, niri resize ruled no change	rabble	anthropic	claude-sonnet-5-5
 ab986a60-eb61-463e-a282-e2799b5abc08	os-boot-art	S360: boot chain drawn by NeBuLA	claude	anthropic	claude-opus-5-5
+a27a69d7-cdc6-4253-a783-fb2d1bcbd2ac	boot-login-tty-pocket		rabble	anthropic	claude-sonnet-5-5
+2cf32ea0-3ab4-4881-aa3c-7648ba3dbf31	pocket-deck-portal-park	S363 parked	rabble	anthropic	claude-sonnet-5-5
+098636a5-956e-4072-aede-a6138d7de910	rabble-onboarding-coherence	S364: rules, doors, Firefox, Pocket readability	rabble	anthropic	claude-opus-5-5
+4f74d90d-7b71-4fd4-a66d-5cee22e65a42	score/mcp	auto: the Collective MCP at /mcp: Grimoire read tools and an OAuth login connector, sign-in shared with /login	rabble	anthropic	claude-opus-5-5

@@ -30,6 +30,7 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 | `Pocket-Web-Flasher-Plan.md` | 🟡 S325 v0.2: 1.75C board + web companion (`RaBbLE-Pocket/companion-app/web`, pocket.joinrabble.world, early-access gate, firmware in private R2) built and tested locally; not deployed, not on hardware yet; durable sCoRE accounts still wait on Accounts A1 |
 | `Pocket-Deck/` | 🟡 S354 (2026-11-21): Pocket Deck page on NeBuLA (deck + mock Pocket mirror), device parity, wave 2 progress; rulings D1-D7; parked, next in HANDOFF-S354 |
 | `Pocket-Pairing-Plan.md` | 🟡 S346 (2026-11-17) v0.1: Pocket account pairing (R6/AC7): mint-and-write via the companion Worker `/api/pair` (built, page UI is a proposed patch, not on hardware, not deployed), device-code flow and firmware 401 state designed; guest keys and `BEAM_DEVICE_TOKEN` untouched; open questions for Mark inside |
+| `Collective-MCP-Plan.md` | 🟡 S365 (2026-11-24): Collective MCP in sCoRE `/mcp`; tools and OAuth login connector built and tested (Architect gets the Collective Grimoire, other accounts a personal R2 one); undeployed; next Collective writes (agent-inbox branch) |
 | `Pocket-Seam-Slot-LVGL-Design-Note.md` | 🔵 2026-11-05: panel/touch split adopted by Mark (LVGL types leave the board contract); companion to the Reorg plan; nothing implemented |
 | `Pocket-Parity-Sim-Spec.md` | 🔵 S281 v0.1: sim must run the device's own LVGL code (time, sCoRE, icons, fonts) before promo renders |
 | `OS-Settings-App-Plan.md` | 🔵 sketch — the display manager is its first piece |
