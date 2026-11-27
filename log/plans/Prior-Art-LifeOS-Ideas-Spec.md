@@ -117,7 +117,7 @@ Each idea: the behaviour, why it fits RaBbLE, and where it would land. Fit is ra
 
 Ripples are triaged before murmurs. A TreMbLE usually earns a ward (I-6); a SpaRkLE marks something to protect and build on.
 
-**Impulses (Mark, S354)** are the third signal: wishes. Murmurs and ripples look back at something that happened; an impulse pushes toward something that does not exist yet. Each impulse is typed with the Pulse Protocol impulse it would become, and links to what it came from:
+**WhimPuLsEs (Mark, S354)** are the third signal: wishes, a whim with a push toward change. Murmurs and ripples look back at something that happened; a WhimPuLsE pushes toward something that does not exist yet. Each WhimPuLsE is typed with the Pulse Protocol impulse it would become, and links to what it came from:
 
 | Typed | Usually born from |
 |---|---|
@@ -126,7 +126,7 @@ Ripples are triaged before murmurs. A TreMbLE usually earns a ward (I-6); a SpaR
 | `harmonize` | "this should be tidier" |
 | any other | a Horizon, with no reaction behind it |
 
-**Pending versus done.** An impulse in the Pulse log is a change someone wants; the impulse of a commit is a change that was made. When an impulse is granted, its commit carries the same impulse and names the log entry, so a TreMbLE traces to an impulse to a `mend` commit. An accepted impulse that is bigger than one change graduates into a Horizon, a roadmap item or a slice.
+**Pending versus done.** A WhimPuLsE is a change someone wants; a commit's impulse is a change that was made. The separate name keeps the two from being confused. When a WhimPuLsE is granted, its commit carries the same impulse and names the log entry, so a TreMbLE traces to a `mend` WhimPuLsE to a `mend` commit. Typing carries weight the name does not: a `mend` WhimPuLsE with repeated TreMbLEs behind it is serious, whatever "whim" suggests. An accepted WhimPuLsE bigger than one change graduates into a Horizon, a roadmap item or a slice.
 
 **The whole ledger (Mark, S354): the Pulse log.** Entries feed Pulse Protocol commits: a `mend` that resolves a TreMbLE names it, a `spark` that builds on a SpaRkLE names it. LifeOS also has a "Pulse" (a dashboard); the meanings differ and RaBbLE's Pulse Protocol is its own, so the overlap is accepted.
 
@@ -263,7 +263,7 @@ Existing plans are not retrofitted; they gain wards when next touched.
 |---|---|---|
 | 1 | Is this spec the only bridge? | ✅ S354: yes, it "reads relatively well". Port the best skills (added as I-14), then A/B them against the originals (I-14, "Proving a rebuilt skill"). |
 | 2 | Names | ✅ S354: **Horizons**, **Wards**; signals **Murmur** (GruMbLE, ChuCkLE) and **Ripple** (TreMbLE, SpaRkLE). |
-| 6 | Wishes: concept and name | ✅ S354: **Impulse**, typed with the commit impulses (`mend`, `spark`, `harmonize`, ...) |
+| 6 | Wishes: concept and name | ✅ S354: **WhimPuLsE**, typed with the commit impulses (`mend`, `spark`, `harmonize`, ...) |
 | 7 | Name of the whole ledger | ✅ S354: **Pulse log** |
 | 3 | Where Horizons live | ✅ S354: their own Cosmos space; Grimoire roadmap and goal items link to them. |
 | 4 | First slice | ✅ S354: P1, docs first, in a fresh session clean of LifeOS context. |
