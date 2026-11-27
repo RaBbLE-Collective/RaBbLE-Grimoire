@@ -39,7 +39,7 @@ Format: date, what was done, where things were left, what's next.
 - **Not done:** `distill-gists.sh` not run: no gist covers these docs, and running it would only rewrite the seven it maps. B-45 opened, then narrowed to B-46 when upstream fixed the stale Episode prompt.
 - **Wards:** four hold, one not checked (a cold reader learns wards from the Methodology section and template alone). States recorded in the handoff.
 - **Found:** `session-number.sh` offered S367, already Mark's (named in the S366 entry, not as a heading); this session took S368 by hand.
-- **Next:** a cold reader checks the open ward; Mark rules B-46 (which docs get gists); then P2 (Pulse log spell).
+- **Next:** P2 from `HANDOFF-S368-P2-Pulse-Log.md` in a fresh session: its step 0 is the cold reader for P1's open ward, then five questions for Mark before building. B-46 (which docs get gists) waits on Mark.
 
 ---
 
