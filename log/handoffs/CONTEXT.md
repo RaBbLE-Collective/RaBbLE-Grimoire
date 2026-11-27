@@ -8,6 +8,7 @@ workspace: log/handoffs | epoch: 0
 
 Cold-start handoff docs — written mid-session when work must pause and be resumed by a
 fresh agent. One file per work thread. When the work is done, move to `done/`.
+New handoffs carry a `## Wards` section, each ward reported as holds, broken or not checked (template: `RaBbLE-Agent/RaBbLE-DocTemplates.md`).
 
 ## Active (pending implementation)
 

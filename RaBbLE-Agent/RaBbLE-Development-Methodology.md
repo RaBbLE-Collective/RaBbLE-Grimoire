@@ -32,6 +32,25 @@ RaBbLE development is **sovereign-directed agentic development** — not vibe co
 
 ---
 
+## Wards (Adopted)
+
+A **ward** guards one thing "done" means. It is a short statement that can be checked on its own, paired with the check that would break it. Wards are written before the work starts, and the work is judged against them, not against how it feels.
+
+- **When:** anything past a one-line fix. Every plan and every handoff carries a `## Wards` section (templates: `RaBbLE-DocTemplates.md`).
+- **Shape:** one row per ward: the ward, the check that breaks it, its state.
+- **State:** `holds` (the check ran and could not break it) · `broken` (the check broke it) · `not checked` (the check did not run). Not checked is never reported as holds.
+- **Write the break, not the hope.** A check is something that can fail: a grep, a test, a diff, a render, a ruling from Mark. "Looks right" is not a check.
+- **Direction first.** Wards are confirmed with Mark before building. A ward Mark has not seen guards nothing.
+- **Misses sharpen wards.** When Mark rejects work that held every ward, the ward that would have caught it is named and added in the same session. The Collective learns by adding checks, not by growing its prompts.
+
+| Ward | Check that breaks it | State |
+|---|---|---|
+| Page CSS takes colour from Aether tokens only | `grep -nE '#[0-9a-fA-F]{6}'` over the changed CSS finds a hex value | not checked |
+
+Existing plans are not retrofitted; they gain wards when next touched. Prior art: `log/plans/Prior-Art-LifeOS-Ideas-Spec.md` (I-4, I-6).
+
+---
+
 ## Agentic Engineering Practices (Adopted)
 
 To shift from reactive prompting toward structured agentic engineering:

@@ -9,6 +9,7 @@ workspace: log/plans | epoch: 0
 Active implementation plans — plain markdown, one file per work thread. Read before starting
 the work; these provide cold-start context for multi-session efforts. When work is done,
 move to `done/`. Handoff docs (written mid-session for a fresh agent) live in `../handoffs/`.
+New plans carry a `## Wards` section (template: `RaBbLE-Agent/RaBbLE-DocTemplates.md`); older plans gain one when next touched.
 
 ## Active plans
 
