@@ -72,6 +72,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - **[EP1-AIR-CHECKLIST](log/EP1-AIR-CHECKLIST.md)** — **canonical EP1 scope + air state**: gate table, member readiness, OS FLOOR, tag procedure. (Older EP1 scope docs retired here S206; pointer stubs remain.)
 - **[RaBbLE-Integration-Ethos-Plan](RaBbLE-Collective/historical/RaBbLE-Integration-Ethos-Plan.md)** — **ACTIVE PLAN.** Four-phase integration: New-Designs → Ethos layer → BaBbLE member → Landing transformation. Agent handoff doc.
 - [RaBbLE-Collective-Plan](RaBbLE-Collective/RaBbLE-Collective-Plan.md) — Collective bootstrap architecture and coordination plan
+- [RaBbLE-Collective-Reference](RaBbLE-Collective/RaBbLE-Collective-Reference.md) — branch convention, architecture tree, CDN delivery, commit format and the Grimoire layout, moved from the root and Grimoire READMEs (S372)
 - [RaBbLE-Deployment-Architecture](RaBbLE-Collective/RaBbLE-Deployment-Architecture.md) — environments (local/staging/prod), CDN distribution, versioning, build pipeline
 - [RaBbLE-Cloudflare-Integration](RaBbLE-Collective/RaBbLE-Cloudflare-Integration.md) — Cloudflare setup, R2 buckets, Wrangler configuration, deployment workflow
 - **[RaBbLE-Grimoire-MCP](RaBbLE-Collective/RaBbLE-Grimoire-MCP.md)** — **concept**: read-first MCP server at `grimoire.joinrabble.world` exposing the Grimoire to any agent.
@@ -162,6 +163,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 ## RaBbLE-OS
 
 - [RaBbLE-OS-AgentGuide](RaBbLE-OS/RaBbLE-OS-AgentGuide.md) — **start here** — directory map + navigation table
+- [RaBbLE-OS-Reference](RaBbLE-OS/RaBbLE-OS-Reference.md) — day-to-day commands, layout and the ISO install route, moved from the OS README (S372)
 - **[RaBbLE-OS-Platform-Identity](RaBbLE-OS/RaBbLE-OS-Platform-Identity.md)** — **identity canon.** Native platforms (OS + Web), installer arc (KS→live ISO→conversational), sidecar model (EP2+), dev toolbox posture, agentic OS reframe
 - [RaBbLE-OS-Eyes](RaBbLE-OS/RaBbLE-OS-Eyes.md) — `rabble-eyes`: agent window capture without focus change (niri verified, Hyprland unverified), deny list, privacy policy
 - [RaBbLE-OS-Roadmap](RaBbLE-OS/RaBbLE-OS-Roadmap.md) — current episode, the **EP1 Developer Preview Bar** (FLOOR/HARDEN/DEFER), dev-flow hardening protocol, fix branches, assembly
@@ -184,6 +186,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 
 - **[RaBbLE-sCoRE-Roadmap](RaBbLE-sCoRE/RaBbLE-sCoRE-Roadmap.md)** — **Episode 1 commitment:** simple LLM endpoint (Groq/OpenRouter)
 - [RaBbLE-sCoRE-Architecture](RaBbLE-sCoRE/RaBbLE-sCoRE-Architecture.md) — component map, task lifecycle, server subcomponent (+ canonical acronym: *sCoRE Coordinator of RaBbLE Environments*)
+- [RaBbLE-sCoRE-Reference](RaBbLE-sCoRE/RaBbLE-sCoRE-Reference.md) — web API routes, hosting, terminal app, dispatcher and layout, moved from the sCoRE README (S372)
 - **[RaBbLE-sCoRE-Persistence](RaBbLE-sCoRE/RaBbLE-sCoRE-Persistence.md)** — **hosted persistence:** SQLite working db + R2 snapshots (pointer, fencing, fallback hold, merge, retention), batched transcripts, request budget, env vars, recovery runbook, first-deploy order
 - **[RaBbLE-sCoRE-TokenTracking](RaBbLE-sCoRE/RaBbLE-sCoRE-TokenTracking.md)** — **token audit mechanics.** Current logging gaps (transcripts vs audit logs), pricing models source-of-truth, waybar display calibration logic
 - [RaBbLE-sCoRE-Agent-Framework-Research](RaBbLE-sCoRE/RaBbLE-sCoRE-Agent-Framework-Research.md) — orchestrator substrate research (LangGraph/DSPy/CrewAI/PydanticAI), three-tier memory (Mem0+Grimoire), Hermes-as-dev-tool verdict, Grimoire Learning Loop; framework adoption = Echo 1
@@ -208,6 +211,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [RaBbLE-World-Architecture](RaBbLE-World/RaBbLE-World-Architecture.md) — layer stack, module map, boot timeline
 - [RaBbLE-World-Page-Template](RaBbLE-World/RaBbLE-World-Page-Template.md) — minimal page template, CDN integration pattern
 - [RaBbLE-World-README](RaBbLE-World/RaBbLE-World-README.md) — World member overview (joinrabble.world)
+- [RaBbLE-World-Reference](RaBbLE-World/RaBbLE-World-Reference.md) — pages, version pins and deploying, moved from the World README (S372)
 - **[RaBbLE-World-EP1-Unification](RaBbLE-World/historical/RaBbLE-World-EP1-Unification.md)** — **EP1 site spine (prior canon):** liminal as front door, door→surface map, shared threshold nav, Aether-first alignment
 - [RaBbLE-World-RC1-Emergence-Plan](RaBbLE-World/historical/RaBbLE-World-RC1-Emergence-Plan.md) — Superseded (prior canon) — S190's liminal passage (`log/plans/done/EP1-Liminal-Experience-Plan.md`) is the ACTIVE build; this plan's chrysalis-archive/RC1 approach was carried forward there.
 - [RaBbLE-Grimoire-Browser-Plan](RaBbLE-World/historical/RaBbLE-Grimoire-Browser-Plan.md) — agent handoff: grimoire summoning-circle applet integration into World
@@ -222,6 +226,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - **[RaBbLE-NeBuLA-Rearchitecture](RaBbLE-NeBuLA/historical/RaBbLE-NeBuLA-Rearchitecture.md)** — **Active plan:** 7-phase modular decomposition, frame budgeting, effects systems (supersedes Perf-Fix-Plan)
 - [RaBbLE-NeBuLA-Identity](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Identity.md) — origin story, consciousness model
 - [RaBbLE-NeBuLA-Architecture](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Architecture.md) — Layer model, system interface, frame budget, effects layer
+- [RaBbLE-NeBuLA-Reference](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Reference.md) — layout, ES module, development and deployment, moved from the NeBuLA README (S372)
 - [RaBbLE-Rules](RaBbLE-Agent/RaBbLE-Rules.md): the rules every change obeys; the one source of the block in every AGENT.md (S364)
 - [RaBbLE-Code-Style](RaBbLE-Agent/RaBbLE-Code-Style.md): comments, names, C, and how a refactor for reading proves it changed nothing (S364)
 - Context history, moved out of the doors in S364: [World](RaBbLE-World/RaBbLE-World-Context-History.md) · [NeBuLA](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Context-History.md) · [Pocket](RaBbLE-Pocket/RaBbLE-Pocket-Context-History.md) · [sCoRE](RaBbLE-sCoRE/RaBbLE-sCoRE-Context-History.md) · [Grimoire](RaBbLE-Collective/RaBbLE-Grimoire-Context-History.md)
@@ -255,6 +260,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 
 - **[RaBbLE-Aether-Roadmap](RaBbLE-Aether/RaBbLE-Aether-Roadmap.md)** — **Episode 1 commitment:** CSS design system bundle (CDN-ready)
 - [RaBbLE-Aether-Architecture](RaBbLE-Aether/RaBbLE-Aether-Architecture.md) — design system spec, palette publishing
+- [RaBbLE-Aether-Reference](RaBbLE-Aether/RaBbLE-Aether-Reference.md) — variables, glow control and build, moved from the Aether README (S372)
 - [RaBbLE-Aether-Build-CDN](RaBbLE-Aether/RaBbLE-Aether-Build-CDN.md) — esbuild setup, dev workflow, CDN versioning, common pitfalls
 - [RaBbLE-Aether-Design-Guide](RaBbLE-Aether/RaBbLE-Aether-Design-Guide.md) — palette, component prompts, and animation vocabulary for any AI design/image tool
 - [SYSTEM-PROMPT](RaBbLE-Aether/SYSTEM-PROMPT.md) — three-tier system prompt for pasting into Claude Design (quick card / short / full)
@@ -268,6 +274,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 ## RaBbLE-ScRiBbLE
 
 - [README](RaBbLE-ScRiBbLE/RaBbLE-ScRiBbLE-Overview.md) — mobile PWA notes surface, iPhone/iPad + Apple Pencil; v1 live at scribble.joinrabble.world (S234)
+- [RaBbLE-ScRiBbLE-Reference](RaBbLE-ScRiBbLE/RaBbLE-ScRiBbLE-Reference.md) — files and deploying, moved from the ScRiBbLE README (S372)
 
 ---
 
@@ -295,6 +302,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 
 - [RaBbLE-Pocket-Hardware](RaBbLE-Pocket/RaBbLE-Pocket-Hardware.md) — AI companion pendant/wearable: Waveshare ESP32-S3-Touch-AMOLED-1.75-B (v1, in hand) + 1.75C aluminum pendant (v1.5, ordered); explored/deferred hardware options (RT700, Tuya T5-E1, smartwatch teardowns)
 - [RaBbLE-Pocket-Architecture](RaBbLE-Pocket/RaBbLE-Pocket-Architecture.md) — BSP/HAL firmware pattern, wake-word (ESP-SR/VIT), BLE+WiFi comms split (phone is the dispatch hub), iOS companion app toolchain
+- [RaBbLE-Pocket-Reference](RaBbLE-Pocket/RaBbLE-Pocket-Reference.md) — repo layout and the full attribution statement, moved from the Pocket README (S372)
 - [RaBbLE-Pocket-Firmware-BuildFlash](RaBbLE-Pocket/RaBbLE-Pocket-Firmware-BuildFlash.md) — verified config/build/flash walkthrough (hello_world smoke test + vendor LVGL demo), eim activation-script gotcha + fix, USB re-enumeration + headless-monitor gotchas
 - [RaBbLE-Pocket-Roadmap](RaBbLE-Pocket/RaBbLE-Pocket-Roadmap.md) — open questions and next steps; `release_track: independent`, not part of the EP1 lockstep
 - [RaBbLE-Pocket-Backplate-CAD](RaBbLE-Pocket/RaBbLE-Pocket-Backplate-CAD.md) — custom battery-bay backplate (v1) + reference assembly, built parametric in FreeCAD (headless via Flatpak); mount holes/board orientation sourced from vendor STEP + drawing cross-check
