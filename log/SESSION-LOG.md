@@ -19,6 +19,15 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-29 · Session S372 (versioning-w1-readmes)
+
+- **Repos:** all nine releasing repos, Grimoire, sCoRE (Worker), BaBbLE (README).
+- **Asked (Mark):** put `genesis/0.1.x` on origin, switch Render, prune `release/0.1.0`, clean World's 160-commit `main`, make the READMEs sparse (overview, human and agent quickstart, doc map), then restyle sCoRE's after LifeOS and Octopus-SI-OS.
+- **Built:** W1 (branches pushed, `release/0.1.0` pruned with 0 commits lost, Render on `genesis/0.1.x` and deployed); W4 (claim at session start, `Session: SNNN` commit hook in 12 repos, `log/sessions.jsonl`, `end-session.sh` no longer guesses); World `main` is two commits with `v0.1.0` and a backup tag (Mark's call, prod redeployed, 200); nine READMEs cut, shed sections kept as `RaBbLE-<Member>-Reference.md`; sCoRE README in RaBbLE's voice with a Worker-drawn live and version badge (cyan up, magenta down, violet version), colours from a generated module; "License" spelled American everywhere.
+- **Ruled (Mark):** World `main` = initial commit plus one Genesis commit; keep the badge colours as specified; sCoRE README is okay for v0.1.0, docs are links to the Grimoire, stay vague about deployment; wants deployment and hosting detail closer to the chest than public git.
+- **Found:** live sCoRE reports `0.1.1-dev` (committed `-dev`); the Render origin hostname is in about 35 public Grimoire lines; no secrets or Cloudflare IDs in any wrangler config. Logged as B-47 and B-48.
+- **Next:** `HANDOFF-S372-Versioning-W2-Release-Spell.md`: Mark picks the hosting option, then W2 `release.sh`, W3 records and the other mains.
+
 ## 2026-11-29 · Session S370 (versioning-episode-lineage)
 
 - **Repos:** Grimoire (plans only). Nothing built, no branches cut.
