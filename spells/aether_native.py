@@ -75,6 +75,13 @@ def emitters(c, muted):
         return (f"# {NOTE}\n[colors]\n" + row("background", "bg", "f0") + row("text", "text") + row("prompt", "magenta") + row("placeholder", "muted") + row("input", "text")
                 + row("match", "magenta") + f"selection={sel}ff\n" + row("selection-text", "text") + row("selection-match", "magenta") + row("counter", "muted") + row("border", "magenta"))
 
+    def score_badge_colours():
+        # A Cloudflare Worker cannot read the registry at run time, so it imports its colours from this file.
+        rows = "".join(f"  {k}: '{h}',\n" for k, h in c.items())
+        return (f"// {NOTE}\n"
+                "// Palette names and values for RaBbLE-sCoRE/cf-proxy.js, which draws the live and version badges.\n"
+                f"export const PALETTE = {{\n{rows}}};\n")
+
     # ── whole themes ─────────────────────────────────────────────────────────
     def claude():
         bg = c["bg"]
@@ -183,4 +190,5 @@ def emitters(c, muted):
 
     return {T + "waybar/rabble-palette.css": gtk_names, T + "gtk3/palette.css": gtk_names, T + "gtk4/palette.css": gtk_names, T + "kitty/rabble-palette.conf": kitty, T + "firefox/rabble-palette.css": firefox, T + "zsh/rabble-palette.sh": shell,
             T + "mako/rabble-aether": mako, T + "fuzzel/rabble-aether.ini": fuzzel, T + "plans/aether-theme-override.css": plans, T + "claude/rabble-theme.json": claude, T + "qml/Aether.qml": qml, T + "qt/RaBbLE-Aether.conf": qtct,
-            T + "kde/RaBbLE-Aether.colors": kde_colors, T + "kde/kdeglobals": kdeglobals, "RaBbLE-Aether/assets/theme/rabble-theme.css": muted_css}
+            T + "kde/RaBbLE-Aether.colors": kde_colors, T + "kde/kdeglobals": kdeglobals, "RaBbLE-Aether/assets/theme/rabble-theme.css": muted_css,
+            "RaBbLE-sCoRE/badge-colours.generated.js": score_badge_colours}
