@@ -19,6 +19,15 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-29 · Session S373 (genesis-releases-readmes)
+
+- **Repos:** all nine releasing repos, Grimoire.
+- **Asked (Mark):** sCoRE v0.1.1 to main as a squash; then the Genesis releases and new READMEs across the Collective, commit to the Grimoire, push, every doc link resolving.
+- **Ruled (Mark):** hosting (B-47): private deploy repo plus a secret origin header from the Worker (not built); release number depends on whether the repo already had a `v0.1.0` tag (Aether, NeBuLA, World get `v0.1.1`; Collective, Grimoire, OS, Pocket, ScRiBbLE get `v0.1.0`; sCoRE `v0.1.1`); OS and Pocket get a one-line `VERSION` file.
+- **Built:** `spells/release.sh` (rc, seal, check; dry run until `--go`; fast-forward only), `publish-rc.sh` retired to a pointer. Every repo: `new-horizons` merged into `genesis/0.1.x`, version stamped, tag on the line, one squash commit on `main` with tree equal to the tag, `main` joined back with `merge -s ours`. Records: `registry/releases/v0.1.0.yml` and `v0.1.1.yml`. Eight READMEs restyled to the sCoRE pilot voice. Link check over every README: relative links and Grimoire doc targets resolve; the root README no longer links BaBbLE, Xperimental, Chrysalis (no GitHub repo) and marks Pocket private.
+- **Found:** Pocket and ScRiBbLE `main` shared no history with `genesis`, so `merge -s ours` needed `--allow-unrelated-histories` (fixed in `release.sh`). The Aether and NeBuLA CDN has no `v0.1.1` path: tags do not deploy it (`publish-cdn.sh` still wants Five-Es versions and a laptop wrangler deploy). World stays pinned to `v0.1.1-rc.1`. Root README fix sits one commit past its `v0.1.0` on `main`.
+- **Next:** publish `v0.1.1` of Aether and NeBuLA to the CDN (W8; mind the S324 hazard that a Pages deploy drops older versions), then bump World's pins; B-47 private deploy repo.
+
 ## 2026-11-29 · Session S372 (versioning-w1-readmes)
 
 - **Repos:** all nine releasing repos, Grimoire, sCoRE (Worker), BaBbLE (README).

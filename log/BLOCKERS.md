@@ -31,7 +31,7 @@
 - **B-44** — After the S347 deploys: Mark re-mints his 1.75b (flash-pocket.sh --mode account --no-flash), runs tools/revoke_guests.py in his terminal (dry-run first), and checks Neon has the 0006/0007 tables (pocket_*, usage_events, account_limits, account_events). Optional: unset GUEST_ISSUE_SECRET and BEAM_DEVICE_TOKEN on Render and the Worker secret GUEST_ISSUE_SECRET to close guest minting. The dad's 1.75c is cut off until paired to an account  ·  owner:Mark  ·  since:2026-11-17  ·  [accounts,pocket]
 - **B-46** — distill-gists.sh maps 7 gists only: Entity is hand-written, and the agent-rule docs (Rules, Agent-Protocols, Development-Methodology, DocTemplates) have no gist, so a rule change there never reaches the orientation read. Decide which get gists, then extend the map  ·  owner:Mark  ·  since:2026-11-27  ·  [gists, todo]
 - **B-47** — Hosting and deploy detail is public in git: Render origin hostname in ~35 places in the public Grimoire (incl. Pocket Getting Started), machine/boot ID in sCoRE tasks/done/TASK-0003, wrangler configs, sCoRE neon.ts. Mark picks: private deploy repo, locked origin (secret header), history scrub (see HANDOFF-S372)  ·  owner:Mark  ·  since:2026-11-29  ·  [hosting]
-- **B-48** — Live sCoRE reports version 0.1.1-dev: VERSION is committed with -dev on genesis/0.1.x (Versioning forbids it); Mark rules the real number; release.sh (W2) should stamp it  ·  owner:Mark  ·  since:2026-11-29  ·  [versioning]
+- **B-49** — Aether and NeBuLA v0.1.1 not on the CDN (tags do not deploy; publish-cdn.sh wants Five-Es versions); World pinned to v0.1.1-rc.1  ·  owner:Mark  ·  since:2026-11-29  ·  [cdn]
 
 ## RESOLVED
 
@@ -59,4 +59,5 @@
 - **B-41** — resolved: S347: flasher gated behind member sign-in and mints on flash (Pocket 2715027, eeac38f, cb96d75); not deployed; the Pocket Worker still needs wrangler deploy and ACCESS_SIGNING_KEY
 - **B-42** — resolved: S347: sCoRE 6a731fa deployed via release 739ec37, Pocket Worker deployed (766232c3). Remaining: re-mint the 1.75b, revoke_guests.py, Neon check
 - **B-45** — resolved: Half fixed upstream (84a2e07 line): the distill prompt no longer says Episode 1; the coverage gap is re-logged narrower
+- **B-48** — resolved: S373: sCoRE VERSION stamped 0.1.1 and released
 
