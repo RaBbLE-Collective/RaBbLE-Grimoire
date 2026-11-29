@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-29 · S372 (versioning-w1-readmes)
+## LATEST — 2026-11-29 · S373 (genesis-releases-readmes)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S372: genesis/0.1.x on origin in 9 repos and release/0.1.0 pruned, Render switched, World main = 2 commits, claim-at-start hook, READMEs cut with sCoRE as the voice pilot, live badge Worker
-**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-48 open.
-**Next:** Mark picks the hosting-privacy option (B-47), then W2 release.sh, W3 records and the other mains; see HANDOFF-S372
+**This session:** Genesis releases on main in nine repos, release.sh, eight READMEs restyled, claude branches removed
+**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-49 open.
+**Next:** CI/CD session: CDN v0.1.1, RaBbLE-Dev sealing, quieter tooling traces (HANDOFF-S373)
 
 ---
 
