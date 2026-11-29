@@ -51,3 +51,29 @@ tmux attach -t rabble-score
 | `agents/`, `tasks/`, `scripts/` | The dispatcher |
 | `harness/` | Local server tooling |
 | `tests/` | pytest suite |
+
+## Run it yourself
+
+Moved from the README Quickstart in S372, which now points humans at the live site and agents here.
+
+You need Python 3 and a free [Groq](https://console.groq.com) API key.
+
+```sh
+cp server/secrets.example server/.secrets    # set GROQ_API_KEY and JWT_SECRET (16+ characters)
+DEMO_MODE=true ./harness/local.sh            # venv, server/.env, uvicorn on :8000
+curl localhost:8000/health
+```
+
+`DEMO_MODE=true` allows chat without an account, from this machine only:
+
+```sh
+curl -N localhost:8000/api/v1/chat -H 'Content-Type: application/json' \
+  -d '{"messages": [{"role": "user", "content": "hello"}]}'
+```
+
+For `rabble`, build the shell and run it. The engine starts itself if none is listening:
+
+```sh
+(cd tui && cargo build --release)
+scripts/rabble
+```
