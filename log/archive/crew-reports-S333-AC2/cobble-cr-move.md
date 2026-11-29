@@ -1,0 +1,7 @@
+cobble-cr-move notes (2026-11-15)
+Baseline and after: firmware/test/run.sh = 37 passed, 0 failed, 0 xfail (of 37). Per-test logs diffed: only temp paths/timings/thread-count lines differ (state_test check counts are threaded, band_test helper counts, sim timings).
+Vectors: Grimoire cleanroom/*-vectors copied (diff -r clean) into RaBbLE-Pocket/firmware/test/fixtures/<name>/, then git rm in Grimoire (Pocket side untracked/unstaged, repos are separate so git mv impossible).
+Env overrides renamed <NAME>_FIXTURES. beam_test now stages the real settings/wifi/voice headers into a temp dir (no cleanroom/interfaces). voice_test uses test/voice_test/stubs. voice scenarios.tsv etc. live in fixtures/voice.
+Doubts: NOTICE kept Meta/Apache attribution; only "rewritten in a clean room" -> "rewritten by The RaBbLE Collective". README provenance rewritten: kept origin, header-interface fact, history, AI-agent/training-data disclosure and "not a legal opinion"; added claims "independent provenance audit ... evidence on request" and "without copying SDK source" (from the old narrative). Mark to confirm wording.
+Not touched: Beam-Protocol.md, log/plans (many clean-room mentions), log/SESSION-LOG, other handoffs (S264, S298 split plan, S311 kept), sCoRE docs, Pocket source headers (Meta copyright lines name Muse: licence text).
+Capture-Plan mentions a git branch literally named `cleanroom` (kept, a branch name).

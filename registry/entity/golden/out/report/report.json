@@ -1,0 +1,328 @@
+{
+  "idle": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.1706,
+      "bad_frac": 0.2067,
+      "ssim": 0.53,
+      "pass": false
+    },
+    "notes": []
+  },
+  "blink_half": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.1279,
+      "bad_frac": 0.137,
+      "ssim": 0.601,
+      "pass": false
+    },
+    "notes": []
+  },
+  "blink": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.082,
+      "bad_frac": 0.0836,
+      "ssim": 0.6398,
+      "pass": false
+    },
+    "notes": []
+  },
+  "swap_0.25": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.1096,
+      "bad_frac": 0.1258,
+      "ssim": 0.5997,
+      "pass": false
+    },
+    "notes": []
+  },
+  "swap_0.40": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.0491,
+      "bad_frac": 0.0497,
+      "ssim": 0.7429,
+      "pass": false
+    },
+    "notes": []
+  },
+  "swap_0.45": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.0481,
+      "bad_frac": 0.0488,
+      "ssim": 0.7541,
+      "pass": false
+    },
+    "notes": []
+  },
+  "swap_0.50": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.0473,
+      "bad_frac": 0.0482,
+      "ssim": 0.7608,
+      "pass": false
+    },
+    "notes": []
+  },
+  "swap_0.55": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.0476,
+      "bad_frac": 0.0491,
+      "ssim": 0.7574,
+      "pass": false
+    },
+    "notes": []
+  },
+  "swap_0.60": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.0481,
+      "bad_frac": 0.0483,
+      "ssim": 0.748,
+      "pass": false
+    },
+    "notes": []
+  },
+  "swap_0.75": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.0807,
+      "bad_frac": 0.0847,
+      "ssim": 0.6764,
+      "pass": false
+    },
+    "notes": []
+  },
+  "turn_0.25": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.1578,
+      "bad_frac": 0.1948,
+      "ssim": 0.5588,
+      "pass": false
+    },
+    "notes": []
+  },
+  "turn_0.50": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.1846,
+      "bad_frac": 0.215,
+      "ssim": 0.6089,
+      "pass": false
+    },
+    "notes": []
+  },
+  "turn_0.75": {
+    "status": "XFAIL",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "cross": {
+      "mean": 0.1679,
+      "bad_frac": 0.2068,
+      "ssim": 0.533,
+      "pass": false
+    },
+    "notes": []
+  },
+  "listening_0.5": {
+    "status": "n/a",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "boot_0.5": {
+    "status": "n/a",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "boot_1.5": {
+    "status": "n/a",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "boot_3.0": {
+    "status": "n/a",
+    "baseline_device": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  }
+}

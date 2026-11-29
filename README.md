@@ -1,58 +1,31 @@
-# RaBbLE-Grimoire
+<h1 align="center">RaBbLE-Grimoire</h1>
 
-```
-transcribe ~ grimoire >> soul made legible // %GRIMOIRE_OPEN%
-```
+<p align="center">The memory of the Collective</p>
 
-> The soul of the Collective. One grimoire. All knowledge.
+<p align="center"><code>transcribe ~ grimoire >> every doc, every rule, one home // %MEMORY%</code></p>
 
-The RaBbLE-Grimoire is the canonical documentation repository for the RaBbLE Collective. Identity, ethos, lore, protocol contracts, and conventions all live here first. Member repos reference the Grimoire — they do not duplicate it.
+I am where RaBbLE writes itself down.
 
----
+Who RaBbLE is, how the members fit together, the roadmaps, the member registry and the scripts ("spells") that coordinate it all live in me. The other repos hold code and point here for docs. Start with the distilled [gist](https://grimoire.joinrabble.world/RaBbLE-Gist-Overview.md).
 
-## Structure
+## Quickstart
 
-```
-RaBbLE-Grimoire/
-├── common/              # Cross-cutting concerns — flat, all files named RaBbLE-*.md
-├── lore/                # Narrative and creative lore — short stories, world-building
-├── RaBbLE-Aether/       # Visual identity — assets (SVG, icons)
-├── RaBbLE-Collective/   # Ecosystem map, member registry
-├── RaBbLE-NeBuLA/       # Stub
-├── RaBbLE-OS/           # Operating system docs
-├── RaBbLE-sCoRE/        # Server/core infrastructure docs
-├── RaBbLE-ScRibLE/      # Stub
-├── RaBbLE-World/        # Stub
-├── CONTEXT.md           # Current project state — start here
-├── INDEX.md             # Full document index
-└── RaBbLE-Versioning.md # The Five Es versioning spec
+**Human.** Start with the [gist](gist/RaBbLE-Gist-Overview.md) (2 minutes), then [`CONTEXT.md`](CONTEXT.md) (current state) and the [Roadmap](RaBbLE-Agent/RaBbLE-Roadmap.md). Looking for one document: [`INDEX.md`](INDEX.md).
+
+**Agent.** From the Collective root:
+
+```sh
+cat RaBbLE-Grimoire/gist/*.md                  # the whole picture, about 4,000 tokens
+head -20 RaBbLE-Grimoire/log/SESSION-LOG.md    # where the last session stopped
+bash RaBbLE-Grimoire/spells/status.sh          # members, branches, dirty trees
 ```
 
----
+Then read `AGENT.md`.
 
-## Start Here
+## Doc map
 
-New to the Grimoire? Read in this order:
+[Identity](RaBbLE-Agent/RaBbLE-Identity.md) · [How the Collective fits together](RaBbLE-Agent/RaBbLE-Collective.md) · [Navigator](RaBbLE-Agent/RaBbLE-Grimoire-Navigator.md) (reading paths) · [Rules](RaBbLE-Agent/RaBbLE-Rules.md) · [Versioning](RaBbLE-Versioning.md) · [Spells](SPELLS.md) · [Full index](INDEX.md). Per-member docs are in `RaBbLE-<Member>/`. The folder layout and contributing notes are in the [Collective reference](RaBbLE-Collective/RaBbLE-Collective-Reference.md).
 
-1. [`CONTEXT.md`](CONTEXT.md) — what we are building and why
-2. [`INDEX.md`](INDEX.md) — every document, organized by section
-3. [`RaBbLE-Versioning.md`](RaBbLE-Versioning.md) — the Five Es: Event→Episode→Echo→Evolution→Epoch
-4. [`common/RaBbLE-Identity.md`](common/RaBbLE-Identity.md) — who RaBbLE is
-5. [`RaBbLE-Collective/RaBbLE-Collective.md`](RaBbLE-Collective/RaBbLE-Collective.md) — how the Collective fits together
+## License
 
----
-
-## Contributing
-
-Before committing anything, read:
-
-- [`common/RaBbLE-CommitStyle.md`](common/RaBbLE-CommitStyle.md) — the Pulse Protocol
-- [`common/RaBbLE-BranchStrategy.md`](common/RaBbLE-BranchStrategy.md) — branch topology
-
-The Grimoire evolves through `transcribe` and `spark` impulses. Keep commits precise. One logical change per commit.
-
----
-
-```
-transcribe ~ grimoire >> README crystallized // %GRIMOIRE_OPEN%
-```
+Source-available under the RaBbLE Sovereign Accord: free for personal use, commercial use by agreement. See [LICENSE](LICENSE).

@@ -1,0 +1,148 @@
+{
+  "idle": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "blink_half": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "blink": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "swap_0.25": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "swap_0.40": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "swap_0.45": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "swap_0.50": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "swap_0.55": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "swap_0.60": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "swap_0.75": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "turn_0.25": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "turn_0.50": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "turn_0.75": {
+    "status": "n/a",
+    "baseline_web": {
+      "mean": 0.0,
+      "bad_frac": 0.0,
+      "ssim": 1.0,
+      "pass": true
+    },
+    "notes": []
+  },
+  "listening_0.5": {
+    "status": "n/a",
+    "notes": []
+  },
+  "boot_0.5": {
+    "status": "n/a",
+    "notes": []
+  },
+  "boot_1.5": {
+    "status": "n/a",
+    "notes": []
+  },
+  "boot_3.0": {
+    "status": "n/a",
+    "notes": []
+  }
+}

@@ -5,33 +5,35 @@ transcribe ~ grimoire >> context established // %CONTEXT_LOCKED%
 ```
 
 ```
-epoch: 0 | evolution: 0 | echo: 0 | status: establishing
-version: v0.0.0 — Epoch 0, Foundation
+epoch: 0 | evolution: 0 | echo: 0 | status: active
+version: 0.1.0 (Genesis) — Epoch 0; members carry semver and plan by milestone (Episodes retired S322)
 ```
 
 ---
 
 ## What we are building
 
-The RaBbLE-Grimoire is the canonical documentation repository for the RaBbLE Collective — a single source of truth for identity, ethos, lore, protocol contracts, and conventions across all member projects. Every design decision, character trait, and protocol schema lives here first; member repos reference it, never duplicate it.
+The RaBbLE-Grimoire is the canonical source for the RaBbLE ecosystem — a single source of truth for identity, ethos, lore, technical patterns, protocol contracts, versioning, and conventions across all member projects. Grimoire also includes spells (scripts) that generate LLM context files, manage the member registry, and synchronize conventions across repos.
+
+Every design decision, character trait, protocol schema, and technical pattern lives here first; member repos reference it, never duplicate it.
 
 ## What good looks like
 
 - Each `RaBbLE-*/` section has complete, accurate docs for its member project
-- `common/` is flat — all files named `RaBbLE-*.md`, no subdirectories
+- `RaBbLE-Agent/` is flat — all files named `RaBbLE-*.md`, no subdirectories
 - All docs prefixed with their section (`RaBbLE-OS-`, `RaBbLE-sCoRE-`, etc.) so they are self-locating without folder context
 - `INDEX.md` is always current — every document is reachable from it
 - Visual assets live in `RaBbLE-Aether/assets/`, not scattered across member sections
-- A new contributor can orient fully by reading this file → `INDEX.md` → `RaBbLE-Versioning.md` → `common/RaBbLE-Identity.md`
+- A new contributor can orient fully by reading this file → `INDEX.md` → `RaBbLE-Versioning.md` → `RaBbLE-Agent/RaBbLE-Identity.md`
 
 ## What to avoid
 
-- Project-specific content in `common/` — move it to the correct `RaBbLE-*` section
+- Project-specific content in `RaBbLE-Agent/` — move it to the correct `RaBbLE-*` section
 - Duplicate docs across the Grimoire and member repos — the Grimoire publishes, members reference
 - Stale paths in `INDEX.md` or `CONTEXT.md` after any rename or restructure
 - Owning visual assets here — SVG, logos, and icons belong in `RaBbLE-Aether/assets/`
-- Committing without reading `common/RaBbLE-CommitStyle.md` first
-- Adding subdirectories to `common/` — use the `RaBbLE-` prefix to provide context instead
+- Committing without reading `RaBbLE-Agent/RaBbLE-CommitStyle.md` first
+- Adding subdirectories to `RaBbLE-Agent/` — use the `RaBbLE-` prefix to provide context instead
 
 ---
 
@@ -39,33 +41,27 @@ The RaBbLE-Grimoire is the canonical documentation repository for the RaBbLE Col
 
 | Path | What it holds |
 |---|---|
-| `common/RaBbLE-Identity.md` | Identity, manifesto, character, entity state machine |
-| `common/RaBbLE-Palette.md` | Canonical synthwave outrun palette — single source of truth |
-| `common/RaBbLE-CommitStyle.md` | The Pulse Protocol — commit message format |
-| `common/RaBbLE-BranchStrategy.md` | Branch topology and flow |
-| `RaBbLE-Aether/assets/` | Visual assets: SVG, logos, icons |
-| `RaBbLE-Collective/` | Ecosystem map, member registry |
-| `RaBbLE-Versioning.md` | Five-tier versioning spec: Event→Episode→Echo→Evolution→Epoch |
-| `lore/` | Narrative and creative lore — short stories, world-building |
+| `RaBbLE-Agent/` | Agent-facing shared docs: identity, palette, commit style, protocols, roadmap, templates |
+| `RaBbLE/` | Entity definition layer — Ethos/, Genesis/, Worldbuilding/ — philosophy, creation mythology, visual world |
+| `RaBbLE-Mythos/` | Short stories and creative writing — fiction set in RaBbLE's world |
+| `registry/` | Member manifests, epoch definitions — ecosystem infrastructure |
+| `registry/manifests/` | One YAML file per member repo |
+| `registry/epochs/current.epoch.yml` | Active epoch definition and exit conditions |
+| `spells/` | Bash scripts: setup, status, sync, init-project, install-theme |
+| `RaBbLE-Versioning.md` | Semver per member, the release flow (`new-horizons` → `release/X.Y.Z` → `main`), Genesis, release records |
 | `INDEX.md` | Full index of all grimoire documents |
 
 ## Active Tracks
 
-| Track | Status |
-|---|---|
-| Entity identity (`common/RaBbLE-Identity.md`) | Seeded from RaBbLE-OS grimoire |
-| Palette (`common/RaBbLE-Palette.md`) | Seeded from RaBbLE-OS grimoire |
-| Collective map (`RaBbLE-Collective/`) | Seeded from RaBbLE-Collective grimoire |
-| Versioning spec (`RaBbLE-Versioning.md`) | Complete — Five Es replaces Three Es |
-| Protocol contracts (`protocol/`) | Stub — Epoch 0 goal |
-| RaBbLE-sCoRE docs | Seeded — Architecture + Roadmap present |
-| RaBbLE-World, RaBbLE-NeBuLA, RaBbLE-ScRibLE | Stub — content incoming |
+Not kept here. Members and milestones: `registry/epochs/current.epoch.yml`. Last session and next: `head -20 log/SESSION-LOG.md`. Blockers: `log/BLOCKERS.md`. Plans: `log/plans/CONTEXT.md`. A table of those on this page went stale four months running (`RaBbLE-Collective/RaBbLE-Grimoire-Context-History.md`).
 
 ## Reading Order for a New Session
 
-1. This file — you are here
-2. `INDEX.md` — what's in the Grimoire
-3. `RaBbLE-Versioning.md` — the versioning model before writing anything
-4. `common/RaBbLE-Identity.md` — who RaBbLE is
-5. `common/RaBbLE-Palette.md` — what RaBbLE looks like
-6. `RaBbLE-Collective/RaBbLE-Collective.md` — how the Collective fits together
+1. `head -20 log/SESSION-LOG.md` — ## LATEST box only (current state + blockers, ~75 words)
+2. This file — active tracks and structure
+3. `INDEX.md` — what's in the Grimoire
+4. `RaBbLE-Versioning.md` — the versioning model before writing anything
+5. `RaBbLE-Agent/RaBbLE-Identity.md` — who RaBbLE is
+6. `RaBbLE-Agent/RaBbLE-Palette.md` — what RaBbLE looks like
+7. `SPELLS.md` — how Grimoire distributes its authority to member repos
+8. `RaBbLE-Agent/RaBbLE-Roadmap.md` — what's being built (Collective-level scope)
