@@ -1,6 +1,6 @@
 # Versioning: Episode lineage plan (S370)
 
-Status (S370, 2026-11-29): **plan, awaiting Mark on D4, D5, D7** (D1, D2, D3, D6, D8 ruled). Versions are three numbers, MAJOR reserved. Mark: "v0.1.x for the whole Collective as Ep1 Genesis". Nothing built. Evidence and the full audit: `/tmp/rabble-crew/versioning-audit.md` (not durable; the findings that matter are copied into section 1 below).
+Status (S370, 2026-11-29): **plan, awaiting Mark on D7 only** (D1 to D6 and D8 ruled). Versions are three numbers, MAJOR reserved. Mark: "v0.1.x for the whole Collective as Ep1 Genesis". Nothing built. Evidence and the full audit: `/tmp/rabble-crew/versioning-audit.md` (not durable; the findings that matter are copied into section 1 below).
 
 ## Rulings (Mark, 2026-11-29)
 
@@ -56,10 +56,14 @@ Exodus reconciled: "observation, memory, the first closed loop" is the Epoch 0 e
 | Branch | Role |
 |---|---|
 | `new-horizons` | dev, every member. All daily work. Builds stamp `-dev+sha` (not committed) |
-| `genesis/0.1.x` | the Episode line. Work arrives from `new-horizons` by merge; rc tags live here; the version file is set here |
-| `main` | the current stable point: one squashed commit per release, tagged `vX.Y.Z`. World `main` deploys prod |
+| `genesis/0.1.x` | the Episode line, in every releasing repo. **Both the rc tags (`v0.1.z-rc.N`) and the version tags (`v0.1.z`) live here**; the version file is set here. sCoRE's Render service deploys from it (D4) |
+| `main` | the current stable point: one squashed commit per release whose tree equals the `v0.1.z` tag. World `main` deploys prod |
 
-A release: merge `new-horizons` into `genesis/0.1.x` · set the version · tag `v0.1.z-rc.N` and publish the rc to the CDN · when Mark signs: squash onto `main`, tag `v0.1.z`, write the record · `git merge -s ours origin/main` into the Episode branch and `new-horizons` so histories stay joined. A hotfix lands on `genesis/0.1.x` and ships as the next PATCH. When Exodus opens, `exodus/0.2.x` is cut from `new-horizons`; `genesis/0.1.x` stays for hotfixes until Mark closes it.
+A release: bring work into `genesis/0.1.x` (below) · set the version · tag `v0.1.z-rc.N` and publish the rc · when Mark signs (an Echo, in lore): tag `v0.1.z` on `genesis/0.1.x`, squash that tree onto `main` (the commit message names the tag), write the record · `git merge -s ours origin/main` into `genesis/0.1.x` and `new-horizons` so histories stay joined. The tag sits on the Episode branch so `rc.1`, `rc.2` and the release are one continuous line and `git describe` works; `main` is checked to match it (W2). Aether's and NeBuLA's existing `v0.1.0` tags on `main` stay where they are (history).
+
+**How work reaches the Episode branch (upstream first, from the Linux stable trees):**
+- **While the Episode is current** (Genesis now): `new-horizons` is merged into `genesis/0.1.x` for each rc.
+- **Once the next Episode opens** (Exodus, at Mark's public sign-up gate): `exodus/0.2.x` is cut from `new-horizons`, and `genesis/0.1.x` becomes a stable line. It takes **fixes only, and only fixes already on `new-horizons`**, cherry-picked with `git cherry-pick -x` so each carries the upstream sha. A fix is never made on the old line alone, so it cannot vanish from the next Episode. Each batch ships as the next PATCH. `genesis/0.1.x` stays until Mark closes it (Linux keeps one line a year as long-term; Mark picks which Episodes live on).
 
 ## 4. Work, in order
 
@@ -89,8 +93,8 @@ A release: merge `new-horizons` into `genesis/0.1.x` · set the version · tag `
 - **D1 Echo: ruled (Mark, S370).** Kept, with no meaning assigned now: reserved as a future versioning word, possibly the first release at `1.x.x`. Note for that ruling: `RaBbLE-Versioning.md:39` already reserves `1.0.0` for leaving Epoch 0, so Echo and Epoch 1 would name the same moment unless Echo is given a different job.
 - **D2 Evolution: ruled (Mark, S370).** Retired from versioning; the five-step ladder is too much for now. Evolution is kept as a lore word for individuated entity work in RaBbLE-Xperimental, not a version step.
 - **D3 Genesis everywhere: ruled (Mark, S370).** Every repo gets a `genesis/0.1.x` branch, and the work is to land `v0.1.0` on `main` across the whole Collective. Aether and NeBuLA already have it; the other seven land theirs from `genesis/0.1.x`.
-- **D4 sCoRE deploy:** Render tracks `main` (stable releases only) or `genesis/0.1.x` (rc speed)? [`genesis/0.1.x` while Genesis is invite-only; `main` from Exodus]
-- **D5 Grimoire and Collective root:** do they get release tags and appear in records? [yes; the record lives in the Grimoire]
+- **D4 sCoRE deploy: ruled (Mark, S370).** Render tracks `genesis/0.1.x`.
+- **D5 Grimoire and Collective root: ruled yes (Mark, S370).** Both get `genesis/0.1.x`, release tags, and a place in the records.
 - **D6 Xperiment lane: ruled (Mark, S370).** Prototype work lives in RaBbLE-Xperimental (no `/lab/*` in World). BaBbLE and Chrysalis are not released at all, so need no lane.
 - **D7 Unclaimed agent commits:** when does warn become refuse? [after two weeks with no unclaimed commit in `sessions.jsonl`]
 - **D8 Pocket firmware in CI: ruled go (Mark, S370).** Build in GitHub Actions on the private repo; publish only to R2 for the flash install, while Mark sorts out the public firmware release (B-24, B-27).
@@ -100,7 +104,8 @@ A release: merge `new-horizons` into `genesis/0.1.x` · set the version · tag `
 | Ward | Check that breaks it | State |
 |---|---|---|
 | No commit is lost moving to Episode branches | for each repo, `git rev-list release/0.1.0 ^genesis/0.1.x` is non-empty before the old branch is deleted | not checked |
-| Every `main` head is a tagged release with a record | `git describe --exact-match origin/main` fails, or `registry/releases/<tag>.yml` is missing | not checked |
+| Every `main` head is a released version with a record | `main`'s tree differs from the newest `v*` tag on the Episode branch (`git diff --quiet origin/main v0.1.z` fails), or `registry/releases/<tag>.yml` is missing | not checked |
+| Upstream first holds on closed-to-features lines | a commit on `genesis/0.1.x` after Exodus opens with no `(cherry picked from commit …)` line pointing at a `new-horizons` sha | not checked |
 | No live doc contradicts the vocabulary | grep live docs (not `log/archive`, `log/episodes`, `*/done/`) for `Echo 0`, `Echo 1` as a gate, `version_collective`, `v0.0.0.`, `arc_next`, `rc/v` | not checked |
 | History is not rewritten | `git diff` over `log/archive/`, dated `SESSION-LOG.md` entries and `log/handoffs/` is empty except the W6 move, and the session heading count is unchanged (403 refs, 354 numbers) | not checked |
 | Every session after this plan lands claims before its first commit | `sessions.jsonl`: a `commit` for `n` with no earlier `claim` | not checked |
