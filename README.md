@@ -22,6 +22,6 @@ Then read `AGENT.md`.
 
 [Identity](RaBbLE-Agent/RaBbLE-Identity.md) · [How the Collective fits together](RaBbLE-Agent/RaBbLE-Collective.md) · [Navigator](RaBbLE-Agent/RaBbLE-Grimoire-Navigator.md) (reading paths) · [Rules](RaBbLE-Agent/RaBbLE-Rules.md) · [Versioning](RaBbLE-Versioning.md) · [Spells](SPELLS.md) · [Full index](INDEX.md). Per-member docs are in `RaBbLE-<Member>/`. The folder layout and contributing notes are in the [Collective reference](RaBbLE-Collective/RaBbLE-Collective-Reference.md).
 
-## Licence
+## License
 
 Source-available under the RaBbLE Sovereign Accord: free for personal use, commercial use by agreement. See [LICENSE](LICENSE).
