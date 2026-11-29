@@ -1,0 +1,14 @@
+# Release record for v0.1.0, Genesis (RaBbLE-Versioning.md section 5). Members with no earlier v0.1.0 release.
+# commit: the genesis/0.1.x commit sealed onto main (for Grimoire, the commit before this record was added).
+name: v0.1.0
+episode: genesis
+line: genesis/0.1.x
+date: 2026-11-29
+verified_by: Mark
+audience: invite
+members:
+  RaBbLE-Collective: { version: 0.1.0, commit: ca1a710 }
+  RaBbLE-Grimoire:   { version: 0.1.0, commit: aa349b2 }
+  RaBbLE-OS:         { version: 0.1.0, commit: 29ff9af }
+  RaBbLE-Pocket:     { version: 0.1.0, commit: 06e5140 }
+  RaBbLE-ScRiBbLE:   { version: 0.1.0, commit: 3aec597 }

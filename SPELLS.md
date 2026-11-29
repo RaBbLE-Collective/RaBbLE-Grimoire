@@ -46,7 +46,7 @@ Spells are bash scripts in `spells/` that manage the RaBbLE Collective. Grimoire
 | `cast-cdn.sh` | Build all + deploy to joinrabble.world via wrangler | Production deploy |
 | `publish-cdn.sh` | Build + publish Aether & NeBuLA to CDN subdomains (CF Pages, free tier) | Publishing versioned CDN bundles |
 | `member-ctl.sh` | Unified member deploy control (setup/publish/status/monitor) | One entry point for Aether/NeBuLA/World/sCoRE deploys |
-| `publish-rc.sh` | Create RC branch, build, tag, publish to CDN (automated) | Cutting a release candidate for a member |
+| `release.sh` | `rc`, `seal`, `check` on the Episode branch; dry run until `--go` (replaces `publish-rc.sh`, now a pointer) | Cutting a release candidate or sealing a release for a member |
 | `deploy-member.sh` | Full member RC → CDN pipeline | Lower-level pipeline used by `member-ctl.sh` |
 | `create-member-workflow.sh` | Generate + commit `.github/workflows/deploy.yml` | Wiring CI deploy for a member repo |
 | `cloudflare-ctl.sh` | Unified Cloudflare control (R2, Workers, CDN, secrets) | Any Cloudflare infra operation |
