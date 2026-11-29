@@ -90,7 +90,12 @@ if rec=$(rabble_session_json 2>/dev/null); then
   echo -e "  ${GREEN}you are:${RESET} ${CYAN}$(jq -r '.harness' <<<"$rec")${RESET} / $(jq -r '.provider' <<<"$rec") / ${TEXT}$(jq -r '.model' <<<"$rec")${RESET}  ${MUTED}(id ${SID:0:8}, $(jq -r '.confidence' <<<"$rec"))${RESET}"
   lbl=$(rabble_label "$SID" || true)
   if [[ -n "$lbl" ]]; then echo -e "  ${GREEN}number:${RESET} ${CYAN}${lbl}${RESET}"
-  else echo -e "  ${YELLOW}no S-number yet.${RESET} ${MUTED}Claim one atomically:${RESET} ${TEXT}bash spells/session-number.sh claim <topic>${RESET}  ${MUTED}(next free: $(bash "$SPELLS/session-number.sh" next))${RESET}"; fi
+  else
+    # Claim at session start, so a number can never be taken after the work (S370 lost S369 to that gap).
+    claimed=$(RABBLE_CLAIM_REPOS="${scopes[*]:-}" bash "$SPELLS/session-number.sh" claim "${task:-}" 2>/dev/null || true)
+    if [[ -n "$claimed" ]]; then echo -e "  ${GREEN}number:${RESET} ${CYAN}${claimed}${RESET} ${MUTED}(claimed just now)${RESET}"
+    else echo -e "  ${YELLOW}no S-number yet.${RESET} ${MUTED}Claim one atomically:${RESET} ${TEXT}bash spells/session-number.sh claim <topic>${RESET}"; fi
+  fi
   peers=$(rabble_live_peers 2>/dev/null || true)
   if [[ -n "$peers" ]]; then
     echo -e "  ${YELLOW}${BOLD}other live sessions:${RESET}"

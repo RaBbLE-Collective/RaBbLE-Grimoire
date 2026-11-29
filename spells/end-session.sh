@@ -165,13 +165,10 @@ else
   blocker_line="→ \`log/BLOCKERS.md\`. None open."
 fi
 
-# Infer session label from most recent dated entry in SESSION-LOG if not given
+# A session that never claimed a number claims one now. The old code guessed from the newest
+# SESSION-LOG heading, which gave one number to several sessions (28 numbers had 2 to 8 headings).
 if [[ -z "$session_label" ]]; then
-  session_label=$(grep -m1 "^## 2[0-9][0-9][0-9]-" "$SESSION_LOG" \
-    | sed 's/^## [0-9-]*[[:space:]]*·[[:space:]]*//' \
-    | sed 's/ (.*//' \
-    | sed 's/[[:space:]]*$//' \
-    || true)
+  session_label=$(bash "$GRIMOIRE_ROOT/spells/session-number.sh" claim "$feature" 2>/dev/null || true)
   [[ -z "$session_label" ]] && session_label="SNN"
 fi
 

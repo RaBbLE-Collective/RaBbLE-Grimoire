@@ -22,7 +22,7 @@ Spells are bash scripts in `spells/` that manage the RaBbLE Collective. Grimoire
 | `setup.sh` | Bootstrap: clone repos, wire symlinks | Fresh machine or new member added |
 | `sync-symlinks.sh` | Create CLAUDE.md/CODEX.md/GEMINI.md → AGENT.md | After adding a repo or fixing broken links |
 | `init-project.sh` | Scaffold a new Collective member + manifest | Creating a new repo |
-| `install-hooks.sh` | Install the post-commit breadcrumb hook in all repos | Once per machine / after cloning a new member |
+| `install-hooks.sh` | Install the git hooks (pre-commit, post-commit breadcrumb, prepare-commit-msg `Session: SNNN` stamp) in all repos | Once per machine / after cloning a new member |
 
 **Development**
 
@@ -462,6 +462,11 @@ So the breadcrumb still lands when the agent forgets. `install-hooks.sh` symlink
 commit (git-level → agent-agnostic) and, **only if the session isn't already tagged**,
 appends a provisional row using the commit's `~ organ` as the feature. Explicit
 `end-session.sh` tags always win.
+
+`spells/hooks/prepare-commit-msg` stamps `Session: SNNN` on an agent's commit. If the
+session never claimed a number it claims the next one itself at its first commit (it never
+refuses). A commit from a plain terminal is untouched. `session-start.sh` claims the number
+at session start; every claim appends a line to `log/sessions.jsonl`.
 
 ```bash
 bash spells/install-hooks.sh    # once per machine, and after cloning a new member

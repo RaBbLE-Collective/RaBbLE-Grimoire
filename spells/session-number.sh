@@ -14,7 +14,14 @@
 # handoff/plan filenames, ledger labels, existing reservations), so a fresh machine
 # or a wiped cache still starts above everything already written down.
 # The label is stored against the session id (lib/session-id.sh); end-session.sh reads
-# it instead of inferring the number from the first heading in SESSION-LOG.
+# it and claims one itself when none exists (it no longer guesses from SESSION-LOG headings).
+#
+# Every claim also appends one line to log/sessions.jsonl (append-only, never edited):
+#   {"n":372,"sid":"...","topic":"...","repos":"...","version_at_start":"v0.1.1-rc.1","claimed":"<utc>"}
+# version_at_start is the Collective version when the session began (the newest v* tag on
+# RaBbLE-Aether, which moves in lockstep with the release). version_released_in is added
+# later by release.sh as a separate {"n":..,"released_in":..} line, so no line is rewritten.
+# Callers may set RABBLE_CLAIM_REPOS="Repo:path ..." to record the scope on the claim.
 #
 # spark ~ grimoire >> a number is claimed once, atomically // %SESSION_NUMBER%
 # =============================================================================
@@ -24,6 +31,24 @@ GRIMOIRE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$GRIMOIRE_ROOT/spells/lib/session-id.sh"
 source "$GRIMOIRE_ROOT/spells/lib/session-log.sh"
 NUMDIR="$RABBLE_RUNTIME/numbers"
+SESSIONS_JSONL="$GRIMOIRE_ROOT/log/sessions.jsonl"
+
+# Newest Collective release tag as of now ("" when none). Aether is the lockstep pair, so its
+# newest v* tag by version order is the Collective version.
+collective_version_now() {
+  git -C "$GRIMOIRE_ROOT/../RaBbLE-Aether" tag -l 'v*' --sort=-v:refname 2>/dev/null | head -1 || true
+}
+
+# Append one claim line to sessions.jsonl. Args: number, session id, topic.
+record_claim() {
+  local number="$1" session_id="$2" topic="$3"
+  command -v jq >/dev/null 2>&1 || return 0
+  jq -nc --argjson n "$number" --arg sid "$session_id" --arg topic "$topic" \
+    --arg repos "${RABBLE_CLAIM_REPOS:-}" --arg version "$(collective_version_now)" \
+    --arg claimed "$(date -u +%FT%TZ)" \
+    '{n:$n, sid:$sid, topic:$topic, repos:$repos, version_at_start:$version, claimed:$claimed}' \
+    >> "$SESSIONS_JSONL" 2>/dev/null || true
+}
 
 highest_seen() {
   {
@@ -51,6 +76,7 @@ case "$cmd" in
     until mkdir "$NUMDIR/S$n" 2>/dev/null; do n=$((n + 1)); done   # lost the race: take the next
     printf '%s\t%s\t%s\n' "$sid" "$(date -u +%FT%TZ)" "${1:-}" > "$NUMDIR/S$n/owner"
     rabble_set_label "$sid" "S$n"
+    record_claim "$n" "$sid" "${1:-}"
     rabble_log_event label "label=S$n" "topic=${1:-}" 2>/dev/null || true
     echo "S$n"
     ;;
