@@ -292,3 +292,139 @@ Ruled by Mark in one session. Each line names the doc that now carries it.
 **Ruled later the same session:** every member starts at `0.1.0`; Genesis is the origin, not an Echo; Echo 1 is the first stable Echo. Work: `log/handoffs/HANDOFF-S323-Genesis-Release.md`.
 
 **Still open (proposed in `RaBbLE-Versioning.md`, not ruled):** the release record format (`registry/releases/genesis.yml`), and whether the Collective keeps an `Epoch.Evolution.Echo` position number.
+
+---
+
+## S328 rulings: compositor trial, Hyprland pin, lock screen (2026-11-12)
+
+Ruled by Mark after the 0.57 update broke the wallpaper (COPR shipped hyprpaper without the hyprgraphics it was built against). Takes up the compositor decision S323 deferred.
+
+| Ruling | Carried in |
+|---|---|
+| **Try niri** as a second SDDM session alongside Hyprland; nothing removed. Opt-in layer, official Fedora packages | RaBbLE-OS `ansible/roles/layer/niri/`, `config/niri/config.kdl` |
+| **Pin Hyprland** as one set (all hypr\* + aquamarine, 0.57.2) in `/etc/dnf/versionlock.toml`; move it deliberately: bump the set, VM test, layerctl | RaBbLE-OS `ansible/roles/desktop/hyprland/vars/main.yml` |
+| **Lock screen moves to Quickshell** (`ext-session-lock-v1`, compositor-agnostic, shares QML with the SDDM theme). hyprlock retires when it lands | this entry (not yet built) |
+| **The rotating gradient border is optional eye candy**, not a requirement. Kept in Hyprland (measured: no GPU cost), not ported to niri (niri gradients are static) | this entry |
+| **Agent compositor hooks must not tie RaBbLE-OS to one compositor.** Direction proposed (not ruled): standard Wayland protocols first, AT-SPI for window contents, thin per-compositor adapters with declared capabilities (the `rdisplay/backends/` pattern) | plan doc pending Mark's go |
+
+**Why niri, not Sway or GNOME:** niri ships in official Fedora (Bodhi-gated), has animations, blur and gradient borders, and works with GNOME/KDE portals; Sway has no animations or rounded corners; GNOME exposes almost none of the protocols the agent hooks need. Hyprland's instability was mostly packaging (an ungated single-maintainer COPR) plus the one-off Lua config migration.
+
+## S330 (2026-11-13): GPU choice is the OS's, not the compositor's
+
+The desktop renders on the GPU that drives the internal panel (the iGPU on hybrid laptops), decided once by `rabble-shell/bin/rabble-gpu` and consumed by every compositor (niri via a systemd user drop-in, Hyprland via env.lua). The dGPU is a per-app offload target gated by power and capability level, never the desktop; an eGPU is hot-pluggable compute and must never be depended on by the desktop. Why: niri silently picked the NVIDIA dGPU on the ProArt P16 (13 W idle, dropped frames, fan noise) while Hyprland was protected only by a per-WM pin. Single-GPU machines get no pin. Per-tier power policy (levels, curves, clocks) sits on top and is unbuilt.
+
+## S333 rulings: account data store and encryption (2026-11-13)
+
+Ruled by Mark while scoping R2, accounts and the mark.mcconachie.world share page. They take up the open questions in `log/plans/EP2-Accounts-Encryption-Spec.md` (updated in place, §0).
+
+| Ruling | Carried in |
+|---|---|
+| **Hosted account store is Neon Postgres** (free tier: 1 GB per project, no expiry, scales to zero); SQLite stays the local and test backend (A1 direction from S322 kept) | `Accounts-Formalization-Scope.md` AC1, sCoRE (not yet built) |
+| **All user data lives in R2, encrypted and scoped per account.** Neon holds only small records (users, sessions, invites, share grants, the R2 usage ledger, wrapped keys) | spec §0, `sCoRE-Storage-Gate-Plan.md` |
+| **Transcripts are client-sealed:** the client (web, terminal) encrypts each turn with the user's key and uploads it; sCoRE and the model see plaintext only while replying. Pocket seals through a paired device key | spec §0 |
+| **Recovery = a recovery key shown once + an optional passkey.** Google sign-in users must hold one of them. Lose every factor and the data is gone, by design. No escrow | spec §0 |
+| **Sharing publishes a plaintext copy:** the owner's device decrypts and writes a copy under a share namespace; sCoRE serves it to holders of a scoped read-only share token; revoke deletes the copy | spec §0 |
+| **Keys: per-user master key wraps a per-item key** | spec §0 |
+| **Portability rule: data is reached only through the S3 API or standard SQL** (psycopg, plain migrations). No provider-only paths: no Workers bindings, Cloudflare REST object API, `r2.dev` URLs, Neon Auth/Data API or DynamoDB. Moving providers must be config plus a dump/sync | `sCoRE-Storage-Gate-Plan.md`, sCoRE store |
+| **Pocket firmware is delivered through sCoRE on the S3 API.** The companion Worker's R2 binding is a temporary exception to ship the flasher today; storage slice G6 removes it | `sCoRE-Storage-Gate-Plan.md` Q1, G6 |
+| **mark.mcconachie.world is a client of sCoRE:** Pages in Dad's account calling `score.joinrabble.world` with a share token. No R2 or RaBbLE keys in Dad's account | spec §0 |
+
+**Why:** encryption is a day-zero property (spec §1), and "we cannot read it" has to be architectural, not policy. The cost is honest: lost keys mean lost data, and sharing is a deliberate act of publishing.
+
+## S334 rulings: Pocket access, edge rules, agent eyes (2026-11-13)
+
+| Ruling | Carried in |
+|---|---|
+| **One shared Pocket early-access code**, format `RaBbLE-Pocket_Early_Access_XXXXX` (the S325 per-person codes were an agent choice, not a ruling; the cookie never recorded whose code opened it). Rotate the code to stop new unlocks; rotate `ACCESS_SIGNING_KEY` to drop every unlocked browser | `RaBbLE-Pocket/companion-app/web/CONTEXT.md`, `~/.config/rabble/pocket-companion.secrets` |
+| **Edge rules on joinrabble.world (free plan, made by Mark in the dashboard):** custom rule `block-scanners` (`/.env`, `/.git`, `.php`, `/wp-`) and rate limit `api-firmware-rate` (`/api/` or `/firmware/`, 30 req per 10 s per IP, block 10 s). Verified: 403 on scanner paths, 429 from request 31 | this entry; Storage-Gate plan N-series (no-bill protection) |
+| **The dev router is retired:** `dev.joinrabble.world` is World `new-horizons` as static assets (`rabble-world-dev`); `rabble-dev` deleted | `RaBbLE-World/wrangler.dev.jsonc` |
+| **RaBbLE gets eyes on the desktop:** a RaBbLE-OS capture tool (`rabble-eyes`) that captures any window without focus or input, on niri and Hyprland. It refuses password managers, private browsing and banking, by an editable deny list with no override | `RaBbLE-OS/RaBbLE-OS-Eyes.md` (S334 build) |
+
+## Decisions recovered from chat history (Mar to Nov 2026)
+
+From the claude.ai export of 2026-11-17: decisions Mark made in chat that a text search of the Grimoire did not find. Sourced from Claude's chat summaries, so second-hand; the Status column says what to check. Where a row conflicts with an S-numbered ruling above, the ruling stands until Mark says otherwise.
+
+| Decision | Source chat | Status |
+|---|---|---|
+| Member names carry mythology and do not describe their function. Plain English words such as "Academy" are rejected, and the `ibLE` family keeps `bLE` casing. `CruCibLE` is the stress-test subsystem of a training member that has no name yet; `CoRPuS` was dropped as redundant with GriMoiRe. | Naming a RaBbLE agent training academy (2026-06-21) | Not recorded. The training member is still unnamed. |
+| NeBuLA's old expansion "Nebula Behavioral Learning Architecture" is retired because it implied cognition NeBuLA does not perform. | RaBbLE work tracker and kanban board terminology (2026-06-21) | Check `RaBbLE-NeBuLA-Identity.md` carries the current expansion. |
+| File manager: yazi primary, Thunar removed, Dolphin transitional. Zellij versus tmux was left undecided. | Choosing a file manager for RaBbLE-OS (2026-06-14) | yazi is in the audits; zellij versus tmux is not recorded. |
+| Pocket stays on the ESP32-S3. The NXP DSP path is shelved, and heavier audio ML goes on a bolt-on coprocessor module, not a chip change. On-device transcription is ruled out; ambient capture is wake or classifier triggered, with battery the real constraint. | Reducing ESP32 display boot time on RaBbLE pocket (2026-08-09) | Detail in `RaBbLE-Pocket-Boot-Latency-and-Power-Session.md` (added). |
+| Pocket sensing and learning: GPS ruled out (power, indoor reliability, IMU overlap, privacy). An ambient light sensor is recommended. iPhone retraining is ruled out because MLX targets Apple Silicon Macs only. Retraining runs on the RTX 4060 laptop or RX 6700 XT desktop; the device runs frozen CfC inference and offloads features while charging. | Running Needle 2 model on ESP32 (2026-08-19) | Not recorded. |
+| Multi-grimoire: domain material (target companies, clients, Incenergy detail) stays in its own grimoire. Invocation is explicit ("load jobotron") for v1; inferred loading is deferred as a possible Evolution-level decision. | Multi-grimoire architecture for RaBbLE Collective (2026-08-24) | Not recorded. |
+| Pocket positioning: lead with "no camera, local-first, bring your own intelligence". The PWA capture-into-Grimoire loop is the MVP wedge, not the pendant ("an AI notebook powered by a character"). Consumer AI subscriptions are reached by exposing Grimoire as an MCP server to the official apps, never by driving a user's subscription session. | Meta Charm vs RaBbLE Pocket positioning strategy (2026-09-24) | Partly in `log/plans/Open-Layer-and-Positioning-Notes-2026-11-02.md`. |
+| A spatial-structure member (geometry, relations, queries, a "scene IR" an agent can reason over) sits beneath NeBuLA and Aether. Framework stance (Mark, clarified later): stay mainly framework-agnostic so nothing locks the Collective in. React is not used yet; if it is ever adopted, that is a deliberate choice, not a default. This is an intent, not a ban. | LN + Vtype rendering library (2026-10-01) | Not recorded as stated. `RaBbLE-World-Architecture.md` line 382 words it as a flat "No React, no frameworks" rule, which is stricter than this. |
+| Multi-display: Hyprland is the full-control path (hyprctl IPC, Quickshell); GNOME is the fallback via a small GJS extension; the same Entity app window runs on both. Work, Agent and Context display roles degrade from three displays to one. | RaBbLE-OS multi-display setup (2026-09-28) | Verify against the S328 compositor trial. |
+| Agent sandboxing: inference runs unsandboxed on the host; sCoRE is the broker holding per-agent keys and caps; agents run in rootless Podman or Bubblewrap with no device access and reach inference through a mounted Unix socket or an isolated network, not localhost. External routers (OpenRouter's Jev Router) sit behind sCoRE as cloud escalation only. | Omarchy and RaBbLE-OS integration (2026-09-26) | Not recorded. |
+| RaBbLE becomes a VJ persona, not an EDM artist name. Visuals are fully programmatic, with no diffusion imagery. EDM is a community channel, not a merch play. Mark operates; flyers say "visuals by RaBbLE". | RaBbLE as EDM artist (2026-10-05) | Detail in `RaBbLE-NeBuLA-VJ-Persona-Notes.md` (added). |
+| Competitive read of conception.app: it overlaps Grimoire, EnGrAm and ScRiBbLE but lacks sovereignty, local-first operation, persistent memory and the entity. ArtCraft's apps are held until the EP1 gate and tried in Xperimental first. | RaBbLE collective design comparison (2026-10-09) | Not recorded. |
+| The persona system's LTC dynamics are a proposal only. The staged plan is hand-written leaky integrators before any neural dynamics. | Evolving RaBbLE persona system (2026-11-09) | Not recorded. |
+| Pocket capture: the Oct 22 chat settled on server-side decryption in sCoRE "for now", with the Grimoire MCP never touching S3 directly. Offline queue states are recorded, queued, beaming, confirmed, purged. A physical private-mode gesture has a distinct indicator; private notes can be transcribed locally with Whisper on Mark's own GPUs. Standing requirement (Mark, later): everything stored is encrypted. | RaBbLE Pocket voice GitHub context (2026-10-22) | **Open.** Whether decryption happens on the server or the client needs more work. S333 (transcripts client-sealed) is the current ruling in this log; the chat's server-side idea was a stopgap and is not a ruling. The queue states and private mode are not recorded. |
+| Social: Instagram business account, handle `joinrabble`, display name RaBbLE-Collective, tied to joinrabble.world. | Claude Instagram automation for RaBbLE (2026-10-22) | Not recorded outside Claude's memory. |
+| RaBbLE is not a Muse port; it is an independent product that can speak to Muse as one pluggable backend. The open versus proprietary split follows a "could a stranger fork this and still have something useful" test. The cloud-communication module ("beam") was flagged as the component most likely to be Meta-derived. | Clean room licensing for Meta SDK (2026-11-02) | Check against `RaBbLE-Pocket-Provenance.md` and the Open-Layer notes. |
+
+## S352 rulings: encrypt-everything trust line, Pocket keys, unified entity (2026-11-18)
+
+Ruled by Mark in S352. Proposals still awaiting a ruling are marked as such in the carrying docs.
+
+| Ruling | Carried in |
+|---|---|
+| **Trust line: never stored in plaintext, seen only in flight.** sCoRE and the model provider see audio and text while processing a turn, never at rest. The public claim is exactly that, not "we cannot see it" | `EP2-Accounts-Encryption-Spec.md` 0a |
+| **Pocket keys: write-only by default, optional per-device read key**, granted and revoked from the phone app | spec 0a |
+| **Unified entity data = a registry JSON plus native renderers.** `registry/entity/rabble.entity.json` is the only place a number lives; the brand entity is not `.rbl` for now | `Unified-Entity-NeBuLA-Unification-Plan.md` rulings 1 to 10 |
+| **Pocket web renders through NeBuLA's Canvas2D or Three.js backend**; nebula_lite renders the same data spec (registry + golden frames); the 3D infinity-portal rig is in scope | plan rulings 3 to 5 |
+| **Every Pocket effect is ported into NeBuLA as a named, tweakable layer; Pocket stays 60 fps (effects yield, not the frame rate); one NeBuLA vocabulary on every surface** | plan rulings 6 to 9 |
+| **Classify every current entity render; drifters go to Chrysalis; one canonical RaBbLE entity is declared** (first-pass inventory awaits sign-off) | plan ruling 10, inventory |
+| First slice: Pocket-versus-rig occlusion comparison at a matched camera | plan slice U1 |
+
+**Why:** one entity must read the same on every surface without hand-porting numbers, and "private by architecture" needs an honest, checkable claim.
+
+
+## S353 rulings: unified entity numbers, frame rate, device effects (2026-11-18)
+
+Ruled by Mark in S353 (answers to the S352 plan's four open questions). The U8 inventory, the registry schema, the cut mode and the eye fill still await sign-off (plan, "Open questions").
+
+| Ruling | Carried in |
+|---|---|
+| **Registry base = the Puppet Spec rig numbers; Pocket proportions are a surface profile.** Pocket's occlusion remains the reference for draw order | plan ruling 11; `registry/entity/RaBbLE-Entity-Registry-Schema.md` sections 1, 6 |
+| **Device never below 60 fps; effects yield.** The web Pocket page targets 60 too; its 60/45/30/20 governor is a fallback only | plan ruling 12; schema section 7 |
+| **Device carries every effect that fits the 60 fps budget; haze and bokeh are not required.** Every layer is dynamically drivable, so Mark or RaBbLE can use layers to express meaning or state. The eyes define the entity; the mesh and orb/Orbit are the other key expression | plan ruling 13; schema section 5 (drives, priorities) |
+| Alive merge-or-keep is decided from the inventory (recommendation: keep alive as the canonical 2D backend; it is what the Portal mounts) | plan ruling 14, U8 table |
+
+**Why:** the rig is the only source with the full mechanics (tilt, cut, swap, turn, colour volume), so it is the base, and the device's shipped proportions stay as a profile that can move toward it. Layers as drivable expression make effects part of how RaBbLE communicates, not decoration.
+
+### S353 second batch (Mark)
+
+| Ruling | Carried in |
+|---|---|
+| **One NeBuLA web surface:** Pocket web, alive and the rig unify into one 2D web backend; Portal and Pocket web are its profiles; Three.js stays the 3D path | plan ruling 15 |
+| **Occlusion: Pocket's dynamics, the rig's rest.** `opening_clip`; rest portal Y 1.00 everywhere; at idle the lower portal does not cover the eye (Pocket's 0.86/0.79 offsets sat too far onto the eyes) | plan ruling 16; schema 4.3 |
+| **Eyes are pure white with a palette (pole) outline and a slight rim fade** | plan ruling 17; schema 4.4 |
+| **Every effect is a NeBuLA effect**, including the standalone `src/effects/` modules | plan ruling 18 |
+| **`thinking` is a state; `ponder` and `process` are its moods** | plan ruling 19; schema 3 |
+
+### S353 third batch (Mark)
+
+| Ruling | Carried in |
+|---|---|
+| **Every surface supports a form of turn and portal swap**; the device does the eye-trading turn; the terminal a reduced glyph form | plan ruling 20 |
+| **U8 signed:** the canonical renders stand; everything else is reference (kept read-only) or history (Chrysalis) | plan ruling 21 |
+| **Boot is a NeBuLA effect on the canonical entity**, on every surface | plan ruling 22 |
+| **Wave 2 retires dead and duplicated code** so every surface renders canonically through NeBuLA (web on the unified backend; the device and terminal as NeBuLA's native backends, held by golden frames) | plan ruling 23; HANDOFF-S353 W2-10 |
+| **Mid-swap occlusion is wrong on the device**; proposed rule: the near rim is the camera-near arc through the swap, the eye past the plane goes behind it, the portals pass in depth | plan ruling 24 |
+| **Mid-swap rule confirmed; the z-order never swaps mid-transition** (fixed at the move's start, held to its end; swap, turn, blink, every surface) | plan ruling 25 |
+| **Backend names: NeBuLA lite (device, C) and NeBuLA glyph (terminal, Rust; crate `rabble-face` renamed `nebula_glyph`)** | plan ruling 26 |
+| **Pocket renders head-on (elevation 0, Canon's 2D reference); no infinity on Pocket until tilt is ported to NeBuLA lite** (W2-14); device turn and swap are head-on 2D forms until then | plan ruling 27 |
+
+## S354 rulings: Pocket Deck, device parity, swap speed (2026-11-20/21)
+
+Ruled by Mark in S354 (plan: `log/plans/Pocket-Deck/Pocket-Deck-Plan.md`, rulings D1 to D7).
+
+| Decision | Where |
+|---|---|
+| **The Pocket page becomes the Pocket Deck**, a NeBuLA-drawn handheld (`<nebula-deck>`) with a round mock Pocket (`<nebula-pocket>`) in its cradle; controls move from the round Orbit screen to the Deck screen; Captures, Debug, Wi-Fi and Setup are Deck panels; paired Pockets live in a drawer and dock into the cradle on connect | plan, "What Mark asked for" |
+| **Mirror = one state to both renderers + a `>shot` parity check** (no live framebuffer stream) | D2 |
+| **Device gate cleared:** the Pocket core/apps reorg no longer blocks device registry work | D3 |
+| **Agents may flash and shoot, only with `flash-pocket.sh --mode keep`**; never Wi-Fi or the sCoRE key | D4 |
+| **The Pocket runs undocked (live IMU).** Dock is only for a Parity capture, a 5 s lease, and drops when the console host goes away | D6 (narrows D1) |
+| **Swap duration: 0.6 s with less eye separation** (1.45 s, then 0.7 s, then 0.4 s were tried on the device; 0.4 s is built, 0.6 s is not yet) | D5, D7 |

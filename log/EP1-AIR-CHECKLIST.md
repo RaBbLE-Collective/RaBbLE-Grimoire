@@ -15,7 +15,7 @@
 
 **Target tag:** `episode-1-v0.0.0.1` — applied to all lockstep members **simultaneously**.
 **Version:** v0.0.0.0 → v0.0.0.1 (Epoch 0 · Evolution 0 · Echo 0 · Episode 1).
-**Last reconciled:** 2026-10-13 (S248 — gate truth vs evidence; G9 blocker B-17 opened; B-02 reclassified non-gating → B-16). Staging plan: `log/plans/EP1-Staging-and-Grimoire-Audit.md`.
+**Last reconciled:** 2026-10-13 (S248 — gate truth vs evidence; G9 blocker B-17 opened; B-02 reclassified non-gating → B-16). Staging plan: `log/plans/done/EP1-Staging-and-Grimoire-Audit.md`.
 
 ---
 

@@ -12,7 +12,7 @@ spark ~ entity-core >> the system is the character // %VISUAL_LOCK%
 
 RaBbLE-OS is as much an artistic venture as a technical one.
 
-The synthwave aesthetic is not decoration. It is the system's **visual character** — the hot magenta of `#ff2d78`, the electric cyan of `#00f5ff`, the soft violet of `#bf5fff`, the near-black void of `#0a0010`. These propagate through every layer: GRUB menu, Plymouth splash, login screen, terminal, window borders. The visual language is consistent because the entity is consistent.
+The synthwave aesthetic is not decoration. It is the system's **visual character** — the hot magenta of `#ff2d9b`, the electric cyan of `#00f5ff`, the soft violet of `#bf5fff`, the near-black void of `#0a0010`. These propagate through every layer: GRUB menu, Plymouth splash, login screen, terminal, window borders. The visual language is consistent because the entity is consistent.
 
 Boot is not merely functional — it is **theatrical**. The transition from power-on to desktop is a performance. Each stage hands off to the next with visual continuity. The user does not feel the seams.
 
@@ -26,7 +26,7 @@ The name itself is musical. RaBbLE. The capitalization is intentional — irregu
 
 | Role | Hex | CSS Var |
 |---|---|---|
-| Hot magenta | `#ff2d78` | `--rabble-magenta` |
+| Hot magenta | `#ff2d9b` | `--rabble-magenta` |
 | Electric cyan | `#00f5ff` | `--rabble-cyan` |
 | Soft violet | `#bf5fff` | `--rabble-violet` |
 | Near-black void | `#0a0010` | `--rabble-void` |

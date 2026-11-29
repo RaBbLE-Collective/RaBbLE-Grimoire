@@ -7,6 +7,7 @@
 # Hooks installed:
 #   pre-commit   — blocks CLAUDE.md/CODEX.md/GEMINI.md from being committed
 #   post-commit  — appends provisional token breadcrumb to ledger
+#   prepare-commit-msg — stamps "Session: SNNN" on agent commits (auto-claims a number)
 #
 # Usage:
 #   bash spells/install-hooks.sh           # install/refresh in all member repos
@@ -24,7 +25,7 @@ GRIMOIRE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RABBLE_ROOT="$(dirname "$GRIMOIRE_ROOT")"
 HOOKS_DIR="$GRIMOIRE_ROOT/spells/hooks"
 
-HOOKS=(pre-commit post-commit)
+HOOKS=(pre-commit post-commit prepare-commit-msg)
 
 for hook in "${HOOKS[@]}"; do
   src="$HOOKS_DIR/$hook"
@@ -67,5 +68,6 @@ echo ""
 echo "Done — $installed hooks installed/refreshed ($relinked already linked), $skipped skipped."
 echo ""
 echo "  pre-commit:  blocks CLAUDE.md / CODEX.md / GEMINI.md from staging"
+echo "  prepare-commit-msg: stamps Session: SNNN on agent commits (claims a number if none)"
 echo "  post-commit: appends provisional feature breadcrumb to token ledger"
 echo "               override: bash spells/end-session.sh <feature-slug> [note]"

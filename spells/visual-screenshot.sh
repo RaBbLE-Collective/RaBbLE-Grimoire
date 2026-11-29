@@ -28,7 +28,7 @@
 #
 # Flags:
 #   --url URL         Page to open (default: http://localhost:8000)
-#   --out PATH        Output path (default: ~/RaBbLE-Collective/RaBbLE-BaBbLE/captures/_inbox/visual-TIMESTAMP.png)
+#   --out PATH        Output path (default: ~/RaBbLE-Collective/RaBbLE-BaBbLE/intake/captures/_inbox/visual-TIMESTAMP.png)
 #   --delay SECS      Seconds to wait for page render (default: 2)
 #   --playwright      Use headless Playwright/Chromium instead of Firefox+grim
 #   (Hyprland method only:)
@@ -48,16 +48,16 @@ RABBLE_ROOT="$(dirname "$GRIMOIRE_ROOT")"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
 URL="http://localhost:8000"
-OUT="$RABBLE_ROOT/RaBbLE-BaBbLE/captures/_inbox/visual-$STAMP.png"
+OUT="$RABBLE_ROOT/RaBbLE-BaBbLE/intake/captures/_inbox/visual-$STAMP.png"
 DELAY="2"
 WORKSPACE="9"   # scratch workspace — isolates capture from IDE; always return after
 PLAYWRIGHT=0    # 0 = Hyprland/Firefox, 1 = headless Playwright
 
-MAGENTA='\033[38;2;255;45;120m'
+MAGENTA='\033[38;2;255;45;155m'
 CYAN='\033[38;2;0;245;255m'
 GREEN='\033[38;2;80;250;123m'
 YELLOW='\033[38;2;241;250;140m'
-RED='\033[38;2;224;92;111m'
+RED='\033[38;2;255;45;106m'
 RESET='\033[0m'
 
 pulse()   { echo -e "${MAGENTA}${1}${RESET}"; }

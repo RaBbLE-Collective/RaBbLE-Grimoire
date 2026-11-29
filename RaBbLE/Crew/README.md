@@ -50,6 +50,7 @@ Flat `key: value`, one per line, no nesting (adapters parse without a YAML libra
 | `access` | `read-only` (no file-edit tools; keeps shell for inspection, told to cause no side effects) · `run` (same tools, its job is executing) · `full` · `scoped` (told to edit only under `scope`; not sandboxed) |
 | `scope` | path under the Collective root, for `access: scoped` |
 | `color_base` / `color_variant` | hexes; see colour status below |
+| `color_face` | two colours, ink then family. A face is the *set* of two, not a left and a right: portals and eyes can flip. See `../../RaBbLE-Agent/RaBbLE-Colour-Roles.md`. On trial (S358) |
 | `color_morph` | optional; GoBbLE's ingest morph |
 | `signature` | the `%STATE%` it closes reports with |
 | `order` | position in the roster (build-loop order, then the entropy pair) |

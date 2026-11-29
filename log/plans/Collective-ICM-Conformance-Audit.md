@@ -9,8 +9,8 @@ transcribe ~ collective >> ICM/MWP conformance audit — Collective already ~70%
 > **Source paper:** Van Clief & McDermott, *Interpretable Context Methodology: Folder Structure
 > as Agentic Architecture*, arXiv 2603.16021v2 (17–18 Mar 2026). Presents the **Model Workspace
 > Protocol (MWP)** — filesystem structure replaces framework orchestration.
-> **Companions:** `Collective-Architecture-Audit-2026-07-04.md` (the S193 systemic audit — ICM is
-> a lens on the same coherence problem), `EP1-Air-Push-Plan.md` (the active EP1 push).
+> **Companions:** `done/Collective-Architecture-Audit-2026-07-04.md` (the S193 systemic audit — ICM is
+> a lens on the same coherence problem), `done/EP1-Air-Push-Plan.md` (the active EP1 push).
 
 ---
 

@@ -4,7 +4,7 @@
 > Do not hand-edit — use `blockers.sh add` / `resolve`. This is the durable
 > home for blockers so they survive the rewrite of the SESSION-LOG `## LATEST` box.
 >
-> Last synced: 2026-11-09  ·  add: `bash spells/blockers.sh add "…" --tag ep1-gate`
+> Last synced: 2026-11-29  ·  add: `bash spells/blockers.sh add "…" --tag ep1-gate`
 
 ## OPEN
 
@@ -22,7 +22,16 @@
 - **B-25** — sCoRE free open tier + persona field not built: beam.py hard-codes the RaBbLE prompt, so WillowClone voice cannot start (K1, plan Pocket-Release-Entities-Companion-Plan.md)  ·  [2026-10-29] S290 Mark: sCoRE moves faster than the rest (CI/CD-style); EP1 sCoRE stays as is (chat + RaBbLE TUI). Persona/open tier belongs to Pocket and later features, not EP1  ·  owner:Mark  ·  since:2026-10-28  ·  [pocket, pocket-release, score]
 - **B-26** — Provider privacy/retention register: verify in writing each provider's retention, training use, regions and deletion (Groq, OpenRouter and the models behind it, Anthropic, local via fcc proxy, BYOK) before any hosted 'private, nothing retained' promise. DEFERRED by Mark: not needed until real accounts exist; free tier is Groq gpt-oss-120B + llama3 70B meanwhile  ·  owner:Mark  ·  since:S295  ·  [hosting-gate, deferred]
 - **B-27** — Pocket Open SDK/app split: decide D1-D5 (Apache SDK, repo layout, public name, history, sCoRE protocol) + lawyer review of NOTICE/PROVENANCE/trademark before any Pocket repo goes public  ·  owner:Mark  ·  since:2026-11-02  ·  [pocket-release]
-- **B-28** — Pocket 1.75-B BOOT switch dead (hardware): hw_test shows GPIO0 never goes low and boot strap never trips; Mark glued the standoff near it. Needs continuity check, then switch replace. Also knocked off C21 (or R19) next to U5 TCA9554, unused by firmware. Device runs firmware/hw_test from ota_0; original ota_0 backed up in ~/RaBbLE-Cleanroom/hwtest-backup/  ·  owner:  ·  since:2026-11-02  ·  [pocket]
+- **B-28** — Pocket 1.75-B BOOT switch dead (hardware): hw_test shows GPIO0 never goes low and boot strap never trips; Mark glued the standoff near it. Needs continuity check, then switch replace. Also knocked off C21 (or R19) next to U5 TCA9554, unused by firmware. Device runs firmware/hw_test from ota_0; original ota_0 backed up in ~/RaBbLE-Cleanroom/hwtest-backup/  ·  [2026-11-12] S325 Mark: the board runs the standard RaBbLE firmware again (not hw_test); @status read 2026-11-11 shows fw pre-split-11-g6cf1404, Wi-Fi connected, beam Linked. BOOT switch still dead: flashing relies on USB auto-reset.  ·  owner:  ·  since:2026-11-02  ·  [pocket]
+- **B-29** — Pocket Pomodoro loses its running timer when the device sleeps (S338, Mark): rabble_pomo.c keeps end_us from esp_timer in RAM, NVS holds only the focus/break/long/round settings, so a power-off or deep sleep drops a started session; also no alarm sound found in rabble_pomo.c (which sound it plays, if any, is unknown). Needs: persist state across sleep (RTC memory or wall-clock end time in NVS), define the alarm cue, add a host test. Noted only, not scheduled.  ·  owner:  ·  since:2026-11-15  ·  [pocket]
+- **B-32** — Pocket double-tap-to-wake cannot work on battery: apply_power puts the touch chip in deep sleep (0xD1 0x05, ignores I2C until reset) once asleep+dark+resting; raise and button still wake. Fix = lower touch power state + touch-INT light-sleep wake, needs a board (toggle 'Double tap to wake' added S341, default on). Foundling has no tap wake  ·  owner:Mark  ·  since:S341  ·  [pocket]
+- **B-33** — sCoRE beam turns are never written to R2 transcripts: beam.py does not call transcripts.record (only /chat and sessions do), so Pocket voice and translate turns leave no training data. Needs Mark's ruling on capturing guest voice, then record by workflow and skip silence hallucinations ('Thank you.', 'Bye.')  ·  owner:Mark  ·  since:S341  ·  [score]
+- **B-38** — No real mailer: signup without an invite returns 503 and email reset/verify send nothing until ResendMailer is built and Resend (account, DNS, API key) is set up. Invite signup works without mail.  ·  owner:Mark  ·  since:2026-11-17  ·  [accounts]
+- **B-43** — Pocket firmware shows 'Dial failed' for a refused key; sCoRE close reason (code 4401) is not visible to the device over a real upgrade (HTTP 403). Needs the beam to accept then close, plus a 'key not accepted, pair again' screen  ·  owner:Mark  ·  since:2026-11-17  ·  [pocket,accounts]
+- **B-44** — After the S347 deploys: Mark re-mints his 1.75b (flash-pocket.sh --mode account --no-flash), runs tools/revoke_guests.py in his terminal (dry-run first), and checks Neon has the 0006/0007 tables (pocket_*, usage_events, account_limits, account_events). Optional: unset GUEST_ISSUE_SECRET and BEAM_DEVICE_TOKEN on Render and the Worker secret GUEST_ISSUE_SECRET to close guest minting. The dad's 1.75c is cut off until paired to an account  ·  owner:Mark  ·  since:2026-11-17  ·  [accounts,pocket]
+- **B-46** — distill-gists.sh maps 7 gists only: Entity is hand-written, and the agent-rule docs (Rules, Agent-Protocols, Development-Methodology, DocTemplates) have no gist, so a rule change there never reaches the orientation read. Decide which get gists, then extend the map  ·  owner:Mark  ·  since:2026-11-27  ·  [gists, todo]
+- **B-47** — Hosting and deploy detail is public in git: Render origin hostname in ~35 places in the public Grimoire (incl. Pocket Getting Started), machine/boot ID in sCoRE tasks/done/TASK-0003, wrangler configs, sCoRE neon.ts. Mark picks: private deploy repo, locked origin (secret header), history scrub (see HANDOFF-S372)  ·  owner:Mark  ·  since:2026-11-29  ·  [hosting]
+- **B-48** — Live sCoRE reports version 0.1.1-dev: VERSION is committed with -dev on genesis/0.1.x (Versioning forbids it); Mark rules the real number; release.sh (W2) should stamp it  ·  owner:Mark  ·  since:2026-11-29  ·  [versioning]
 
 ## RESOLVED
 
@@ -39,4 +48,15 @@
 - **B-14** — resolved: root cause found S237: hyprpaper.conf hardcoded monitor=eDP-1/HDMI-A-1 (this dev laptop's own outputs) instead of a wildcard, so hyprpaper matched no output on the VM or bare-metal desktop and applied no wallpaper anywhere; fixed with monitor="*" (confirmed real wildcard via hyprpaper's WallpaperMatcher.cpp), RaBbLE-OS 69f9a03
 - **B-17** — resolved: S250: NeBuLA + sCoRE public (D1), manifests on https, TaskViSoR repo TBD; every clonable manifest passes an anonymous git ls-remote. G9 still needs its end-to-end fresh-VM run.
 - **B-19** — resolved: S318: World main deployed to prod for the first time (PR #2, 21b38cc); /setup.sh, /RaBbLE-OS.ks and /roadmap now 302 on joinrabble.world, setup.sh follows to 200
+- **B-30** — resolved
+- **B-31** — resolved: S346: R2_ALLOW_FRESH_START cleared via score-cutover.sh and sCoRE redeployed
+- **B-34** — resolved: S346: guest cutoff 0.9 deployed to Render with the accounts release (release/0.1.0 243825f)
+- **B-35** — resolved: S345: Neon production schema cleaned; verified S346 (2 guests, 0 accounts before the Architect)
+- **B-36** — resolved: S346: AC1+AC2 deployed to Render; migration 0004 applied on Neon; /health ok
+- **B-37** — resolved: S346: Architect created on prod (Neon: 1 admin); signs in at the portal
+- **B-39** — resolved: S346: superseded: pairing is being built (R6); keep BEAM_DEVICE_TOKEN and guest minting until paired
+- **B-40** — resolved: S346: pairing slice live: devices API (sCoRE release 7f6dbbe, migration 0005) + My Pockets tab (World dev). Remaining: flasher sign-in tab (needs portal.js), firmware 'key not accepted' state, device code. Tracked in Pocket-Pairing-Plan.md
+- **B-41** — resolved: S347: flasher gated behind member sign-in and mints on flash (Pocket 2715027, eeac38f, cb96d75); not deployed; the Pocket Worker still needs wrangler deploy and ACCESS_SIGNING_KEY
+- **B-42** — resolved: S347: sCoRE 6a731fa deployed via release 739ec37, Pocket Worker deployed (766232c3). Remaining: re-mint the 1.75b, revoke_guests.py, Neon check
+- **B-45** — resolved: Half fixed upstream (84a2e07 line): the distill prompt no longer says Episode 1; the coverage gap is re-logged narrower
 

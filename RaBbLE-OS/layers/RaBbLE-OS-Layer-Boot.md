@@ -9,7 +9,7 @@
 GRUB2  →  Plymouth  →  SDDM  →  Hyprland
 ```
 
-Each stage uses the same palette: void bg `#0a0010`, magenta `#ff2d78`, cyan `#00f5ff`.
+Each stage uses the same palette: void bg `#0a0010`, magenta `#ff2d9b`, cyan `#00f5ff`.
 No visual breaks — the boot reads as one continuous performance.
 
 ## Role State
@@ -35,17 +35,11 @@ No visual breaks — the boot reads as one continuous performance.
 
 ## rabble-aether themes (S87)
 
-**Plymouth** (`ansible/roles/boot/plymouth/files/rabble-aether/`) is a *frame player*,
-not a hand-coded animation: 96 PNG frames (512², 12fps, 5.6 MB) are pre-captured from
-the canonical `RaBbLE-World/world/RaBbLE-Boot.html` NeBuLA animation via Playwright
-video + ffmpeg crop (`build-assets.sh` — rerun it when the boot animation changes;
-Ansible only deploys committed frames). `rabble-aether.script` plays the convergence
-once, ping-pongs the eye-pulse loop (frames 78–96), and draws live: fake boot log
-(adapted from `RaBbLE-boot.js`), color-cycling wordmark, real progress bar, systemd
+**Pictures, layout and animation of GRUB, Plymouth, login and lock: `RaBbLE-OS-Boot-Art.md` (S360).** Plymouth plays frames NeBuLA drew and shows real systemd
 messages, LUKS password dialog. `Image.Text` needs `plymouth-plugin-label` (pinned in
 manifest); JetBrains Mono enters the initrd via `/etc/dracut.conf.d/90-rabble-plymouth-fonts.conf`.
 
-**SDDM** (`ansible/roles/boot/session_manager/files/sddm-theme/`) is pure QML (Qt6,
+**SDDM** (`RaBbLE-Aether/themes/sddm/`) is pure QML (Qt6,
 MultiEffect glows from qt6-qtdeclarative — zero extra packages, zero image assets):
 radial void breath, pulsing ◈ sigil, cycling wordmark, raised fields (violet focus /
 cyan typing), magenta→violet AUTHENTICATE gradient. QA recipe:

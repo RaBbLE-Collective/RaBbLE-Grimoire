@@ -24,7 +24,7 @@
   `beginPath`+`stroke` per frame — per-connection `ctx.stroke()` calls are catastrophic.
 - **Two-canvas split is the standing architecture decision:** a particle/connection
   layer that's allowed to drop frames, plus a dedicated eye layer that always runs its
-  own RAF at 60fps. See `RaBbLE-NeBuLA-Rearchitecture.md` (verified through Phase 3).
+  own RAF at 60fps. See `historical/RaBbLE-NeBuLA-Rearchitecture.md` (verified through Phase 3).
 - **Always verify visually.** `visual-screenshot.sh` (build → capture → compare) is
   mandatory before claiming any rendering fix works — fps numbers alone have been wrong
   before.
@@ -203,7 +203,7 @@ Commands:
 
 ## RenderSystem Interface (Canvas2D Rearchitecture)
 
-> Full plan: `RaBbLE-NeBuLA-Rearchitecture.md`
+> Full plan: `historical/RaBbLE-NeBuLA-Rearchitecture.md`
 
 Every visual subsystem implements a common interface:
 

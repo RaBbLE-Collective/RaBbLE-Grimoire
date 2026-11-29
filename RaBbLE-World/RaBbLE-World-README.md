@@ -1,5 +1,7 @@
 # RaBbLE-World
 
+> **Stale (S367):** this describes World before the entity face (boot and chat pages, `rabble-entity.js`, `rabble-bg.js`), none of which exist now. Current shape: `RaBbLE-World/CONTEXT.md`. Rewrite queued in `log/plans/Drift-Audit-S364.md`. <!-- door-check: ok -->
+
 URL: joinrabble.world
 
 ```
@@ -15,10 +17,10 @@ The entity is the product. The pages are surfaces for it.
 | Doc | When to read |
 |---|---|
 | [`RaBbLE-World-Architecture.md`](RaBbLE-World-Architecture.md) | System map — module relationships, boot timeline, transition inventory, how to add a surface |
-| [`RaBbLE-World-MAINTAINING.md`](RaBbLE-World-MAINTAINING.md) | Maintenance map — page ownership, layout rules, safe edit checklist |
+| [`historical/RaBbLE-World-MAINTAINING.md`](historical/RaBbLE-World-MAINTAINING.md) | Maintenance map — page ownership, layout rules, safe edit checklist |
 | [`RaBbLE-World-Roadmap.md`](RaBbLE-World-Roadmap.md) | Directional intent — landing page, app launcher, liminal web domain vision |
 
-For low-context maintenance, start with `RaBbLE-World-MAINTAINING.md`. For understanding how the pieces fit, read `RaBbLE-World-Architecture.md` first.
+For low-context maintenance, start with `historical/RaBbLE-World-MAINTAINING.md`. For understanding how the pieces fit, read `RaBbLE-World-Architecture.md` first.
 
 ---
 

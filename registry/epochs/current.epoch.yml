@@ -51,16 +51,16 @@ focus:
     status: "prod deploys from main (S318); five-beat entity face"
   RaBbLE-NeBuLA:
     milestone: "Entity drawn from the unified rig (log/plans/Unified-Entity/)"
-    status: "<rabble-entity backend=\"alive\"> 2D + 3D; CDN v0.0.0.1-rc.1"
+    status: "CDN v0.1.0 (S324); working tree ahead: nimbus, gallery, entity-face, device mocks"
   RaBbLE-Aether:
-    milestone: "Cut v0.0.0.1 (carries the S320 Void retirement)"
-    status: "CDN v0.0.0.1-rc.2 at aether.joinrabble.world"
+    milestone: "Cut the release after 0.1.0 (S356 to S364: hard edge, palette as data, native themes)"
+    status: "CDN v0.1.0 at aether.joinrabble.world; every native theme in themes/ (S359), Firefox rebuilt (S364)"
   RaBbLE-OS:
     milestone: "Genesis 0.1.0: bootstrap and Kickstart paths documented and tested; Echo 1: an actual installer (log/plans/OS-Installer-Scope-Genesis-to-Echo1.md)"
     status: "daily driver; VM install S236, bare metal S238; audit S318: 1 critical, 10 high open"
   RaBbLE-Pocket:
-    milestone: "Core/apps reorg lands; firmware builds from one tree"
-    status: "ESP32-S3 pendant, voice beamed to sCoRE; clean room W0-W7 done; B-22, B-27, B-28 open"
+    milestone: "0.1.4 verified on hardware; Deck UI usability"
+    status: "0.1.4 on R2 for four targets, not run on hardware (S362); renderer commented, machine code unchanged (S364); B-22, B-27, B-28 open"
   RaBbLE-ScRiBbLE:
     milestone: "none set"
     status: "LIVE scribble.joinrabble.world: note PWA v1, local-only"

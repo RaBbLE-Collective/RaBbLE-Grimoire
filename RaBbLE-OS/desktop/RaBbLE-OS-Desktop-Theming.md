@@ -29,7 +29,7 @@ See `RaBbLE-Palette.md` for the full table, design philosophy, Ansible variable 
 
 | Role | Hex |
 |---|---|
-| Hot Magenta (primary) | `#ff2d78` |
+| Hot Magenta (primary) | `#ff2d9b` |
 | Electric Cyan (secondary) | `#00f5ff` |
 | Soft Violet (tertiary) | `#bf5fff` |
 | Outrun Pink (grid/horizon) | `#ff79c6` |
@@ -39,13 +39,15 @@ See `RaBbLE-Palette.md` for the full table, design philosophy, Ansible variable 
 | Border (inactive) | `#2a2840` |
 | Primary Text | `#e8e6f0` |
 | Muted Text | `#6b6880` |
-| Error | `#e05c6f` |
+| Error | `#ff2d6a` |
 | Success | `#50fa7b` |
 | Warning | `#f1fa8c` |
 
 ---
 
 ## Component Locations
+
+> **Since S359 every theme is in `RaBbLE-Aether/themes`**: what goes where is `themes/manifest`, how is `themes/README.md`, deploy with `dotctl apply aether` or `RaBbLE-OS/apply-aether.sh`. Rows below that disagree are history.
 
 | Component | Source | Deployed to | Reload |
 |---|---|---|---|
@@ -79,7 +81,7 @@ sudo ansible-playbook -i ansible/inventory/hosts.yml ansible/deploy-boot.yml --t
 ```
 
 **Palette targets in theme.txt:**
-- `item_color`: `#ff2d78` (hot magenta — selected entry)
+- `item_color`: `#ff2d9b` (hot magenta — selected entry)
 - `selected_item_color`: `#00f5ff` (cyan — active highlight)
 - `menu_color_normal`: `#6b6880` (muted — unselected entries)
 - Background: `#0a0010` (deep void)
@@ -104,9 +106,9 @@ sudo ansible-playbook -i ansible/inventory/hosts.yml ansible/deploy-boot.yml --t
 
 **Palette targets in rabble.script:**
 - Background: `#0a0010`
-- RaBbLE text: `#ff2d78`
+- RaBbLE text: `#ff2d9b`
 - Tagline: `#bf5fff`
-- Spinner: `#00f5ff` → `#ff2d78` gradient sweep
+- Spinner: `#00f5ff` → `#ff2d9b` gradient sweep
 
 ---
 
@@ -126,8 +128,8 @@ sudo ansible-playbook -i ansible/inventory/hosts.yml ansible/deploy-boot.yml --t
 **Palette targets in Main.qml:**
 - Background fill: `#0a0010`
 - Input field background: `#12132a`
-- Input field border (focus): `#ff2d78` with `DropShadow { color: "#ff2d78"; radius: 12 }`
-- Button: `#ff2d78` background, `#e8e6f0` text
+- Input field border (focus): `#ff2d9b` with `DropShadow { color: "#ff2d9b"; radius: 12 }`
+- Button: `#ff2d9b` background, `#e8e6f0` text
 - User text: `#e8e6f0`, label text: `#6b6880`
 
 ---
@@ -145,7 +147,7 @@ hyprctl reload    # live — no logout needed
 
 ```ini
 # Active border — magenta → violet gradient
-col.active_border = rgba(ff2d78ff) rgba(bf5fffff) 45deg
+col.active_border = rgba(ff2d9bff) rgba(bf5fffff) 45deg
 
 # Inactive border
 col.inactive_border = rgba(2a2840ff)
@@ -167,7 +169,7 @@ blur.passes = 3
 
 **Waybar (current active bar)** — edit CSS for theming:
 ```bash
-$EDITOR dotfiles/shell/waybar/style.css   # palette targets: bg=#0a0010, accent=#ff2d78
+$EDITOR dotfiles/shell/waybar/style.css   # palette targets: bg=#0a0010, accent=#ff2d9b
 pkill waybar && waybar &
 ```
 
@@ -179,9 +181,9 @@ pkill quickshell && sleep 0.3 && quickshell &
 
 Quickshell QML theming targets — glow effect via `layer`:
 ```qml
-color: "#ff2d78"
+color: "#ff2d9b"
 layer.enabled: true
-layer.effect: Glow { color: "#ff2d78"; radius: 8; spread: 0.1 }
+layer.effect: Glow { color: "#ff2d9b"; radius: 8; spread: 0.1 }
 ```
 
 ---
@@ -197,21 +199,21 @@ foreground=e8e6f0
 
 # Normals
 regular0=0a0010   # black
-regular1=e05c6f   # red
+regular1=ff2d6a   # red
 regular2=50fa7b   # green
 regular3=f1fa8c   # yellow
 regular4=bf5fff   # blue → violet
-regular5=ff2d78   # magenta
+regular5=ff2d9b   # magenta
 regular6=00f5ff   # cyan
 regular7=e8e6f0   # white
 
 # Brights (neon versions)
 bright0=2a2840
-bright1=e05c6f
+bright1=ff2d6a
 bright2=50fa7b
 bright3=f1fa8c
 bright4=bf5fff
-bright5=ff2d78
+bright5=ff2d9b
 bright6=00f5ff
 bright7=ffffff
 ```
@@ -224,8 +226,8 @@ Key palette targets in `dotfiles/shell/starship.toml`:
 
 ```toml
 [character]
-success_symbol = "[❯](bold #ff2d78)"
-error_symbol = "[❯](bold #e05c6f)"
+success_symbol = "[❯](bold #ff2d9b)"
+error_symbol = "[❯](bold #ff2d6a)"
 
 [git_branch]
 style = "bold #bf5fff"
@@ -309,7 +311,7 @@ Accept partial theming; unify visually through the icon theme instead.
 
 **Icons — papirus-icon-theme + papirus-folders**
 papirus-dark provides a clean, consistent icon language across GTK and Qt apps.
-`papirus-folders` tints folder icons to any color — use Aether magenta (`#ff2d78`).
+`papirus-folders` tints folder icons to any color — use Aether magenta (`#ff2d9b`).
 
 Required packages: `papirus-icon-theme`, `papirus-folders`
 
@@ -379,8 +381,8 @@ Fuzzel palette targets:
 [colors]
 background=0a0010ff
 text=e8e6f0ff
-match=ff2d78ff
-selection=ff2d78ff
+match=ff2d9bff
+selection=ff2d9bff
 selection-text=0a0010ff
 border=2a2840ff
 ```
@@ -404,7 +406,7 @@ transcribe ~ grimoire >> theming guide crystallized // %THEME_LOCKED%
 
 A full Aether visual injection for VSCodium. Two layers:
 
-1. **Color theme extension** (`RaBbLE-Aether`) — JSON workbench colors covering editor, sidebar, tabs, terminal, status bar, and all UI chrome. Palette-compliant: void `#0a0010`, raised `#1a1b2e`, magenta `#ff2d78`, cyan `#00f5ff`, violet `#bf5fff`.
+1. **Color theme extension** (`RaBbLE-Aether`) — JSON workbench colors covering editor, sidebar, tabs, terminal, status bar, and all UI chrome. Palette-compliant: void `#0a0010`, raised `#1a1b2e`, magenta `#ff2d9b`, cyan `#00f5ff`, violet `#bf5fff`.
 
 2. **Custom CSS injection** — dynamic effects impossible in JSON alone: conic-gradient panel rings, flowing tab ribbon, animated glow. Injected directly into VSCodium's bundled `workbench.desktop.main.css` at the top of the file.
 
@@ -551,7 +553,7 @@ injection). Update as surfaces improve.
 | swayOSD | **At standard** | Gradient ring + flowing text/progress, within GTK4's limits |
 | fastfetch | **At standard** | Palette-clean ANSI art |
 | Hyprland / Waybar / Kitty / Foot | Solid | Palette-aligned, core daily surfaces |
-| Firefox chrome | **Mediocre** | Theme execution needs rework (see Firefox theme memory: about: cards still flat) |
+| Firefox chrome and about: pages | **Good** (S364) | Rebuilt on Firefox's own design tokens; `RaBbLE-Aether/themes/firefox` |
 | GTK (3/4 apps) | **Needs work** | Personality layer exists but not yet at Aether standard |
 | Kvantum / Qt / KDE | **Needs work** | Most effort still required for visual parity |
 

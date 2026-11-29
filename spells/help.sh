@@ -14,7 +14,7 @@ set -euo pipefail
 GRIMOIRE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SPELLS_DIR="$GRIMOIRE_ROOT/spells"
 
-MAGENTA='\033[38;2;255;45;120m'
+MAGENTA='\033[38;2;255;45;155m'
 CYAN='\033[38;2;0;245;255m'
 GREEN='\033[38;2;80;250;123m'
 MUTED='\033[38;2;107;104;128m'

@@ -22,7 +22,7 @@ Spells are bash scripts in `spells/` that manage the RaBbLE Collective. Grimoire
 | `setup.sh` | Bootstrap: clone repos, wire symlinks | Fresh machine or new member added |
 | `sync-symlinks.sh` | Create CLAUDE.md/CODEX.md/GEMINI.md → AGENT.md | After adding a repo or fixing broken links |
 | `init-project.sh` | Scaffold a new Collective member + manifest | Creating a new repo |
-| `install-hooks.sh` | Install the post-commit breadcrumb hook in all repos | Once per machine / after cloning a new member |
+| `install-hooks.sh` | Install the git hooks (pre-commit, post-commit breadcrumb, prepare-commit-msg `Session: SNNN` stamp) in all repos | Once per machine / after cloning a new member |
 
 **Development**
 
@@ -46,7 +46,7 @@ Spells are bash scripts in `spells/` that manage the RaBbLE Collective. Grimoire
 | `cast-cdn.sh` | Build all + deploy to joinrabble.world via wrangler | Production deploy |
 | `publish-cdn.sh` | Build + publish Aether & NeBuLA to CDN subdomains (CF Pages, free tier) | Publishing versioned CDN bundles |
 | `member-ctl.sh` | Unified member deploy control (setup/publish/status/monitor) | One entry point for Aether/NeBuLA/World/sCoRE deploys |
-| `publish-rc.sh` | Create RC branch, build, tag, publish to CDN (automated) | Cutting a release candidate for a member |
+| `release.sh` | `rc`, `seal`, `check` on the Episode branch; dry run until `--go` (replaces `publish-rc.sh`, now a pointer) | Cutting a release candidate or sealing a release for a member |
 | `deploy-member.sh` | Full member RC → CDN pipeline | Lower-level pipeline used by `member-ctl.sh` |
 | `create-member-workflow.sh` | Generate + commit `.github/workflows/deploy.yml` | Wiring CI deploy for a member repo |
 | `cloudflare-ctl.sh` | Unified Cloudflare control (R2, Workers, CDN, secrets) | Any Cloudflare infra operation |
@@ -66,6 +66,9 @@ Spells are bash scripts in `spells/` that manage the RaBbLE Collective. Grimoire
 | `graph-grimoire.sh` | Token-weighted doc graph; orphans/hubs/islands/heaviest; `--walk <doc>` low-token traversal | Auditing cross-links; planning a low-token reading path |
 | `token-budget.sh` | Calculate token cost of onboarding paths | Auditing doc bloat, optimizing agent context |
 | `session-tokens.sh` | Parse agent transcripts for token usage | Tracking token spend per session/project |
+| `harvest-claude.sh` | Archive `~/.claude` transcripts, memory, prompt history to `~/claude-archive` (no delete); `--install-timer` = daily systemd timer; runs the digest | Keeping history past Claude Code's cleanup (`cleanupPeriodDays` also raised to 36500) |
+| `digest-claude.py` | Per-session digest (`~/claude-archive/digest/sessions.jsonl`): tokens per model, prompts, files edited; seeds June pricing from `token-viz.json` | Run by harvest; cost history that outlives transcripts |
+| `sync-insights.sh` | Mirror a project's Claude memory + its sessions into `<project>/insights/` | Each project holds its own context (Jobotron3000 committed; GCS, Incenergy pending) |
 | `end-session.sh` | Record end-of-session feature breadcrumb (agent-agnostic) | Closing a session — tag its token spend |
 | `distill-hypr-docs.sh` | Fetch + distill a Hyprland wiki page to a Grimoire note (LLM fast chain) | Capturing upstream Hyprland config knowledge |
 | `seal-episode.sh` | Episode signing ceremony (DRAFT — needs Collective account) | Tagging an episode across the Collective |
@@ -460,6 +463,11 @@ commit (git-level → agent-agnostic) and, **only if the session isn't already t
 appends a provisional row using the commit's `~ organ` as the feature. Explicit
 `end-session.sh` tags always win.
 
+`spells/hooks/prepare-commit-msg` stamps `Session: SNNN` on an agent's commit. If the
+session never claimed a number it claims the next one itself at its first commit (it never
+refuses). A commit from a plain terminal is untouched. `session-start.sh` claims the number
+at session start; every claim appends a line to `log/sessions.jsonl`.
+
 ```bash
 bash spells/install-hooks.sh    # once per machine, and after cloning a new member
 ```
@@ -581,4 +589,36 @@ bash spells/blockers.sh open-count [--tag ep1-gate]                             
 
 ```
 transcribe ~ grimoire >> spells documented // %SPELLS_CURRENT%
+```
+
+## boot-art.sh
+
+Boot pictures (GRUB, Plymouth, login, lock), all drawn by NeBuLA and Aether. Guide: `RaBbLE-OS/layers/RaBbLE-OS-Boot-Art.md`.
+
+```bash
+bash spells/boot-art.sh check     # older than NeBuLA, Aether, the palette or boot.json? exit 1
+bash spells/boot-art.sh build     # redraw what is stale (--all: everything, 45 s)
+bash spells/boot-art.sh shots     # the real GRUB, Plymouth, login and lock, in VMs and a headless compositor
+```
+
+## rules-check.py
+
+Every check that enforces `RaBbLE-Agent/RaBbLE-Rules.md`. The pre-commit hook runs it with `--staged` (warns, never blocks).
+
+```bash
+python3 spells/rules-check.py [Member]       # all of the below
+python3 spells/sync-rules.py check | apply   # the rules block in every AGENT.md
+python3 spells/door-check.py [--docs]        # do the doors lead somewhere, is anything in them retired
+python3 spells/code-lint.py [--list]         # uncommented, packed or long C; `check` is a ratchet, `ratchet` lowers it
+python3 spells/code-lint.py same --object    # Pocket: is the machine code the same as HEAD's
+```
+
+## palette.py
+
+Colour is data. `registry/palette/rabble.palette.json` decides every value.
+
+```bash
+python3 spells/palette.py apply --dry-run   # what a change would touch
+python3 spells/palette.py apply             # carry it to every surface, then regenerate
+python3 spells/palette.py check             # exit 1 if any surface disagrees
 ```

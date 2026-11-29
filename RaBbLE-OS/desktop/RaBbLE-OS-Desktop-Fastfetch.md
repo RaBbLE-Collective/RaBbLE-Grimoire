@@ -73,16 +73,16 @@ Hard rules the compositor enforces (keep them if you add layers):
 
 ---
 
-## Palette Mapping (256-color indexes)
+## Palette
 
-Approximations of `RaBbLE-Palette.md` hex values in the 256-color cube:
+True colour since S358, from `registry/palette` (the 256-colour indexes below were approximations; 197 was redder than either magenta). `spells/palette.py apply` regenerates the art with `spells/fastfetch-face.sh`. Old mapping, for reading old art:
 
 | Palette role | Hex | 256 index | Escape |
 |---|---|---|---|
 | Electric Cyan | `#00f5ff` | 51 | `38;5;51` |
 | Soft Violet | `#bf5fff` | 135 | `38;5;135` |
 | Outrun Pink | `#ff79c6` | 205 | `38;5;205` |
-| Hot Magenta | `#ff2d78` | 197 | `38;5;197` |
+| Hot Magenta | `#ff2d9b` | 197 | `38;5;197` |
 | Muted | `#6b6880` | 60 | `38;5;60` |
 | Bright white (portal cores) | — | — | `97` (ANSI bright white) |
 
@@ -159,10 +159,10 @@ transcribe ~ grimoire >> the gaze composited in layers, dust optional // %EP1_ID
 
 ---
 
-## Logos come from rabble-face (rabble-fetch, 2026-11-06)
+## Logos come from nebula_glyph (rabble-fetch, 2026-11-06)
 
 The default logo is no longer hand-drawn. `RaBbLE-OS/spells/fastfetch-face.sh` runs the
-`export` example of `RaBbLE-sCoRE/tui/rabble-face` (the mark's master) and writes checked-in
+`export` example of `RaBbLE-sCoRE/tui/nebula_glyph` (the mark's master) and writes checked-in
 snapshots, so OS installs need no Rust build:
 
 | Tier | Logo file | Source | Config |

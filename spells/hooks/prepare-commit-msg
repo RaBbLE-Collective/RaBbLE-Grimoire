@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# =============================================================================
+# RaBbLE prepare-commit-msg hook — stamps "Session: SNNN" on an agent's commits.
+# Installed into each member repo's .git/hooks/ by spells/install-hooks.sh.
+#
+# Rules (Versioning-Episode-Lineage-Plan, W4 and D7):
+#   - A commit made by an agent (one in the process tree, spells/lib/session-id.sh)
+#     gets a trailer "Session: SNNN" naming its session number.
+#   - If that session never claimed a number, this hook claims the next one itself,
+#     atomically, at the session's first commit, and prints it. It never warns only
+#     and never refuses the commit.
+#   - A commit from a plain terminal (Mark by hand) is never touched.
+#   - Merge, squash and amend-from-template commits are left alone, and a message
+#     that already has a Session trailer is not stamped twice.
+# The trailer is provenance, not attribution: it names a session, not a model.
+#
+# Args from git: $1 = message file, $2 = source (message|template|merge|squash|commit).
+# Silent by design; RABBLE_HOOK_DEBUG=1 shows why nothing was stamped.
+# =============================================================================
+OUT=/dev/null; [[ -n "${RABBLE_HOOK_DEBUG:-}" ]] && OUT=/dev/stderr
+{
+  message_file="${1:-}"
+  source_kind="${2:-}"
+  [[ -f "$message_file" ]] || exit 0
+  case "$source_kind" in merge|squash) exit 0 ;; esac
+  grep -q '^Session: S[0-9]' "$message_file" && exit 0
+
+  G=""
+  for p in ${RABBLE_GRIMOIRE:-} ./RaBbLE-Grimoire ../RaBbLE-Grimoire .; do
+    [[ -f "$p/spells/lib/session-id.sh" && -f "$p/spells/session-number.sh" ]] && G="$(cd "$p" && pwd)" && break
+  done
+  [[ -z "$G" ]] && { echo "prepare-commit-msg: no Grimoire found; nothing stamped" >&2; exit 0; }
+  # shellcheck source=/dev/null
+  source "$G/spells/lib/session-id.sh"
+
+  # Plain terminal: no agent in the process tree, so leave the message alone.
+  sid=$(rabble_sid 2>/dev/null) || { echo "prepare-commit-msg: plain terminal; not stamped" >&2; exit 0; }
+
+  label=$(rabble_label "$sid" 2>/dev/null || true)
+  if [[ -z "$label" ]]; then
+    label=$(bash "$G/spells/session-number.sh" claim "auto-claimed at first commit" 2>/dev/null || true)
+    [[ -n "$label" ]] && echo "RaBbLE: this session had no number; claimed $label at its first commit." >&2
+  fi
+  [[ -n "$label" ]] || exit 0
+
+  # git interpret-trailers keeps the trailer block valid (blank line before it).
+  git interpret-trailers --in-place --trailer "Session: $label" "$message_file"
+} >"$OUT" 2>&1 || true
+exit 0

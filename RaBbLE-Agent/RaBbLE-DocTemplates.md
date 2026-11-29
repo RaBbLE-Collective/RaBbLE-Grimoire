@@ -5,6 +5,7 @@ transcribe ~ grimoire >> agent entry point templates canonicalized // %TEMPLATES
 ```
 
 > Every member repo has two entry documents: `AGENT.md` and `CONTEXT.md`. These templates define the canonical structure for new members.
+> Plans and handoffs have templates too (below the member templates). Both carry `## Wards`: see `RaBbLE-Development-Methodology.md`, Wards (Adopted).
 
 ---
 
@@ -105,6 +106,98 @@ For agents starting on this member:
 2. [Key file in Grimoire]
 3. [Key file in member repo]
 4. For Collective context → [relevant Grimoire doc]
+```
+
+---
+
+## Plan Template
+
+Plans live in `log/plans/<Prefix>-<Topic>.md` (cross-cutting) or `RaBbLE-<Member>/…-Plan.md` (a member build), indexed in `log/plans/CONTEXT.md`. Write the wards first and confirm them with Mark before building.
+
+```markdown
+# [Prefix]-[Topic]-Plan.md
+
+\`\`\`
+[impulse] ~ [organ] >> [what this plan makes true] // %STATE%
+\`\`\`
+
+> **Status:** [🔵 design · 🟡 in flight · 🎯 awaiting verify] · S[NNN], YYYY-MM-DD
+> **Members touched:** [members]
+> **Source of truth:** [spec, ruling or doc this grows from]
+
+## Mission
+
+[ONE-TWO SENTENCES: what is true when this is done, and why it matters.]
+
+## Wards
+
+Confirmed with Mark: [yes, S[NNN] · not yet]
+
+| Ward | Check that breaks it | State |
+|---|---|---|
+| [One thing "done" means, checkable on its own] | [The grep, test, diff, render or ruling that would show it false] | not checked |
+
+## Locked decisions
+
+- [Decision, who ruled it, when]
+
+## Not doing
+
+- [Out of scope, and where it goes instead]
+
+## Steps
+
+| Step | What | Files (owner) |
+|---|---|---|
+| 1 | [Change] | [Exact paths] |
+
+## Cold start
+
+[Repo and branch state, reusable pieces, exact paths, dev and test recipe, gotchas.]
+
+## Open questions for Mark
+
+- [Question]
+```
+
+---
+
+## Handoff Template
+
+Handoffs live in `log/handoffs/HANDOFF-S[NNN]-[Topic].md`, indexed in `log/handoffs/CONTEXT.md`. The next session starts cold: everything it needs is in this file or named by it. Before stopping, it reports every ward's state.
+
+```markdown
+# HANDOFF S[NNN]: [Topic]
+
+\`\`\`
+transcribe ~ grimoire >> [cold start for what] // %S[NNN]_HANDOFF%
+\`\`\`
+
+> **Written:** S[NNN], YYYY-MM-DD. **For:** [a fresh agent session · a named member session]
+> **Source of truth:** [plan or spec, and exactly which sections to read]
+
+## State
+
+[Branch, last commit, what is done, what is not, anything uncommitted or undeployed.]
+
+## The job
+
+1. [Change, with exact file path]
+2. [Change, with exact file path]
+
+## Wards
+
+| Ward | Check that breaks it | State |
+|---|---|---|
+| [One thing "done" means, checkable on its own] | [The check that would show it false] | not checked |
+
+## Gotchas
+
+- [What will bite, and how to avoid it]
+
+## After this
+
+[The next slice, and where it is written down.]
 ```
 
 ---

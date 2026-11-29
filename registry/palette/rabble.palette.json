@@ -1,0 +1,44 @@
+{
+  "about": "The RaBbLE palette as data. The only place a colour value is decided. Change a hex here, then run: python3 spells/palette.py apply",
+  "colors": {
+    "magenta": { "hex": "#ff2d9b", "title": "Hot Magenta", "role": "active: focus, selection, the one primary action" },
+    "cyan":    { "hex": "#00f5ff", "title": "Electric Cyan", "role": "names and pointers: links, titles, info" },
+    "violet":  { "hex": "#bf5fff", "title": "Soft Violet", "role": "kinds, selected text" },
+    "pink":    { "hex": "#ff79c6", "title": "Outrun Pink", "role": "magenta touched, horizon" },
+    "bg":      { "hex": "#0a0010", "title": "Deep Void", "role": "background" },
+    "surface": { "hex": "#12132a", "title": "Surface", "role": "panels" },
+    "raised":  { "hex": "#1a1b2e", "title": "Raised", "role": "cards, inputs" },
+    "border":  { "hex": "#2a2840", "title": "Border", "role": "edges at rest" },
+    "text":    { "hex": "#e8e6f0", "title": "Primary Text", "role": "text" },
+    "muted":   { "hex": "#6b6880", "title": "Muted Text", "role": "secondary text" },
+    "dimmer":  { "hex": "#3d3860", "title": "Dimmer", "role": "decorative only" },
+    "red":     { "hex": "#ff2d6a", "title": "Broken", "role": "errors, destructive. The old magenta, redder: reads as text and as an edge" },
+    "green":   { "hex": "#50fa7b", "title": "Success", "role": "added, running, passed" },
+    "yellow":  { "hex": "#f1fa8c", "title": "Warning", "role": "changed, caution" }
+  },
+  "muted": {
+    "about": "The muted theme. scale: the palette's own value times this. set: its own ground, darker and less saturated",
+    "scale": { "magenta": 0.77, "cyan": 0.66, "violet": 0.73, "pink": 0.77 },
+    "set": { "bg": "#080814", "surface": "#0e0f1c", "raised": "#141526", "border": "#1e1e30", "text": "#b8b6c8", "muted": "#6a6880", "dimmer": "#3a3660" }
+  },
+  "near": {
+    "about": "check refuses a saturated colour in this hue band: the old magenta (339) and every shade made from it. Today's magenta is 328, red 343. ok: places that mean it",
+    "hue": [331, 341],
+    "ok": { "RaBbLE-Pocket/firmware/*": "board art and partition tables", "RaBbLE-Grimoire/registry/entity/*": "Crew name colours, unruled", "RaBbLE-NeBuLA/src/registry/*": "generated", "RaBbLE-sCoRE/tui/*": "test palettes", "RaBbLE-Grimoire/RaBbLE/*": "lore", "RaBbLE-Grimoire/registry/palette/*": "the retired list", "RaBbLE-Pocket/planning/*": "old mocks", "RaBbLE-Grimoire/log/*": "a dated spec that quotes old values" }
+  },
+  "retired": { "#ff2d78": "magenta until S358", "#e05c6f": "red until S358", "#d60000": "red for part of S358, too hard on the eyes", "#ff2d4d": "red for part of S358" },
+  "repos": ["RaBbLE-Aether", "RaBbLE-NeBuLA", "RaBbLE-World", "RaBbLE-OS", "RaBbLE-Pocket", "RaBbLE-sCoRE", "RaBbLE-ScRiBbLE", "RaBbLE-Grimoire", "."],
+  "skip": {
+    "RaBbLE-Grimoire": ["log/*", "*/historical/*", "RaBbLE-Mythos/*", "RaBbLE/Genesis/*", "registry/palette/*", "registry/entity/golden/out/*", "registry/entity/golden/run-log.txt", "registry/entity/golden/baselines/*", "RaBbLE-Agent/RaBbLE-Colour-Roles.md", "RaBbLE-Agent/RaBbLE-Palette-Candidates.md", "RaBbLE-Agent/RaBbLE-Cohesion-Audit*", "RaBbLE-OS/RaBbLE-OS-DevHistory.md", "RaBbLE-Aether/*Audit*"],
+    "RaBbLE-NeBuLA": ["test/fixtures/device/*", "src/registry/*.generated.js"],
+    "RaBbLE-sCoRE": ["tests/fixtures/*"],
+    "RaBbLE-Aether": ["assets/reference/*"]
+  },
+  "include": ["RaBbLE-Grimoire/log/plans/Unified-Entity/Unified-Entity-Puppet-Spec.html", "RaBbLE-Grimoire/log/plans/Unified-Entity/live/live.js"],
+  "legacy": {
+    "about": "Values of the palette before RaBbLE-Palette.md (named in the header the GTK3 theme had). Only these files; elsewhere the same hex can mean something else",
+    "paths": ["RaBbLE-Aether/themes/*", "RaBbLE-OS/config/hypr/*", "RaBbLE-OS/assets/generate_wallpaper.py", "RaBbLE-OS/ansible/inventory/*", "RaBbLE-OS/RaBbLE-OS-dotctl.sh"],
+    "map": { "#120025": "surface", "#1a0030": "raised", "#200040": "raised", "#2a0050": "border", "#f8f4ff": "text", "#e8d5ff": "text", "#8860aa": "muted", "#f7a8d4": "pink", "#000005": "bg", "#080010": "bg", "#0d001a": "bg" }
+  },
+  "keep": { "RaBbLE-Grimoire/RaBbLE/Crew/nibble.md": ["red"], "RaBbLE-Grimoire/RaBbLE-sCoRE/RaBbLE-sCoRE-Crew.md": ["red"] }
+}

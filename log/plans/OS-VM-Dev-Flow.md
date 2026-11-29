@@ -105,7 +105,7 @@ Flags: `--no-reboot` (sync+apply only), `--capture-only` (screenshot a boot, no 
 In-guest `boot-debug-toggle.sh` / `boot-diagnose.sh` already work via `vmctl ssh` for the
 black-screen decision tree — no change needed.
 
-**Bonus:** S170 left a Plymouth fix awaiting a verify-reboot (see `OS-Plymouth-Black-Screen.md`).
+**Bonus:** S170 left a Plymouth fix awaiting a verify-reboot (see `done/OS-Plymouth-Black-Screen.md`).
 First run of this loop doubles as that verify — confirm the rabble-aether splash renders in the VM
 screenshot without rebooting Mark's laptop.
 

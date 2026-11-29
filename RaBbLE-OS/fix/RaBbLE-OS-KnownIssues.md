@@ -56,7 +56,7 @@ harmonize ~ grimoire >> surfacing the static // %DRIFT_TRACKING%
 
 **Plymouth — DejaVu font / wrong palette colors** `[IMPLEMENTED S87–S152 · NEEDS REBOOT VERIFY]`
 - JetBrains Mono for boot logs, Orbitron for wordmark (pre-rendered PNGs, no font discovery in initrd)
-- Palette locked to canonical hex values: `#ff2d78`, `#bf5fff`, `#0a0010`, `#00f5ff`, `#e8e6f0`, `#6b6880`
+- Palette locked to canonical hex values: `#ff2d9b`, `#bf5fff`, `#0a0010`, `#00f5ff`, `#e8e6f0`, `#6b6880`
 
 **SDDM greeter fails to appear after reboot (DRM race with Plymouth)** `[ROOT-CAUSED + FIX IMPLEMENTED S207 · NEEDS REBOOT VERIFY]`
 - **Symptom (Mark, 2026-08-08):** after a `dnf update` reboot, SDDM never showed a login screen; had to drop to a TTY and run `start-hyprland` manually.

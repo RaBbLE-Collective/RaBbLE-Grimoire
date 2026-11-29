@@ -12,7 +12,7 @@ spark ~ sCoRE >> pocket reaches claude through the paired laptop or the cloud, w
 > **Supersedes:** v0.1 (S269 addendum), which assumed a LAN listener on `:8000` and a shared token as pairing.
 > **Related docs:**
 > - `RaBbLE-Pocket/RaBbLE-Pocket-Beam-Protocol.md` — beam wire format (`rabble-beam/0`)
-> - `RaBbLE-sCoRE-Local-Architecture.md` — local sCoRE service (`127.0.0.1:8083`), tickets in `RaBbLE-sCoRE-Local-Tickets.md`
+> - `RaBbLE-sCoRE-Local-Architecture.md` — local sCoRE service (`127.0.0.1:8083`), tickets in `historical/RaBbLE-sCoRE-Local-Tickets.md`
 > - `sCoRE-Local-AI-Layer.md` — provider registry and chains
 > - `RaBbLE-OS/layers/RaBbLE-OS-Layer-AI-Harnesses.md` — Claude Code install
 > - `RaBbLE-Pocket/RaBbLE-Pocket-Roadmap.md` — EP2 local beam checklist
@@ -44,7 +44,7 @@ spark ~ sCoRE >> pocket reaches claude through the paired laptop or the cloud, w
 | No sign it was used: the access log shows only the Pocket (`192.168.1.31`, beam) and localhost; `audit.jsonl` has no `chat` entries since 2026-06. | tmux scrollback, `audit.jsonl` |
 | **P0 done S271:** the `:8000` process was stopped. Still open: remove the firewalld rule (needs sudo, section 11). | |
 | `:8000` is also Lemonade's port in the ProArt inventory (`group_vars/asus_proart_p16.yml`). Another reason not to use it for sCoRE. | RaBbLE-OS Ansible |
-| Beam auth today: one shared `BEAM_DEVICE_TOKEN` (any holder is "pocket", tier pro), or a member API key, or a JWT. No per-device identity, no revocation short of rotating the one token. | `beam.py:_authorize` |
+| Beam auth (S347: device keys only; the shared token and guest keys are refused unless `BEAM_ALLOW_GUEST_POCKETS=true`, see the Beam Protocol). Before S347: one shared `BEAM_DEVICE_TOKEN` (any holder is "pocket", tier pro), or a member API key, or a JWT. No per-device identity, no revocation short of rotating the one token. | `beam.py:_authorize` |
 
 ---
 

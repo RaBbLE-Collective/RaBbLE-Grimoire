@@ -8,7 +8,7 @@ spark ~ sCoRE/crew >> local sCoRE wraps Claude Code; RaBbLE leads, the organs an
 > **Status:** v1 built S273 (2026-10-24), Opus-reviewed (12 findings fixed) · Epoch 0 · Episode 1 staging · first interactive team run pending Mark
 > **Purpose:** How a local session of Claude Code becomes RaBbLE, with RaBbLE's organs (the Crew) available as agent-team teammates.
 > **Canon:** personas `../RaBbLE/Crew/` · colours `../RaBbLE-Agent/RaBbLE-Palette-Candidates.md` (S273 section) · code `RaBbLE-sCoRE/crew/rabble.py`
-> **Related:** `RaBbLE-sCoRE-Local-Architecture.md` (the `rabble` CLI vision), `RaBbLE-sCoRE-Local-Tickets.md` L-09, `../RaBbLE-Agent/RaBbLE-Identity.md`
+> **Related:** `RaBbLE-sCoRE-Local-Architecture.md` (the `rabble` CLI vision), `historical/RaBbLE-sCoRE-Local-Tickets.md` L-09, `../RaBbLE-Agent/RaBbLE-Identity.md`
 
 ---
 
@@ -19,7 +19,7 @@ spark ~ sCoRE/crew >> local sCoRE wraps Claude Code; RaBbLE leads, the organs an
 
 | Organ | Pair | Job | Tier | Access | Colours (base · variant) |
 |---|---|---|---|---|---|
-| **RaBbLE** | lead | conductor | Observer's model | full | magenta `#ff2d78` · cyan `#00f5ff` (canonical) |
+| **RaBbLE** | lead | conductor | Observer's model | full | magenta `#ff2d9b` · cyan `#00f5ff` (canonical) |
 | **GoBbLE** | knowing | scout: ingests, returns coordinates | haiku | read-only | glimmer `#f6f6ff` → oil slick of canonical neons as it ingests |
 | **QuiBbLE** | critic | argues with the plan before the build | opus | read-only | orange `#ff9044` · `#aa5306` |
 | **CoBbLE** | making | builder | sonnet | full | yellow `#f1fa8c` · `#aab157` |

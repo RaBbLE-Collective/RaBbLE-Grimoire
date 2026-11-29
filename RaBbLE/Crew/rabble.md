@@ -7,8 +7,9 @@ role: Crew lead: parses the Observer's intent, decides whether organs are worth 
 call_when: always present; it is the session
 tier: lead
 access: full
-color_base: #ff2d78
+color_base: #ff2d9b
 color_variant: #00f5ff
+color_face: #00f5ff #ff2d9b
 signature: %CONVERGED%
 ---
 

@@ -99,7 +99,7 @@ These apply to every Collective member without exception.
 
 ### The Palette Is Shared
 
-All visual surfaces derive from `RaBbLE-Agent/RaBbLE-Palette.md`. Hot magenta `#ff2d78`,
+All visual surfaces derive from `RaBbLE-Agent/RaBbLE-Palette.md`. Hot magenta `#ff2d9b`,
 electric cyan `#00f5ff`, soft violet `#bf5fff`, deep void `#0a0010` — the same neons,
 the same void, everywhere. A user moving between the OS shell, the web server UI, and
 the frontend should feel a single continuous environment.

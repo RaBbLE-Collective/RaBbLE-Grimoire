@@ -24,7 +24,7 @@ Spine, per `log/EPISODE-1-RELEASE.md` ("What Episode 2 Enables") and `log/FABLE-
    entropy tracking (weighted routing instability score → `decisions_at_risk` → self-healing
    protocol), and the `rabble` CLI as the single entity interface replacing raw model invocations.
    Without this, the Watcher daemon has no stable substrate to send signals to.
-   → **14 implementation tickets across 5 parallel tracks:** `RaBbLE-sCoRE/RaBbLE-sCoRE-Local-Tickets.md`
+   → **14 implementation tickets across 5 parallel tracks:** `RaBbLE-sCoRE/historical/RaBbLE-sCoRE-Local-Tickets.md`
    → **Architecture canon:** `RaBbLE-sCoRE/RaBbLE-sCoRE-Local-Architecture.md`
    → **Component docs:** `RaBbLE-sCoRE-Quota-Router.md` · `RaBbLE-sCoRE-Agent-State.md` · `RaBbLE-sCoRE-Entropy-Tracker.md`
    → **Session plan:** `log/SESSION-LOG-S138-local-arch.md` (S138 planning) · `log/SESSION-LOG.md` (S145 ingestion)

@@ -32,11 +32,25 @@ During long sessions (especially Ansible/provisioning work or multi-repo integra
 
 ---
 
+## Wards
+
+> What a ward is: `RaBbLE-Development-Methodology.md`, Wards (Adopted).
+
+### A ward that was not checked is not holding
+
+Report every ward as holds, broken or not checked. A ward whose check did not run is not checked, however finished the work looks; never round it up to holds.
+
+### A miss adds a ward, the same session
+
+When Mark rejects work that held every ward, name the ward that would have caught it and add it to the plan or handoff before the session ends. The fix is a new check, not a longer prompt.
+
+---
+
 ## RaBbLE-OS / Ansible Conventions
 
 ### Verify Fedora package names before landing in YAML
 
-Before adding a package to an Ansible role or `ansible/packages/manifest.yml`, verify the package name exists in current Fedora repos. Wrong names silently produce a failed task with no useful output — the playbook looks like it worked.
+Before adding a package to an Ansible role or `RaBbLE-OS/ansible/packages/manifest.yml`, verify the package name exists in current Fedora repos. Wrong names silently produce a failed task with no useful output — the playbook looks like it worked.
 
 **Why:** `shaderc` was used instead of `glslc` (the correct Fedora package name); the build failed mid-run and required a second correction round. Fedora package names frequently differ from upstream tool names or Ubuntu equivalents.
 
@@ -84,13 +98,13 @@ Refer to the top-level workspace as "the Collective root" or "RaBbLE-Collective"
 
 ### Grimoire has no self-manifest
 
-The Grimoire does not need a `_template.manifest.yml` entry for itself. It is ensured to exist via `bootstrap.sh` / `setup.sh`. Don't create one.
+The Grimoire does not need a `_template.manifest.yml` entry for itself. It is ensured to exist via `setup.sh`. Don't create one.
 
 ### Secret scans use gitleaks, tags included
 
 Before a repo goes public, or any time you call it secret-free, scan the full history with gitleaks (`gitleaks git <repo> --log-opts=--all`). If it isn't installed, fetch the release binary into a scratch dir. After a history rewrite, check tags too (`git ls-remote --tags`): a branch force push leaves old tags pointing at the dirty history. Then rescan a fresh `--mirror` clone of the remote. When printing a credential file, redact every token-shaped string, not just `KEY=` lines.
 
-**Why:** S250: a hand regex audit called sCoRE clean. Gitleaks then found a Railway token in `server/.railway/config.json`, and after the rewrite GitHub's `echo-3.0` tag still held it.
+**Why:** S250: a hand regex audit called sCoRE clean. Gitleaks then found a Railway token in `server/.railway/config.json`, and after the rewrite GitHub's `echo-3.0` tag still held it. <!-- door-check: ok: history -->
 
 ---
 
@@ -192,7 +206,7 @@ Do not write RaBbLE work products, planning docs, research notes, or scratch fil
 | Prototype code, experimental scripts, sandboxed rablets | `RaBbLE-Xperimental/` |
 | Canonical specs, architecture, design docs | `RaBbLE-Grimoire/` |
 
-**Note (S170):** `assets/` in BaBbLE was renamed `reliquary/concept-art/`. Any reference to `BaBbLE/assets/GRAPH.md` is now `BaBbLE/reliquary/concept-art/GRAPH.md`.
+**Note (S170):** `assets/` in BaBbLE was renamed `reliquary/concept-art/`. Any reference to `BaBbLE/assets/GRAPH.md` is now `RaBbLE-BaBbLE/reliquary/concept-art/GRAPH.md`. <!-- door-check: ok: history -->
 
 **Why:** Mark has rebooted multiple times during RaBbLE-OS development (S88–S92), clearing /tmp repeatedly. Any session work that landed in /tmp is gone. BaBbLE/tmp/ and Xperimental are persistent and survive reboots.
 
@@ -270,17 +284,17 @@ Root cause fixed in NeBuLA later the same session (382d23b): mounts now only set
 
 ## NeBuLA Build Workflow
 
-### Always build and copy before testing or committing
+### Always build before testing or committing
 
 After **any** change to `RaBbLE-NeBuLA/src/`:
 
 ```bash
-npm run build:iife && cp dist/nebula.iife.js ../RaBbLE-World/world/js/RaBbLE-NeBuLA.js
+cd RaBbLE-NeBuLA && npm run build
 ```
 
-Do this **before** asking the user to test, and **before** committing World.
+Do this **before** asking the user to test, and **before** committing a page that uses the change. Pages on localhost load `dist/` through `dev-serve.sh`; deployed pages load a pinned CDN version (`RaBbLE-World/world/js/RaBbLE-config.js`), so a page that needs a new part waits for a NeBuLA release (`cloudflare-ctl.sh deploy nebula v<version>`, then bump the pin). There is no vendored copy in any member.
 
-**Why:** The World page loads an inlined IIFE bundle directly — `world/js/RaBbLE-NeBuLA.js`. Editing `src/backends/canvas2d-backend.js` or any other source file is invisible until the bundle is rebuilt and copied. This caused a full triage session where fixes appeared to fail because an old bundle was still running.
+**Why:** an unbuilt change is invisible. Early on (before S324) World ran a copied bundle, and a full triage session chased fixes that "failed" because an old bundle was still running. <!-- door-check: ok: history -->
 
 ---
 
@@ -309,7 +323,7 @@ HTML pages link to `aether.css` in dev — **NOT** `aether.min.css`. Linking to 
 
 ### Pocket visuals: render in the host sim before flashing
 
-Before flashing any visual change to the Pocket (face, Orbit, transitions), render it with `RaBbLE-Pocket/sim/build.sh` or `sim/transition.sh` and look at the frames. S274 spent three flash cycles guessing at colours one render showed. Run sequences the way a hand would (one Orbit after the other, in one process): state a transition latches must reset when it ends, and a sim that starts each case fresh hides that. Detail: `RaBbLE-Pocket/RaBbLE-Pocket-Orbit-Transition.md`.
+Before flashing any visual change to the Pocket (face, Orbit, transitions), render it with `RaBbLE-Pocket/sim/build.sh` or `RaBbLE-Pocket/sim/transition.sh` and look at the frames. S274 spent three flash cycles guessing at colours one render showed. Run sequences the way a hand would (one Orbit after the other, in one process): state a transition latches must reset when it ends, and a sim that starts each case fresh hides that. Detail: `RaBbLE-Pocket/RaBbLE-Pocket-Orbit-Transition.md`.
 
 ---
 
@@ -454,7 +468,7 @@ If a file has already drifted (direct edit happened), use `dotctl diff hypr` to 
 
 ### Packages go through the manifest + role, not a live `sudo dnf install`
 
-Same "repo → system, never the reverse" principle applies to packages, not just config files. When a task needs a new package on RaBbLE-OS, edit `ansible/packages/manifest.yml` (documentation + KS source) **and** the owning role's `vars/main.yml`/`tasks/` (the actual install path — these two are not auto-synced, keep them in step manually), then let the human run `layerctl apply <layer> --packages` themselves. Don't reach for a live `sudo dnf install` on their machine as a shortcut, even if they say "install it now" — that preference can flip mid-task once they realize Ansible already covers it.
+Same "repo → system, never the reverse" principle applies to packages, not just config files. When a task needs a new package on RaBbLE-OS, edit `RaBbLE-OS/ansible/packages/manifest.yml` (documentation + KS source) **and** the owning role's vars/main.yml or tasks/ (the actual install path — these two are not auto-synced, keep them in step manually), then let the human run `layerctl apply <layer> --packages` themselves. Don't reach for a live `sudo dnf install` on their machine as a shortcut, even if they say "install it now" — that preference can flip mid-task once they realize Ansible already covers it.
 
 **Why:** S206 — Mark first answered "install swappy now" to a direct question, then moments later said "since all of this is doable with layerctl I'll hold off on manual dnf and let ansible handle all installs," overriding his own earlier answer. Manifest-first keeps every install reproducible from a fresh Kickstart, which a live `dnf install` silently breaks.
 
@@ -482,13 +496,13 @@ KDE apps (Dolphin, Kate, System Settings) take their **view/window/palette TEXT 
 
 **Why:** For weeks Dolphin read grey while the kvconfig `ItemView`/`GeneralColors` text was correctly `#f8f4ff` — because those Kvantum values never reached KDE-app view labels. Two decisive green-tests (set the role to `#00ff00`, restart, screenshot) proved kdeglobals `[Colors:View].ForegroundNormal` and Kvantum `[GeneralColors].disabled.text.color` do **not** drive Dolphin icon labels — so don't assume which layer owns a color; test it.
 
-**How:** Edit `RaBbLE-OS/config/kdeglobals/kdeglobals` (palette source: `RaBbLE-Agent/RaBbLE-Palette.md`), deploy via `dotctl apply kdeglobals`. **KDE caches the resolved color scheme aggressively** — a running session and even freshly-launched apps can read a stale palette; a full **logout/login** is the reliable flush before re-judging. Dolphin theme QA loop: launch with `hyprctl dispatch exec dolphin` (never `dolphin &` — dies with the shell), `grim -g "$(live dolphin geometry from hyprctl clients)"`, then crop+sample colors from the **saved PNG** — don't re-grim fixed coords, the tiling session shifts windows under you.
+**How:** The KDE scheme and `kdeglobals` are generated (`spells/aether_native.py`, S359) into `RaBbLE-Aether/themes/kde`; change the palette data or the emitter, `palette.py apply`, then `dotctl apply aether`. **KDE caches the resolved color scheme aggressively** — a running session and even freshly-launched apps can read a stale palette; a full **logout/login** is the reliable flush before re-judging. Dolphin theme QA loop: launch with `hyprctl dispatch exec dolphin` (never `dolphin &` — dies with the shell), `grim -g "$(live dolphin geometry from hyprctl clients)"`, then crop+sample colors from the **saved PNG** — don't re-grim fixed coords, the tiling session shifts windows under you.
 
 ### Boot-chain themes: QA without rebooting, deploy without restarting
 
 SDDM QML themes are verifiable headlessly and live (S88): `QT_QPA_PLATFORM=offscreen timeout 6 sddm-greeter-qt6 --test-mode --theme <dir>` — exit 124 (outlived the timeout) with silent output means the QML parsed and ran; then `QT_QPA_PLATFORM=wayland sddm-greeter-qt6 --test-mode --theme <dir>` + `grim` after ~1.5s for a visual screenshot (the test window closes on its own — capture early). Never let Ansible restart sddm on theme deploy: it kills the active session; the theme lands at next greeter start. Plymouth has no user-space dry run — the script plugin isn't even installed until `layerctl apply boot`; treat reboot QA as part of the task.
 
-The Plymouth theme itself is a **frame player**: `rabble-aether` plays PNG frames pre-captured from `RaBbLE-Boot.html` (Playwright video → ffmpeg). Regenerate via `build-assets.sh` in the theme dir when the boot animation changes — never hand-port NeBuLA effects into Plymouth Script. Full spec: `RaBbLE-OS/layers/RaBbLE-OS-Layer-Boot.md`.
+The Plymouth theme is drawn by NeBuLA (S360): `RaBbLE-Aether/themes/boot/build.mjs` renders the frames and writes `rabble-aether` and the still `rabble-static` (S367); `spells/boot-art.sh check | build | shots` says when they are behind and rebuilds them; `RaBbLE-OS/apply-aether.sh --boot` deploys. Never hand-port NeBuLA effects into Plymouth Script. Pick the theme with `rabble_plymouth_theme` (OS group_vars). Full spec: `RaBbLE-OS/layers/RaBbLE-OS-Layer-Boot.md`.
 
 ### VM/dev storage is never a boot dependency
 
@@ -525,7 +539,7 @@ Full rule: `RaBbLE-Aether/RaBbLE-Aether-Design-Guide.md § Brand Name Casing`.
 
 ### Avoid em dashes in web copy
 
-Minimize em dashes (`—`) in any text that appears on web pages: HTML copy, JS string literals rendered as UI text (e.g. `movements-data.js`), page labels, panel narrations.
+Minimize em dashes (`—`) in any text that appears on web pages: HTML copy, JS string literals rendered as UI text, page labels, panel narrations.
 
 **Why:** Em dashes read as a generative tell — they signal LLM-authored copy and feel inauthentic in context.
 

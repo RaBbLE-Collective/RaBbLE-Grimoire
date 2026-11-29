@@ -308,7 +308,7 @@ Kitty live-reloads config on `Ctrl+Shift+F5`.
 |---------|--------|
 | Font | JetBrainsMono Nerd Font Mono 12pt |
 | Background | void `#0a0010` at 94% opacity |
-| Match highlight | magenta `#ff2d78` |
+| Match highlight | magenta `#ff2d9b` |
 | Selection | surface `#12132a` with cyan match |
 | Border | magenta, 2px, 10px radius |
 | Icon theme | Papirus-Dark |

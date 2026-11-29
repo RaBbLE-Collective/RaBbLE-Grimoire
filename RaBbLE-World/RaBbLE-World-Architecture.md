@@ -1,5 +1,7 @@
 # RaBbLE-World-Architecture.md
 
+> **Stale (S367):** this describes World before the entity face (boot and chat pages, `rabble-entity.js`, `rabble-bg.js`), none of which exist now. Current shape: `RaBbLE-World/CONTEXT.md`. Rewrite queued in `log/plans/Drift-Audit-S364.md`. <!-- door-check: ok -->
+
 ```
 transcribe ~ grimoire >> system map updated: bg.js absorption, applet consolidation planned // %ARCHITECTURE_UPDATED%
 ```

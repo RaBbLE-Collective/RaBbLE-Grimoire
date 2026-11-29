@@ -119,6 +119,14 @@ sCoRE refuses the connection without a token, even in demo mode. Hosted tokens a
 
 A long token can be sent in pieces: `>beam.token=FIRST_PART` then `>beam.token+=NEXT_PART`. Or use **Settings > sCoRE** on the device (Test, Reset URL).
 
+**Flash and pair your own Pocket (the Architect).** The default board is `rabble_waveshare_175b`; add `--board rabble_waveshare_175c` for a 1.75C. Which mode to use when: see `RaBbLE-Pocket-Firmware-BuildFlash.md`. With no `--mode` it only flashes firmware (`keep`): the key, Wi-Fi and settings are untouched. To pair a Pocket to an account add `--mode account`; it asks which account (any member, not only the Architect). From the Collective root, in a real terminal:
+
+```sh
+bash RaBbLE-Grimoire/spells/flash-pocket.sh --mode account
+```
+
+It builds and flashes with `ops/build-flash.sh`, asks which account to use (Enter for `RaBbLE-Architect`, or any member's username or email) and then its password (hidden, read from the terminal only; it refuses a pipe, env var or argument), signs in to sCoRE, mints a device key under that account (admin tier: no device limit, usage still metered), sends it with `>beam.token=` (chunked with `+=`), checks `>status` and runs `>beam.test`. The key is never printed unless you pass `--show-key`. A Pocket that already has a key is only replaced after you say yes; if pairing fails after the key was minted it offers to revoke it. Other flags: `--no-flash` (re-pair over the console, settings kept), `--port`, `--label`, `--api`, `--wifi-ssid` with `--wifi-pass -` (hidden prompt), `--dry-run`, `--help`. **Modes** (`--mode`; `keep` is the default): use `keep` (alias `--fw-only`) for firmware updates: it builds and flashes, then stops, with no login, no console writes and no network, so the token, Wi-Fi and notes stay (the flash passes no erase option and the build writes no nvs or storage image; the spell refuses a flasher that mentions an erase). Use `account` (`--key-file PATH`, mode 600, sends a key you already wrote with no password and no terminal), `guest` (`GUEST_ISSUE_SECRET` env or `--secret-file`; sCoRE refuses guest keys on the beam unless it runs with `BEAM_ALLOW_GUEST_POCKETS=true`) or `none` (clears the token with `>beam.token=`; the beam URL can only be reset to the default, not removed) when you want to change who the Pocket belongs to. `--yes` answers the replace-existing-key question for unattended runs; everything except account without `--key-file` works with no terminal. Test: `bash spells/tests/flash-pocket.test.sh` (mock sCoRE on port 8011 and a mock Pocket on a pty).
+
 **Self-hosting.** Run your own sCoRE with a `BEAM_DEVICE_TOKEN` set (see the sCoRE repo and the [Beam Protocol](RaBbLE-Pocket-Beam-Protocol.md)) and point the Pocket at it:
 
 ```
@@ -166,6 +174,7 @@ Voice choices: `>voice=daniel`, `>voice=austin` or `>voice=troy` (or **Settings 
 | Shake | The face wobbles, dizzy. |
 | Raise the device | Wakes it (on by default; `>raise_wake=0` turns it off). The gyro also keeps the face upright and follows turns. |
 | Long-press the time on the face | Set the clock (also Settings > Clock). |
+| Hold a finger still on the face for 1.2 s (not on the time or the icons) | New conversation: clears the thread; the face shows NEW CONVERSATION for 1.2 s, the eyes withdraw into the portals and come back out, and the ring does one lap (about 0.8 s). `>newconvo` does the same from the console. |
 | Swipe down | Converse mode |
 | Swipe up | Capture mode |
 | Tap the mode icon under the clock | Toggle Converse / Capture |

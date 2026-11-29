@@ -11,6 +11,7 @@ access: scoped
 scope: RaBbLE-Grimoire
 color_base: #0a0010
 color_variant: #2a2840
+color_face: #6b6880 #3d3860
 signature: %RECORDED%
 ---
 

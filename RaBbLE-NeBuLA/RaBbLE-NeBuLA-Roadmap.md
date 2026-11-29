@@ -17,7 +17,7 @@ transcribe ~ grimoire >> rearchitecture integrated, effects scope added, respons
 
 **What ships:**
 - [x] Build configured (esbuild IIFE + ESM); palette layer
-- [x] Canvas2D rearchitecture (modular systems, spatial hash; see `RaBbLE-NeBuLA-Rearchitecture.md`)
+- [x] Canvas2D rearchitecture (modular systems, spatial hash; see `historical/RaBbLE-NeBuLA-Rearchitecture.md`)
 - [x] Three.js environment layer (S107); unified 2D+3D renderer
 - [x] Effects absorbed from World: starfield, `<rabble-floor>`, `<rabble-graph>` custom elements (S182)
 - [x] Studio MVP: WYSIWYG drag-drop page builder (S198)
@@ -53,7 +53,7 @@ transcribe ~ grimoire >> rearchitecture integrated, effects scope added, respons
 
 > **Status (historical, pre-S107):** Core data layer (Entity, Stream, Runtime) implemented. Backends have since shipped; see Episode 1 Commitment above.
 > **NeBuLA-JS:** Archived in `RaBbLE-Xperimental/JS-Xperiments/NeBuLA-JS/` — reference only, do not build on that codebase.
-> **Implementation plan:** `RaBbLE-NeBuLA-Plan.md` — detailed step-by-step agent plan.
+> **Implementation plan:** `historical/RaBbLE-NeBuLA-Plan.md` — detailed step-by-step agent plan.
 
 ---
 
@@ -157,7 +157,7 @@ Original JS implementation in `RaBbLE-NeBuLA-JS/`. Established:
 - [ ] Three.js is external in both builds; `ThreeJsBackend` accepts `THREE` as constructor arg
 - [x] `dist/nebula.iife.js` sets `window.NeBuLA` with full API
 
-**Canvas2D backend (rearchitecture — see `RaBbLE-NeBuLA-Rearchitecture.md`):**
+**Canvas2D backend (rearchitecture — see `historical/RaBbLE-NeBuLA-Rearchitecture.md`):**
 - [ ] Modular systems: orchestrator + eye-system + particle-system + connection-system + portal-system + frame-budget
 - [ ] Eyes render at 60fps regardless of particle load (eye draw < 1ms)
 - [ ] Boot animation with connections at 50+ fps on desktop
@@ -342,7 +342,7 @@ Ideas from `RaBbLE-NeBuLA-Ideas.md`:
 
 | File | Purpose |
 |---|---|
-| `RaBbLE-NeBuLA-Rearchitecture.md` | **Active** — 7-phase modular decomposition + effects systems plan |
+| `historical/RaBbLE-NeBuLA-Rearchitecture.md` | **Historical** (moved S367) — 7-phase modular decomposition + effects systems plan |
 | `RaBbLE-NeBuLA-Architecture.md` | Layer model, system interface, frame budget, effects layer |
 | `RaBbLE-NeBuLA-FlatChaos.md` | Flat-Chaos pattern spec — carry this forward |
 | `RaBbLE-NeBuLA-RABL.md` | RABL serialization format for scene export |

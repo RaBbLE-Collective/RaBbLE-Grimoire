@@ -14,7 +14,7 @@ transcribe ~ grimoire >> web presence and entity interaction surface mapped // %
 **Ep1 Deliverable:** the entity-forward face at `joinrabble.world`: a visitor meets RaBbLE and talks to it.
 
 **Status (S248):** built and live on **dev.joinrabble.world**; prod updates at the air merge (prod deploys
-only from `main`). Gate G10 awaits Mark's sign-off. Plan of record: `log/plans/EP1-Entity-Face-Plan.md` (W0–W2 done).
+only from `main`). Gate G10 awaits Mark's sign-off. Plan of record: `log/plans/done/EP1-Entity-Face-Plan.md` (W0–W2 done).
 
 **What ships:**
 - [x] Five-beat face: Arrive → Boot → Meet → Summon → Enter around `<rabble-entity backend="alive">` (S235); Arrive is the **"wake RaBbLE"** button, the entity answers "awake. hello." (Mark confirmed live on dev with the sCoRE connection, S248)

@@ -17,7 +17,7 @@ nearest is a neutral but the source is clearly chromatic, the swap stays in the 
 ## Source: the "alive" entity (S233 intake → S234 port)
 
 `RaBbLE-BaBbLE/reliquary/2026-09-26-entity-harness/RaBbLE · The Entity (alive).html`, the renderer
-being ported into NeBuLA `<rabble-entity>` (`log/plans/EP1-Entity-Face-Plan.md` W1).
+being ported into NeBuLA `<rabble-entity>` (`log/plans/done/EP1-Entity-Face-Plan.md` W1).
 
 ### Entity core + boot log (near-twins: low loss)
 
@@ -80,3 +80,12 @@ promotion into `RaBbLE-Palette.md` not done yet. Used today only by the `rabble`
 
 The Archivist uses Deep Void + Border (canonical, nothing to promote). GoBbLE's oil slick uses
 canonical neons only.
+
+---
+
+## Source: S358 colour work (Mark's direction, unpicked)
+
+| Hex | Role | Note |
+|---|---|---|
+| `#ff2d6a` | **promoted S358** as red | Tried: `#d60000` (too hard on the eyes), `#ff2d4d`. Rejected: `#ff0000` `#f00000` `#c00000`; measured beside it: `#ff2d5e` `#ff2d55` `#ff2d45` |
+| `#ff2d9b` | **promoted S358** as magenta | Rejected: `#ff2d8a` `#ff2dac` `#ff2db9` |

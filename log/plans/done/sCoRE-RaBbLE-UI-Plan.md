@@ -203,4 +203,4 @@ U3 and U4 are sequential after U1+U2 merge.
 
 ## Sources
 
-`RaBbLE-sCoRE/crew/rabble.py` · `RaBbLE-sCoRE/.claude/settings.json` · `RaBbLE-sCoRE/RaBbLE-sCoRE-Crew.md` (C6, §Limits) · `RaBbLE/Crew/README.md`, `rabble.md` · `RaBbLE-sCoRE/RaBbLE-sCoRE-Local-Tickets.md` (L-09) · `RaBbLE-Agent/RaBbLE-Palette.md` · `RaBbLE-OS/config/fastfetch/rabble-portals.base.txt` · `claude_agent_sdk` 0.2.174 `types.py`, `client.py`
+`RaBbLE-sCoRE/crew/rabble.py` · `RaBbLE-sCoRE/.claude/settings.json` · `RaBbLE-sCoRE/RaBbLE-sCoRE-Crew.md` (C6, §Limits) · `RaBbLE/Crew/README.md`, `rabble.md` · `RaBbLE-sCoRE/historical/RaBbLE-sCoRE-Local-Tickets.md` (L-09) · `RaBbLE-Agent/RaBbLE-Palette.md` · `RaBbLE-OS/config/fastfetch/rabble-portals.base.txt` · `claude_agent_sdk` 0.2.174 `types.py`, `client.py`
