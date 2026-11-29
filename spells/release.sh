@@ -289,7 +289,7 @@ do_seal() {
   local branch
   for branch in "$LINE" "$DEV_BRANCH"; do
     git_in checkout -q "$branch"
-    git_in merge -s ours --no-edit "$MAIN_BRANCH"
+    git_in merge -s ours --allow-unrelated-histories --no-edit "$MAIN_BRANCH"
     git_in push origin "$branch"
   done
   git_in checkout -q "$start_branch"

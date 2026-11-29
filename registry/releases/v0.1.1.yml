@@ -8,5 +8,5 @@ audience: invite
 members:
   RaBbLE-Aether:  { version: 0.1.1, commit: 0a9503a }
   RaBbLE-NeBuLA:  { version: 0.1.1, commit: 633fd6b }
-  RaBbLE-World:   { version: 0.1.1, commit: 01f074b }
+  RaBbLE-World:   { version: 0.1.1, commit: 9a22614 }
   RaBbLE-sCoRE:   { version: 0.1.1, commit: b486fbd }
