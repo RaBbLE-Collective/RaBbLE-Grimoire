@@ -8,16 +8,27 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-29 · S369 (log-audit-versioning)
+## LATEST — 2026-11-29 · S370 (versioning-episode-lineage)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S369: log audit (354 of 368 sessions headed, 14 gaps), programmatic session-to-release log proposed, Opus versioning prompt written; nothing built
+**This session:** S370: versioning audit; Episodes return as lineage lines (Genesis = Collective v0.1.x on genesis/0.1.x, main = squashed stable tags), plan fully ruled D1-D8
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46 open.
-**Next:** Mark rules on Exodus definition and launcher-vs-spell; run the Opus audit; then plan and claim-and-trailer slice
+**Next:** W1: cut genesis/0.1.x in every repo and land v0.1.0 on main across the Collective; then release.sh and claim-at-start
 
 ---
 
 
+
+## 2026-11-29 · Session S370 (versioning-episode-lineage)
+
+- **Repos:** Grimoire (plans only). Nothing built, no branches cut.
+- **Asked (Mark):** run the S369 versioning and roadmap audit, propose options, then rule.
+- **Found:** Genesis `v0.1.0` is on `main` in Aether and NeBuLA only; six repos left `release/0.1.0` unmerged since 11-11; sCoRE uses it as Render's deploy branch. "Echo 1" has three live meanings, "Genesis" five. `registry/releases/` never existed. `v0.1.1-rc.1` is tagged on `new-horizons`. sCoRE `VERSION` (`0.1.1-dev`) exists only on `release/0.1.0`. The 14 session gaps confirmed; 28 numbers have 2 to 8 headings; cause is `end-session.sh:168-175` inferring the number. "Arc" was coined in the S322 sweep (`3df92f1`), never ruled.
+- **Ruled (Mark):** Episodes return as lineage lines (Genesis = Episode 1 = Collective `v0.1.x`, Exodus = `0.2.x`); three numbers, MAJOR reserved; members keep their own semver (lockstep pair carries the Collective number); `genesis/0.1.x` in every repo holds rc and version tags, `main` gets the squashed stable point; land `v0.1.0` on `main` across the Collective; upstream first once Exodus opens; Exodus gate = Mark comfortable with public sign-ups; Evolution retired to Xperimental lore; Echo kept, unassigned; prototypes in Xperimental; sCoRE deploys from `genesis/0.1.x`; session number claimed at start, commit hook auto-claims as backstop; Pocket firmware builds private in GitHub Actions, published to R2 only; deploys off the laptop.
+- **Written:** `log/plans/Versioning-Episode-Lineage-Plan.md` (fully ruled, W1 to W8, wards), `log/plans/Session-Isolation-PROPOSAL.md` (not ruled). A concurrent S371 commit swept the staged plans once; S371 reset and re-committed without them, then the plans landed in `84ff6dc`.
+- **Next:** W1, cut `genesis/0.1.x` in every repo and land `v0.1.0` on `main`; then W2 `release.sh`, W4 claim at start.
+
+---
 
 ## 2026-11-29 · Session S371 (app-frame)
 

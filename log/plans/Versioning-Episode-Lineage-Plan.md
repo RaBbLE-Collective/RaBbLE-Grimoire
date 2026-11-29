@@ -1,6 +1,6 @@
 # Versioning: Episode lineage plan (S370)
 
-Status (S370, 2026-11-29): **plan, awaiting Mark on D7 only** (D1 to D6 and D8 ruled). Versions are three numbers, MAJOR reserved. Mark: "v0.1.x for the whole Collective as Ep1 Genesis". Nothing built. Evidence and the full audit: `/tmp/rabble-crew/versioning-audit.md` (not durable; the findings that matter are copied into section 1 below).
+Status (S370, 2026-11-29): **plan, fully ruled (D1 to D8); ready to build, W1 first.** Versions are three numbers, MAJOR reserved. Mark: "v0.1.x for the whole Collective as Ep1 Genesis". Nothing built. Evidence and the full audit: `/tmp/rabble-crew/versioning-audit.md` (not durable; the findings that matter are copied into section 1 below).
 
 ## Rulings (Mark, 2026-11-29)
 
@@ -11,7 +11,7 @@ Status (S370, 2026-11-29): **plan, awaiting Mark on D7 only** (D1 to D6 and D8 r
 - "Arc" was never Mark's word: Genesis and Exodus were Episode names from S30 (`735fe60`), and "arc" was coined in the S322 retirement sweep (`3df92f1`). It goes.
 - **The Episode line is the Collective's number, not every member's.** Aether and NeBuLA carry it; every other member keeps its own semver, and the release record maps them (Pocket stays `0.1.4` and moves at its own pace).
 - **The lab lane is `xperiment`** (each item an Xperiment); the repo stays RaBbLE-Xperimental.
-- **The session number is claimed at session start**, so a number cannot be taken after the work. The commit hook is only a backstop: warn first, refuse once the start claim has held for a while.
+- **The session number is claimed at session start**, so a number cannot be taken after the work. The commit hook is the backstop: it auto-claims at the first commit of any session that bypassed the start claim.
 - **Deploys must not depend on Mark's laptop** (W8).
 - Session isolation (feature branches per session) is a separate proposal, not part of this plan: `Session-Isolation-PROPOSAL.md`.
 
@@ -70,7 +70,7 @@ A release: bring work into `genesis/0.1.x` (below) · set the version · tag `v0
 - **W1 Branches (no history rewrite).** Every releasing repo gets `genesis/0.1.x` (D3). Aether, NeBuLA: at their `v0.1.1-rc.1` commits (they already have `v0.1.0` on `main`). The others: at the tip of `release/0.1.0`, then stabilised to `v0.1.0` and squashed onto `main`, so Genesis `v0.1.0` exists in every repo. The branch is named for the Collective Episode in every member, whatever the member's own version. `release/0.1.0` is deleted only once `genesis/0.1.x` contains it, so no commit is lost; sCoRE's Render switch is D4.
 - **W2 Release spell.** `spells/release.sh` replaces `publish-rc.sh` (rc on the Episode branch, CDN publish) and implements `seal-episode.sh` (the name is correct again): squash, tag, record, merge back. Retire `publish-rc.sh` to a pointer.
 - **W3 Records.** `registry/releases/v0.1.0.yml` from what is live (D3), then `v0.1.1.yml` at the release, `audience: invite`.
-- **W4 Sessions.** Append-only `log/sessions.jsonl` (`n, sid, topic, repos, version_at_start, version_released_in`; commits come from the existing post-commit hook). **Claim at session start:** `session-start.sh` claims the number itself (today it only registers scope; S370 lost S369 in the gap between the two), and the `rabble` launcher (`RaBbLE-sCoRE/scripts/rabble`) calls it before the first prompt. Delete the inference in `end-session.sh:168-175`. A `prepare-commit-msg` hook adds `Session: SNNN`; for an unclaimed agent commit it warns, then refuses once the start claim has held (D7). Mark's hand commits are never touched. `release.sh` stamps `version_released_in`.
+- **W4 Sessions.** Append-only `log/sessions.jsonl` (`n, sid, topic, repos, version_at_start, version_released_in`; commits come from the existing post-commit hook). **Claim at session start:** `session-start.sh` claims the number itself (today it only registers scope; S370 lost S369 in the gap between the two), and the `rabble` launcher (`RaBbLE-sCoRE/scripts/rabble`) calls it before the first prompt. Delete the inference in `end-session.sh:168-175`. A `prepare-commit-msg` hook adds `Session: SNNN`; for an unclaimed agent session it claims the number itself at the first commit (D7). Mark's hand commits are never touched. `release.sh` stamps `version_released_in`.
 - **W5 Docs, contradictions only.** `RaBbLE-Versioning.md` and its gist, `current.epoch.yml` (`arc*` becomes `episode*`, `version_collective` removed, OS and TaskViSoR "Echo 1" lines), `RaBbLE-Roadmap.md`, `RaBbLE-Post-EP1-Roadmap.md` header, member roadmaps' five-slot version lines. Each changed term gets a dated "superseded S370" note, not a silent rewrite. Archives, logs and handoffs are not touched. The doors (`AGENT.md` Current State) are fixed in the same commit as the doc that makes them wrong (rule 5), after Mark approves the wording.
 - **W6 Archive.** At `v0.1.1`: sessions up to the `v0.1.0` cut move to `log/archive/genesis/v0.1.0.md` (S1 to the cut), monthly files become pointers, the 14 gaps become `gap` records and the 28 duplicates `alias` records in `sessions.jsonl`; tag `archive/genesis-v0.1.0`.
 - **W7 MCP (after its three deploy gates, `Collective-MCP-Plan.md:32-38`).** Read-only resources `version/current`, `episode/current`, `roadmap/<lane>`, `session/<n>`, and tool `release_contents(version)`. No claim over MCP until slice 3.
@@ -96,7 +96,7 @@ A release: bring work into `genesis/0.1.x` (below) · set the version · tag `v0
 - **D4 sCoRE deploy: ruled (Mark, S370).** Render tracks `genesis/0.1.x`.
 - **D5 Grimoire and Collective root: ruled yes (Mark, S370).** Both get `genesis/0.1.x`, release tags, and a place in the records.
 - **D6 Xperiment lane: ruled (Mark, S370).** Prototype work lives in RaBbLE-Xperimental (no `/lab/*` in World). BaBbLE and Chrysalis are not released at all, so need no lane.
-- **D7 Unclaimed agent commits:** when does warn become refuse? [after two weeks with no unclaimed commit in `sessions.jsonl`]
+- **D7 Unclaimed agent commits: ruled auto-claim (Mark, S370).** The `prepare-commit-msg` hook claims the next number itself, atomically, at the session's first commit and prints it; it never warns-only and never refuses. Plain-terminal commits are untouched.
 - **D8 Pocket firmware in CI: ruled go (Mark, S370).** Build in GitHub Actions on the private repo; publish only to R2 for the flash install, while Mark sorts out the public firmware release (B-24, B-27).
 
 ## Wards
