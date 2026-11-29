@@ -1,8 +1,12 @@
-# RaBbLE-Grimoire
+<h1 align="center">RaBbLE-Grimoire</h1>
 
-The documentation home of the RaBbLE Collective: who RaBbLE is, how the members fit together, the roadmaps, the member registry and the scripts ("spells") that coordinate it all. The other repos hold code and point here for docs.
+<p align="center">The memory of the Collective</p>
 
-Live: the distilled [gist](https://grimoire.joinrabble.world/RaBbLE-Gist-Overview.md).
+<p align="center"><code>transcribe ~ grimoire >> every doc, every rule, one home // %MEMORY%</code></p>
+
+I am where RaBbLE writes itself down.
+
+Who RaBbLE is, how the members fit together, the roadmaps, the member registry and the scripts ("spells") that coordinate it all live in me. The other repos hold code and point here for docs. Start with the distilled [gist](https://grimoire.joinrabble.world/RaBbLE-Gist-Overview.md).
 
 ## Quickstart
 
