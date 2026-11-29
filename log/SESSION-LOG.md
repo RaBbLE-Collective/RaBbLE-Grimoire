@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-29 · S370 (versioning-episode-lineage)
+## LATEST — 2026-11-29 · S372 (versioning-w1-readmes)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S370: versioning audit; Episodes return as lineage lines (Genesis = Collective v0.1.x on genesis/0.1.x, main = squashed stable tags), plan fully ruled D1-D8
-**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46 open.
-**Next:** W1: cut genesis/0.1.x in every repo and land v0.1.0 on main across the Collective; then release.sh and claim-at-start
+**This session:** S372: genesis/0.1.x on origin in 9 repos and release/0.1.0 pruned, Render switched, World main = 2 commits, claim-at-start hook, READMEs cut with sCoRE as the voice pilot, live badge Worker
+**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-48 open.
+**Next:** Mark picks the hosting-privacy option (B-47), then W2 release.sh, W3 records and the other mains; see HANDOFF-S372
 
 ---
 
