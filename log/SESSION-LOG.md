@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-27 · S367 (rescue-rc-clean)
+## LATEST — 2026-11-29 · S369 (log-audit-versioning)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S367: dead sessions rescued (S364 tail, S365 MCP, boot), v0.1.1-rc.1 live on dev and ScRiBbLE, old plans archived, MCP held at three gates
+**This session:** S369: log audit (354 of 368 sessions headed, 14 gaps), programmatic session-to-release log proposed, Opus versioning prompt written; nothing built
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46 open.
-**Next:** MCP deploy gates (redirect host, Aether page, review + real connector); Mark: ScRiBbLE mark, BaBbLE remote; Drift-Audit-S364 queue after S367; boot polish. S368: cold reader for the open P1 ward, Mark rules B-46, then P2 Pulse log
+**Next:** Mark rules on Exodus definition and launcher-vs-spell; run the Opus audit; then plan and claim-and-trailer slice
 
 ---
 
