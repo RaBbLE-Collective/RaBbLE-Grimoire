@@ -1,6 +1,6 @@
 # Versioning: Episode lineage plan (S370)
 
-Status (S370, 2026-11-29): **plan, awaiting Mark on D2 to D7** (D1, D8 ruled). Mark: "v0.1.x for the whole Collective as Ep1 Genesis". Nothing built. Evidence and the full audit: `/tmp/rabble-crew/versioning-audit.md` (not durable; the findings that matter are copied into section 1 below).
+Status (S370, 2026-11-29): **plan, awaiting Mark on D4, D5, D7** (D1, D2, D3, D6, D8 ruled). Versions are three numbers, MAJOR reserved. Mark: "v0.1.x for the whole Collective as Ep1 Genesis". Nothing built. Evidence and the full audit: `/tmp/rabble-crew/versioning-audit.md` (not durable; the findings that matter are copied into section 1 below).
 
 ## Rulings (Mark, 2026-11-29)
 
@@ -46,7 +46,7 @@ Epoch 0 (0.x)                                  exit: first closed loop
  │    v0.1.1  { Aether 0.1.1, NeBuLA 0.1.1, Pocket 0.1.4, sCoRE 0.1.z, … }
  │       gate to Exodus: Mark comfortable with public sign-ups
  └─ Episode 2 · Exodus   (0.2.x)   audience: public      branch exodus/0.2.x
-xperiment lane: Xperimental, Chrysalis, BaBbLE, World /lab/*  (no records)
+xperiment lane: RaBbLE-Xperimental  (no records; BaBbLE, Chrysalis never released)
 ```
 
 Exodus reconciled: "observation, memory, the first closed loop" is the Epoch 0 exit, not the Exodus gate, so the `arc_next` comment goes. Resend email, the portal UI/UX and E2E encryption are what make public sign-ups comfortable, so they are Genesis-line work.
@@ -63,7 +63,7 @@ A release: merge `new-horizons` into `genesis/0.1.x` · set the version · tag `
 
 ## 4. Work, in order
 
-- **W1 Branches (no history rewrite).** Aether, NeBuLA: `genesis/0.1.x` at their `v0.1.1-rc.1` commits. The other six: `genesis/0.1.x` at the tip of `release/0.1.0` (D3). The branch is named for the Collective Episode in every member, whatever the member's own version. `release/0.1.0` is deleted only once `genesis/0.1.x` contains it, so no commit is lost; sCoRE's Render switch is D4.
+- **W1 Branches (no history rewrite).** Every releasing repo gets `genesis/0.1.x` (D3). Aether, NeBuLA: at their `v0.1.1-rc.1` commits (they already have `v0.1.0` on `main`). The others: at the tip of `release/0.1.0`, then stabilised to `v0.1.0` and squashed onto `main`, so Genesis `v0.1.0` exists in every repo. The branch is named for the Collective Episode in every member, whatever the member's own version. `release/0.1.0` is deleted only once `genesis/0.1.x` contains it, so no commit is lost; sCoRE's Render switch is D4.
 - **W2 Release spell.** `spells/release.sh` replaces `publish-rc.sh` (rc on the Episode branch, CDN publish) and implements `seal-episode.sh` (the name is correct again): squash, tag, record, merge back. Retire `publish-rc.sh` to a pointer.
 - **W3 Records.** `registry/releases/v0.1.0.yml` from what is live (D3), then `v0.1.1.yml` at the release, `audience: invite`.
 - **W4 Sessions.** Append-only `log/sessions.jsonl` (`n, sid, topic, repos, version_at_start, version_released_in`; commits come from the existing post-commit hook). **Claim at session start:** `session-start.sh` claims the number itself (today it only registers scope; S370 lost S369 in the gap between the two), and the `rabble` launcher (`RaBbLE-sCoRE/scripts/rabble`) calls it before the first prompt. Delete the inference in `end-session.sh:168-175`. A `prepare-commit-msg` hook adds `Session: SNNN`; for an unclaimed agent commit it warns, then refuses once the start claim has held (D7). Mark's hand commits are never touched. `release.sh` stamps `version_released_in`.
@@ -87,11 +87,11 @@ A release: merge `new-horizons` into `genesis/0.1.x` · set the version · tag `
 ## Open for Mark (my default in brackets)
 
 - **D1 Echo: ruled (Mark, S370).** Kept, with no meaning assigned now: reserved as a future versioning word, possibly the first release at `1.x.x`. Note for that ruling: `RaBbLE-Versioning.md:39` already reserves `1.0.0` for leaving Epoch 0, so Echo and Epoch 1 would name the same moment unless Echo is given a different job.
-- **D2 Evolution:** retire? [yes; history keeps it]
-- **D3 The six lagging repos:** land `v0.1.0` from `release/0.1.0` first (squash to `main`, tag `v0.1.0` + `genesis`), then branch? Or skip straight to `v0.1.1`? [land `v0.1.0` first, so every repo has the origin]
+- **D2 Evolution: ruled (Mark, S370).** Retired from versioning; the five-step ladder is too much for now. Evolution is kept as a lore word for individuated entity work in RaBbLE-Xperimental, not a version step.
+- **D3 Genesis everywhere: ruled (Mark, S370).** Every repo gets a `genesis/0.1.x` branch, and the work is to land `v0.1.0` on `main` across the whole Collective. Aether and NeBuLA already have it; the other seven land theirs from `genesis/0.1.x`.
 - **D4 sCoRE deploy:** Render tracks `main` (stable releases only) or `genesis/0.1.x` (rc speed)? [`genesis/0.1.x` while Genesis is invite-only; `main` from Exodus]
 - **D5 Grimoire and Collective root:** do they get release tags and appear in records? [yes; the record lives in the Grimoire]
-- **D6 Xperiment lane members:** Xperimental, Chrysalis, BaBbLE, World `/lab/*`; ScRiBbLE product? [yes]
+- **D6 Xperiment lane: ruled (Mark, S370).** Prototype work lives in RaBbLE-Xperimental (no `/lab/*` in World). BaBbLE and Chrysalis are not released at all, so need no lane.
 - **D7 Unclaimed agent commits:** when does warn become refuse? [after two weeks with no unclaimed commit in `sessions.jsonl`]
 - **D8 Pocket firmware in CI: ruled go (Mark, S370).** Build in GitHub Actions on the private repo; publish only to R2 for the flash install, while Mark sorts out the public firmware release (B-24, B-27).
 
