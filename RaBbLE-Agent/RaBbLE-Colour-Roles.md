@@ -6,6 +6,19 @@ status: ruled and applied S358. Open points at the end.
 
 Live: gallery, **How colour is used**. Source of the grammar: `RaBbLE-Aether/themes/vscodium/` (479 interface colours and 68 syntax rules, counted S358).
 
+## The grounds (S371)
+
+The grammar above is colour as meaning. This is colour as ground, taken from the VSCodium theme, which is the reference for every app:
+
+| Role | Token | Is | Used by |
+|---|---|---|---|
+| pane | `--rabble-pane` | the void (`bg`) | every panel, bar, tab, sidebar, card inside an app |
+| field | `--rabble-field` | `raised` | what you act on or what floats: input, dropdown, menu, palette, find bar, secondary button |
+| edge | `--rabble-border` | `border` | the edge of a field; the address bar's edge in a window not in use |
+| address edge | `--rabble-address-edge` | magenta 25% | the address bar in a window in use |
+
+`surface` is not an app ground: it is a card on a web page. An app theme that paints it (Firefox did until S371) does not match VSCodium. `themes/firefox/check.py` asserts the map.
+
 ## The grammar
 
 | Colour | Says | Interface | In code |

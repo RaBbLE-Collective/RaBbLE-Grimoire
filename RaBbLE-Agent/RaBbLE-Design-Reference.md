@@ -100,13 +100,15 @@
 
 | Token | Value |
 |---|---|
+| `--rabble-radius-xs` | `2px` |
 | `--rabble-radius-sm` | `4px` |
-| `--rabble-radius-md` | `8px` |
-| `--rabble-radius-lg` | `12px` |
-| `--rabble-radius-xl` | `20px` |
+| `--rabble-radius-md` | `6px` |
+| `--rabble-radius-lg` | `8px` |
+| `--rabble-radius-xl` | `12px` |
+| `--rabble-radius-max` | `12px` |
 | `--rabble-radius-pill` | `9999px` |
 | `--rabble-radius-hard` | `0` |
-| `--rabble-radius-edge` | `2px` |
+| `--rabble-radius-edge` | `4px` |
 | `--rabble-radius-window` | `10px` |
 | `--rabble-edge-w` | `1px` |
 | `--rabble-edge-press` | `3px` |
@@ -173,9 +175,10 @@ Modifiers after the class name are extra classes on the same element.
 - **display**: `.rabble-display`
 - **dock**: `.rabble-dock` (is-open), `.rabble-dock-item`
 - **eyebrow**: `.rabble-eyebrow`
-- **field**: `.rabble-field-label`
+- **field**: `.rabble-field-flow`, `.rabble-field-label`
 - **flex**: `.rabble-flex`, `.rabble-flex-center`, `.rabble-flex-col`
 - **floor**: `.rabble-floor`
+- **frame**: `.rabble-frame`, `.rabble-frame-tab`
 - **gap**: `.rabble-gap-lg`, `.rabble-gap-md`, `.rabble-gap-sm`
 - **glass**: `.rabble-glass`, `.rabble-glass-heavy`
 - **glitch**: `.rabble-glitch-veil` (is-active)

@@ -19,6 +19,18 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-29 · Session S371 (app-frame)
+
+- **Repos:** Aether, OS (`config/firefox/user.js`), Grimoire (Design System rule 5, Colour Roles, Design Reference).
+- **Asked (Mark):** the Firefox theme did not look like the VSCodium one; make the apps one system: sizes, borders, fonts, grounds, corners, input boxes.
+- **Built:** `RaBbLE-Aether/assets/theme/rabble-frame.css` (tokens, panel ring, tab ring, flowing field) is the one source; `themes/frame/build.py` writes `firefox/rabble-frame.css` and `vscodium/assets/custom.css` with each program's selectors (`--check` fails if stale). VSCodium's own rules moved to `vscodium/assets/vscodium-parts.css`; no colour typed there.
+- **Ruled by Mark:** option 3 (rings where they survive updates); the VSCodium look is the app feel; Firefox at 1.2x like VSCodium zoom 1 (`layout.css.devPixelsPerPx` 2.4, in `user.js`); one radius ladder (xs 2, sm 4, md 6, lg 8, xl 12, max 12) from VSCodium's cornerRadius scale; flow only on fields that talk to something live.
+- **Grounds:** the VSCodium theme json is the reference: every ground is the void (`--rabble-pane`), only inputs, menus and the palette are raised (`--rabble-field`); `surface` is not an app ground. Firefox mapped to it; the address bar has VSCodium's two command-centre states.
+- **Docs changed:** Design System rule 5 (the radius ladder replaces "hard inside, never above 10"); Colour Roles "grounds" table; `themes/README.md`; Design Reference regenerated.
+- **Mistakes:** `themes/vscodium/inject.sh` duplicated the Ansible `vscode` task and skipped the `product.json` checksum repair (corrupt banner); removed. Early work was labelled S368, which belongs to another session; relabelled S371.
+- **Method:** Firefox checked in a throwaway headless profile (`themes/firefox/check.py`, 31 assertions); VSCodium in an isolated headless instance over CDP (`--ozone-platform=headless`), never the live session.
+- **Left:** deploy with `bash RaBbLE-OS/apply-aether.sh` (sudo; VSCodium CSS and checksum); GTK, Qt, waybar not on the ladder or the grounds; no gallery specimen for `.rabble-frame` or `.rabble-field-flow`; gallery look sliders (`radius-sm`, `radius-lg` defaults) not rerun after the ladder; `build.py` not hooked into `palette.py apply`. Mark's last notes: scaling similar but not identical across the apps, check the background colour, VSCodium settings have no section borders like Firefox.
+
 ## 2026-11-29 · Session S369 (log-audit-versioning)
 
 - **Repos:** Grimoire only (this entry). Read-only audit; no spell, rule or door changed.
