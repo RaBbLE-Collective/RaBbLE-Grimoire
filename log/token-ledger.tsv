@@ -366,3 +366,5 @@ a27a69d7-cdc6-4253-a783-fb2d1bcbd2ac	boot-login-tty-pocket		rabble	anthropic	cla
 098636a5-956e-4072-aede-a6138d7de910	rabble-onboarding-coherence	S364: rules, doors, Firefox, Pocket readability	rabble	anthropic	claude-opus-5-5
 4f74d90d-7b71-4fd4-a66d-5cee22e65a42	rescue-rc-clean	dead sessions rescued, v0.1.1-rc.1 on the CDN	rabble	anthropic	claude-opus-5-5
 8a52ee5b-08a4-4bee-a082-4179b11ef457	log-audit-versioning	audit of session-log coverage; versioning/roadmap redesign proposal and Opus prompt	rabble	anthropic	claude-sonnet-5-5
+11dbd102-081e-46b2-80b5-b89d21504067	aether	auto: the app frame: one source for rings, grounds, radius ladder and flowing fields, built into Firefox and VSCodium	rabble	anthropic	claude-sonnet-5-5
+5a419f73-775a-4657-91c3-fd353062b7e8	versioning-episode-lineage	S370 audit + plan	rabble	anthropic	claude-opus-5-5
