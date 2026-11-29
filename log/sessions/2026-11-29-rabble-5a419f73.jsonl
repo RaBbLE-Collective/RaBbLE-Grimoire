@@ -1,0 +1,2 @@
+{"ts":"2026-11-29T20:13:36Z","type":"start","key":"5a419f73-775a-4657-91c3-fd353062b7e8","harness":"rabble","provider":"anthropic","model":"claude-opus-5-5","confidence":"exact","pid":477011,"cwd":"/home/rabble/RaBbLE-Collective","started":1795981792,"native_id":"5a419f73-775a-4657-91c3-fd353062b7e8"}
+{"ts":"2026-11-29T20:13:41Z","type":"label","key":"5a419f73-775a-4657-91c3-fd353062b7e8","harness":"rabble","provider":"anthropic","model":"claude-opus-5-5","confidence":"exact","label":"S370","topic":"versioning-episode-lineage"}

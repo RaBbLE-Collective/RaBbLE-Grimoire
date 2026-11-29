@@ -19,6 +19,8 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 | Plan | Status |
 |---|---|
 | `Thin-Shells-Plan.md` | 🟡 S358: all drawing in Aether and NeBuLA, every page a thin shell; what is left, measured (Pocket `portal.js`, ScRiBbLE ink into NeBuLA, World face rAF) |
+| `Versioning-Episode-Lineage-Plan.md` | 🟡 S370: Episodes return as lineage lines (Genesis = Collective 0.1.x on `genesis/0.1.x`, main = squashed stable tags), members keep own semver, sessions claimed at start, deploys off the laptop (W8); awaiting Mark on D1-D8 |
+| `Session-Isolation-PROPOSAL.md` | 🔵 S370: feature branch + worktree outside members per isolated session; proposal only |
 | `Drift-Audit-S364.md` | 🟡 S364: why the rules were not followed, what was fixed, and the ordered queue before v0.1.1 |
 | `Portal-Plan.md` | 🟡 S363: the new portal page in World; not started |
 | `Unified-Entity/` | 🟡 S321 (2026-11-10): one puppet and render schema for every surface. Spec `Unified-Entity-Puppet-Spec.md` (draft 10b, 38 rulings; S323: Pocket's occlusion is canonical, emotion states are to exist); **read `Unified-Entity-Canon.md` first** (the rules in force, one page); live 3D rig in `live/`, rebuild with `./build.sh`. Rig baseline accepted; expression layer, spec consolidation and registry are next |
