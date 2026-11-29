@@ -19,6 +19,17 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-29 · Session S369 (log-audit-versioning)
+
+- **Repos:** Grimoire only (this entry). Read-only audit; no spell, rule or door changed.
+- **Asked (Mark):** is the Collective missing sessions; then a programmatic log that ties sessions to versions; then a prompt for Opus to audit versioning and the roadmap.
+- **Found:** 354 distinct sessions have a heading in `SESSION-LOG.md` plus `log/archive/sessions/*.md` (S1 to S368). 14 numbers have none: S28, S47, S133 to S137, S202, S282, S293, S305, S342, S344, S349 (S282, S293, S305 appear in handoffs, plans or ledger; S342, S344, S349 nowhere searched). Entries are summaries (median about 1,970 characters); `log/sessions/` holds 77 transcripts, all from 2026-10-29 on; the local Claude transcripts start 2026-11-13. Not checked: whether the 14 were real sessions, skipped, or collisions.
+- **Cause of clobbered numbers:** `session-number.sh claim` is atomic but optional; without it `end-session.sh` infers the number from the newest log heading. Three stores (log, ledger, `~/.claude/sessions`) are written separately and none records the version.
+- **Proposed, not built:** append-only `log/sessions.jsonl` as the source of truth; claim in the sCoRE or `rabble` launcher; commit-msg hook adds the session trailer; release spells stamp `version_released_in`; door shrinks to a pointer. Mark to rule: launcher vs spell, generated vs hand-written log, backfill of the 14 gaps as `gap` records, timing against the RC.
+- **Rulings pending (Mark):** Exodus is defined two ways (`current.epoch.yml`: observation, memory, first closed loop; Mark: Resend, portal UI/UX, E2E encryption). v0.1.1 is not released across the Collective; the root door's "toward v0.1.1" is stale. Rules to be tiered into contracts and ratcheted practices, with a marked prototype lane in World.
+- **Delivered:** a self-contained Opus prompt to audit the versioning and roadmap system, fold past logs into a tagged `Genesis / v0.1.xx` archive, and tie it to the Grimoire MCP (kept in the chat; not saved to a file).
+- **Next:** Mark rules on the Exodus definition and the four launcher questions; run the Opus audit; then a plan in `log/plans/` and the claim-and-trailer slice.
+
 ## 2026-11-27 · Session S367 (rescue-rc-clean)
 
 - **Repos:** all. Pushed everywhere except BaBbLE (no remote).
