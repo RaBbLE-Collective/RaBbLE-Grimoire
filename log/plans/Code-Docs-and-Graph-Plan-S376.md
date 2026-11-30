@@ -74,6 +74,12 @@ Mark: add graphify to RaBbLE-OS as a package; the Grimoire keeps a cached graph 
 | Refresh when stale | `graph.sh query` | checks the stamps first and rebuilds stale members before answering, so a query never reads an old graph |
 | Door line | `RaBbLE-Agent/RaBbLE-Grimoire-Navigator.md`, the gists | "finding code: `bash spells/graph.sh query '<question>'` before grep" |
 
+**Supply chain (checked S376):** PyPI `graphifyy` 0.9.123 wheel and sdist both carry a PEP 740 attestation from PyPI Trusted Publishing: built by `Graphify-Labs/graphify`, workflow `publish.yml`, the repo the project page links to. wheel sha256 `91d8602f7f6a9d17…`. No package named `graphify` (one y) is active, so no near-name to confuse. 31 packages install with it (networkx, rapidfuzz, tree-sitter grammars and others): each is a dependency to trust.
+
+**Code scan (S376, not a full audit: 109 files, about 114k lines):** no `eval`/`exec`, no `shell=True`, no `os.system`, no pickle or unsafe YAML loads. Subprocesses: `git` (repo detection, its own hooks), `gh` (PR features), the `claude` CLI (an LLM backend), `cpp` (Fortran preprocessing), a Google Drive helper (opt-in). `security.py` validates URLs and blocks private IPs on fetch, caps graph file size (memory bomb), guards paths, redacts secrets and sanitises labels.
+
+**Install hardening:** pin the version **and the wheel's sha256** in the role defaults; the role downloads the wheel, checks the hash, then `uv tool install`s the local file. A bump is deliberate: read the changelog and the diff of `__main__.py`, `cli.py`, `install.py`, `hooks.py`, `llm.py` and `security.py`, re-run the no-network check, record the new hash.
+
 Open: the version bump cadence [bump by hand when a feature is wanted, after a re-run of the offline check]; whether `graph.sh` also serves the local `graphify-mcp` over `collective.json` [later].
 
 ## Open for Mark
