@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-29 · S377 (graph-spell)
+## LATEST — 2026-11-29 · S378 (code-docs-tooling)
 
 **Phase:** Echo 0 · Episode 1 Genesis (v0.1.1).
-**This session:** graph.sh code graph built and offline-proven; graph-grimoire restored for docs; OS graphify task written; code docs pass ruled and handed off
-**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-49/B-50/B-51 open.
-**Next:** Mark: layerctl apply graphify; code docs pass session 1 (D1+D2) per HANDOFF-S377-Code-Docs-Pass; CDN v0.1.1 (B-49); B-47
+**This session:** code-lint measures every language in ten members and same proves comments-only changes; baseline 1,621 uncommented functions
+**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-49/B-50/B-51/B-52 open.
+**Next:** code docs D3 batch 1, sCoRE Python, per HANDOFF-S378-Code-Docs-D3-sCoRE-Python; Mark: tree-sitter option, hidden Pocket file; B-52
 
 ---
 
