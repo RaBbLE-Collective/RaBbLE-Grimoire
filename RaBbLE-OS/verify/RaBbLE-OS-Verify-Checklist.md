@@ -31,13 +31,15 @@ Run after `layerctl apply all` + `dotctl apply all` + reboot.
 
 ## Episode Landing (final gate)
 
+Release the OS through the Collective release spell, not by hand (superseded S376: the old `git merge --squash RaBbLE/episode-I` flow is retired):
+
 ```bash
-git checkout main
-git merge --squash RaBbLE/episode-I
-git commit -m "evolve ~ substrate >> episode-I crystallized // %EP1_LANDED%"
-git checkout RaBbLE-OS-New-Horizons
-git rebase main
+bash spells/release.sh rc <member> <version>      # dry run until --go; tags the rc on genesis/0.1.x
+bash spells/release.sh seal <member> <version>    # tags vX.Y.Z and squashes the tree onto main
+bash spells/release.sh check <member> <version>   # main's tree equals the tag
 ```
+
+See `RaBbLE-Versioning.md` section 4 for the three lines per repo.
 
 → `verify/RaBbLE-OS-Verify-LayerState.md` — current layer state before running this
 → `verify/RaBbLE-OS-Verify-PowerTesting.md` — power testing after session verified

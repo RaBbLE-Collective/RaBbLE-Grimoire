@@ -64,8 +64,8 @@ Use this structure for every member's CONTEXT.md. Update the header block with e
 # CONTEXT.md — RaBbLE-[MemberName]
 
 \`\`\`
-epoch: [0] | evolution: [0] | echo: [0] | episode: [pending/active] | status: [status]
-version: v0.0.0.0 (pre-Episode-1) or v0.0.X.X (post-Episode-1)
+echo: [0] | episode: [1 Genesis / 2 Exodus] | status: [status]
+version: [Echo.Episode.Iteration, e.g. v0.1.1; see RaBbLE-Versioning.md]
 date: YYYY-MM-DD | [Any session-specific notes]
 \`\`\`
 

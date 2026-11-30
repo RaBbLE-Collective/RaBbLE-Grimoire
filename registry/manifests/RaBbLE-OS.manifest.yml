@@ -7,7 +7,7 @@ repo: https://github.com/RaBbLE-Collective/RaBbLE-OS.git
 branch: main
 worktree_root: RaBbLE-OS
 
-version: "0.1.0"
+version: "0.1.0"            # mirrors the released version (RaBbLE-Versioning.md section 3); not the source
 phase: 0
 epoch: 0
 status: active

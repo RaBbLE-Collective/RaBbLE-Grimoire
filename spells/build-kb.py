@@ -245,7 +245,7 @@ BUNDLES = [
         "RaBbLE-ScRiBbLE/RaBbLE-ScRiBbLE-Overview.md",
         "registry/RaBbLE-Collective-Registry.md",
         "registry/CONTEXT.md",
-        ("registry/epochs/current.epoch.yml", "yaml"),
+        ("registry/current.version.yml", "yaml"),
         ("registry/manifests/RaBbLE-Collective.manifest.yml", "yaml"),
         ("registry/manifests/RaBbLE-sCoRE.manifest.yml", "yaml"),
         ("registry/manifests/RaBbLE-OS.manifest.yml", "yaml"),

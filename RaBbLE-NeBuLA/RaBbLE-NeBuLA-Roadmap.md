@@ -11,7 +11,7 @@ transcribe ~ grimoire >> rearchitecture integrated, effects scope added, respons
 
 ## Episode 1 Commitment (This Member)
 
-**Ep1 Deliverable:** the entity renderer behind World's face, `<rabble-entity>`, delivered by script tag from CDN.
+**Genesis (Episode 1) deliverable:** the entity renderer behind World's face, `<rabble-entity>`, delivered by script tag from CDN.
 
 **Status (S248):** shipped as a release candidate. `v0.0.0.1-rc.1` live at `nebula.joinrabble.world`; World consumes it.
 
@@ -25,7 +25,8 @@ transcribe ~ grimoire >> rearchitecture integrated, effects scope added, respons
 - [x] `setInsets()` so the entity settles above host UI (S235)
 - [x] Animation rig POC in `specs/rig/` (S233)
 - [ ] `setInsets` and the alive backend documented in `RaBbLE-NeBuLA-API.md`
-- [ ] At air: promote `rc.1` → `v0.0.0.1`; `package.json` version to match
+- [x] Released as `v0.1.1` on `main` (lockstep with Aether); CDN deploy of `v0.1.1` pending
+- [ ] `package.json` version and README current with the released `v0.1.1`
 - [ ] Repo visibility decision (private today; blocks anonymous `setup.sh`, G9 / B-17)
 
 > **Note:** the Episode Tracker further down uses NeBuLA's **own pre-Collective episode numbering** and

@@ -1,22 +1,32 @@
-epoch: 0
-name: "Foundation"
+# registry/current.version.yml: where the Collective stands, in one file.
+# Was registry/epochs/current.epoch.yml (moved S376, Mark: "simplify this to
+# current.version.yml"). Spec: RaBbLE-Versioning.md. Read by spells/status.sh,
+# spells/end-session.sh, spells/init-project.sh and spells/build-kb.py.
+#
+# A Collective version is Echo.Episode.Iteration (MAJOR.MINOR.PATCH), ruled S376.
+# Echo and Epoch are synonyms for the top slot (Mark, S376); it stays 0 for a while.
+
+echo: 0                       # the MAJOR. Echo 0 = Epoch 0
+echo_name: "Foundation"
 status: active
 started: 2026-04-28
 
-# Episodes were retired as the planning unit (Mark, S318 D3; applied S322).
-# Members plan by milestone (focus: below). The Collective marks stability with
-# Echoes. Spec: RaBbLE-Versioning.md. Arc names are lore, not gates.
-arc: "Genesis"
-arc_crossed: 2026-11-09      # joinrabble.world first deployed from main (World PR #2, S318)
-arc_next: "Exodus"           # observation, memory, the first closed behavioral loop
+# The Episode is the release unit: a version line, the MINOR. Members plan by milestone (focus: below).
+episode: 1                    # Episode 1 = 0.1.x
+episode_name: "Genesis"
+episode_branch: "genesis/0.1.x"
+episode_opened: 2026-11-09    # joinrabble.world first deployed from main (World PR #2, S318)
+audience: "invite"            # Genesis is an invite-only, gated preview
+release: "v0.1.1"             # newest Collective release; its record is registry/releases/v0.1.1.yml
 
-version_collective: "v0.0.0" # Epoch.Evolution.Echo; members carry their own semver
+episode_next: "Exodus"        # Episode 2 = 0.2.x, the first public beta
+episode_next_gate: "Mark is comfortable allowing fully public sign-ups"
 
 # Members with `release_track: lockstep` in their manifest work on this branch;
 # spells/status.sh flags any that are not. `independent` members are exempt.
-# Flow (RaBbLE-Versioning.md section 3): work on new-horizons, cut release/X.Y.Z,
-# pull request into main, tag vX.Y.Z there. main is stable; World main deploys production.
-# Genesis release (S323 ruling): all current state released to main under the `genesis` tag. Pending.
+# Three lines per repo (RaBbLE-Versioning.md section 3): new-horizons (dev, best
+# effort coherent), genesis/0.1.x (the Episode line, rc and version tags), main
+# (one squashed commit per release, tree equal to the version tag). World main deploys production.
 active_branch: "new-horizons"
 
 intent: >
@@ -24,7 +34,7 @@ intent: >
   door. Expression first: a face, a voice, a substrate.
 
 exit_condition: >
-  Epoch 0 ends at the first closed loop: with the laptop offline, RaBbLE observes
+  Echo 0 ends at the first closed loop: with the laptop offline, RaBbLE observes
   something, stores it, recalls it and expresses it. Named in hindsight.
 exit_evidence:
   - "DONE  joinrabble.world live from main: entity face + live sCoRE chat (S318)"
@@ -41,8 +51,8 @@ focus:
     milestone: "setup.sh verified end to end on a fresh VM"
     status: "served at joinrabble.world/setup.sh; anonymous clones verified S250; fresh-VM run not done"
   RaBbLE-Grimoire:
-    milestone: "Cheap, true orientation: every agent oriented in under 8k tokens"
-    status: "S322: log rotated, hub indexing, entity digest; D3 sweep applied"
+    milestone: "Grimoire v0.1.1: every live doc true to Genesis 0.1.x, member READMEs sourced here"
+    status: "v0.1.0 on main (S373); S376 drift sweep and README source move in progress"
   RaBbLE-sCoRE:
     milestone: "Accounts: a visitor can become a user (log/plans/Accounts-Formalization-Scope.md)"
     status: "LIVE score.joinrabble.world: guest chat SSE, Groq chain, /api/v1/beam; rabble Rust TUI; no user accounts yet"
@@ -51,12 +61,12 @@ focus:
     status: "prod deploys from main (S318); five-beat entity face"
   RaBbLE-NeBuLA:
     milestone: "Entity drawn from the unified rig (log/plans/Unified-Entity/)"
-    status: "CDN v0.1.0 (S324); working tree ahead: nimbus, gallery, entity-face, device mocks"
+    status: "released 0.1.1 on main (S373); CDN serves v0.1.0 and v0.1.1-rc.1 (World prod loads the rc); the v0.1.1 deploy is next"
   RaBbLE-Aether:
-    milestone: "Cut the release after 0.1.0 (S356 to S364: hard edge, palette as data, native themes)"
-    status: "CDN v0.1.0 at aether.joinrabble.world; every native theme in themes/ (S359), Firefox rebuilt (S364)"
+    milestone: "CDN v0.1.1 live at aether.joinrabble.world, then World pins it"
+    status: "released 0.1.1 on main (S373); CDN serves v0.1.0 and v0.1.1-rc.1 (World prod loads the rc); every native theme in themes/ (S359)"
   RaBbLE-OS:
-    milestone: "Genesis 0.1.0: bootstrap and Kickstart paths documented and tested; Echo 1: an actual installer (log/plans/OS-Installer-Scope-Genesis-to-Echo1.md)"
+    milestone: "Genesis 0.1.x: bootstrap and Kickstart paths documented and tested; by Exodus (0.2.x): an actual installer (log/plans/OS-Installer-Scope-Genesis-to-Echo1.md)"
     status: "daily driver; VM install S236, bare metal S238; audit S318: 1 critical, 10 high open"
   RaBbLE-Pocket:
     milestone: "0.1.4 verified on hardware; Deck UI usability"

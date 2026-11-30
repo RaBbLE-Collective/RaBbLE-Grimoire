@@ -8,7 +8,7 @@ transcribe ~ grimoire >> mapping the collective substrate // %COLLECTIVE_LOCKED%
 
 > See [RaBbLE-Identity](RaBbLE-Identity.md) for entity identity and ethos.
 > See [RaBbLE-Palette](RaBbLE-Palette.md) for the canonical color reference.
-> See [RaBbLE-Versioning](../RaBbLE-Versioning.md) for the Five Es versioning model.
+> See [RaBbLE-Versioning](../RaBbLE-Versioning.md) for the Echo.Episode.Iteration versioning model.
 > See [RaBbLE-Integration-Map](RaBbLE-Integration-Map.md) for cross-member data flow.
 > See [RaBbLE-Roadmap](RaBbLE-Roadmap.md) for Collective episode roadmap.
 
@@ -35,9 +35,9 @@ Each member of the Collective is an independent project. Each is also an organ o
 |---|---|---|
 | **RaBbLE-Grimoire** | Source of truth: identity, ethos, lore, conventions, registry, spells | Active |
 | **RaBbLE-sCoRE** | Coordination server + web API (FastAPI). Intent → action engine. | LIVE on Render (`score.joinrabble.world`) |
-| **RaBbLE-OS** | Fedora 44 + Hyprland WM. The substrate everything runs on. | Daily-driven; EP1 Developer Preview |
+| **RaBbLE-OS** | Fedora 44 + Hyprland WM. The substrate everything runs on. | Daily-driven; Developer Preview in Genesis (0.1.x) |
 | **RaBbLE-NeBuLA** | Frontend renderer / visual entity (`<rabble-entity>`, 2D + 3D, Flat-Chaos Runtime). | Active — CDN rc.1 |
-| **RaBbLE-World** | Web presence + entity chat surface. joinrabble.world. | Active — EP1 face on dev |
+| **RaBbLE-World** | Web presence + entity chat surface. joinrabble.world. | Active — Genesis face on dev |
 | **RaBbLE-Aether** | Visual design system and canonical asset library. CDN delivery. | Active — CDN rc.2 |
 | **RaBbLE-BaBbLE** | Intake surface — concept art, prototypes, ideation, creation lore, captures. | Active — present intake |
 | **RaBbLE-Chrysalis** | Genesis archive — origin code from pre-Collective era. Reliquary for archived branches. | Genesis-archive |

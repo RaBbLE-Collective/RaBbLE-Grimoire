@@ -4,7 +4,7 @@ ingest ~ sCoRE >> orchestration substrate defined // %EPOCH_0_ECHO_0_EP1%
 ```
 
 > **Document type:** Grimoire research doc · `RaBbLE-sCoRE/`
-> **Status:** Living draft · Epoch 0 · Evolution 0 · Echo 0
+> **Status:** Living draft · Echo 0 (Foundation) · Genesis (0.1.x) is the current Episode
 > **Purpose:** Capture framework research for the RaBbLE orchestrator layer, canonize the sCoRE acronym definition, and inform the agent architecture decision for RaBbLE-OS/sCoRE local agent.
 > **Author:** Mark McConachie (architect) + planning agent (claude.ai)
 > **Provenance:** Authored in a claude-web planning session; integrated into canonical Grimoire 2026-06-20 (S127). Source archived in `RaBbLE-BaBbLE/_archive/claude-web-planning-2026-06-20/`.
@@ -37,7 +37,7 @@ This document captures framework research conducted in S114 to inform the decisi
 - **Self-learning / compounding** — "every AI resets, RaBbLE compounds" is the core positioning. The orchestrator must support memory that accumulates across sessions.
 - **Local self-hostable** — RaBbLE-OS requires everything to run on sovereign metal. No mandatory cloud dependency.
 - **FastAPI-native** — sCoRE is already a Python FastAPI service. Framework integration must not fight that.
-- **Low entropy** — per architecture principle: do not scaffold undecided things. Framework choice should unblock EP1 work, not create new surface area.
+- **Low entropy** — per architecture principle: do not scaffold undecided things. Framework choice should unblock Genesis work, not create new surface area.
 
 ---
 
@@ -95,7 +95,7 @@ DSPy replaces hand-written prompt templates with programmatic optimization. You 
 
 **Current limitation:** DSPy's control flow is pure Python, which creates challenges for resuming from persistent session state. It requires a runtime orchestrator (LangGraph or similar) underneath it.
 
-**When to adopt:** DSPy adds real value once there is enough interaction signal to compile against — labeled examples or a measurable quality metric. Early-stage RaBbLE (EP1/Echo 0) may not have that signal yet. Flag as an Echo 1+ integration.
+**When to adopt:** DSPy adds real value once there is enough interaction signal to compile against — labeled examples or a measurable quality metric. Early-stage RaBbLE (Genesis, Echo 0) may not have that signal yet. Flag as an Echo 1+ integration.
 
 ---
 
@@ -129,7 +129,7 @@ Described as "the FastAPI feeling applied to GenAI." Full type safety, automatic
 ---
 
 #### 5. OpenAI Agents SDK / Smolagents (noted, not recommended)
-- **OpenAI Agents SDK** — provider-agnostic in name, 100+ LLMs supported, but optimized for OpenAI's APIs. Acceptable as a lightweight alternative if LangGraph is deemed too heavy for EP1. 26,900+ stars.
+- **OpenAI Agents SDK** — provider-agnostic in name, 100+ LLMs supported, but optimized for OpenAI's APIs. Acceptable as a lightweight alternative if LangGraph is deemed too heavy for Genesis. 26,900+ stars.
 - **Smolagents** (Hugging Face) — writes Python code as its primary action mechanism rather than JSON function calls. Fast for single-agent scripts and research. Not designed for multi-agent production orchestration. Flagged for future research workflows only.
 
 ---
@@ -294,13 +294,13 @@ This maps precisely to "every AI resets, RaBbLE compounds." It's the OS-layer ex
 - The encoding step needs a quality gate — not every task outcome should be encoded, only patterns worth generalizing (this is where DSPy/GEPA becomes relevant at Echo 1+)
 - The loop runs locally on RaBbLE-OS metal; hosted sCoRE on Render stays read-only against Grimoire until a sync protocol is defined
 
-This is flagged as an **Echo 1 architecture decision** — it requires EP1 to be stable and CI/CD to be in place before the write-back path can be designed safely.
+This is flagged as an **Echo 1 architecture decision** — it requires Genesis to be stable and CI/CD to be in place before the write-back path can be designed safely.
 
 ---
 
 ## Open Questions (Resolve before implementation)
 
-1. **EP1 scope:** Does the agent orchestrator land in EP1, or is EP1 still the guest chat path + basic sCoRE chain fix? Recommend: EP1 stays minimal (chain fix + guest path). Framework adoption is Echo 1 work.
+1. **Genesis scope:** Does the agent orchestrator land in Genesis, or is Genesis still the guest chat path + basic sCoRE chain fix? Recommend: Genesis stays minimal (chain fix + guest path). Framework adoption is Echo 1 work.
 2. **Mem0 vs LangMem:** Evaluate both against LangGraph integration surface before committing. LangMem may be simpler if staying deep in the LangChain ecosystem.
 3. **DSPy trigger:** Define the minimum interaction volume / quality metric needed before DSPy compilation adds value. Avoid premature optimization.
 4. **sCoRE local vs hosted:** The local RaBbLE-OS sCoRE agent may warrant a different memory backend (SQLite-backed checkpointer, local Mem0) from the hosted Render instance. Confirm parity requirements.

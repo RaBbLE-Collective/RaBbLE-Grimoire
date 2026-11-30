@@ -622,3 +622,12 @@ python3 spells/palette.py apply --dry-run   # what a change would touch
 python3 spells/palette.py apply             # carry it to every surface, then regenerate
 python3 spells/palette.py check             # exit 1 if any surface disagrees
 ```
+
+## svg-tokens.py
+
+Makes an SVG's palette colours Aether tokens: `fill="#00f5ff"` becomes `style="fill:var(--rabble-cyan,#00f5ff)"`. In a README (an `<img>`) the fallback paints, so it looks the same; inlined in a page with Aether it takes the theme. Colours not in the palette are reported, not changed. Run it on any new README art.
+
+```bash
+python3 spells/svg-tokens.py assets/ RaBbLE-*/assets/   # rewrite in place
+python3 spells/svg-tokens.py --check <path>             # exit 1 if a palette hex is still a bare attribute
+```

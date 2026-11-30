@@ -34,13 +34,13 @@ A Pair has:
 - A shared identity — your handle and the entity's instance ID form a joint signature
 - A persistent session thread — the conversation continues across visits
 - A stated intention — seeded at summoning, informing every exchange
-- A growing behavioral profile — builds after the Memory member is integrated (EP2+)
+- A growing behavioral profile — builds after the Memory member is integrated (after Genesis)
 
 ---
 
 ## The Summoning Ceremony
 
-EP1 access is invite-only. The ceremony:
+Genesis access is invite-only. The ceremony:
 
 1. **Invitation** — A Collective admin issues an invite token (`POST /admin/invites`)
 2. **Arrival** — Invitee follows link to `joinrabble.world/summon/{token}`
@@ -68,13 +68,13 @@ A UserProfile carries:
 | `intention` | text ≤500 chars | Their stated purpose — loaded into every session context |
 | `llm_backend` | enum | See backend options below |
 | `byo_key` | encrypted string | Only present for BYO backend users; encrypted at rest |
-| `tier` | enum | `collective` (EP1) · `free` · `premium` (Echo 1+) |
+| `tier` | enum | `collective` (Genesis) · `free` · `premium` (Exodus+) |
 
 ---
 
 ## Session Model
 
-At EP1, a session is:
+At Genesis, a session is:
 
 - A **named conversation thread** — starts at summoning, continues across visits
 - **Persistent** — does not expire between sessions
@@ -82,7 +82,7 @@ At EP1, a session is:
 - **Intentional** — your stated intention is part of every session's opening context
 - **Not yet behavioral** — the entity knows your words, not yet your patterns
 
-After the Memory member integrates (EP2+):
+After the Memory member integrates (a later milestone):
 - Sessions feed a behavioral profile
 - The entity recognizes recurring themes, preferences, and working style
 - Intent inference improves across sessions — the entity begins to anticipate
@@ -107,26 +107,26 @@ Self-hosted users run their own sCoRE with their own key — full features, zero
 
 ---
 
-## EP1 Access Model
+## Genesis Access Model
 
-Episode 1 is closed. Access is by invitation only. No public tiers yet.
+Genesis (Episode 1, `0.1.x`) is closed. Access is by invitation only. No public tiers yet.
 
-All EP1 Pair members have equivalent access. No quotas, no feature gates. The Collective is small enough to host generously.
+All Genesis Pair members have equivalent access. No quotas, no feature gates. The Collective is small enough to host generously.
 
-Tiers go live at Echo 1 when public access opens. See [Service Plan](RaBbLE-Service-Plan.md).
+Tiers go live at Exodus when public access opens. See [Service Plan](RaBbLE-Service-Plan.md).
 
 ---
 
-## Membership Language (Echo 1+)
+## Membership Language (Exodus+)
 
 When public tiers launch, the naming must reflect that this is a **Collective**, not a SaaS product. Tier names should feel like belonging, not pricing.
 
 | Tier Name | Who they are | Status |
 |---|---|---|
-| **Guest** | Unauthenticated demo — no Grimoire, no persistence | EP1 (live) |
-| **Member** | Free tier, hosted Grimoire, basic entity | Echo 1 |
-| **Collaborator** | Paid, full entity capabilities, rablet access, ScRibLE sync | Echo 1 |
-| **Sovereign** | Self-hosted, full stack, Grimoire portable | Epoch 1 |
+| **Guest** | Unauthenticated demo — no Grimoire, no persistence | Genesis (live) |
+| **Member** | Free tier, hosted Grimoire, basic entity | Exodus |
+| **Collaborator** | Paid, full entity capabilities, rablet access, ScRibLE sync | Exodus |
+| **Sovereign** | Self-hosted, full stack, Grimoire portable | After Exodus |
 
 Language rule: "Join as Collaborator" is Collective. "Upgrade to Pro" is SaaS. Same price, different relationship. The entity extends an invitation — it does not upsell.
 

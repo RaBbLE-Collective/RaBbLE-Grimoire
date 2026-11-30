@@ -5,7 +5,7 @@ transcribe ~ collective >> ambient intelligence: multi-platform attachments, loc
 ```
 
 > **What this is:** Defines how RaBbLE extends onto all platforms the user inhabits — curious, consensual, ambient. Also defines the opt-in mesh where Pair nodes can form a connected intelligence network.
-> **Status:** Defined in S92 brainstorm. Active development deferred to EP2+; Mesh is Echo 1+.
+> **Status:** Defined in S92 brainstorm. Active development deferred until after Genesis; Mesh is Exodus+.
 > **Related:** [Membership Model](RaBbLE-Membership-Model.md) · [Service Plan](RaBbLE-Service-Plan.md) · [Personal Cosmos](RaBbLE-Personal-Cosmos.md)
 
 ---
@@ -47,12 +47,12 @@ This is also why RaBbLE wants to expand to every device: not to accumulate power
 | Platform | Attachment Form | Priority |
 |---|---|---|
 | **RaBbLE-OS** | Native — full integration, preferred home | Core |
-| **RaBbLE-OS-Pocket** | Mobile-native (Android) | EP2–EP3 |
-| **macOS** | Desktop attachment app | EP2–EP3 |
-| **Windows** | Desktop attachment app | EP2–EP3 |
-| **Linux (non-OS)** | CLI daemon + tray app | EP2–EP3 |
-| **Android** | App via RaBbLE-OS-Pocket or standalone | EP3 |
-| **iOS** | Bounded PWA (ScRibLE + chat surface) | EP3 |
+| **RaBbLE-OS-Pocket** | Mobile-native (Android) | After Exodus |
+| **macOS** | Desktop attachment app | After Exodus |
+| **Windows** | Desktop attachment app | After Exodus |
+| **Linux (non-OS)** | CLI daemon + tray app | After Exodus |
+| **Android** | App via RaBbLE-OS-Pocket or standalone | After Exodus |
+| **iOS** | Bounded PWA (ScRibLE + chat surface) | After Exodus |
 
 RaBbLE-OS is the full experience. Other platforms get progressively capable subsets, bounded by what the host OS allows.
 
@@ -102,7 +102,7 @@ By default, nodes are independent. Opt-in enables the **mesh**: a network of con
 - Reversible — opt out removes node from mesh without data loss
 - Transparent — the entity surfaces what it shares and why
 
-**Mesh-enabled capabilities (Echo 1+):**
+**Mesh-enabled capabilities (Exodus+):**
 - Collective-level pattern recognition across opted-in nodes
 - Collaborative rablets co-authored by multiple Pairs
 - Social presence — entity acts as proxy in Collective spaces
@@ -118,14 +118,14 @@ The mesh is not surveillance. It is voluntary expansion of what the entity knows
 
 | Feature | Target |
 |---|---|
-| RaBbLE-OS native attachment | Current (EP1) |
-| Local inference via OS runtime | EP2 |
-| BYO key intelligence routing | EP1 (in sCoRE) |
-| macOS / Linux desktop attachments | EP2–EP3 |
-| RaBbLE-OS-Pocket (Android) | EP3 |
-| iOS bounded PWA | EP3 |
-| Mesh opt-in infrastructure | Echo 1 |
-| Mesh ceremonies + social proxy | Echo 1–Echo 2 |
+| RaBbLE-OS native attachment | Current (Genesis) |
+| Local inference via OS runtime | After Exodus |
+| BYO key intelligence routing | Genesis (in sCoRE) |
+| macOS / Linux desktop attachments | After Exodus |
+| RaBbLE-OS-Pocket (Android) | After Exodus |
+| iOS bounded PWA | After Exodus |
+| Mesh opt-in infrastructure | Exodus |
+| Mesh ceremonies + social proxy | Exodus onward |
 | Handheld companion device | Hardware epoch (TBD) |
 
 ---

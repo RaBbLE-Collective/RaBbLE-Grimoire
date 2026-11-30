@@ -63,7 +63,8 @@ done
 [[ -z "$DESCRIPTION" ]] && DESCRIPTION="[Add one-line description]"
 
 PROJECT_DIR="$RABBLE_ROOT/$SLUG"
-EPOCH=$(grep "^epoch:" "$GRIMOIRE_ROOT/registry/epochs/current.epoch.yml" 2>/dev/null | awk '{print $2}' || echo "1")
+# The Echo (synonym: Epoch) is the MAJOR of the Collective version, registry/current.version.yml.
+EPOCH=$(grep "^echo:" "$GRIMOIRE_ROOT/registry/current.version.yml" 2>/dev/null | awk '{print $2}' || echo "0")
 EPOCH_BRANCH="epoch/${EPOCH}-$(echo "$SLUG" | tr '[:upper:]' '[:lower:]' | sed 's/rabble-//')"
 
 echo ""
@@ -358,7 +359,7 @@ info "Manifest:   $MANIFEST_FILE"
 info "Next steps:"
 echo ""
 echo -e "${MUTED}  1. Add $SLUG to the Project Index in RaBbLE-Collective/AGENT.md${RESET}"
-echo -e "${MUTED}  2. Add $SLUG to registry/epochs/current.epoch.yml focus section${RESET}"
+echo -e "${MUTED}  2. Add $SLUG to registry/current.version.yml focus section${RESET}"
 echo -e "${MUTED}  3. Complete AGENT.md routing table for this project${RESET}"
 echo -e "${MUTED}  4. Make tech stack decision → planning/decisions/YYYY-MM-DD-stack.md${RESET}"
 echo -e "${MUTED}  5. Set remote: git -C $PROJECT_DIR remote add origin <URL>${RESET}"

@@ -15,8 +15,7 @@ RaBbLE-Grimoire/           ← the Grimoire IS the registry home
 ├── registry/
 │   ├── CONTEXT.md                      ← this workspace guide
 │   ├── RaBbLE-Collective-Registry.md   ← this document
-│   ├── epochs/
-│   │   └── current.epoch.yml           ← active epoch definition
+│   ├── current.version.yml             ← active position (Echo, Episode, focus)
 │   └── manifests/
 │       ├── _template.manifest.yml      ← copy to register a new member
 │       ├── RaBbLE-sCoRE.manifest.yml
@@ -49,7 +48,7 @@ worktree_root: ~/RaBbLE-Collective/RaBbLE-[Name]
 phase: 0
 epoch: 0
 status: active | scaffold | dormant | experimental | deprecated
-release_track: lockstep | independent   # lockstep = works on the epoch active_branch; independent = sandbox/archive
+release_track: lockstep | independent   # lockstep = works on the active_branch in current.version.yml; independent = sandbox/archive
 palette_version: "1.0"
 entity_embedded: true
 pulse_protocol: true
@@ -67,12 +66,9 @@ This scaffolds the repo with AGENT.md, CONTEXT.md, and workspace structure, then
 
 ---
 
-## Epoch Coordination
+## Position file
 
-`epochs/current.epoch.yml` defines the active epoch's focus, exit conditions, and member phase targets. When an epoch closes:
-1. Move `current.epoch.yml` to `epochs/archive/epoch-{N}.yml`
-2. Write a new `current.epoch.yml`
-3. Commit with `evolve ~ collective >> Epoch {N} closed, Epoch {N+1} opened`
+`current.version.yml` holds the active position: the Echo, the Episode (version line), the active branch, the exit condition, and each member's milestone under `focus:`. Releases are cut with `spells/release.sh` and recorded in `registry/releases/`; there is no separate epochs directory or archive. When an Episode opens, update `current.version.yml` in the same commit as the change that opens it.
 
 ---
 

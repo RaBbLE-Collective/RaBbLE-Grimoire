@@ -16,10 +16,10 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
   echo ""
   echo "Usage: bash spells/status.sh"
   echo ""
-  echo "Shows: epoch, branch, git state, branch alignment (in-step / off-track),"
+  echo "Shows: Echo and Episode, branch, git state, branch alignment (in-step / off-track),"
   echo "AGENT.md presence, and symlink status for every member in registry/manifests/."
   echo ""
-  echo "Alignment: members on 'release_track: lockstep' must sit on the epoch's"
+  echo "Alignment: members on 'release_track: lockstep' must sit on the Collective's"
   echo "active_branch to be 'in-step'; 'release_track: independent' members are exempt."
   exit 0
 fi
@@ -47,13 +47,19 @@ get_manifest_field() {
   grep "^${field}:" "$manifest" 2>/dev/null | sed "s/^${field}:[[:space:]]*//" | tr -d '"' || echo "—"
 }
 
-# Read current epoch
-EPOCH_FILE="$GRIMOIRE_ROOT/registry/epochs/current.epoch.yml"
-EPOCH_NUM=$(grep "^epoch:" "$EPOCH_FILE" 2>/dev/null | awk '{print $2}' || echo "?")
-EPOCH_NAME=$(grep "^name:" "$EPOCH_FILE" 2>/dev/null | sed 's/^name:[[:space:]]*//' | tr -d '"' || echo "Unknown")
-ARC=$(grep "^arc:" "$EPOCH_FILE" 2>/dev/null | sed 's/^arc:[[:space:]]*//' | tr -d '"' || echo "")
-ARC_NEXT=$(grep "^arc_next:" "$EPOCH_FILE" 2>/dev/null | sed 's/^arc_next:[[:space:]]*//; s/[[:space:]]*#.*//' | tr -d '"' || echo "")
-ACTIVE_BRANCH=$(grep "^active_branch:" "$EPOCH_FILE" 2>/dev/null | sed 's/^active_branch:[[:space:]]*//' | tr -d '"' || echo "")
+# Read the Collective's position (Echo.Episode.Iteration, RaBbLE-Versioning.md).
+# yml_field <key>: the value of a top-level `key:` line, quotes and trailing comment removed.
+VERSION_FILE="$GRIMOIRE_ROOT/registry/current.version.yml"
+yml_field() {
+  grep "^$1:" "$VERSION_FILE" 2>/dev/null | sed "s/^$1:[[:space:]]*//; s/[[:space:]]*#.*//" | tr -d '"'
+}
+ECHO_NUM=$(yml_field echo)
+ECHO_NAME=$(yml_field echo_name)
+EPISODE_NUM=$(yml_field episode)
+EPISODE_NAME=$(yml_field episode_name)
+EPISODE_NEXT=$(yml_field episode_next)
+RELEASE=$(yml_field release)
+ACTIVE_BRANCH=$(yml_field active_branch)
 
 # Collect off-track members for an end-of-report summary.
 OFF_TRACK=()
@@ -90,7 +96,7 @@ align_marker() {
 echo ""
 pulse "RaBbLE-Grimoire — Status"
 pulse "════════════════════════════════════════════════════════"
-info "  Epoch ${EPOCH_NUM}: ${EPOCH_NAME}  ·  arc: ${ARC:-—} crossed, toward ${ARC_NEXT:-—}  ·  active branch: ${ACTIVE_BRANCH:-—}"
+info "  Echo ${ECHO_NUM:-?} ${ECHO_NAME:-}  ·  Episode ${EPISODE_NUM:-?} ${EPISODE_NAME:-} (${RELEASE:-—})  ·  next: ${EPISODE_NEXT:-—}  ·  dev branch: ${ACTIVE_BRANCH:-—}"
 echo ""
 
 # Header row

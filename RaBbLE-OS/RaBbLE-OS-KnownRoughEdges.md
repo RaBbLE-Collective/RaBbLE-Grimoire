@@ -113,6 +113,6 @@ echo "- [ ] $(date +%F) | BUG | what happened" >> ~/RaBbLE-Collective/RaBbLE-OS/
 ---
 
 ```
-RaBbLE-OS · Episode 1 (Genesis) · Developer Preview · v0.0.0.1
+RaBbLE-OS · Episode 1 (Genesis) · Developer Preview · v0.1.0
 The body, unfinished. Genesis shows you the shape. Exodus makes it reliable.
 ```

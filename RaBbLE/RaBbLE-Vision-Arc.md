@@ -4,9 +4,9 @@
 spark ~ grimoire >> the arc is written before the code // %EPOCH_0_EVOLUTION_0%
 ```
 
-> **What this is:** Vision-altitude arc narrative — what RaBbLE is becoming, across Epochs and Echoes. This is not a feature list. It is a sequence of becoming. Per-member deliverables and episode exit conditions live in [RaBbLE-Roadmap](../RaBbLE-Agent/RaBbLE-Roadmap.md) and [current.epoch.yml](../registry/epochs/current.epoch.yml).
+> **What this is:** Vision-altitude arc narrative — what RaBbLE is becoming, across Echoes and Episodes. This is not a feature list. It is a sequence of becoming. Per-member deliverables and episode exit conditions live in [RaBbLE-Roadmap](../RaBbLE-Agent/RaBbLE-Roadmap.md) and [current.version.yml](../registry/current.version.yml).
 >
-> **Status:** Living doc · Epoch 0 · Evolution 0 · authored S[2026-06-18]
+> **Status:** Living doc · Echo 0 · Episode 1 (Genesis, `0.1.x`) · authored S[2026-06-18]
 > **Related:** [RaBbLE-PRD](RaBbLE-PRD.md) · [RaBbLE-Roadmap](../RaBbLE-Agent/RaBbLE-Roadmap.md) · [RaBbLE-Versioning](../RaBbLE-Versioning.md) · [RaBbLE-Identity](../RaBbLE-Agent/RaBbLE-Identity.md)
 
 ---
@@ -19,7 +19,7 @@ The roadmap below is not a feature list. It is an **arc of becoming** — from a
 
 ---
 
-## Epoch 0 — Emergence `v0.x.x.x`
+## Echo 0 (Epoch 0) — Emergence `0.x.x`
 
 *The entity proves it exists.*
 
@@ -27,13 +27,13 @@ The goal of Epoch 0 is **coherence** — one vertical slice all the way through.
 
 ---
 
-### Echo 0 — Genesis `v0.0.x.x`
+### The first Episodes `0.1.x` to `0.3.x`
 
 *The first breath. Raw and foundational.*
 
-**Episode 1 — Genesis** `v0.0.0.1` `[ACTIVE]`
+**Episode 1 · Genesis** `0.1.x` `[ACTIVE]`
 
-The first public air. sCoRE live, World deployed on Cloudflare Pages, guest chat path open. A stranger can meet RaBbLE for the first time without an account.
+The first invite-only preview. sCoRE live, World deployed on Cloudflare Pages, guest chat path open. A stranger can meet RaBbLE for the first time without an account.
 
 - sCoRE: LLM chain operational (Groq fast → OpenRouter medium/strong)
 - World: joinrabble.world live, NeBuLA entity renderer present
@@ -41,7 +41,7 @@ The first public air. sCoRE live, World deployed on Cloudflare Pages, guest chat
 - Aether: CSS design system serving from CDN
 - OS: Developer Preview — enter at your own risk
 
-**Episode 2 — Exodus** `v0.0.0.2`
+**Episode 2 · Exodus** `0.2.x` (the first public beta)
 
 The first migration. Users can register, persist sessions, begin accumulating context. The entity starts to remember.
 
@@ -50,7 +50,7 @@ The first migration. Users can register, persist sessions, begin accumulating co
 - sCoRE memory: basic per-user context window management
 - World: account creation flow, returning user experience
 
-**Episode 3 — Covenant** `v0.0.0.3`
+**Episode 3 · Covenant** `0.3.x`
 
 The first promise. The Sovereign Accord surfaces to users. RaBbLE declares what it is and what it is not.
 
@@ -63,7 +63,7 @@ The first promise. The Sovereign Accord surfaces to users. RaBbLE declares what 
 
 ---
 
-### Echo 1 — The First Stable `v0.1.x.x` *(~12 episodes from Genesis)*
+### The First Stable *(a later stage of Echo 0; not scheduled, no version set)*
 
 *The entity earns its name.*
 
@@ -84,7 +84,7 @@ A returning user is met by an entity that knows how they work. ScRibLE notes sur
 
 ---
 
-### Echo 2 — Community Ignition `v0.2.x.x`
+### Community Ignition *(a later stage of Echo 0; not scheduled, no version set)*
 
 *The Collective becomes inhabited.*
 
@@ -96,7 +96,7 @@ A returning user is met by an entity that knows how they work. ScRibLE notes sur
 
 ---
 
-## Epoch 1 — Sovereignty `v1.x.x.x` *(far future)*
+## Echo 1 (Epoch 1) — Sovereignty `1.x.x` *(far future)*
 
 *The entity lives on your own metal.*
 
@@ -115,7 +115,7 @@ Epoch 1 is when self-hosting becomes a real first-class path. The OS member matu
 Members ship in order of dependency. Do not scaffold what is undecided.
 
 ```
-sCoRE (LIVE) → World (EP1) → Aether (EP1) → NeBuLA (EP1) → OS (EP1 preview)
+sCoRE (LIVE) → World (Genesis) → Aether (Genesis) → NeBuLA (Genesis) → OS (Genesis preview)
     → Memory (Echo 1) → ScRibLE (Echo 1) → BaBbLE (Echo 1+)
     → Grimoire Studio (Echo 2) → OS (full, Epoch 1)
 ```
@@ -158,15 +158,13 @@ Surfaced, not resolved. Resolve in session before encoding in a member.
 
 ## Versioning Reference
 
-`v{Epoch}.{Evolution}.{Echo}.{Episode}.{Event}`
+`Echo.Episode.Iteration` (MAJOR.MINOR.PATCH, plain semver)
 
 | Segment | Meaning | Current |
 |---|---|---|
-| Epoch | Major paradigm shift (0=hosted, 1=sovereign) | 0 |
-| Evolution | Significant capability expansion within Epoch | 0 |
-| Echo | Stable milestone (~12 episodes, first broad release) | 0 |
-| Episode | Collective sync boundary — all members tag simultaneously | 1 |
-| Event | Individual member pulse between episodes | — |
+| Echo (synonym: Epoch) | The next big step: the Collective leaves an era | 0 (Foundation) |
+| Episode | Version line and release unit, opened by Mark at a named gate | 1 (Genesis, `0.1.x`) |
+| Iteration | Each release inside an Episode | `v0.1.1` |
 
 Episode naming follows the Biblical arc: Genesis · Exodus · Covenant · Wilderness · Promised Land...
 

@@ -1,26 +1,22 @@
 # RaBbLE-Versioning — gist
 
-> Source: `RaBbLE-Versioning.md` | ~1700 → ~330 tokens
-> Hand-synced S323 (semver, release branches, Genesis). Regenerate: `bash spells/distill-gists.sh versioning`
+> Source: `RaBbLE-Versioning.md` | ~2000 → ~350 tokens
+> Hand-synced S376 (Echo.Episode.Iteration). Regenerate: `bash spells/distill-gists.sh versioning`
 
-Versioning is evolutionary: thresholds are named after they are crossed.
+**The version is Echo.Episode.Iteration** (`MAJOR.MINOR.PATCH`, plain semver; `-rc.N` and `+sha` allowed).
 
-| Step (smallest first) | Meaning | Named by |
-|---|---|---|
-| Event | a commit | sha |
-| Release | a member ships a version, at its own pace | semver tag on `main`, `v0.3.1` |
-| Echo | member releases verified to work together, by a human | `echo-N` + a release record |
-| Evolution | architectural or identity shift | name |
-| Epoch | broadest era, named in hindsight | name |
+| Slot | Name | Moves when | Now |
+|---|---|---|---|
+| MAJOR | Echo (synonym: Epoch) | the next big step; Echo 0 ends at the first closed loop | 0 · Foundation |
+| MINOR | Episode, the release unit | Mark opens one at a gate he names | 1 · Genesis |
+| PATCH | Iteration | each release inside an Episode | `v0.1.1` |
 
-- **Members carry semver** (`MAJOR.MINOR.PATCH`, three numbers; `-rc.1` and `+sha` allowed). One source per member: its native manifest, or a root `VERSION` file where there is none or several. Every build reports version and commit at runtime. The five-slot string is retired.
-- **Branches:** work on `new-horizons`. Cut `release/X.Y.Z`, stabilise, pull request into `main`, tag `vX.Y.Z`, merge `main` back. `main` is stable and every commit on it is a tagged release.
-- **Genesis** (ruled S323, pending): the current state of every member released to `main` under the `genesis` tag. Genesis is Echo 1 (ruled S324), `0.1.0` for every member; Echo 2 is `0.2.0`. Versions move at gates only; between gates the work is commits, and builds tracking `new-horizons` stamp `-dev+sha` (not built yet).
-- **Release record:** `registry/releases/<name>.yml` lists each member's version and commit, so what is running can be checked and a state can be returned to.
-- **Milestone** is the planning unit: one per member in `registry/epochs/current.epoch.yml`. Episodes are retired.
-- **Coherence comes from contracts** (sCoRE API, pinned Aether and NeBuLA bundles, the entity, the palette). Break one only at an Echo boundary.
-- **Arc names are lore, not gates:** Genesis (crossed 2026-11-09), Exodus (now), then Covenant.
+- **Episode 1 Genesis** (`0.1.x`) is an invite-only, gated preview. **Episode 2 Exodus** (`0.2.x`) is the first public beta; its gate is Mark comfortable with public sign-ups. Releases have no fixed date; members plan by milestone.
+- **A bare `vX.Y.Z` is the Collective release**, recorded in `registry/releases/` (one YAML per release). Aether and NeBuLA carry that number exactly; every other member keeps its own semver (`Pocket 0.1.4`), listed in the record.
+- **Three lines per repo:** `main` (one squashed commit per release; the mains work together), `genesis/0.1.x` (rc and version tags; the Genesis lines are coherent), `new-horizons` (dev; no guarantee, tries to stay coherent). `spells/release.sh rc | seal | check`.
+- **READMEs are sourced in the Grimoire** (`RaBbLE-<Member>/README.md`), copied into members by `spells/readmes.sh`.
+- Contracts (sCoRE API, pinned bundles, entity, palette) break only at an Episode boundary.
 
-**Current position:** Epoch 0 Foundation · Evolution 0 · Echo 0.
+**Position:** `registry/current.version.yml` · Echo 0 · Episode 1 Genesis · `v0.1.1`.
 
-→ Full doc for: the release steps, the record format, what is ruled versus proposed
+→ Full doc for: release steps, the record format, how fixes reach an old line

@@ -41,7 +41,7 @@ as a side effect of importing `src/index.js`.
 <html>
 <head>
   <title>RaBbLE Page</title>
-  <link rel="stylesheet" href="https://aether.joinrabble.world/v0.0.0/aether.min.css">
+  <link rel="stylesheet" href="https://aether.joinrabble.world/v0.1.1/aether.min.css">
 </head>
 <body>
   <!-- Three.js loads by itself for nimbus's 3D mode -->
@@ -298,10 +298,12 @@ higher counts, not raising the Canvas2D cap.
 
 ---
 
-## Five-Es Versioning
+## Versioning
 
-- **Pre-Episode-1:** `v0.0.0.0` → CDN path `nebula.joinrabble.world/v0.0.0/`
-- **After Episode-1 airs:** `v0.0.0.1` → CDN path `nebula.joinrabble.world/v0.0.0.1/`
+NeBuLA is in lockstep with Aether: its version equals the Collective release (`RaBbLE-Versioning.md`).
+
+- **Current release:** `v0.1.1` (Episode 1 · Genesis), released on `main`. CDN path `nebula.joinrabble.world/v0.1.1/`; the CDN serves `v0.1.0` and `v0.1.1-rc.1` (World prod loads the rc) until the v0.1.1 deploy runs.
+- **Next Episode:** `v0.2.0` (Exodus, the first public beta).
 
 Always pin to a specific version in production.
 

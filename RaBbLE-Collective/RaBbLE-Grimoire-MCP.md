@@ -5,7 +5,7 @@ spark ~ collective >> grimoire MCP concept seeded // %MCP_CONCEPT%
 ```
 
 > **Status:** Concept / pre-build. Started S139 (2026-06-20). Architect: Mark.
-> **Lineage:** Evolves the deferred *Grimoire MCP* item in `RaBbLE-Agent/RaBbLE-Post-EP1-Roadmap.md` (Echo 1 substrate, #1) and the `log/DECISIONS.md` entry "Grimoire MCP — deferred to Echo 1." This doc moves it from *motivation captured* to *concept scoped* — and proposes a **hosting decision that supersedes the earlier "Home: sCoRE" assumption** (see §7).
+> **Lineage:** Evolves the deferred *Grimoire MCP* item in `RaBbLE-Agent/RaBbLE-Post-EP1-Roadmap.md` (Exodus substrate, #1) and the `log/DECISIONS.md` entry "Grimoire MCP — deferred to Echo 1." This doc moves it from *motivation captured* to *concept scoped* — and proposes a **hosting decision that supersedes the earlier "Home: sCoRE" assumption** (see §7).
 > **Precursor (already live):** sCoRE's `fetch_grimoire` HTTP tool — `RaBbLE-sCoRE/RaBbLE-sCoRE-Grimoire-API.md`. The MCP generalizes that one tool into a standard, surface-agnostic interface.
 
 ---
@@ -49,12 +49,12 @@ A dedicated Worker keeps the MCP **independent of sCoRE's Python service** (Rend
 | `grimoire_fetch(path)` | Return one document by repo path (e.g. `RaBbLE-Agent/RaBbLE-Identity.md`) |
 | `grimoire_gist(slug)` | Return a distilled gist by slug (`identity`, `roadmap`, …) — fast/cheap context |
 | `grimoire_list(section?)` | Browse the doc tree / a section (mirrors `INDEX.md`) |
-| `grimoire_status()` | Current epoch/episode, open blockers, `## LATEST` session state |
+| `grimoire_status()` | Current version, open blockers, `## LATEST` session state |
 
 ### Resources (client-attachable context)
 - `grimoire://index` — the live `INDEX.md`
 - `grimoire://gist/{slug}` — each distilled gist
-- `grimoire://registry/epoch` — `current.epoch.yml`
+- `grimoire://registry/version` — `registry/current.version.yml`
 - `grimoire://doc/{path}` — any canonical doc
 
 ### Prompts (optional, later)
@@ -66,7 +66,7 @@ Start with `grimoire_fetch` + `grimoire_gist` + `grimoire_list` (trivial over th
 
 The Worker serves from a **build artifact of the Grimoire repo**, not the live working tree:
 
-- A deploy step (`spells/cast-grimoire-mcp.sh`, to be written) packages the canonical `*.md` + registry YAML into the Worker **as bundled static assets** and `wrangler deploy`s. **P0 needs no R2 / persistent storage** — the corpus ships inside the Worker, consistent with the rest of the EP1 stack (no R2 yet). A KV/D1/Vectorize index only enters at P1 (search), if/when it's worth it.
+- A deploy step (`spells/cast-grimoire-mcp.sh`, to be written) packages the canonical `*.md` + registry YAML into the Worker **as bundled static assets** and `wrangler deploy`s. **P0 needs no R2 / persistent storage** — the corpus ships inside the Worker, consistent with the rest of the Genesis stack (no R2 yet). A KV/D1/Vectorize index only enters at P1 (search), if/when it's worth it.
 - Freshness = "as of last deploy." Acceptable for read-first; a post-merge GitHub Action on `main` keeps it current automatically (ties into `RaBbLE-CICD-Plan.md`).
 - This reuses the existing gist-sync discipline (`RaBbLE-sCoRE-Grimoire-API.md`) and generalizes it from 9 gists to the full corpus.
 
@@ -74,7 +74,7 @@ The Worker serves from a **build artifact of the Grimoire repo**, not the live w
 
 | Phase | Scope | Notes |
 |---|---|---|
-| **P0 — Read slice** | `grimoire_fetch` / `grimoire_gist` / `grimoire_list` over existing assets; deploy to `grimoire.joinrabble.world`; attach to Claude web + Code | The buildable, Echo-1-ready minimum. Supersedes the manual KB-upload workflow. |
+| **P0 — Read slice** | `grimoire_fetch` / `grimoire_gist` / `grimoire_list` over existing assets; deploy to `grimoire.joinrabble.world`; attach to Claude web + Code | The buildable, Exodus-ready minimum. Supersedes the manual KB-upload workflow. |
 | **P1 — Search** | `grimoire_search` over the full corpus | Start with a built index (lunr-style / FTS over D1); upgrade to embeddings (Vectorize) if recall warrants. `grimoire_status` lands here. |
 | **P2 — Write-back (Learning Loop)** | Controlled, authenticated mutation tools so agents/sCoRE can *propose* patterns back into the Grimoire | This is the **Grimoire Learning Loop** (Post-EP1 #4). Write path needs auth + review (PR-style, never silent edits) — design alongside, build last. |
 
@@ -84,7 +84,7 @@ P0/P1 are read-only and public-safe. P2 is where the Grimoire becomes the behavi
 
 1. **Hosting home — supersede "Home: sCoRE"?** This doc recommends a **dedicated Grimoire CF Worker** at `grimoire.joinrabble.world`, with sCoRE as a consumer. The prior roadmap/decision said the MCP's home is sCoRE. *Recommendation: adopt the dedicated Worker; update the Post-EP1 roadmap + DECISIONS to match.* ← needs Mark's confirm.
 2. **Auth posture for reads.** Public (anyone can read the source-available Grimoire — consistent with the **Sovereign Accord** license) vs. token-gated. *Recommendation: public read; the Grimoire is meant to be read.*
-3. **Timing vs. EP1.** Roadmap puts this at Echo 1. P0 is small enough to pull forward *after* the EP1 air gate without competing for the critical path. Confirm it stays post-EP1.
+3. **Timing vs. Genesis.** Roadmap puts this at Exodus. P0 is small enough to pull forward *after* the Genesis gate without competing for the critical path. Confirm it stays post-Genesis.
 4. **Search backend.** D1 full-text first vs. Vectorize embeddings from the start. *Recommendation: FTS first, embeddings only if recall is poor.*
 5. **Write-back governance (P2).** PR-proposal model (agent opens a branch/PR the human seals) vs. direct authenticated writes. *Recommendation: PR-proposal — preserves the episode-signing / human-sealed-canon discipline.*
 

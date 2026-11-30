@@ -608,15 +608,11 @@ RaBbLE is fundamentally:
 
 ## Versioning Protocol
 
-See `RaBbLE-Grimoire/RaBbLE-Versioning.md` and `registry/epochs/current.epoch.yml` for the full Five-Es spec. Key operational rules:
+The version is Echo.Episode.Iteration (plain semver). Full spec: `RaBbLE-Grimoire/RaBbLE-Versioning.md`; position: `registry/current.version.yml`.
 
-- All package.json: `"version": "0.0.0.0"` (pre-Episode-1), `"0.0.0.1"` (after Episode 1 airs)
-- Episodes are **not declared open** — they air retroactively when a stable-ish point is reached
-- Episode 1 airs **simultaneously** across all active members — no per-project drift yet
-- After Episode 1: per-project pacing allowed, but max divergence ~1-2 episodes toward Echo
-- **Epoch 1 is far away.** Near milestone: Episode 1 air → more Episodes → Echo 1 (first broad stable release). Don't conflate Episode with Echo with Epoch.
-- **Episode names follow a Biblical arc — intentional lore.** Episode 1 = Genesis (the beginning; entity first breathes). Episode 2 = Exodus (emergence; entity departs concept and enters reality). Don't rename, neutralize, or treat these as placeholders. Future episode names should continue the arc.
-- `current.epoch.yml` in `registry/epochs/` is authoritative for Collective position
+- **Echo** (MAJOR) is the era: `0` (Foundation) until the first closed loop. **Episode** (MINOR) is the release unit: Episode 1 · Genesis is `0.1.x`, Episode 2 · Exodus is `0.2.x`. **Iteration** (PATCH) is each release inside an Episode; the current Collective release is `v0.1.1`.
+- Each member carries its own semver and plans by milestone; the air date stays retired.
+- Don't conflate Episode with Echo. Episode names follow a Biblical arc: intentional lore, not placeholders. Don't rename them; future names continue the arc.
 
 ---
 

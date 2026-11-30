@@ -2,6 +2,8 @@
 
 Status (S372, 2026-11-29): **W1 and W4 built, D4 done; next W2.** Cold start: `log/handoffs/HANDOFF-S372-Versioning-W2-Release-Spell.md`. Earlier (S370): plan fully ruled (D1 to D8). Versions are three numbers, MAJOR reserved. Mark: "v0.1.x for the whole Collective as Ep1 Genesis". Nothing built. Evidence and the full audit: `/tmp/rabble-crew/versioning-audit.md` (not durable; the findings that matter are copied into section 1 below).
 
+> **S376 (Mark, 2026-11-29):** the version is **Echo.Episode.Iteration**; Echo and Epoch are synonyms (replaces D1 below); the five-step ladder is retired; the position file is `registry/current.version.yml`; member READMEs are sourced in the Grimoire. W5 (docs) was done in S376. The live spec is `RaBbLE-Versioning.md`; this plan is the record of how it got there. `log/DECISIONS.md`, S376.
+
 ## Rulings (Mark, 2026-11-29)
 
 - **Episodes return as lineage lines.** An Episode is a version line: Episode 1 Genesis is `0.1.x`, Episode 2 Exodus is `0.2.x`. What S318/S322 retired stays retired: no air date, no simultaneous air checklist, no Episode as a planning unit. Members still plan by milestone.

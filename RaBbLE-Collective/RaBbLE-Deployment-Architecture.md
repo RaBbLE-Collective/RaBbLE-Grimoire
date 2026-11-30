@@ -22,7 +22,7 @@ The canonical list of what lives where. All on the Cloudflare-managed `joinrabbl
 | `grimoire.joinrabble.world` | **Grimoire MCP** — live read interface for agents | Concept (S139) → `RaBbLE-Grimoire-MCP.md` |
 | `shop.joinrabble.world` | **Shop** — merch / sticker drops | Concept (S139) → `RaBbLE-Shop.md` |
 
-> **EP1 storage reality:** no R2, no persistent storage. Each member's assets are **bundled into its own Worker** and served per-subdomain; versioning is by path (`/v0.0.0.1-rc.1/…`), bumped on deploy. A dedicated unified `cdn.joinrabble.world` on R2 was considered as a future target and is **cancelled** — per-member subdomains (`aether.joinrabble.world`, `nebula.joinrabble.world`, as shown in the Subdomain Map above) are the permanent canonical CDN hosts. The R2/`cdn.` references in the "Production," "CDN Distribution Strategy," and "Cloudflare Configuration" sections below describe that abandoned design, not the current or future EP1 setup — retained for historical reference only; needs a fuller rewrite (follow-up).
+> **Genesis storage reality:** no R2, no persistent storage. Each member's assets are **bundled into its own Worker** and served per-subdomain; versioning is by path (`/v0.1.1/…`), bumped on deploy. A dedicated unified `cdn.joinrabble.world` on R2 was considered as a future target and is **cancelled** — per-member subdomains (`aether.joinrabble.world`, `nebula.joinrabble.world`, as shown in the Subdomain Map above) are the permanent canonical CDN hosts. The R2/`cdn.` references in the "Production," "CDN Distribution Strategy," and "Cloudflare Configuration" sections below describe that abandoned design, not the current or future Genesis setup — retained for historical reference only; needs a fuller rewrite (follow-up).
 
 ---
 
@@ -57,15 +57,15 @@ The canonical list of what lives where. All on the Cloudflare-managed `joinrabbl
 
 ### Staging / Preview (dev.joinrabble.world) — *concept, S139*
 
-**Purpose:** A real hosted surface for pre-release experiments — see a change live, on the network, before it touches `joinrabble.world`. Closes the gap between "works on localhost" and "shipped to the public." Also the home for **experiments** that aren't on the EP1 critical path (new NeBuLA surfaces, page prototypes, RC builds) without polluting prod.
+**Purpose:** A real hosted surface for pre-release experiments — see a change live, on the network, before it touches `joinrabble.world`. Closes the gap between "works on localhost" and "shipped to the public." Also the home for **experiments** that aren't on the Genesis critical path (new NeBuLA surfaces, page prototypes, RC builds) without polluting prod.
 
 > Canonizes a name already used in member docs (`RaBbLE-Aether-Build-CDN.md`, `RaBbLE-World-Architecture.md`) and supersedes the older `staging.joinrabble.world` placeholder in `RaBbLE-Cloudflare-Integration.md`. **`dev.` is the canonical staging subdomain.**
 
 **Serving:**
 - `World:` https://dev.joinrabble.world/ — World deployed to a `world-dev` Worker (Cloudflare environment / preview), separate from the prod Worker.
-- `Aether/NeBuLA:` from their existing per-member subdomains (`aether.joinrabble.world`, `nebula.joinrabble.world`). Bundles are versioned by path, so staging can pin a release-candidate version (e.g. `aether.joinrabble.world/v0.0.0.1-rc.1/aether.min.css`) while prod stays on the shipped version — no separate staging bundle host needed.
+- `Aether/NeBuLA:` from their existing per-member subdomains (`aether.joinrabble.world`, `nebula.joinrabble.world`). Bundles are versioned by path, so staging can pin a release-candidate version (e.g. `aether.joinrabble.world/v0.1.1/aether.min.css`) while prod stays on the shipped version — no separate staging bundle host needed.
 
-**Mechanism:** a `dev` (preview) environment block in the World `wrangler.jsonc` with route `dev.joinrabble.world/*`, deployed via `wrangler deploy --env dev`. No R2 / persistent storage required — staging is just another Worker (consistent with the EP1 no-R2 setup above).
+**Mechanism:** a `dev` (preview) environment block in the World `wrangler.jsonc` with route `dev.joinrabble.world/*`, deployed via `wrangler deploy --env dev`. No R2 / persistent storage required — staging is just another Worker (consistent with the Genesis no-R2 setup above).
 
 **Configuration:**
 - Not minified / sourcemaps on; analytics off or flagged as non-prod.
@@ -73,7 +73,7 @@ The canonical list of what lives where. All on the Cloudflare-managed `joinrabbl
 - `noindex` — never indexed by search engines.
 
 **When to use:**
-- Validate a release candidate end-to-end before the episode air.
+- Validate a release candidate end-to-end before a release.
 - Host an experiment or prototype for review without a prod deploy.
 - Share a work-in-progress link without exposing it on the front door.
 
@@ -99,7 +99,7 @@ The canonical list of what lives where. All on the Cloudflare-managed `joinrabbl
 
 **Deployment pipeline:**
 1. Commit changes to Aether / NeBuLA on their respective branches
-2. Tag git commit with Five-Es version (e.g., `v0.0.0.0`)
+2. Tag git commit with the release version (e.g., `v0.1.1`, see `RaBbLE-Versioning.md`)
 3. Run `npm run build` → produces minified `dist/aether.min.css` or `dist/nebula.iife.js`
 4. Run `spells/cast-aether.sh` (for Aether) or equivalent → publishes to CDN
 5. CDN routes requests to R2 bucket (or KV storage) based on path + version
@@ -114,13 +114,13 @@ The canonical list of what lives where. All on the Cloudflare-managed `joinrabbl
 **When to use:**
 - Ready for public use
 - All testing complete
-- Episode air ready
+- Ready for release
 
 **Versioning:**
-- Pre-Episode-1: `v0.0.0.0` (Epoch 0, Evolution 0, Echo 0, Episode 0)
-- Post-Episode-1 air: `v0.0.0.1` (all three members tagged simultaneously)
-- New releases increment Episode or Event level only
-- See `RaBbLE-Versioning.md` for full Five-Es spec
+- Version scheme: Echo.Episode.Iteration (`RaBbLE-Versioning.md`)
+- Genesis (Episode 1): `0.1.x`; current Collective release `v0.1.1`
+- Each release inside an Episode increments the Iteration (PATCH)
+- Exodus (Episode 2) opens `0.2.x`
 
 ---
 
@@ -272,13 +272,13 @@ See `wrangler.jsonc` template below for example environment-specific setup.
 
 4. **Tag release in git:**
    ```bash
-   git tag -a v0.0.0.0 -m "Episode 1 pre-air release"
-   git push origin v0.0.0.0
+   git tag -a v0.1.1 -m "Genesis release v0.1.1"
+   git push origin v0.1.1
    ```
 
 5. **Log deployment in Grimoire:**
    ```
-   echo "v0.0.0.0 deployed to production" >> RaBbLE-Grimoire/log/DEPLOYMENT-LOG.md
+   echo "v0.1.1 deployed to production" >> RaBbLE-Grimoire/log/DEPLOYMENT-LOG.md
    ```
 
 ---
@@ -324,7 +324,7 @@ Then open http://localhost:8000/index.html and navigate to pages.
 <script src="http://localhost:8000/nebula/v0.0.0.0/nebula.iife.js"></script>
 
 <!-- In prod, use public CDN -->
-<!-- <link rel="stylesheet" href="https://aether.joinrabble.world/v0.0.0.0/aether.min.css"> -->
+<!-- <link rel="stylesheet" href="https://aether.joinrabble.world/v0.1.1/aether.min.css"> -->
 ```
 
 Or use a simple templating approach: environment variable injected at build time.

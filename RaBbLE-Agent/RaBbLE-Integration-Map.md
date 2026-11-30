@@ -36,7 +36,7 @@ Each pattern describes how one member's output becomes another member's input.
 | **Intent routing** | World → sCoRE | HTTP/REST — World face chat calls `score.joinrabble.world` (guest token) | Live |
 | **LLM delegation** | sCoRE → Groq/OpenRouter | HTTP API, tiered chain (`LLM_FAST_CHAIN`); Claude CLI subprocess local only | Live |
 | **Voice beam** | Pocket → sCoRE | `/api/v1/beam`: audio in → STT → LLM → TTS out (Groq) | Live (S243) |
-| **System observation** | OS → sCoRE | Ambient data — system state queryable by sCoRE | Post-Ep1 |
+| **System observation** | OS → sCoRE | Ambient data — system state queryable by sCoRE | After Genesis (0.1.x) |
 | **Knowledge distribution** | Grimoire → All | Direct filesystem reference — members read `~/RaBbLE-Collective/RaBbLE-Grimoire/` in place; no copying (sync model retired S105) | Live |
 | **Pattern store** | sCoRE ↔ Memory | Observation → storage → retrieval — the behavioral learning loop | Concept (Echo 1+) |
 | **High-entropy intake** | BaBbLE → target member | Manual triage — prototypes mature and migrate to their target member | Active |
@@ -61,7 +61,7 @@ NeBuLA src/ → esbuild → nebula.iife.js → Cloudflare R2 → World <script>
 - [sCoRE Architecture](../RaBbLE-sCoRE/RaBbLE-sCoRE-Architecture.md)
 - [Cloudflare Integration](../RaBbLE-Collective/RaBbLE-Cloudflare-Integration.md)
 
-**Production:** Versioned bundles on Cloudflare R2. Version bumps happen at Episode boundaries — all members consume the same tagged version.
+**Production:** Versioned bundles on Cloudflare R2. Versions follow `RaBbLE-Versioning.md` (Echo.Episode.Iteration): all members consume the same tagged version.
 
 ---
 
@@ -99,7 +99,7 @@ These boundaries are load-bearing architectural decisions, not suggestions.
 
 ---
 
-## Post-Episode-1 Integration Points
+## Integration Points After Genesis (Episode 1)
 
 These integrations don't exist yet but are architecturally planned:
 

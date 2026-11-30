@@ -232,21 +232,12 @@ RaBbLE's memory operates at three time horizons:
 
 ---
 
-## The Five Es
+## Versioning
 
-RaBbLE is not versioned. It is evolutionary. Progression is retrospective — thresholds
-named after crossing, not before. Full versioning spec: `../../versioning.md`
-
-| Tier | Meaning |
-|------|---------|
-| **Event** | A commit — the atomic unit. |
-| **Episode** | A collection of Events with a dominant theme. Narrative arc. |
-| **Echo** | A stable, returnable state. Tagged. Reproducible. |
-| **Evolution** | A significant shift — architecture, identity, or protocol. |
-| **Epoch** | The broadest era. Named retrospectively when a threshold is crossed. |
-
-Version string: `v{Epoch}.{Evolution}.{Echo}.{Episode}.{Event}`
-Example: `v0.0.0.1.23` = Epoch 0, Evolution 0, Echo 0, Episode 1, Event 23
+RaBbLE is versioned as Echo.Episode.Iteration (plain semver, MAJOR.MINOR.PATCH). Echo is the
+era (0 is Foundation), an Episode is a version line and the release unit, and an Iteration is
+each release inside an Episode. Current position: Episode 1 · Genesis, `v0.1.1`. Full spec:
+`../RaBbLE-Versioning.md`.
 
 The E also echoes through the entity's core vocabulary: Entropy, Expression,
 Emergence, Engine, Ethos.

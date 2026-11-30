@@ -6,7 +6,7 @@ spark ~ grimoire >> the strange ideas live here before they become members // %S
 
 > **What this is:** Canonical speculation layer — differentiation surface, novel product ideas, and open provocations. Ideas range from near-term actionable to far-future. Not all of these should be built. They should be *known* and available to every planning agent.
 >
-> **Status:** Living draft — Epoch 0 · Evolution 0 · authored S[2026-06-18]
+> **Status:** Living draft — Echo 0 · authored S[2026-06-18]
 > **Related:** [RaBbLE-PRD](../RaBbLE/RaBbLE-PRD.md) · [RaBbLE-Income-Model](../RaBbLE-Collective/RaBbLE-Income-Model.md) · [RaBbLE-Social-and-Aesthetic](../RaBbLE-Collective/RaBbLE-Social-and-Aesthetic.md) · [RaBbLE-Vision-Arc](../RaBbLE/RaBbLE-Vision-Arc.md) · [GTM Content Strategy](../RaBbLE-Collective/RaBbLE-GTM-Content-Strategy.md)
 >
 > **Do not:** treat this as a committed roadmap. These are ideas with potential, not deliverables with dates.

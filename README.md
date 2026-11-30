@@ -7,7 +7,7 @@
 <p align="center">The memory of the Collective</p>
 
 <p align="center">
-  <img src="assets/badges/version-0.1.1.svg" alt="Version v0.1.1">
+  <img src="assets/badges/version-0.1.0.svg" alt="Version v0.1.0">
   <img src="assets/badges/role.svg" alt="Role: knowledge + spells">
   <img src="assets/badges/license.svg" alt="License: Sovereign Accord">
 </p>

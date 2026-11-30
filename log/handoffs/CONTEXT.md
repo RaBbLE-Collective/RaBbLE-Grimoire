@@ -12,7 +12,8 @@ New handoffs carry a `## Wards` section, each ward reported as holds, broken or 
 
 ## Active (pending implementation)
 
-- `HANDOFF-S372-Versioning-W2-Release-Spell.md`: **start here** for versioning: W1 and W4 done, World main is two commits, hosting-privacy question for Mark (B-47), then W2 `release.sh`.
+- `HANDOFF-S373-CICD-Sealing-Identity-Session.md`: **start here** for the CI/CD session: CDN `v0.1.1`, sealing as RaBbLE-Dev, quieter Claude traces in public refs.
+- `HANDOFF-S372-Versioning-W2-Release-Spell.md`: versioning (W1, W2, W3, W4 done S373; W5 and W8 remain): W1 and W4 done, World main is two commits, hosting-privacy question for Mark (B-47), then W2 `release.sh`.
 - `HANDOFF-S368-P2-Pulse-Log.md`: **start here** for P2, the Pulse log (murmurs, ripples, WhimPuLsEs): step 0 checks P1's open ward, then questions for Mark before any build.
 - `HANDOFF-S366-P1-Wards.md`: Wards (P1 of the prior-art spec) landed S368; one ward left: a cold reader learns wards from the Methodology section and template alone. Gists step is B-46.
 - `HANDOFF-S363-Deck-Parity-Portal.md`: Deck parity findings, portal slice 1 next.
