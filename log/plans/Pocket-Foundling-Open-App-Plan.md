@@ -1,5 +1,8 @@
 # Foundling: the Pocket app on the open SDK (Apache-2.0 later)
 
+> **No lawyer review (Mark, ruled 2026-11-05, restated S376):** none will occur. Read every "lawyer" step below as Mark's own due diligence.
+
+
 > Status: DRAFT v0.2, 2026-11-03 (S308). Mark's direction: an open app on the SDK, the Apache-2.0 counterpart of RaBbLE. **Rulings (Mark, S308):** the app is **Foundling** (internal name; a lore word, not cleared as a public name, see `Pocket-Release-Entities-Companion-Plan.md`, so D3 stays open); **hold off on licensing: everything stays Sovereign Accord (SA) for now, the Apache split comes later**; SDK files are SA but marked as transitioning so we know which will flip (convention below). Licence rulings elsewhere remain working assumptions until the lawyer reads them (`Pocket-Open-SDK-App-Separation-Plan.md`). Nothing here is published.
 > Code: RaBbLE-Pocket branch `open-entity-default`, commit `10df613` (branched from `tap-to-talk`; not pushed).
 

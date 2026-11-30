@@ -12,7 +12,7 @@ It:
   • tees every chat turn (you + RaBbLE) to a transcript on disk for logging/review.
 
 Env:
-  RENDER_URL    upstream backend       (default https://rabble-score-x7qq.onrender.com)
+  RENDER_URL    upstream backend       (default https://score.joinrabble.world, the public proxy; the Render origin is private, B-47)
   BRIDGE_PORT   listen port            (default 8000)
   DEMO_ACCOUNT  path to demo_account.json holding {"api_key": ...}
   CHAT_LOG_DIR  transcript dir         (default ~/RaBbLE-Collective/RaBbLE-sCoRE/chats)
@@ -22,7 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from datetime import datetime
 
-RENDER       = os.environ.get("RENDER_URL", "https://rabble-score-x7qq.onrender.com").rstrip("/")
+RENDER       = os.environ.get("RENDER_URL", "https://score.joinrabble.world").rstrip("/")
 PORT         = int(os.environ.get("BRIDGE_PORT", "8000"))
 LOG_DIR      = Path(os.environ.get("CHAT_LOG_DIR", str(Path.home() / "RaBbLE-Collective" / "RaBbLE-sCoRE" / "chats")))
 DEMO_ACCOUNT = os.environ.get("DEMO_ACCOUNT", "")

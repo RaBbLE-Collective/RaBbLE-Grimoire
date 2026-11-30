@@ -33,6 +33,8 @@ intent: >
   Establish the coordination layer, the identity, the visual system and a public
   door. Expression first: a face, a voice, a substrate.
 
+echo_next_gate: "the first closed loop (exit_condition below); Echo 1 opens when it works"  # ruled S376
+
 exit_condition: >
   Echo 0 ends at the first closed loop: with the laptop offline, RaBbLE observes
   something, stores it, recalls it and expresses it. Named in hindsight.
@@ -55,7 +57,7 @@ focus:
     status: "v0.1.0 on main (S373); S376 drift sweep and README source move in progress"
   RaBbLE-sCoRE:
     milestone: "Accounts: a visitor can become a user (log/plans/Accounts-Formalization-Scope.md)"
-    status: "LIVE score.joinrabble.world: guest chat SSE, Groq chain, /api/v1/beam; rabble Rust TUI; no user accounts yet"
+    status: "LIVE: guest chat, /api/v1/beam; invite-gated accounts live since S346 (Architect, entity accounts); metering and limits, Pockets pair to accounts (S347); Collective MCP with OAuth sign-in (S365); rabble Rust TUI; account mail (Resend) not set up yet"
   RaBbLE-World:
     milestone: "Sign-in door on joinrabble.world, wired to sCoRE accounts"
     status: "prod deploys from main (S318); five-beat entity face"
@@ -69,8 +71,8 @@ focus:
     milestone: "Genesis 0.1.x: bootstrap and Kickstart paths documented and tested; by Exodus (0.2.x): an actual installer (log/plans/OS-Installer-Scope-Genesis-to-Echo1.md)"
     status: "daily driver; VM install S236, bare metal S238; audit S318: 1 critical, 10 high open"
   RaBbLE-Pocket:
-    milestone: "0.1.4 verified on hardware; Deck UI usability"
-    status: "0.1.4 on R2 for four targets, not run on hardware (S362); renderer commented, machine code unchanged (S364); B-22, B-27, B-28 open"
+    milestone: "Deck UI usability"
+    status: "firmware 0.1.4 on R2 for four targets and running on both Waveshare boards, 1.75-B and 1.75-C (Mark, S376); renderer commented, machine code unchanged (S364); B-22, B-27, B-28 open"
   RaBbLE-ScRiBbLE:
     milestone: "none set"
     status: "LIVE scribble.joinrabble.world: note PWA v1, local-only"

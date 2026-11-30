@@ -18,7 +18,7 @@
 | Versioning spec (`RaBbLE-Versioning.md`) | Stable — Five Es locked |
 | Milestones (`registry/epochs/current.epoch.yml`) | One milestone and status per member; Episodes retired S322 (`RaBbLE-Versioning.md`) |
 | `log/EP1-AIR-CHECKLIST.md` | RETIRED S322: historical gate table for the old Episode 1 air model |
-| RaBbLE-sCoRE docs | Architecture + Roadmap present. DataCrawler RFC added. **LLM endpoint LIVE on Render** (`rabble-score-x7qq.onrender.com`, S106); local AI layer (Groq/OpenRouter/NVIDIA NIM) documented. Railway superseded. |
+| RaBbLE-sCoRE docs | Architecture + Roadmap present. DataCrawler RFC added. **LLM endpoint LIVE on Render** (`<render-origin>`, S106); local AI layer (Groq/OpenRouter/NVIDIA NIM) documented. Railway superseded. |
 | Grimoire MCP (`RaBbLE-Collective/RaBbLE-Grimoire-MCP.md`) | **Concept (S139)** — read-first remote MCP at `grimoire.joinrabble.world` (CF Worker); awaiting Mark on hosting/timing decisions (§7). Post-EP1. |
 | RaBbLE-World | **Active** — dev serves the S235 five-beat face ("wake RaBbLE" → boot → live sCoRE chat → Summon → Enter); prod deploys from `main` at the air merge. Roadmap: `RaBbLE-World/RaBbLE-World-Roadmap.md` |
 | World face | **Active** — S234 Entity-Face plan (`log/plans/EP1-Entity-Face-Plan.md`) superseded the S203 face and the S190 passage (both in the Chrysalis reliquary): five beats around `<rabble-entity backend="alive">`, live on dev, G10 sign-off pending |

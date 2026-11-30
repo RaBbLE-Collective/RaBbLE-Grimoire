@@ -1,5 +1,8 @@
 # Pocket Release, Entity-Transplant and Desktop Companion: Plan
 
+> **No lawyer review (Mark, ruled 2026-11-05, restated S376):** none will occur. Read every "lawyer" step below as Mark's own due diligence.
+
+
 ```
 spark ~ pocket/release >> releasable firmware, Entity-transplant, desktop installer, dad's WillowClone first // %S288_E0%
 ```

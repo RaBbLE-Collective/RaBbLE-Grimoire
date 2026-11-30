@@ -10,7 +10,7 @@
 
 ---
 
-### 003 — 2026-06-15 · **LIVE on Render** (anonymous /api/v1/chat, SSE) · https://rabble-score-x7qq.onrender.com
+### 003 — 2026-06-15 · **LIVE on Render** (anonymous /api/v1/chat, SSE) · <render-origin>
 
 **Prompt:** You are now live on Render. In one sentence: how does it feel to be reachable?
 

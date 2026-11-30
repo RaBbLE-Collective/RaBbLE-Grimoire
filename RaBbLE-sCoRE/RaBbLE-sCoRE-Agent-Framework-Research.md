@@ -19,7 +19,7 @@ ingest ~ sCoRE >> orchestration substrate defined // %EPOCH_0_ECHO_0_EP1%
 
 sCoRE is the LLM orchestration and reasoning layer of the RaBbLE Collective. It is not an AI assistant — it is the coordination substrate through which RaBbLE perceives, reasons, and acts across its member environments. sCoRE routes intent to the appropriate LLM tier, manages chain fallthrough, enforces provider policy, and will grow to coordinate agent execution across Collective members.
 
-**Current deployment:** Live on Render at `https://rabble-score-x7qq.onrender.com` (Python FastAPI)
+**Current deployment:** Live on Render at `<render-origin>` (Python FastAPI)
 
 **LLM chain configuration (current):**
 - Fast: `groq:llama-3.1-8b-instant` + OR free fallback

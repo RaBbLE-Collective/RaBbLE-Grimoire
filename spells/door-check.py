@@ -22,7 +22,7 @@ RETIRED = [
     # "Episode N" is true again; only the old EP1 shorthand and air-date talk stay retired.
     (r"\bEP1\b|\bEp1\b|Episode [IVX]+\b|air date|air checklist", "EP1/air dates retired: say Episode 1 Genesis (0.1.x)"),
     # Versioning vocabulary retired by S370 and S376 (Echo.Episode.Iteration).
-    (r"\bEcho [0-9]+:|Echo 0: Establishing|Evolution 0|Epoch\.Evolution\.Echo|version_collective|\barc_next\b|\barc_crossed\b|five-slot|Five-Es|five Es",
+    (r"Echo 0: Establishing|Evolution 0|Epoch\.Evolution\.Echo|version_collective|\barc_next\b|\barc_crossed\b|five-slot|Five-Es|five Es",
      "retired versioning words (S376): the version is Echo.Episode.Iteration"),
     (r"registry/epochs/|current\.epoch\.yml", "moved S376: registry/current.version.yml"),
     (r"CDN rc\.\d|v0\.0\.0\.1-rc", "CDN is at v0.1.0"),

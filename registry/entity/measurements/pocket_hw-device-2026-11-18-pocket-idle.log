@@ -77,7 +77,7 @@ I (972) esp_psram: Reserving pool of 32K of internal memory for DMA/internal all
 I (972) main_task: Calling app_main()
 I (974) main_task: Returned from app_main()
 I (974) rabble: board: Waveshare ESP32-S3-Touch-AMOLED-1.75-B
-I (990) settings: volume 40, mic 30 dB, brightness 100%, sleep 120s, off 45s, wifi on, beam wss://rabble-score-x7qq.onrender.com/api/v1/beam, token set
+I (990) settings: volume 40, mic 30 dB, brightness 100%, sleep 120s, off 45s, wifi on, beam <render-origin>/api/v1/beam, token set
 I (999) rabble_axp2101: ready (key irqs on)
 I (1002) rabble_pcf85063: init OK (CTRL1=0x00)
 I (1006) rabble_qmi8658: QMI8658 ready: accelerometer +-4 g, gyro +-2048 dps, 125 Hz

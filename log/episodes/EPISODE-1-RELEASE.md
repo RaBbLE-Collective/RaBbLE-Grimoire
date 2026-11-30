@@ -14,7 +14,7 @@ transcribe ~ grimoire >> Episode 1 airs: the entity first breathes // %EP1_GENES
 > finalize this file (fill the verification table, drop this notice) at the moment of air.
 >
 > **Platform correction (S129):** sCoRE deploys to **Render**, not Railway — every "Railway"
-> reference below is superseded. Live: `https://rabble-score-x7qq.onrender.com` (S106).
+> reference below is superseded. Live: `<render-origin>` (S106).
 > World is live at `joinrabble.world` (S120). Open EP1-gate blockers: `log/BLOCKERS.md`.
 
 ---
@@ -44,7 +44,7 @@ end-to-end loop, all the way through. That was the rule; this is the slice.
 From `registry/epochs/current.epoch.yml`:
 
 - [x] **sCoRE chat works end-to-end locally** — DONE, S56d. First live message: entity responded in persona, read session context, named blockers.
-- [x] **sCoRE deployed to Render (production-ready)** — DONE, S106. `https://rabble-score-x7qq.onrender.com` (was planned for Railway; pivoted to Render).
+- [x] **sCoRE deployed to Render (production-ready)** — DONE, S106. `<render-origin>` (was planned for Railway; pivoted to Render).
 - [x] **RaBbLE-World deployed to production** (`joinrabble.world`) — DONE, S120. Returns HTTP 200. *Remaining EP1 work: guest/invite chat path — see EP1-AIR-CHECKLIST G4.*
 - [ ] **RaBbLE-OS VM bootstrap verified** (fresh Fedora 43 VM → boots → reaches World) — `<OS VM verification — pending>`
 - [ ] **All repos tagged `episode-1-v0.0.0.1`** — after all three deploys confirm. `<tag confirmation — pending>`
@@ -56,7 +56,7 @@ From `registry/epochs/current.epoch.yml`:
 
 ## What Shipped
 
-- **sCoRE** — multi-provider chat engine (claude_code subprocess → local_llm → Groq → OpenRouter fallback chain), SSE streaming, entity persona injection. Local since S56d; production on **Render** at `https://rabble-score-x7qq.onrender.com` (S106).
+- **sCoRE** — multi-provider chat engine (claude_code subprocess → local_llm → Groq → OpenRouter fallback chain), SSE streaming, entity persona injection. Local since S56d; production on **Render** at `<render-origin>` (S106).
 - **RaBbLE-World** — joinrabble.world: landing, chat wired to sCoRE, Boot, Docs, Grimoire Graph (cosmic knowledge browser with entity eyes), 9 pages total.
 - **RaBbLE-NeBuLA** — Canvas2D entity renderer, `<rabble-entity>` web component, boot sequence; Three.js eye/portal work in Grimoire Graph.
 - **RaBbLE-Aether** — CSS design system, component library, CDN delivery via dev-serve.
@@ -131,7 +131,7 @@ Echo targeted collectively per the coherence policy in `current.epoch.yml`).
 
 | Check | Status | Evidence |
 |---|---|---|
-| sCoRE health check (Render 200) | ✅ | `https://rabble-score-x7qq.onrender.com` (S106) |
+| sCoRE health check (Render 200) | ✅ | `<render-origin>` (S106) |
 | World loads in prod (200) | ✅ | `joinrabble.world` (S120) |
 | World chat end-to-end (prod, guest path) | `<pending — G4>` | `<prod chat verification — pending>` |
 | All 9 World pages load clean | `<pending>` | `<console/404 sweep — pending>` |
@@ -152,7 +152,7 @@ Echo targeted collectively per the coherence policy in `current.epoch.yml`).
 ## LATEST — <air-date> · Session <NN> (Episode 1 airs — Genesis)
 
 **Phase:** Epoch 0 · Evolution 0 · Echo 0 · **Episode 1 aired** — v0.0.0.1.
-**Last session (S<NN>):** Episode 1 shipped: sCoRE live on **Render** (`https://rabble-score-x7qq.onrender.com`), World live at **joinrabble.world**, OS Developer-Preview VM-verified, all lockstep repos tagged `episode-1-v0.0.0.1`. Core loop public: user speaks → sCoRE responds → entity visible. Release record: `log/EPISODE-1-RELEASE.md`. Deferred to Ep2 (Exodus): Watcher, Memory member, NeBuLA state machine, World chrome.
+**Last session (S<NN>):** Episode 1 shipped: sCoRE live on **Render** (`<render-origin>`), World live at **joinrabble.world**, OS Developer-Preview VM-verified, all lockstep repos tagged `episode-1-v0.0.0.1`. Core loop public: user speaks → sCoRE responds → entity visible. Release record: `log/EPISODE-1-RELEASE.md`. Deferred to Ep2 (Exodus): Watcher, Memory member, NeBuLA state machine, World chrome.
 **Blockers:** → `log/BLOCKERS.md`. Phase 2C (Genesis authoring — Mark, in parallel).
 **Next:** Episode 2 spine — Watcher daemon (entity's first sense); observation contract; name the Memory member.
 ```
@@ -168,7 +168,7 @@ Echo targeted collectively per the coherence policy in `current.epoch.yml`).
 
 Episode 1 aired — the Collective's first synchronized release, v0.0.0.0 → v0.0.0.1.
 
-- **sCoRE → Render:** live at `https://rabble-score-x7qq.onrender.com`; health checks pass; chat end-to-end from World confirmed (<latency/TTFT note — pending>)
+- **sCoRE → Render:** live at `<render-origin>`; health checks pass; chat end-to-end from World confirmed (<latency/TTFT note — pending>)
 - **World → production:** joinrabble.world live; NeBuLA + Aether bundles built and deployed via CDN Workers; chat path wired to live sCoRE; pages verified (<verification notes — pending>)
 - **OS Developer Preview verified:** fresh Fedora 43 netinstall + KS + Ansible bootstrap → login → browser reaches joinrabble.world on generic x86_64 VM (<verification notes — pending>)
 - **Tagging:** `episode-1-v0.0.0.1` on Grimoire, sCoRE, World, NeBuLA, Aether, OS, BaBbLE

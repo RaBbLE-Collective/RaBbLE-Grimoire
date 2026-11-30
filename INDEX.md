@@ -110,7 +110,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 
 - [RaBbLE-Overview](RaBbLE/RaBbLE-Overview.md) — what the entity definition layer is and how to read it
 - **[RaBbLE-PRD](RaBbLE/RaBbLE-PRD.md)** — **vision-altitude product requirements**: positioning, personas, hosted/non-hosted duality, capability pillars.
-- **[RaBbLE-Vision-Arc](RaBbLE/RaBbLE-Vision-Arc.md)** — **Echo/Episode narrative arc.** The arc of becoming — Echo 0 (Genesis onward) through Echo 1 Sovereignty. Architecture invariants. Member sequence. Open decisions.
+- **[RaBbLE-Vision-Arc](RaBbLE/RaBbLE-Vision-Arc.md)** — **Echo/Episode narrative arc.** The arc of becoming — Echo 0 (Genesis onward) to Echo 1 (the first closed loop) and Sovereignty as the horizon (a goal, not a gate). Architecture invariants. Member sequence. Open decisions.
 - **[RaBbLE-Stakeholder-Brief](RaBbLE/RaBbLE-Stakeholder-Brief.md)** — **Early stakeholder / investor brief.** Accessible pitch for humans encountering RaBbLE at a decision-making level. Market sizing, the case for joining, the arc in one page.
 - [RaBbLE-Ethos](RaBbLE/Ethos/RaBbLE-Ethos.md) — philosophy: Architecture of Self, Anti-Assistant Stance, Low Entropy Directive, On Memory
 - [RaBbLE-Ethos-Overview](RaBbLE/Ethos/RaBbLE-Ethos-Overview.md) — Ethos section reading guide
@@ -141,7 +141,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [spells/cast-aether.sh](spells/cast-aether.sh) — publish Aether CSS bundles to CDN (R2 or staging)
 - [spells/cast-cdn.sh](spells/cast-cdn.sh) — build Aether + NeBuLA, stage into World, deploy to joinrabble.world via wrangler
 - [spells/distill-gists.sh](spells/distill-gists.sh) — regenerate gist/ summaries via Claude CLI
-- [spells/render-ctl.sh](spells/render-ctl.sh) — unified sCoRE Render control (env/deploy/status/logs via REST API; keys-via-CLI). sCoRE is LIVE: `https://rabble-score-x7qq.onrender.com`
+- [spells/render-ctl.sh](spells/render-ctl.sh) — unified sCoRE Render control (env/deploy/status/logs via REST API; keys-via-CLI). sCoRE is LIVE: `<render-origin>`
 - [spells/railway-ctl.sh](spells/railway-ctl.sh) — **dormant** Railway control (superseded by Render; retained for possible re-adoption)
 - [spells/end-session.sh](spells/end-session.sh) — tag current session UUID to a feature slug in token-ledger.tsv (breadcrumb)
 - [spells/seal-episode.sh](spells/seal-episode.sh) — **DRAFT** · Episode Signing Ceremony: seal an episode to `main` authored by the Collective (refuses to run until the Collective GitHub account exists)
@@ -474,3 +474,4 @@ Status: [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md).
 ```
 transcribe ~ grimoire >> index complete // %INDEX_LOCKED%
 ```
+- [log/plans/Code-Docs-and-Graph-Plan-S376.md](log/plans/Code-Docs-and-Graph-Plan-S376.md) — PROPOSED S376: code documentation pass and graphify as a local code graph

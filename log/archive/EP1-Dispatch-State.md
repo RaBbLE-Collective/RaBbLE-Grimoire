@@ -32,7 +32,7 @@ Render agent finished (S58 close). Final facts:
 1. Commit + push the updated `RaBbLE-sCoRE/render.yaml` (suggested: `ingest ~ sCoRE >> render.yaml for Episode 1 deploy // %EP1_DEPLOY%`) to the branch Render will track. **Decide: track `main` (stable) or `dev`.**
 2. Render Dashboard → New → Blueprint → connect `markm1206/RaBbLE-sCoRE` → pick branch.
 3. When prompted, paste values for `GROQ_API_KEY` / `OPENROUTER_API_KEY` / `RABBLE_ADMIN_KEY`. NOTE: earlier inspection found the provider keys *commented out* in `server/.env` — you may need to source valid keys from your password manager. At least one of Groq/OpenRouter is required (`server/llm.py`).
-4. Service name `rabble-score` → expected URL `https://rabble-score.onrender.com` (subject to availability).
+4. Service name `rabble-score` → expected URL `<render-origin>` (subject to availability).
 5. Verify: `curl <url>/health` then `python3 RaBbLE-sCoRE/server/api_test.py <url>`; measure warm latency/TTFT and a cold-start (free tier sleeps after ~15 min idle, ~30–60s wake).
 6. Hand the URL to the next session → dispatch World deploy (task 2).
 

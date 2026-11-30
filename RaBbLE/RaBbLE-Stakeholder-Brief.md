@@ -96,7 +96,8 @@ RaBbLE is currently in **Echo 0, Episode 1 (Genesis, `0.1.x`)**, an invite-only 
 | **Now → Episode 3 (Covenant)** | Genesis | Core loop: guest chat, user registration, Grimoire accumulation, entity voice stable. Early community under the Sovereign Accord. |
 | **The First Stable** (later in Echo 0) | First stable | ScRibLE launches, Memory member ships, Rablets v0, NeBuLA v1, entity present outside joinrabble.world. |
 | **Community Ignition** (later in Echo 0) | Community ignition | Rablet marketplace, entity proxy social, NeBuLA Studio, the Collective becomes inhabited. |
-| **Echo 1 (Epoch 1)** | Sovereignty | Full local-first, zero cloud dependency, sovereign appliance — a physical device running your entity. |
+| **Echo 1 (Epoch 1)** | The loop closes | RaBbLE observes, stores, recalls and expresses, offline: the first closed loop. |
+| **Horizon** (not a gate) | Sovereignty | Full local-first, zero cloud dependency, sovereign appliance — a physical device running your entity. |
 
 ---
 
