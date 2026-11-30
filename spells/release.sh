@@ -22,10 +22,10 @@
 #                              {"n":..,"released_in":..} lines to log/sessions.jsonl
 #   check <member> <version>   the ward: main's tree equals the vX tag, the README
 #                              at the tag equals its Grimoire source (S376), and
-#                              registry/releases/vX.yml exists and names the member
+#                              a record in registry/releases/ lists the member at vX
 #
 # Safety: every verb is a DRY RUN until you add --go. seal refuses unless the
-# release record registry/releases/vX.yml exists and lists the member (ward:
+# a release record in registry/releases/ lists the member at that version (ward:
 # every main head is a released version with a record). Nothing here ever
 # force-pushes. A World push to main or a v* tag deploys prod: that is two deploys
 # in a seal (main, then tag), by design of World's workflow.
@@ -111,7 +111,22 @@ case "$(echo "$MEMBER" | tr '[:upper:]' '[:lower:]')" in
     ;;
 esac
 [ -d "$REPO/.git" ] || die "not a git repo: $REPO"
-RECORD="$RECORDS_DIR/$TAG.yml"
+# The release record that lists this member at this version (ruled S376: a member's
+# Iteration joins the record of the Collective release it ships in, so Grimoire 0.1.2
+# can sit in v0.1.1.yml). A line matches when it names the member and its version:
+#   RaBbLE-Grimoire: { version: 0.1.2, commit: ... }
+# Empty when no record lists it. The newest matching record wins.
+find_record() {
+  local record_path
+  for record_path in $(ls -1 "$RECORDS_DIR"/v*.yml 2>/dev/null | sort -V -r); do
+    if grep -qE "^[[:space:]]*${MEMBER_KEY}:[[:space:]]*\{[[:space:]]*version:[[:space:]]*${VERSION//./\\.}[[:space:]]*," "$record_path"; then
+      echo "$record_path"
+      return 0
+    fi
+  done
+  echo ""
+}
+RECORD="$(find_record)"
 
 git_in() { git -C "$REPO" "$@"; }
 
@@ -193,10 +208,10 @@ do_check() {
   fi
   rm -f "$tagged_readme"
 
-  if [ -f "$RECORD" ] && grep -q "$MEMBER_KEY" "$RECORD"; then
-    ok "record $RECORD names $MEMBER_KEY"
+  if [ -n "$RECORD" ]; then
+    ok "record ${RECORD#$GRIMOIRE/} lists $MEMBER_KEY $VERSION"
   else
-    echo "  ✗ record missing or does not name $MEMBER_KEY: $RECORD" >&2
+    echo "  ✗ no record in registry/releases/ lists $MEMBER_KEY $VERSION" >&2
     status=1
   fi
   return "$status"
@@ -278,8 +293,8 @@ do_seal() {
   require_clean_tree
   git_in fetch -q origin
 
-  [ -f "$RECORD" ] && grep -q "$MEMBER_KEY" "$RECORD" \
-    || die "no release record naming $MEMBER_KEY at $RECORD: write it first (W3), then seal"
+  [ -n "$RECORD" ] \
+    || die "no record in registry/releases/ lists $MEMBER_KEY $VERSION: add it to the open release's record, then seal"
   git_in rev-parse -q --verify "refs/remotes/origin/$LINE" >/dev/null \
     || die "origin/$LINE not found: push the Episode branch first"
   git_in rev-parse -q --verify "refs/tags/$TAG" >/dev/null \
