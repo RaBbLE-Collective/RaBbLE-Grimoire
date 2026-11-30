@@ -137,7 +137,7 @@ a separate repo before that wiring exists adds cross-repo coordination overhead
 with no benefit.
 
 The sCoRE-as-daemon concept — running the coordinator as a standalone process
-independent of Claude Code CLI — is Evolution 1 territory. When that happens, the
+independent of Claude Code CLI — is Echo 1 territory. When that happens, the
 coordinator and server may naturally separate. Not now.
 
 Render deploys from `server/` as Root Directory. The coordinator runs locally via tmux.
@@ -155,7 +155,7 @@ Database persistence across Render's ephemeral disk (R2 snapshots, transcripts, 
 |---|---|
 | Service | `RaBbLE-sCoRE` (`srv-d8kdmam47okc739pqu90`) |
 | URL | `https://rabble-score-x7qq.onrender.com` |
-| Tracks branch | `release/0.1.0` (checked S367 with `render-ctl.sh status`; a push there deploys, `new-horizons` does not) |
+| Tracks branch | `genesis/0.1.x` (was `release/0.1.0` at S367, checked with `render-ctl.sh status`; a push to the tracked branch deploys, `new-horizons` does not) |
 | Root dir / runtime | `server/` · Python 3.12 · autoDeploy on push |
 | Plan | free — **no persistent disk**, ephemeral storage only |
 

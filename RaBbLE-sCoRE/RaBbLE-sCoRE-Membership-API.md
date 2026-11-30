@@ -4,7 +4,7 @@
 transcribe ~ grimoire >> sCoRE membership API: invite tokens, summoning, persistent sessions // %MEMBERSHIP_API%
 ```
 
-> **What this is:** Technical spec for the EP1 membership layer in sCoRE. Defines new files, new endpoints, and changes to existing files needed to support the Pair model.
+> **What this is:** Technical spec for the Genesis membership layer in sCoRE. Defines new files, new endpoints, and changes to existing files needed to support the Pair model.
 > **Context:** [Membership Model](../RaBbLE-Collective/RaBbLE-Membership-Model.md) · [Service Plan](../RaBbLE-Collective/RaBbLE-Service-Plan.md) · [sCoRE Architecture](RaBbLE-sCoRE-Architecture.md)
 
 ---
@@ -40,7 +40,7 @@ class UserProfile(BaseModel):
     intention: str                 # ≤500 chars, loaded in every session context
     llm_backend: str = "hosted_openrouter"
     byo_key_enc: Optional[str] = None   # Fernet-encrypted if BYO
-    tier: str = "collective"       # EP1 default
+    tier: str = "collective"       # Genesis default
     api_key: str                   # rbbl_{token_urlsafe(32)}
 
 class InviteToken(BaseModel):
@@ -57,8 +57,8 @@ class InviteToken(BaseModel):
 - `hosted_openrouter` — default; Collective's OpenRouter key
 - `hosted_groq` — Collective's Groq key
 - `byo_openrouter` — user's OpenRouter key (stored encrypted)
-- `byo_openai` — user's OpenAI key (stored encrypted) [post-EP1]
-- `byo_anthropic` — user's Anthropic key (stored encrypted) [post-EP1]
+- `byo_openai` — user's OpenAI key (stored encrypted) [post-Genesis]
+- `byo_anthropic` — user's Anthropic key (stored encrypted) [post-Genesis]
 
 **Key functions:**
 ```python

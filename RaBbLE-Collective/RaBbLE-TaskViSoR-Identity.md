@@ -9,7 +9,7 @@ spark ~ grimoire >> TaskViSoR named, scoped, framed as member and rablet // %TAS
 > to a named Collective member and eventual rablet. Read this alongside that doc —
 > it does not replace it.
 >
-> **Status:** Concept → Member declaration. Echo 1 build target. Not scaffolded yet.
+> **Status:** Concept → Member declaration. Exodus build target. Not scaffolded yet.
 > **Open questions:** See bottom of this doc — most resolved at naming; visibility +
 > agent visualization remain open until Layer 2 scoping.
 
@@ -60,7 +60,7 @@ in real time.
 
 TaskViSoR ships in layers. Each layer is complete on its own before the next begins.
 
-### Layer 1 — World page (Echo 1)
+### Layer 1 — World page (Exodus)
 
 A `/visor` page on `joinrabble.world`. Vanilla JS, Aether tokens, NeBuLA entity-mini
 present. Reads sCoRE `/api/v1/board`. Five-column Kanban layout. BaBbLE intake bar.
@@ -69,7 +69,7 @@ Offline-first with stale indicator.
 This is the surface described fully in [`RaBbLE-Work-Tracker-Concept.md`](RaBbLE-Work-Tracker-Concept.md).
 It ships as a World page, not yet its own member repo.
 
-### Layer 2 — OS application (Echo 1 / Echo 2)
+### Layer 2 — OS application (Exodus onward)
 
 A native RaBbLE-OS application — Wayland-native or NeBuLA-rendered — that lives on
 the desktop alongside the entity. This is where the visual agent animation concept
@@ -79,11 +79,11 @@ tied to Collective activity.
 This layer is when TaskViSoR earns its own repo and becomes a first-class member.
 Scaffolded with `bash spells/init-project.sh --slug RaBbLE-TaskViSoR`.
 
-### Layer 3 — Rablet (Echo 2+)
+### Layer 3 — Rablet (after Exodus)
 
 TaskViSoR as a portable rablet — the Collective's work state in your hand. The visor
 metaphor fully realized: a transparent view into what RaBbLE is doing, wherever you are.
-Depends on the rablet runtime decision (resolves in Echo 1 open questions).
+Depends on the rablet runtime decision (to be resolved before Layer 3).
 
 ---
 

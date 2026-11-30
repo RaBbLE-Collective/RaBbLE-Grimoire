@@ -11,7 +11,7 @@ transcribe ~ grimoire >> design system and visual identity mapped // %AETHER_ROA
 
 ## Episode 1 Commitment (This Member)
 
-**Ep1 Deliverable:** CSS design system bundle, versioned and CDN-ready
+**Genesis (Episode 1) deliverable:** CSS design system bundle, versioned and CDN-ready
 
 **Status (S248):** shipped as a release candidate. `v0.0.0.1-rc.2` live at `aether.joinrabble.world`
 (rc.1 kept); World loads it in dev and prod.
@@ -24,7 +24,8 @@ transcribe ~ grimoire >> design system and visual identity mapped // %AETHER_ROA
 - [x] Palette integrated as CSS variables
 - [x] Imported by World pages
 - [x] Desktop/app themes consumed by RaBbLE-OS (Firefox userChrome, VSCodium); Kvantum source moved to OS (S201)
-- [ ] At air: promote `rc.2` → `v0.0.0.1`; `package.json` version to match; README `rc.1` → current
+- [x] Released as `v0.1.1` on `main` (Genesis, Episode 1); CDN deploy of `v0.1.1` pending
+- [ ] `package.json` version and README current with the released `v0.1.1`
 
 **Blocker:** None — straightforward implementation
 

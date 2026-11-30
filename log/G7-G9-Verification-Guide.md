@@ -1,5 +1,7 @@
 # G7 + G9 Verification Guide — Episode 1 Launch Gates
 
+> **Predates semver and the Episode lines (S376).** The air procedure, `tag-episode.sh`, `roll-epoch.sh` and the `v0.0.0.x` tags are retired. Current versioning: `RaBbLE-Versioning.md`.
+
 > **Gates:** G7 (RaBbLE-OS Developer-Preview FLOOR) + G9 (setup.sh bootstrap verification)
 > **When:** After all other EP1 gates are green; must be done before air procedure
 > **Owner:** Mark (with agent support for prep)

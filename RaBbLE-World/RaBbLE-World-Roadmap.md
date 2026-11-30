@@ -11,7 +11,7 @@ transcribe ~ grimoire >> web presence and entity interaction surface mapped // %
 
 ## Episode 1 Commitment (This Member)
 
-**Ep1 Deliverable:** the entity-forward face at `joinrabble.world`: a visitor meets RaBbLE and talks to it.
+**Genesis (Episode 1) deliverable:** the entity-forward face at `joinrabble.world`: a visitor meets RaBbLE and talks to it.
 
 **Status (S248):** built and live on **dev.joinrabble.world**; prod updates at the air merge (prod deploys
 only from `main`). Gate G10 awaits Mark's sign-off. Plan of record: `log/plans/done/EP1-Entity-Face-Plan.md` (W0–W2 done).
@@ -26,7 +26,7 @@ only from `main`). Gate G10 awaits Mark's sign-off. Plan of record: `log/plans/d
 - [x] Aether rc.2 + NeBuLA rc.1 from CDN; deployed via Cloudflare Workers (dev auto-deploys from `new-horizons`)
 - [ ] Mark sign-off on dev (G10): not yet, the face is the most polished version but needs more work (S249)
 - [x] `/chrysalis/` removed (S249): dev router 301s to `chrysalis.joinrabble.world`; prod's stale folder goes at the air merge
-- [ ] At air: repoint `_redirects` (`RaBbLE-OS.ks`, `/roadmap`) to `main`; pin bundles to `v0.0.0.1`
+- [ ] At air: repoint `_redirects` (`RaBbLE-OS.ks`, `/roadmap`) to `main`; pin bundles to `v0.1.1` (released; CDN deploy pending)
 
 **Retired:** the "grimoire browser" deliverable (May plan) and the S190 liminal passage (frozen in Chrysalis).
 
@@ -37,7 +37,7 @@ only from `main`). Gate G10 awaits Mark's sign-off. Plan of record: `log/plans/d
 
 ---
 
-## Architecture (Episode 1)
+## Architecture (Genesis)
 
 **Static hosting:** Cloudflare Workers  
 **CDN assets:** Aether CSS, NeBuLA JS  

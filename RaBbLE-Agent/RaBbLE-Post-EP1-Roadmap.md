@@ -8,7 +8,7 @@
 >
 > Horizons (see `RaBbLE-Versioning.md`): **Episode 2 = Exodus** (perception). **Echo 1** = first
 > big stable release after several Episodes. Don't advance a member's version ahead of the
-> Collective; episodes diverge only after EP1 airs (max ~1–2 episodes; Echo targeted collectively).
+> Collective; episodes diverge only as version lines (max ~1–2 episodes; Echo targeted collectively).
 
 ---
 
@@ -122,7 +122,7 @@ stays minimal (chat chain fix + guest path).
 
 ## Deferred-by-design (do NOT treat as backlog gaps)
 
-From `EPISODE-1-RELEASE.md` "Scope Decisions" — deliberately post-EP1, not accidental omissions:
+From `EPISODE-1-RELEASE.md` "Scope Decisions": deliberately after Episode 1 (Genesis), not accidental omissions:
 Watcher/Memory (Exodus spine), entity emotion / BaBbLE register leakage (Ep3+, depends on the
 state machine), Genesis authoring (Phase 2C — Mark's domain, runs in parallel), and the full
 Collective Model role-routing (Reasoner/Coder/Archivist/Watcher) in sCoRE.

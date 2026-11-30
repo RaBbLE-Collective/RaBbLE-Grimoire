@@ -135,14 +135,17 @@ if [[ ! -f "$SESSION_LOG" ]]; then
   exit 0
 fi
 
-# Read phase from epoch yml
-epoch_yml="$GRIMOIRE_ROOT/registry/epochs/current.epoch.yml"
-if [[ -f "$epoch_yml" ]]; then
-  epoch_num=$(grep "^epoch:" "$epoch_yml" | awk '{print $2}')
-  epoch_name=$(grep "^name:" "$epoch_yml" | sed 's/^name:[[:space:]]*//' | tr -d '"')
-  phase="Epoch ${epoch_num} · ${epoch_name}"
+# Read the phase (Echo and Episode) from the Collective's position file.
+# Written into LATEST as, for example, "Echo 0 · Episode 1 Genesis (v0.1.1)".
+version_yml="$GRIMOIRE_ROOT/registry/current.version.yml"
+if [[ -f "$version_yml" ]]; then
+  echo_num=$(grep "^echo:" "$version_yml" | awk '{print $2}')
+  episode_num=$(grep "^episode:" "$version_yml" | awk '{print $2}')
+  episode_name=$(grep "^episode_name:" "$version_yml" | sed 's/^episode_name:[[:space:]]*//; s/[[:space:]]*#.*//' | tr -d '"')
+  release=$(grep "^release:" "$version_yml" | sed 's/^release:[[:space:]]*//; s/[[:space:]]*#.*//' | tr -d '"')
+  phase="Echo ${echo_num} · Episode ${episode_num} ${episode_name} (${release})"
 else
-  phase="Epoch 0 · Foundation"
+  phase="Echo 0 · Episode 1 Genesis"
 fi
 
 # Read open blocker IDs from JSONL (compute live set: open minus resolved)

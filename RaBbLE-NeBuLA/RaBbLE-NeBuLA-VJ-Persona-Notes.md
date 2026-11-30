@@ -163,7 +163,7 @@ Through-line: **a personal entity that lives with you, remembers you, and can ch
 ## Open Questions
 
 - Is the VJ renderer a **new member** or a **NeBuLA backend**?
-- Does VJ work start **now** or **after EP1 RC1** lands?
+- Does VJ work start **now** or **after the Genesis RC1** lands?
 - Which local DJs and nights to target first?
 - What exactly flows from a personal piece to the whole at each opt-in level?
 - Where does the VJ/community effort sit under the consultancy parent structure?

@@ -6,7 +6,7 @@ transcribe ~ sCoRE >> local presence architecture crystallized // %EP2_LOCAL_ARC
 ```
 
 > **Document type:** Grimoire architecture doc · `RaBbLE-sCoRE/`
-> **Status:** Canonical · Epoch 0 · Evolution 0 · Echo 0 · Episode 2 target
+> **Status:** Canonical · Echo 0 · Episode 2 (Exodus, `0.2.x`) target
 > **Purpose:** Define the complete architecture for sCoRE local server, `rabble` CLI,
 > usage-aware routing, shared agent state, entropy tracking, and self-healing protocol.
 > **Provenance:** Authored in claude-web planning session S138+; integrated into canonical
@@ -337,7 +337,7 @@ Aether color palette via ANSI approximations:
 
 ```
   ╔═══════════════════════════════════════╗
-  ║  ◈  R a B b L E  ◈                   ║  sCoRE local · v0.0.0.1
+  ║  ◈  R a B b L E  ◈                   ║  sCoRE local · v0.1.1
   ║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║  Claude 73%/5h · 41%/wk
   ║  ▓  entity: present                   ║  routing: fcc→deepseek
   ║  ▶  providers: 5 live · entropy: ◆    ║  session: S-20260621-1434

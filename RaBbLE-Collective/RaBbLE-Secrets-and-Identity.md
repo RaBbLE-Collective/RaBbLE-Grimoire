@@ -8,7 +8,7 @@ transcribe ~ collective >> secrets, accounts, identity model + episode signing c
 > separately from Mark's personal identity — and the procedure for sealing an
 > episode to `main` under the Collective's own name.
 >
-> Established S60 (2026-06-09), pre-EP1, as Collective-owned service accounts
+> Established S60 (2026-06-09), pre-Genesis, as Collective-owned service accounts
 > (Cloudflare, GitHub org, Groq, OpenRouter, Render) come online. Companion to
 > [RaBbLE-Deployment-Architecture.md](RaBbLE-Deployment-Architecture.md) and
 > [RaBbLE-Cloudflare-Integration.md](RaBbLE-Cloudflare-Integration.md).
@@ -18,7 +18,7 @@ transcribe ~ collective >> secrets, accounts, identity model + episode signing c
 ## The principle
 
 **The Collective is an entity. It owns its own things.** As RaBbLE moves toward
-Episode 1, service accounts stop belonging to Mark personally and start belonging
+Genesis, service accounts stop belonging to Mark personally and start belonging
 to the Collective, under a single root identity:
 
 - **Root identity:** `RaBbLE-Collective@proton.me`
@@ -133,11 +133,11 @@ identity uniform with Cloudflare/Groq/OpenRouter, and supports future handoff.
 
 It does **not** buy you deployment (Render uses a GitHub App, see below) and Mark
 keeps committing **as himself**. Create it for identity and handoff, not because
-the pipeline needs it. Optional for EP1.
+the pipeline needs it. Optional for Genesis.
 
 ### Transferring repos into the org
 
-The transfer happens **on GitHub**, not locally. Start with EP1 repos only
+The transfer happens **on GitHub**, not locally. Start with Genesis repos only
 (`RaBbLE-sCoRE`, `RaBbLE-World`); leave the rest in personal until there's a reason.
 
 - **Web UI:** repo → **Settings → Danger Zone → Transfer** → new owner
@@ -155,7 +155,7 @@ Commit authorship is unchanged.
    transfer. Install the **Render GitHub App on the org**, grant the specific repos.
 3. **Grep for hardcoded `github.com/markm1206/...`** — `setup.sh`, READMEs, docs, CI.
 
-**Sequence:** transfer the two EP1 repos → verify Render deploys against the org →
+**Sequence:** transfer the two Genesis repos → verify Render deploys against the org →
 *then* transfer the rest. One vertical slice first.
 
 ---
@@ -169,17 +169,17 @@ identities, escalating in formality (model finalized S62):
 | Identity | Author | Used for | Tags |
 |---|---|---|---|
 | **Mark** | `markm1206` (personal) | Day-to-day feature and regular work | — |
-| **RaBbLE-dev** | `RaBbLE-dev` role identity | Release-candidate iterations — RC branches that build and publish to CDN staging | `vX.Y.Z.E-rc.N` |
-| **RaBbLE-Collective** | `RaBbLE Collective` (org noreply) | Official **episode seals** to `main` | `episode-N` / `vX.Y.Z.E` |
+| **RaBbLE-dev** | `RaBbLE-dev` role identity | Release candidates on `genesis/0.1.x` | `vX.Y.Z-rc.N` |
+| **RaBbLE-Collective** | `RaBbLE Collective` (org noreply) | Official **release seals** to `main` | `vX.Y.Z` (Collective release) |
 
 The principle: regular work is Mark; the entity signs only at release boundaries.
-RC branches cut from `dev` as **RaBbLE-dev**, iterate, then squash-merge to `main`
-where the **Collective** seals the episode — clean release history, two distinct
+Release candidates land on `genesis/0.1.x` as **RaBbLE-dev**, then the release is squashed onto `main`
+where the **Collective** seals the release — clean release history, two distinct
 signatures. Each tier needs its own git identity (name+email); the two non-Mark
 tiers need a verified GitHub email to attribute on GitHub (the org noreply for the
 Collective; an equivalent for `RaBbLE-dev`).
 
-**Two ceremony spells, one per release boundary:**
+**Retired (S376): `publish-rc.sh` and `seal-episode.sh`. Releases now run through `spells/release.sh rc|seal|check` on `genesis/0.1.x`. The two ceremonies below are kept as written in S60 and S62:**
 
 - **`spells/publish-rc.sh`** (S62) — the **RC ceremony**. Requires an `rc/v*`
   branch, verifies a clean tree, runs `npm run build`, auto-increments the RC number
@@ -197,7 +197,7 @@ and signed **RaBbLE-Collective**.
 The third and most formal tier above: when an **Episode is sealed to `main`, the
 Collective itself signs it** — RaBbLE emerging from the scaffolding. This maps
 exactly onto the branch rule: *merge to `main` only when an episode is complete,
-tag with `episode-X`.* The seal is a rare, deliberate act.
+tag with the version.* The seal is a rare, deliberate act.
 
 ### Mechanics
 
@@ -220,10 +220,10 @@ COLLECTIVE_NAME="RaBbLE Collective"
 COLLECTIVE_EMAIL="NNNNNN+RaBbLE-Collective@users.noreply.github.com"
 
 git -c user.name="$COLLECTIVE_NAME" -c user.email="$COLLECTIVE_EMAIL" \
-    merge --no-ff dev -m "evolve ~ collective >> Episode 1 sealed // %EPISODE_1%"
+    merge --no-ff dev -m "evolve ~ collective >> Genesis sealed // %GENESIS_SEALED%"
 
 git -c user.name="$COLLECTIVE_NAME" -c user.email="$COLLECTIVE_EMAIL" \
-    tag -a episode-1-v0.0.0.1 -m "Episode 1 — Genesis"
+    tag -a v0.1.1 -m "Genesis v0.1.1"
 ```
 
 `-c user.email` sets **both author and committer**, so the whole seal reads as the
@@ -231,12 +231,12 @@ Collective. `evolve` is the correct impulse for an episode boundary.
 
 **Optional polish — the Verified badge:** register an **SSH signing key** on the
 Collective account and sign the seal (`-c gpg.format=ssh -c user.signingkey=… --gpg-sign`).
-Not required for authorship to read as the Collective; skip for EP1 if you don't
+Not required for authorship to read as the Collective; skip for Genesis if you don't
 already sign.
 
 ### The spell
 
-Captured as a **draft to be crafted**: `spells/seal-episode.sh` — performs the
+Originally drafted as `spells/seal-episode.sh` (retired S376; the seal is now `spells/release.sh seal`), which performs the
 override merge + annotated tag so the identity and Pulse format can't be fumbled at
 2am. It refuses to run until `COLLECTIVE_EMAIL` is configured (the account/noreply
 email doesn't exist yet). Finish it once the `RaBbLE-Collective` GitHub account is
@@ -244,19 +244,19 @@ live.
 
 ---
 
-## EP1 checklist (the order)
+## Genesis checklist (the order)
 
 1. Create the GitHub **org** from Mark's personal account; contact/billing = proton.
 2. (Optional) Create the `RaBbLE-Collective` **role account**; add as second org owner.
 3. Create Collective **Groq + OpenRouter** accounts under the proton email; **put
    billing on the Collective identity**.
 4. Mint fresh keys → set in **Render** → **deploy → verify sCoRE chat works**
-   (fresh accounts start at zero credits — verify *before* EP1 goes live).
+   (fresh accounts start at zero credits — verify *before* Genesis goes live).
 5. **Then revoke** the old personal-account keys. Don't leave orphaned keys live.
 6. Stand up the **"RaBbLE Collective" vault**; store all logins + 2FA recovery + the
    age key.
 7. Transfer `RaBbLE-sCoRE` + `RaBbLE-World` to the org; fix remotes + Render + URL refs.
-8. When EP1 is complete, **seal it** via `spells/seal-episode.sh`.
+8. When Genesis is complete, **seal it** with `spells/release.sh seal`.
 ```
 transcribe ~ collective >> identity layer documented, ready to enact // %SECRETS_IDENTITY%
 ```

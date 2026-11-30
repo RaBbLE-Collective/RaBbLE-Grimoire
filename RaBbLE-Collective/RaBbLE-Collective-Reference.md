@@ -7,8 +7,8 @@
 | Branch | Purpose |
 |---|---|
 | `new-horizons` | The working branch in every member: all daily work goes here. |
-| `release/X.Y.Z` | Cut from `new-horizons` to stabilise one release. Fixes only. |
-| `main` | Stable. Receives release branches by pull request and carries the semver tags. In RaBbLE-World a push to `main` deploys production. |
+| `genesis/0.1.x` | The Episode line. Release candidates (`v0.1.z-rc.N`) and version tags (`v0.1.z`). Fixes only, cherry-picked from `new-horizons`. |
+| `main` | Stable. One squashed commit per release, its tree equal to its `vX.Y.Z` tag. In RaBbLE-World a push to `main` deploys production. |
 | `feature/*` | Optional short-lived branches, rebased onto `new-horizons` before merge. |
 
 RaBbLE-Chrysalis (the archive) works on `main`. Full release flow: `RaBbLE-Grimoire/RaBbLE-Versioning.md`.
@@ -42,8 +42,8 @@ Aether and NeBuLA are served as versioned static bundles from their own subdomai
 
 | Asset | URL pattern | Live now |
 |---|---|---|
-| Aether CSS | `https://aether.joinrabble.world/<version>/aether.min.css` | `v0.1.0` (Genesis); `v0.0.0.1-rc.1`, `rc.2` kept |
-| NeBuLA IIFE | `https://nebula.joinrabble.world/<version>/nebula.iife.js` | `v0.1.0` (Genesis); `v0.0.0.1-rc.1` kept |
+| Aether CSS | `https://aether.joinrabble.world/<version>/aether.min.css` | `v0.1.1` (Genesis) |
+| NeBuLA IIFE | `https://nebula.joinrabble.world/<version>/nebula.iife.js` | `v0.1.1` (Genesis) |
 
 Version paths are immutable. Publishing runs from a local checkout, never from CI (each Worker serves the whole local `dist/`, every version path included): `bash RaBbLE-Grimoire/spells/cloudflare-ctl.sh deploy <aether|nebula> v<version>`. Background: `RaBbLE-Grimoire/RaBbLE-Aether/RaBbLE-Aether-Build-CDN.md`.
 

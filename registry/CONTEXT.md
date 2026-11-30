@@ -10,8 +10,7 @@ This is where you understand what exists, what state it's in,
 and how to bring a new member into the Collective.
 
 ## Contents
-`epochs/current.epoch.yml` — active epoch definition
-`epochs/archive/` — closed epochs, immutable
+`current.version.yml` — the active position: Echo, Episode, branch and per-member focus
 `manifests/` — one manifest per registered project
 
 ## Registering a new project

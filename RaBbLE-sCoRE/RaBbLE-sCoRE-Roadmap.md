@@ -9,9 +9,9 @@ transcribe ~ grimoire >> sCoRE trajectory mapped // %TRAJECTORY_LOCKED%
 
 ---
 
-## Episode 1 Commitment (This Member)
+## Episode 1 · Genesis Commitment (This Member)
 
-**Ep1 Deliverable:** Simple LLM endpoint (Groq/OpenRouter via Render)
+**Genesis (0.1.x) deliverable:** Simple LLM endpoint (Groq/OpenRouter via Render)
 
 **Blocker:** None — MVP scope is straightforward
 
@@ -23,10 +23,10 @@ transcribe ~ grimoire >> sCoRE trajectory mapped // %TRAJECTORY_LOCKED%
 - [x] Custom domain `score.joinrabble.world` via proxy Worker; keep-warm cron every 10 min (S234)
 - [x] Transcript logging, session UUID only, no user identity (S176)
 - [x] `/api/v1/beam`: Pocket voice turns via Groq STT → gpt-oss → Orpheus TTS (S243; Orpheus free cap 3.6K tokens/day)
-- [ ] Version aligned to v0.0.0.1 (at Episode 1 air)
+- [x] Version aligned to the Collective line: sCoRE `0.1.1` released (Genesis line)
 - [ ] Repo visibility decision (private today; blocks anonymous `setup.sh`, G9 / B-17)
 
-**Status (S248):** EP1 deliverable met. Remaining items are air-procedure, not build.
+**Status (S248):** Genesis deliverable met. Remaining items are release steps, not build.
 
 **Deferred to Episode 2+:**
 - Multi-agent coordination
@@ -42,27 +42,25 @@ transcribe ~ grimoire >> sCoRE trajectory mapped // %TRAJECTORY_LOCKED%
 
 ## Versioning Model
 
-`Event → Episode → Echo → Evolution → Epoch`
+The Collective version is `Echo.Episode.Iteration`, plain semver (`RaBbLE-Versioning.md`). sCoRE keeps its own semver inside the Episode.
 
-- **Event** — a commit
-- **Episode** — everyday development, a collection of events
-- **Echo** — stable release state
-- **Evolution** — significant architectural change
-- **Epoch** — broadest era
+- **Echo (MAJOR, synonym Epoch)** — the era. Echo 0 is Foundation and ends at the first closed loop.
+- **Episode (MINOR)** — the release unit. 1 · Genesis is `0.1.x` (current, invite-only); 2 · Exodus is `0.2.x` (first public beta).
+- **Iteration (PATCH)** — each release inside an Episode.
 
 ---
 
 ## Epoch Map
 
 ```
-Epoch 0: FOUNDATION     [ACTIVE]  — Scaffold, identity, dispatch loop wired
-Epoch 1: FIRST LOOP     [FUTURE]  — sCoRE ↔ agent round-trip working end-to-end
-Epoch 2: LEARNING       [FUTURE]  — Memory patterns inform delegation decisions
+Echo 0: FOUNDATION      [ACTIVE]  — Scaffold, identity, dispatch loop wired; exit: first closed loop
+Echo 1: FIRST LOOP      [FUTURE]  — sCoRE ↔ agent round-trip working end-to-end (label proposed, not yet decided)
+Echo 2: LEARNING        [FUTURE]  — Memory patterns inform delegation decisions (label proposed, not yet decided)
 ```
 
 ---
 
-## Current Epoch — Epoch 0: Foundation
+## Current Echo — Echo 0: Foundation
 
 **Intent:** Get the substrate in place. Scaffold committed. Dispatch wired.
 sCoRE can receive intent and write valid task files. One agent (execution) can receive
@@ -78,12 +76,12 @@ a task and return a result. The loop is manually verified.
 
 ## Episode Tracker
 
-**Collective position:** `v0.0.0.0` — Episode 1 not yet aired.
-Events below are pre-Episode-1 work accumulating toward first air.
+**Collective position:** Echo 0, Episode 1 · Genesis (`0.1.x`). sCoRE `0.1.1` is released.
+Events below are the work that led to Genesis (history).
 
 ---
 
-### Pre-Episode-1 Events
+### Pre-Genesis Events
 
 #### Episode 1, Plot A — First Breath `[events complete]`
 
@@ -122,9 +120,9 @@ Events:
 
 ---
 
-### Episode 1 — First Air `[pending]`
+### Episode 1 · Genesis release `[released as 0.1.1]`
 
-**Version at air:** `v0.0.0.1`
+**Version:** `0.1.1` (tag `v0.1.1`, Genesis line `genesis/0.1.x`)
 **Goal:** sCoRE is runnable end-to-end. Server deployed to Render. Harness verified. Tests pass. Versioning aligned to Collective.
 
 Exit conditions:
@@ -133,20 +131,20 @@ Exit conditions:
 - [x] Chat verified end-to-end (browser + live curl) — entity `idle→thinking→speaking→idle`, sessions persist
 - [x] Provider registry expanded — 13 new providers in `server/llm.py` (S119)
 - [ ] **Register provider API keys in Render** — `render-ctl.sh env-set <KEY> <val>` for each provider to activate. Priority order: `DEEPSEEK_API_KEY` (V3 leads medium chain), `CEREBRAS_API_KEY` (leads cloud-fast), `NVIDIA_NIM_API_KEY` (NIM free tier), then Mistral/Together/xAI/Zhipu as desired. Until keys are set, chains fall through to Groq/OpenRouter.
-- [ ] `server/main.py` version string aligned to Five Es scheme (currently `v0.0.0.0`)
+- [ ] `server/main.py` version string set to the release version `0.1.1` (was `v0.0.0.0`, the retired Five Es string)
 - [ ] `server/api_test.py` (or `test_api.sh`) runs clean against the live server
-- [ ] CONTEXT.md versioning header updated to `v0.0.0.1` on air
-- [ ] Tagged `episode-1` on `main` (Collective-wide, simultaneous)
+- [ ] CONTEXT.md versioning header updated to `0.1.1`
+- [x] Release tagged `v0.1.1` (sealed on `main` by `spells/release.sh`; the old `episode-1` tag scheme is retired)
 
 ---
 
-### Episode 2 and beyond `[future — after Collective Episode 1 airs]`
+### Episode 2 and beyond `[future, after Genesis]`
 
-After Episode 1 airs across the Collective, sCoRE episodes may diverge
-but should stay within ~1–2 episodes of the Collective Echo milestone.
-Echo 0 requires ~12 episodes.
+After Genesis is released across the Collective, sCoRE may diverge
+but should stay on the Collective's Episode line. Echo 0 ends at the
+first closed loop, not after a fixed count of episodes.
 
-Candidate Episode 2 focus: wire `/api/v1/chat` through sCoRE task pipeline.
+Candidate Episode 2 (Exodus, `0.2.x`) focus: wire `/api/v1/chat` through sCoRE task pipeline.
 Candidate Episode 3 focus: memory agent reads patterns before sCoRE delegates.
 
 ---
@@ -178,7 +176,7 @@ Also available via OpenRouter (`deepseek/deepseek-chat`, `deepseek/deepseek-r1`)
 
 ---
 
-### Ollama Cloud `[post-EP1]`
+### Ollama Cloud `[post-Genesis]`
 
 **What it is:** Ollama's managed GPU offload service — models that exceed local VRAM are transparently
 routed to Ollama's cloud. Same API surface as local Ollama (port 11434 / OpenAI-compatible REST).

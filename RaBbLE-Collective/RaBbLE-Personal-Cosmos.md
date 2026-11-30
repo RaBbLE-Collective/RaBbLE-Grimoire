@@ -5,7 +5,7 @@ transcribe ~ collective >> personal cosmos: per-user namespace, grimoire, babble
 ```
 
 > **What this is:** Defines the per-user namespace that every Pair member inhabits — a layered personal digital space owned and grown by the human+entity pair. Distinct from the shared Collective space.
-> **Status:** Defined in S92 brainstorm. Active development deferred to EP2+.
+> **Status:** Defined in S92 brainstorm. Active development deferred until after Genesis.
 > **Related:** [Membership Model](RaBbLE-Membership-Model.md) · [Service Plan](RaBbLE-Service-Plan.md) · [ScRiBbLE Overview](../RaBbLE-ScRiBbLE/RaBbLE-ScRiBbLE-Overview.md)
 
 ---
@@ -33,7 +33,7 @@ The Personal Grimoire is the source of truth for this human. It is their knowled
 
 The entity contributes to the Grimoire actively: surfacing patterns, tagging recurring themes, suggesting what belongs in structured memory. The human approves what enters.
 
-At EP1, the Grimoire is a conversation history + stated intention. The full Personal Grimoire (structured KB, entity-maintained index) is an EP2+ feature requiring the Memory member — named **EnGrAm** (2026-09-26), see `RaBbLE-EnGrAm/RaBbLE-EnGrAm-Architecture.md`. This Personal Grimoire is the curated *view*; EnGrAm is the backend that makes it possible.
+At Genesis, the Grimoire is a conversation history + stated intention. The full Personal Grimoire (structured KB, entity-maintained index) is a feature for after Genesis, requiring the Memory member — named **EnGrAm** (2026-09-26), see `RaBbLE-EnGrAm/RaBbLE-EnGrAm-Architecture.md`. This Personal Grimoire is the curated *view*; EnGrAm is the backend that makes it possible.
 
 ---
 
@@ -41,7 +41,7 @@ At EP1, the Grimoire is a conversation history + stated intention. The full Pers
 
 BaBbLE is the intake surface — the place where raw material enters the Cosmos before it has been sorted or decided on. High-entropy by design.
 
-**Input modes (EP2+ full support):**
+**Input modes (after Genesis, full support):**
 - Voice — conversational capture, transcribed and timestamped
 - Text — notes, fragments, observations, URLs
 - Drawn — freehand sketches, diagrams (via ScRiBbLE)
@@ -83,7 +83,7 @@ Rablets are the creative publishing layer of the Collective. They let Pairs shar
 
 **Rablets are not the app store.** They are more like a workshop floor + gallery: peer work, made with an entity, shared with the community.
 
-The rablet publishing platform is an EP2 feature. The social discovery layer (finding other Pairs' rablets) is Echo 1+.
+The rablet publishing platform is a feature for after Genesis. The social discovery layer (finding other Pairs' rablets) is Exodus+.
 
 ---
 
@@ -102,13 +102,13 @@ The Cosmos is portable:
 
 | Feature | Target |
 |---|---|
-| Session history as proto-Grimoire | EP1 |
-| Structured Personal Grimoire (Memory member — EnGrAm) | EP2 |
-| BaBbLE intake surface (text + voice) | EP2 |
-| ScRiBbLE drawn/visual intake | EP2–EP3 |
-| Xperimental sandbox | EP2 |
-| Rablet authoring | EP2 |
-| Rablet publishing + Collective discovery | Echo 1 |
+| Session history as proto-Grimoire | Genesis |
+| Structured Personal Grimoire (Memory member — EnGrAm) | After Genesis |
+| BaBbLE intake surface (text + voice) | After Genesis |
+| ScRiBbLE drawn/visual intake | After Genesis |
+| Xperimental sandbox | After Genesis |
+| Rablet authoring | After Genesis |
+| Rablet publishing + Collective discovery | Exodus |
 
 ---
 

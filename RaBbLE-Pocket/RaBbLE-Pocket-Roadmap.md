@@ -37,16 +37,16 @@ Open questions and next steps. Source: Mark's project rundown, 2026-08-07. Updat
 - [ ] Investigate RT700 EVK for future voice-pipeline validation (v2/v3 target)
 - [ ] Custom case design decision — build around -B/bare 1.75 board (keeps RTC + TF slot + pluggable header) vs. 1.75C form factor
 
-## EP1 — Pocket ships (Mark, S280)
+## Genesis: Pocket ships (Mark, S280)
 
-Pocket is `release_track: independent`, so its EP1 paces on its own (versioning per `RaBbLE-Versioning.md`).
+Pocket is `release_track: independent`, so its Genesis pace is its own (versioning per `RaBbLE-Versioning.md`).
 
-- [ ] **Ship Pocket EP1 on the SDK firmware** (the S280 tree: `app/RaBbLE` on `sdk/`, `boards/rabble_waveshare_175b`, `drivers/`). Needs: Mark's hand checks on the S280 build; SDK S8-S10 (or an explicit call that EP1 ships before them); the firmware test suite (`log/handoffs/HANDOFF-S280-Pocket-Firmware-Test-Suite.md`); the parked press drafts (`HANDOFF-S278`); an EP1 version tag and a release build.
-- [ ] **Publish EP1 of the Pocket firmware + SDK.** RaBbLE-Pocket is private today. Needs before going public: the licence position (Sovereign Accord v1 as is, or v2 parked in `log/plans/Sovereign-Accord-v2-Brand-and-Entity.md`), name clearance (RABBLE filed by others in class 9, which covers hardware: see `log/BLOCKERS.md`), a gitleaks scan of the full history and tags, NOTICE/third_party check, a public README + Getting Started (parked drafts), and Mark's call on where it lives (this repo made public, or an SDK-only export).
+- [ ] **Ship Pocket for Genesis on the SDK firmware** (the S280 tree: `app/RaBbLE` on `sdk/`, `boards/rabble_waveshare_175b`, `drivers/`). Needs: Mark's hand checks on the S280 build; SDK S8-S10 (or an explicit call that EP1 ships before them); the firmware test suite (`log/handoffs/HANDOFF-S280-Pocket-Firmware-Test-Suite.md`); the parked press drafts (`HANDOFF-S278`); an EP1 version tag and a release build.
+- [ ] **Publish the Genesis Pocket firmware + SDK.** RaBbLE-Pocket is private today. Needs before going public: the licence position (Sovereign Accord v1 as is, or v2 parked in `log/plans/Sovereign-Accord-v2-Brand-and-Entity.md`), name clearance (RABBLE filed by others in class 9, which covers hardware: see `log/BLOCKERS.md`), a gitleaks scan of the full history and tags, NOTICE/third_party check, a public README + Getting Started (parked drafts), and Mark's call on where it lives (this repo made public, or an SDK-only export).
 - [ ] **1.75C test build:** order/receive the Waveshare 1.75C, add `boards/rabble_waveshare_175c/` against the seam with no SDK edits (SDK placement test 1), wire board selection (SDK plan S10: CMake variable picks app + board), run the device gate on it. Replaces the older "port once -B is stable" item below.
-- [ ] **Installer for novice builders:** flash a Pocket without ESP-IDF or a terminal: e.g. a browser flasher (Web Serial, ESP Web Tools style) or a small desktop app that fetches the EP1 release image, flashes it, and walks Wi-Fi + beam setup. Plan the shape with Mark first (web vs desktop, where release images live, first-run setup on the device vs in the installer).
+- [ ] **Installer for novice builders:** flash a Pocket without ESP-IDF or a terminal: e.g. a browser flasher (Web Serial, ESP Web Tools style) or a small desktop app that fetches the Genesis release image, flashes it, and walks Wi-Fi + beam setup. Plan the shape with Mark first (web vs desktop, where release images live, first-run setup on the device vs in the installer).
 
-## EP2 — Local Beam (Pocket → Laptop sCoRE → Claude)
+## Exodus: Local Beam (Pocket → Laptop sCoRE → Claude)
 
 - [ ] **Local beam auto-connects when at home** (S269 spec): Pocket points at `rabble-os.local:8000` by default; when RaBbLE-OS is running and local sCoRE is up, the beam routes to Claude Code on the laptop with the full local Grimoire. No URL change needed — the firmware default already points there. Architecture: `RaBbLE-sCoRE/RaBbLE-sCoRE-Local-Pocket-Beam.md`.
   - [ ] Laptop: set hostname `rabble-os`, avahi running, port open in firewalld
@@ -57,4 +57,4 @@ Pocket is `release_track: independent`, so its EP1 paces on its own (versioning 
 
 ## Status Relative to Collective
 
-`release_track: independent` — not part of the Episode 1 web/OS lockstep. Paces on its own; Grimoire tracks divergence per the Echo coherence policy in `registry/epochs/current.epoch.yml`.
+`release_track: independent` — not part of the Episode 1 web/OS lockstep. Paces on its own; Grimoire tracks divergence per the Echo coherence policy in `registry/current.version.yml`.

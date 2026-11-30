@@ -20,7 +20,8 @@
 #                              is a fast-forward, never a force), then join the
 #                              histories back with `merge -s ours`; append
 #                              {"n":..,"released_in":..} lines to log/sessions.jsonl
-#   check <member> <version>   the ward: main's tree equals the vX tag, and
+#   check <member> <version>   the ward: main's tree equals the vX tag, the README
+#                              at the tag equals its Grimoire source (S376), and
 #                              registry/releases/vX.yml exists and names the member
 #
 # Safety: every verb is a DRY RUN until you add --go. seal refuses unless the
@@ -140,6 +141,26 @@ stamp_version() {
   fi
 }
 
+# ── README source (S376: READMEs are sourced in the Grimoire) ─────────────────
+# The source is RaBbLE-Grimoire/RaBbLE-<Name>/README.md; the member's README.md is
+# a copy made by spells/readmes.sh. The Grimoire's own README is its own source.
+readme_source() {
+  if [ "$MEMBER_KEY" = "RaBbLE-Grimoire" ]; then
+    echo ""
+  else
+    echo "$GRIMOIRE/$MEMBER_KEY/README.md"
+  fi
+}
+
+# readme_in_step <file>: 0 when <file> equals the Grimoire source (or there is none to compare).
+readme_in_step() {
+  local source_path
+  source_path="$(readme_source)"
+  [ -z "$source_path" ] && return 0
+  [ -f "$source_path" ] || return 0
+  cmp -s "$source_path" "$1"
+}
+
 require_clean_tree() {
   [ -z "$(git_in status --porcelain)" ] || die "$MEMBER_KEY working tree is dirty: commit or stash first"
 }
@@ -161,6 +182,17 @@ do_check() {
     status=1
   fi
 
+  # README ward: the README released at TAG is the Grimoire source.
+  local tagged_readme
+  tagged_readme="$(mktemp)"
+  if git_in show "$TAG:README.md" > "$tagged_readme" 2>/dev/null && readme_in_step "$tagged_readme"; then
+    ok "README.md at $TAG equals its Grimoire source"
+  else
+    echo "  ✗ README.md at $TAG differs from its Grimoire source (spells/readmes.sh)" >&2
+    status=1
+  fi
+  rm -f "$tagged_readme"
+
   if [ -f "$RECORD" ] && grep -q "$MEMBER_KEY" "$RECORD"; then
     ok "record $RECORD names $MEMBER_KEY"
   else
@@ -173,6 +205,8 @@ do_check() {
 # ── rc ───────────────────────────────────────────────────────────────────────
 do_rc() {
   require_clean_tree
+  readme_in_step "$REPO/README.md" \
+    || die "$MEMBER_KEY README.md differs from its Grimoire source: bash spells/readmes.sh sync --go, commit on $DEV_BRANCH, rerun"
   git_in fetch -q origin
 
   # Next rc number: first N with no tag vX-rc.N.

@@ -28,7 +28,7 @@ World serves all files in `RaBbLE-World/gist/` as static assets via Cloudflare W
 | `overview` | `RaBbLE-Collective-Overview-gist.md` | High-level overview |
 | `roadmap` | `RaBbLE-Roadmap-gist.md` | Active roadmap + episode status |
 | `episode1` | `RaBbLE-Episode1-gist.md` | Episode 1 exit conditions, deploy sequence |
-| `versioning` | `RaBbLE-Versioning-gist.md` | Five-Es versioning spec |
+| `versioning` | `RaBbLE-Versioning-gist.md` | Echo.Episode.Iteration versioning spec |
 | `palette` | `RaBbLE-Palette-gist.md` | Color tokens |
 | `commit-style` | `RaBbLE-CommitStyle-gist.md` | Pulse Protocol commit format |
 | `integration-map` | `RaBbLE-Integration-Map-gist.md` | Member integration map |

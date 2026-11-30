@@ -11,7 +11,7 @@ spark ~ grimoire >> collective work tracker scoped: kanban + babble intake + sco
 > **Status: CONCEPT — architectural questions open before Phase 1 begins.** See Open
 > Questions block below. Do not start Phase 1 until all are resolved.
 >
-> **Echo 1 feature.** Do not build before EP1 airs and CI/CD is stable.
+> **Exodus feature.** Do not build before Exodus opens and CI/CD is stable.
 >
 > **Member:** [TaskViSoR Identity](RaBbLE-TaskViSoR-Identity.md) — name, surface layers, member framing.
 > **Related:** [sCoRE Architecture](../RaBbLE-sCoRE/RaBbLE-sCoRE-Architecture.md) ·
@@ -28,8 +28,8 @@ spark ~ grimoire >> collective work tracker scoped: kanban + babble intake + sco
 > until these are locked.
 
 1. ~~**Identity — member, rablet, or embedded?**~~ **RESOLVED:** Named **RaBbLE-TaskViSoR**
-   (*Visual State Observer of RaBbLE*). Ships in layers: World `/visor` page (Echo 1) →
-   OS native app (Echo 1/2) → rablet (Echo 2+). Layer 1 lives inside World, no separate
+   (*Visual State Observer of RaBbLE*). Ships in layers: World `/visor` page (Exodus) →
+   OS native app (Exodus onward) → rablet (after Exodus). Layer 1 lives inside World, no separate
    repo yet. See [`RaBbLE-TaskViSoR-Identity.md`](RaBbLE-TaskViSoR-Identity.md).
 
 2. ~~**Board page naming:**~~ **RESOLVED:** URL is `/visor`. The name is *TaskViSoR*. Page
@@ -147,7 +147,7 @@ language; sCoRE parses intent and creates task records.
 **Intake flow:**
 
 ```
-Mark: "I want to add a task: wire the Grimoire MCP read path, assign to sCoRE, Echo 1"
+Mark: "I want to add a task: wire the Grimoire MCP read path, assign to sCoRE, Exodus"
         ↓
 BaBbLE surface (chat or ScRibLE eventually)
         ↓
@@ -155,7 +155,7 @@ sCoRE /api/v1/chat — intent parsed as task creation
         ↓
 POST /api/v1/tasks — task written to tasks/backlog/
         ↓
-Confirmation: "Added to backlog: 'Wire Grimoire MCP read path' [sCoRE · Echo 1]"
+Confirmation: "Added to backlog: 'Wire Grimoire MCP read path' [sCoRE · Exodus]"
 ```
 
 **Natural language patterns sCoRE recognizes:**
@@ -232,7 +232,7 @@ description: |
   Claude surface can query it without Mark carrying context manually.
 status: backlog          # backlog | pending | active | blocked | done
 member: sCoRE            # which Collective member owns this work
-epoch_target: echo-1     # when this is scheduled (echo-1, echo-2, episode-N, etc.)
+epoch_target: exodus     # when this is scheduled (genesis, exodus, after-exodus, etc.)
 priority: high           # high | medium | low | note
 tags:
   - grimoire
@@ -271,7 +271,7 @@ source: babble-intake    # babble-intake | manual | agent-self | grimoire-plan
   cross-member tasks.
 - `epoch_target` is informational — it helps prioritize but does not block state transitions.
 - `source: agent-self` is used when an agent creates a task for itself during execution
-  of another task. This is the autonomous task spawning path — requires Echo 1 agent
+  of another task. This is the autonomous task spawning path — requires the agent
   framework to be live before it is meaningful.
 - `blocked_reason` must be populated when moving to blocked. A blocked task with no
   reason is a data quality error.
@@ -280,7 +280,7 @@ source: babble-intake    # babble-intake | manual | agent-self | grimoire-plan
 
 ## Implementation Sequence
 
-This is an Echo 1 feature. The sequence below assumes EP1 has aired, CI/CD is live, and
+This is an Exodus feature. The sequence below assumes Exodus is open, CI/CD is live, and
 all Open Questions above are resolved.
 
 ### Phase 1 — Extend the task store (sCoRE, 1 session)
@@ -320,7 +320,7 @@ all Open Questions above are resolved.
 - Update `RaBbLE-sCoRE/RaBbLE-sCoRE-Architecture.md` with task/board API section
 - Commit: `transcribe ~ grimoire >> work tracker integrated, schema and spells documented // %TRACKER_CANON%`
 
-### Phase 5 — Agent autonomous task creation (sCoRE, Echo 1+ / agent framework live)
+### Phase 5 — Agent autonomous task creation (sCoRE, Exodus+ / agent framework live)
 
 - Enable `source: agent-self` task creation path in sCoRE
 - Agent may spawn a task for itself or another agent during execution (requires LangGraph

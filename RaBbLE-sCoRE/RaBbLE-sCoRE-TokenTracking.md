@@ -150,7 +150,7 @@ sCoRE API call
 **Why it matters:**
 - Can't reconstruct cost of saved sessions
 - Audit.py logs action types but not their token cost
-- No way to bill features or workflow types post-EP1
+- No way to bill features or workflow types post-Genesis
 
 **Fix:** Extend transcripts.py to capture and persist token usage.
 
@@ -436,7 +436,7 @@ Show in waybar:
 - **Model efficiency:** "Haiku sessions are 10x cheaper; use it for cheap tasks."
 - **Detect waste:** "ep1-release-dispatch was blocked 72h; burned 9.4M tokens for zero ROI."
 
-### For Post-EP1 (Commercialization)
+### For Post-Genesis (Commercialization)
 
 - **Per-user billing:** "User X used 50M tokens this month @ Sonnet rates = $150."
 - **Feature ROI:** "Brainstorm workflow costs 45K tokens; refactor to 25K."

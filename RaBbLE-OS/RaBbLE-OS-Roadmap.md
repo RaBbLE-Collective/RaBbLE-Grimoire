@@ -6,10 +6,10 @@ transcribe ~ grimoire >> roadmap consolidated // %S34%
 
 ## Episode 1 — Genesis · RaBbLE-OS Developer Preview `[IN PROGRESS]`
 
-> **Posture (decided S109):** OS airs in Episode 1 as a labeled **Developer Preview**
+> **Posture (decided S109):** OS ships in Episode 1 (Genesis, `0.1.x`) as a labeled **Developer Preview**
 > — *"enter at your own risk, unstable vibes."* It does **not** hold back the Collective
 > lockstep; full reproducible polish bakes toward **Episode 2 (Exodus)**, where the body
-> becomes reliable. Canon: `registry/epochs/current.epoch.yml` (`exit_condition`,
+> becomes reliable. Canon: `registry/current.version.yml` (`exit_condition`,
 > `episode_coherence_policy`, OS `focus` block).
 >
 > **Audience:** a Linux + tiling-WM-literate user willing to tolerate quirks.
@@ -17,7 +17,7 @@ transcribe ~ grimoire >> roadmap consolidated // %S34%
 > work (NVIDIA / asusctl / XDNA2) is a **separate profile track**, NOT part of the
 > universal preview bar — a cohort member runs OS on their own hardware.
 
-**Branch:** `RaBbLE-OS-New-Horizons` → `RaBbLE/episode-I`
+**Branch:** `new-horizons` (dev) → `genesis/0.1.x` (the Episode line, see `RaBbLE-Versioning.md` section 4) (superseded S376: was `RaBbLE-OS-New-Horizons` → `RaBbLE/episode-I`)
 
 ### The Preview Bar — definition of "ready to ship the preview"
 
@@ -117,7 +117,7 @@ edits as tread-carefully. Tracked for the post-EP1 ticketing redesign.
 - [ ] `spells/build-iso.sh` — `lorax`/`livemedia-creator` wrapper
 - [ ] Boot RaBbLE-themed Hyprland live session → partition → run `rabble-install`
 
-### Assembly (porting New Horizons → episode-I)
+### Assembly (porting New Horizons → episode-I) (superseded S376: the `episode-I` branch is retired; Episode lines are `genesis/0.1.x`, see `RaBbLE-Versioning.md`)
 
 Strategy: `git checkout RaBbLE-OS-New-Horizons -- <paths>` — no cherry-pick.
 Do NOT port: `nvidia.yml`, `supergfx.yml`, hardware handlers (stay in `fix/proart-nvidia`).
@@ -145,7 +145,7 @@ git checkout RaBbLE-OS-New-Horizons -- \
   config/systemd/ config/wallpapers/
 ```
 
-After Episode 1 lands on main: `git rebase main` on New Horizons.
+After Episode 1 lands on main: `git rebase main` on New Horizons. (superseded S376: Genesis is released on `main`; releases are cut with `spells/release.sh`, not by hand.)
 
 ---
 
@@ -210,12 +210,12 @@ from New Horizons after Episode 1 lands.
 **Roadmap-tightening initiative (post-EP1, possibly Collective-wide):**
 - **Ticket tracking + proper feature-scope breakdown** across members — replaces the
   lightweight ISSUES.md/KnownIssues capture loop. Fixes the multisession log-clobber pain.
-- **Registry reframe: epoch → episode/echo.** `registry/epochs/current.epoch.yml` is, in
+- **Registry reframe: epoch → episode/echo.** `registry/current.version.yml` is, in
   practice, an *episode* tracker wearing an epoch name (every live field — `episode_pending`,
   `exit_condition`, per-member `focus`, `version_next` — is episode-grained; Epoch 0 is a
   static wrapper). Recenter on episode→echo (rename path + `current.episode.yml`); a systemic
   change touching `spells/status.sh`, `sync-grimoire`, and manifests — do it in one pass with
-  the ticketing work, not piecemeal. (Surfaced S109.)
+  the ticketing work, not piecemeal. (Surfaced S109.) (superseded S376: the version scheme is now Echo.Episode.Iteration and the position file is `registry/current.version.yml`, see `RaBbLE-Versioning.md`; the `current.episode.yml` rename was not done.)
 
 ## Episode 3 — The Entity Wakes `[FUTURE]`
 

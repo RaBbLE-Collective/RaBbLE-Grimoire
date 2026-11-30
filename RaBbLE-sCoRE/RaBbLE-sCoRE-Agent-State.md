@@ -240,7 +240,7 @@ The existing sCoRE coordinator (tmux sessions, file-based task dispatch) uses
 `agent_state.py` is the local server equivalent — same principle, different
 substrate. The coordinator writes files; the server maintains an in-memory object.
 
-When the coordinator and server are eventually unified (Evolution 1+), `agent_state.py`
+When the coordinator and server are eventually unified (Echo 1+), `agent_state.py`
 becomes the canonical context store for both dispatch paths.
 
 ---

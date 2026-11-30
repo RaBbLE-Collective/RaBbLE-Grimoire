@@ -221,5 +221,5 @@ with Aether styling that presents the entity and delegates to any registered bac
 **Precedent in sCoRE:** `scripts/rabble-shell.sh` is the prototype — a custom REPL with
 spinners and dispatch notifications. The TUI extends this into a full interaction surface.
 
-**Not in scope until EP2:** actual TUI implementation. EP1 work = provider registry
+**Not in scope until EP2:** actual TUI implementation. Genesis work = provider registry
 (this doc) + OS installs + subprocess adapters in `llm.py`.

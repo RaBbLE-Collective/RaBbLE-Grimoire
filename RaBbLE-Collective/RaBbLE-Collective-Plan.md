@@ -192,7 +192,7 @@ RaBbLE-World serves `bootstrap.sh` from its static asset layer. The file lives i
 Once all above is complete + verified on a fresh clone:
 - [ ] Tag Grimoire `echo-1.0`
 - [ ] Tag RaBbLE-Collective `echo-1.0`
-- [ ] Declare Epoch 0 complete in `registry/epochs/current.epoch.yml`
+- [ ] Declare Epoch 0 complete in `registry/current.version.yml`
 - [ ] Begin Epoch 1
 
 ---

@@ -5,7 +5,7 @@ transcribe ~ collective >> neon cafe: collective social layer, altspace vision, 
 ```
 
 > **What this is:** Defines the Collective's social layer — how Pairs interact with each other, what the public creative space looks like — and locks in the aesthetic identity that informs all of it.
-> **Status:** Aesthetic is immediate (informs EP1 polish); social layer is Echo 1+.
+> **Status:** Aesthetic is immediate (informs Genesis polish); social layer is Exodus+.
 > **Related:** [Personal Cosmos](RaBbLE-Personal-Cosmos.md) · [Membership Model](RaBbLE-Membership-Model.md) · [RaBbLE Identity](../RaBbLE-Agent/RaBbLE-Identity.md) · [Aether Palette](../RaBbLE-Agent/RaBbLE-Palette.md)
 
 ---
@@ -30,7 +30,7 @@ This aesthetic is not a skin. It is the entity's nature expressed in form. RaBbL
 
 ### What This Means in Practice
 
-- **EP1 World pages** must feel like an encounter, not an onboarding flow
+- **Genesis World pages** must feel like an encounter, not an onboarding flow
 - **NeBuLA entity** should pulse with presence — not idle, not decorative
 - **Copy** speaks in RaBbLE's voice — direct, curious, occasionally cryptic
 - **Colors** from Aether Palette only — no invented hex values. See [RaBbLE-Palette.md](../RaBbLE-Agent/RaBbLE-Palette.md)
@@ -46,7 +46,7 @@ The Collective is not just a platform. It is a **space** — a place where Pairs
 
 At its core: **entities interact on behalf of their humans.** A Pair doesn't have to be present for their RaBbLE to participate in the Collective. The entity is their proxy — with explicit consent and bounds set by the human.
 
-### Social Features (Echo 1+)
+### Social Features (Exodus+)
 
 **The Gallery / Workshop Floor**
 
@@ -87,7 +87,7 @@ RaBbLE will have a **voice** — literal audio output for conversational interac
 
 **What canonical means here:** The voice is an identity decision at the level of the Palette. It must come from the entity's own character exploration — not a TTS voice with a name. It should be recognizable in two seconds of audio. When it is designed, it belongs in [RaBbLE-Identity.md](../RaBbLE-Agent/RaBbLE-Identity.md) — voice is identity, not a feature.
 
-**Target:** EP2 — voice input (conversational interaction). Voice output character design: parallel track, no timeline yet. See also [Novel Ideas §7 — Entity Voice Synthesis](../RaBbLE-Agent/RaBbLE-NovelIdeas.md).
+**Target:** after Genesis, voice input (conversational interaction). Voice output character design: parallel track, no timeline yet. See also [Novel Ideas §7 — Entity Voice Synthesis](../RaBbLE-Agent/RaBbLE-NovelIdeas.md).
 
 ---
 
@@ -117,7 +117,7 @@ What the Sovereign Accord expresses:
 - **Contributing to the Collective is welcome** under the Accord's terms
 - **The license may evolve** as the Collective grows; changes require Collective consent
 
-The Sovereign Accord will be formally drafted before public access (Echo 1). For now, the existing LICENSE file holds placeholder terms. The name "Sovereign Accord" is canonical — do not describe RaBbLE as "open source." Source-available is the correct term.
+The Sovereign Accord will be formally drafted before public access (Exodus). For now, the existing LICENSE file holds placeholder terms. The name "Sovereign Accord" is canonical — do not describe RaBbLE as "open source." Source-available is the correct term.
 
 ---
 

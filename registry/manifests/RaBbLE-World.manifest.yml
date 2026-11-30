@@ -14,9 +14,10 @@ branch: main
 worktree_root: RaBbLE-World
 
 # Status
+version: "0.1.1"            # mirrors the released version (RaBbLE-Versioning.md section 3); not the source
 epoch: 0
 status: active
-release_track: lockstep      # works on the epoch active_branch; status.sh flags it if not (set independent for sandbox/archive)
+release_track: lockstep      # works on the active_branch in registry/current.version.yml; status.sh flags it if not (set independent for sandbox/archive)
 
 # Collective alignment
 palette_version: "1.0"

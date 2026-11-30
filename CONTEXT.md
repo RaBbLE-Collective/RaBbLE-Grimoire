@@ -5,8 +5,8 @@ transcribe ~ grimoire >> context established // %CONTEXT_LOCKED%
 ```
 
 ```
-epoch: 0 | evolution: 0 | echo: 0 | status: active
-version: 0.1.0 (Genesis) — Epoch 0; members carry semver and plan by milestone (Episodes retired S322)
+echo: 0 | episode: 1 (Genesis) | status: active
+version: v0.1.1 · Episode 1 Genesis (0.1.x, invite-only gated preview); members carry semver and plan by milestone (the air date is retired)
 ```
 
 ---
@@ -46,14 +46,14 @@ Every design decision, character trait, protocol schema, and technical pattern l
 | `RaBbLE-Mythos/` | Short stories and creative writing — fiction set in RaBbLE's world |
 | `registry/` | Member manifests, epoch definitions — ecosystem infrastructure |
 | `registry/manifests/` | One YAML file per member repo |
-| `registry/epochs/current.epoch.yml` | Active epoch definition and exit conditions |
+| `registry/current.version.yml` | Active epoch definition and exit conditions |
 | `spells/` | Bash scripts: setup, status, sync, init-project, install-theme |
-| `RaBbLE-Versioning.md` | Semver per member, the release flow (`new-horizons` → `release/X.Y.Z` → `main`), Genesis, release records |
+| `RaBbLE-Versioning.md` | Semver per member, the release flow (`new-horizons` → `genesis/0.1.x` → `main`), Genesis, release records |
 | `INDEX.md` | Full index of all grimoire documents |
 
 ## Active Tracks
 
-Not kept here. Members and milestones: `registry/epochs/current.epoch.yml`. Last session and next: `head -20 log/SESSION-LOG.md`. Blockers: `log/BLOCKERS.md`. Plans: `log/plans/CONTEXT.md`. A table of those on this page went stale four months running (`RaBbLE-Collective/RaBbLE-Grimoire-Context-History.md`).
+Not kept here. Members and milestones: `registry/current.version.yml`. Last session and next: `head -20 log/SESSION-LOG.md`. Blockers: `log/BLOCKERS.md`. Plans: `log/plans/CONTEXT.md`. A table of those on this page went stale four months running (`RaBbLE-Collective/RaBbLE-Grimoire-Context-History.md`).
 
 ## Reading Order for a New Session
 

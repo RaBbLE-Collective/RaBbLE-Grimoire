@@ -165,7 +165,7 @@ First: `GET /api/v1/admin/inventory` (admin key): `r2.snapshots` gives `state`, 
 
 From `log/handoffs/HANDOFF-S339-Pocket-v0.1.1-sCoRE-Persistence.md` section 6 (all steps pending, none done):
 
-1. Close the review items first (NiBbLE re-review of `snapshot.py`, `db.py`, `groqmeter.py`; CrumBbLE e2e). Then commit/cherry-pick sCoRE to `release/0.1.0`.
+1. Close the review items first (NiBbLE re-review of `snapshot.py`, `db.py`, `groqmeter.py`; CrumBbLE e2e). Then commit/cherry-pick sCoRE to `release/0.1.0`. (superseded S376: `release/` branches are retired; sCoRE's tracked line is `genesis/0.1.x`.)
 2. Mark creates an R2 S3-API token scoped to bucket `rabble-score` (Object Read & Write) and stores `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`.
 3. Before pushing: set R2 env (`render-ctl env-set`) including `R2_ALLOW_FRESH_START=1` (first boot only), `TRANSCRIPT_BACKEND=r2` (or leave `auto`). Pushing wipes the ephemeral disk; with no export endpoint on prod yet, current accounts must be re-summoned. `GUEST_ISSUE_SECRET` and `R2_BUCKET` are already set on Render (effective at next deploy).
 4. Push; confirm in logs "FRESH START" then "snapshot uploaded"; confirm `snapshots/INITIALIZED` and `latest.json` exist.

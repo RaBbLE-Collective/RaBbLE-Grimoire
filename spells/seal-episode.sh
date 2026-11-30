@@ -2,8 +2,10 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # spells/seal-episode.sh — the Episode Signing Ceremony
 #
-# NOTE (S322): Episodes are retired. This ceremony now applies to an ECHO seal
-# (tag echo-N.M); the name is kept until the spell is actually crafted.
+# NOTE (S376): releases are sealed by spells/release.sh seal (squash, tag, record,
+# merge back). What stays here is only the idea of sealing under the Collective's
+# own identity, not Mark's (B-47); nothing calls this spell. Episodes are release
+# lines again (RaBbLE-Versioning.md); the old S322 "Echo seal" note is superseded.
 #
 # DRAFT / TO BE CRAFTED. Refuses to run until the Collective GitHub account
 # exists and COLLECTIVE_EMAIL is set (see below).
