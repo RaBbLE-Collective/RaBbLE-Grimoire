@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-29 · S376 (docs-drift-genesis)
+## LATEST — 2026-11-29 · S377 (graph-spell)
 
 **Phase:** Echo 0 · Episode 1 Genesis (v0.1.1).
-**This session:** Echo.Episode.Iteration across docs and roadmaps; READMEs in the Grimoire; Grimoire v0.1.2 and Collective v0.1.1 sealed; Render origin out of public git; genesis = new-horizons everywhere; graphify ruled
+**This session:** spells/graph.sh: cached graphify code graph of ten members, refreshed on commit, offline-proven; OS ai-harnesses graphify task written for Mark
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-49/B-50/B-51 open.
-**Next:** HANDOFF-S376-Graph-and-Code-Docs: spells/graph.sh and the cached graph, then the OS Ansible role for Mark; then CDN v0.1.1 (B-49) and member README releases
+**Next:** Mark: layerctl apply graphify; rule D-a/D-b for the docs pass; CDN v0.1.1 (B-49) and member README releases; B-47
 
 ---
 
