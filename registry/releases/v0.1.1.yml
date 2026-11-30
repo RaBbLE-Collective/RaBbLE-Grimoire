@@ -1,4 +1,4 @@
-# Release record for v0.1.1 (RaBbLE-Versioning.md section 5). Members that already had a v0.1.0 release (Aether, NeBuLA, World), plus sCoRE.
+# Release record for v0.1.1 (RaBbLE-Versioning.md section 5). Members that already had a v0.1.0 release (Aether, NeBuLA, World), plus sCoRE and the Grimoire. commit: for the Grimoire, the commit before this record was added.
 name: v0.1.1
 episode: genesis
 line: genesis/0.1.x
@@ -7,6 +7,7 @@ verified_by: Mark
 audience: invite
 members:
   RaBbLE-Aether:  { version: 0.1.1, commit: 0a9503a }
+  RaBbLE-Grimoire: { version: 0.1.1, commit: 5ef4793 }
   RaBbLE-NeBuLA:  { version: 0.1.1, commit: 633fd6b }
   RaBbLE-World:   { version: 0.1.1, commit: 9a22614 }
   RaBbLE-sCoRE:   { version: 0.1.1, commit: b486fbd }
