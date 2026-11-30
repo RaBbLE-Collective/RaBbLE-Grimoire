@@ -20,7 +20,7 @@ spark ~ grimoire >> the grimoire heals itself // %GRIMOIRE_DOCTOR%
 | **Unindexed docs** | new doc exists but isn't reachable from `INDEX.md` | `grimoire-doctor` C2 |
 | **Stale gists** | source doc edited, gist not regenerated (low-token path lies) | `grimoire-doctor` C3 |
 | **Stale door** | Collective-root `AGENT.md` state block behind `SESSION-LOG` | `grimoire-doctor` C4 |
-| **Orphans / islands** | docs nothing links to (undiscoverable) | `graph-grimoire` |
+| **Orphans / islands** | docs nothing links to (undiscoverable) | none since S377 (`graph-grimoire` retired; `git show 9504ae7:spells/graph-grimoire.sh`) |
 | **Silent tool failure** | a spell `set -e`-aborts and no one notices | output validation + this doc |
 
 The last row is the meta-lesson: **the gist spell broke because `read -d '' … <<EOF`
@@ -34,7 +34,7 @@ themselves drift, not just docs.
 
 - **`spells/grimoire-doctor.sh`** — one-command drift scan (C1–C4 above).
   `--strict` exits non-zero on ERROR (for hooks/CI); `--quiet` for hook noise.
-- **`spells/graph-grimoire.sh`** — token-weighted doc graph. Nodes & edges carry
+- **`spells/graph-grimoire.sh`** (retired S377 to a pointer; code is found with `spells/graph.sh`) — token-weighted doc graph. Nodes & edges carry
   `tokens`; reports orphans / islands / hubs / heaviest docs. `--walk <doc>`
   prints a doc's neighborhood cheapest-first for **low-token context walking**.
 - **`spells/distill-gists.sh`** — regenerates gists from canonical sources via the

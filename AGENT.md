@@ -102,6 +102,7 @@ Reading paths by budget: `RaBbLE-Agent/RaBbLE-Grimoire-Navigator.md`.
 | Plans / handoffs | `log/plans/CONTEXT.md` · `log/handoffs/CONTEXT.md` |
 | Spells | `SPELLS.md` · each script's header |
 | Versioning | `RaBbLE-Versioning.md` |
+| Code in any member | finding code: `bash spells/graph.sh query '<question>'` before grep |
 | Anything else | `grep -i <term> INDEX.md` |
 
 ---

@@ -19,6 +19,15 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-29 · Session S377 (graph-spell)
+
+- **Repos:** Grimoire, OS.
+- **Asked (Mark):** HANDOFF-S376-Graph-and-Code-Docs steps 1 to 6: the code graph spell, its cache, the commit refresh, door lines, verification; write (not run) the OS Ansible task. The docs pass (D-a, D-b) waits for Mark.
+- **Built:** `spells/graph.sh` (build, update, status, query, explain, path; graphify 0.9.123 pinned, AST only, `GRAPHIFY_BACKEND=none`, graph.html off, installed `graphify` else `uvx --offline`). Cache `log/generated/graph/` (gitignored): `<Member>/graphify/graph.json`, `<Member>/stamp` (HEAD plus a hash of uncommitted code), merged `collective.json`. Queries rebuild stale members first. `spells/hooks/post-commit` block 0 starts `graph.sh update <repo>` detached for any committer, once the cache exists. Door lines: Navigator, Collective gist, Grimoire AGENT.md, SPELLS.md, INDEX.md. `graph-grimoire.sh` and `grimoire-graph.md` retired to pointers, the JSON removed (in history); SelfHealing, World roadmap, doctor and generated/CONTEXT updated.
+- **Verified:** ten members, 14,039 nodes, 20 MB, 23 s, identical under `unshare -rn`; queries about 1 s. sCoRE rate limits and Pocket OTA found right; the cross-repo "where does World load NeBuLA" missed (a `<script>` tag, graphify sees no HTML), written down in the plan (B3) and SPELLS: grep for wiring. Refresh after a commit: see B3.
+- **OS (written, not applied):** `roles/ai-harnesses/tasks/graphify.yml` (wheel pinned by version and full sha256 `91d8602f…b70b9d` from PyPI, `get_url` checksum, `uv tool install --force "graphifyy[sql] @ file://…"`, version verified), defaults, include tag `graphify`, `layers.conf` section, manifest note. Install line tested in a scratch `UV_TOOL_DIR` only. Mark applies: `layerctl apply graphify`.
+- **Next:** Mark applies the OS task; Mark rules D-a and D-b for the docs pass; CDN `v0.1.1` (B-49) and member README releases; B-47.
+
 ## 2026-11-29 · Session S376 (docs-drift-genesis)
 
 - **Repos:** Grimoire, Collective, Aether, NeBuLA, World, sCoRE, OS, Pocket, ScRiBbLE, BaBbLE, Xperimental.

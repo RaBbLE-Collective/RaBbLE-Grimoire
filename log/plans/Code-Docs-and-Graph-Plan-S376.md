@@ -82,6 +82,40 @@ Mark: add graphify to RaBbLE-OS as a package; the Grimoire keeps a cached graph 
 
 Open: the version bump cadence [bump by hand when a feature is wanted, after a re-run of the offline check]; whether `graph.sh` also serves the local `graphify-mcp` over `collective.json` [later].
 
+## B3. Built (S377)
+
+`spells/graph.sh` (build | update | status | query | explain | path), cache in `log/generated/graph/` (gitignored), refresh from `spells/hooks/post-commit`, door lines in the Navigator, the Collective gist, the Grimoire `AGENT.md`, `SPELLS.md` and `INDEX.md`. `graph-grimoire.sh` and `grimoire-graph.md` are pointers now (old spell: `git show 9504ae7:spells/graph-grimoire.sh`). The RaBbLE-OS task is written (`roles/ai-harnesses/tasks/graphify.yml`), not applied.
+
+**Build, all ten members (2026-11-29, ProArt laptop):** 23 s wall, online or under `unshare -rn` (only a downed `lo`); the offline graph had the same node ids as the online one, apart from the four functions the retired spell lost in between.
+
+| Member | Nodes | graph.json | Extract |
+|---|---|---|---|
+| sCoRE | 4,974 | 4.3 MB | 7 s |
+| Pocket | 3,981 | 4.6 MB | 3 s |
+| Grimoire | 1,991 | 1.4 MB | 2 s |
+| NeBuLA | 1,147 | 0.9 MB | 3 s |
+| OS | 1,087 | 0.9 MB | 2 s |
+| Aether | 365 | 0.2 MB | 1 s |
+| Xperimental | 307 | 0.2 MB | under 1 s |
+| World | 201 | 0.1 MB | 1 s |
+| ScRiBbLE | 102 | 60 KB | 1 s |
+| Collective | 8 | 8 KB | under 1 s |
+| **collective.json** | **14,039** (32,318 links) | **20 MB** | merge 1 to 2 s |
+
+A query, explain or path takes about 1 s on a fresh cache. Every member tree stays clean: output goes to the cache through an absolute `GRAPHIFY_OUT`.
+
+**Queries (real ones):**
+- "where are guest chat rate limits enforced": `RaBbLE-sCoRE/server/main.py` `chat()` L308, `usage.py` `limits_for()` L115 and `set_limits()`, `usage_routes.py` `put_limits()`. Right first time.
+- "pocket ota firmware partition update": the companion worker `firmware()` and `portal.js` `partitions()` in Pocket, plus one OS and one NeBuLA keyword false hit.
+- Cross-repo, "where does World load the NeBuLA bundle": **missed.** World loads it with a `<script>` tag (`index.html`, then `world/js/RaBbLE-nebula-loader.js` reads `RABBLE_NEBULA_URL` from `RaBbLE-config.js`); graphify sees no HTML, and the loader node has degree 0. Cross-repo questions match keywords across members (palette: NeBuLA `look.js`, sCoRE `badge-colours`, Aether `check.py`) but do not follow wiring through HTML, CSS, CDN URLs or config. For those, grep. The SPELLS entry says so.
+
+**Found while building:**
+- The `[sql]` extra was not in the uv cache, so `uvx --offline` failed until one online warm-up (`uvx --from "graphifyy[sql]==0.9.123" graphify --help`). The OS package removes that step.
+- `extract` and `update` write `graph.html` unless `GRAPHIFY_VIZ_NODE_LIMIT=0` (the spell sets it; `--no-viz` alone covers only extract).
+- `merge-graphs` names each node's repo after the grandparent of its `graph.json`, so the cache keeps `<Member>/graphify/graph.json`. graphify keeps `source_file` member-relative; the spell prefixes the member in `collective.json` so answers say which repo. graphify's "ambiguous" hint then prints the member twice; `Member/path::symbol` is the form that resolves.
+- `update` refuses a graph with fewer nodes than before (code deleted); the spell retries with `--force`, since the cache must mirror the tree.
+- Excludes (`node_modules/`, `dist/`, `build/`, `vendor/`, `third_party/`, `managed_components/`, `.venv/`) are saved by graphify at the first extract and re-applied on update.
+
 ## Open for Mark
 
 - **G1** Adopt graphify: **ruled yes (Mark, S376)**, code-only, offline, spell-wrapped.

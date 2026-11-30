@@ -22,6 +22,9 @@ log/agents/*.heartbeat.pid
 # Wrangler local build/state cache (Grimoire MCP / gist Worker)
 .wrangler/
 
+# Collective code graph cache (spells/graph.sh): a cache, not a doc, about 20 MB
+log/generated/graph/
+
 # Generated exports — reproducible from source, never committed
 # (generated/grimoire-kb/ — the flat KB bundle from spells/build-kb.sh)
 generated/

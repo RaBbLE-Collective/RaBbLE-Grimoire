@@ -34,6 +34,8 @@ The Collective is the unified ecosystem of independent projects (organs of one o
 - Grimoire is consumed, never copied
 - Chat is scaffolding; sCoRE delegates to Claude Code via subprocess first, MCP later
 
+**Finding code:** `bash spells/graph.sh query '<question>'` before grep (the Collective code graph, local, refreshed on commit).
+
 **Membership test:** entity embedded · palette honored · philosophy followed · serves the ecosystem.
 
 → Full doc for: OS/sCoRE/NeBuLA capability lists, ASCII architecture stack, inference endpoints, Grimoire coverage status, anticipated expansions (Mobile, CLI, MCP layer, external nodes)

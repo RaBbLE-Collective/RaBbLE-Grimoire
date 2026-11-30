@@ -12,5 +12,5 @@ Auto-generated files written by spells. Do not edit manually — regenerate via 
 
 | File | Generator | Regenerate |
 |---|---|---|
-| `grimoire-graph.json` | `spells/graph-grimoire.sh` | `bash spells/graph-grimoire.sh --json-only` |
-| `grimoire-graph.md` | `spells/graph-grimoire.sh` | `bash spells/graph-grimoire.sh` |
+| `graph/` (gitignored) | `spells/graph.sh` | `bash spells/graph.sh build`: a `graphify/graph.json` and `stamp` per member, merged `collective.json`, `refresh.log` |
+| `grimoire-graph.md` | retired S377 | a pointer to `graph.sh`; the old doc graph is in git history |

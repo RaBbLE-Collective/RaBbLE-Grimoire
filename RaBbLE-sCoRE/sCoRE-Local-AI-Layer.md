@@ -191,6 +191,8 @@ Individual tags: `--tags claude-code`, `--tags codex`, `--tags opencode`,
 `--tags aider`, `--tags gemini-cli`, `--tags ollama`, `--tags free-claude-code`,
 `--tags builder-skills`, `--tags vllm` (disabled by default)
 
+`--tags graphify` installs the pinned, sha256-checked graphify CLI behind `spells/graph.sh` (the Collective code graph, S377); it is a tool for agents, not a sCoRE provider.
+
 **llama.cpp** is installed by the `runtime` role (not ai-harnesses) — it's infrastructure:
 ```bash
 ansible-playbook site.yml -K --tags runtime,llama-cpp

@@ -63,7 +63,8 @@ Spells are bash scripts in `spells/` that manage the RaBbLE Collective. Grimoire
 |---|---|---|
 | `grimoire-doctor.sh` | **Self-healing drift scan**: broken nav links, unindexed docs, stale gists, stale door | Every commit (pre-commit hook); before/after restructures |
 | `distill-gists.sh` | Regenerate gist/ summaries via Claude CLI (validates output) | After major doc changes; when `grimoire-doctor` flags a stale gist |
-| `graph-grimoire.sh` | Token-weighted doc graph; orphans/hubs/islands/heaviest; `--walk <doc>` low-token traversal | Auditing cross-links; planning a low-token reading path |
+| `graph.sh` | **Collective code graph** (graphify 0.9.123, AST only, offline): `build`, `update`, `status`, `query`, `explain`, `path`; cache in `log/generated/graph/`, refreshed on commit | Finding code: `query '<question>'` before grep |
+| `graph-grimoire.sh` | Retired S377: a pointer to `graph.sh` (the old doc graph is in git history) | Never |
 | `token-budget.sh` | Calculate token cost of onboarding paths | Auditing doc bloat, optimizing agent context |
 | `session-tokens.sh` | Parse agent transcripts for token usage | Tracking token spend per session/project |
 | `harvest-claude.sh` | Archive `~/.claude` transcripts, memory, prompt history to `~/claude-archive` (no delete); `--install-timer` = daily systemd timer; runs the digest | Keeping history past Claude Code's cleanup (`cleanupPeriodDays` also raised to 36500) |
@@ -392,17 +393,27 @@ bash spells/token-budget.sh                   # full per-file breakdown
 bash spells/token-budget.sh --summary         # totals only
 ```
 
-### `graph-grimoire.sh` — Token-Weighted Documentation Graph
+### `graph.sh`: the Collective code graph
 
-Scans all `.md` files, extracts **both** markdown `[](links)` **and** backtick `` `path.md` `` nav refs (the Grimoire's nav docs cite docs in backticks), builds an adjacency graph. Every node and edge carries a `tokens` estimate (words × 1.33) — each edge is the **cost of reading the doc it points to**, so agents can plan a low-token reading walk. Reports orphans, hubs, islands, and the heaviest docs.
+One code graph per member, built by [graphify](https://pypi.org/project/graphifyy/) from the AST alone (no LLM, no network, no API key), merged into one `collective.json` so a single question covers every repo. Finding code: ask it before you grep.
 
 ```bash
-bash spells/graph-grimoire.sh                 # graph + summary (orphans/hubs/islands/heaviest)
-bash spells/graph-grimoire.sh --json-only     # JSON only, skip Mermaid
-bash spells/graph-grimoire.sh --walk AGENT.md # low-token traversal: neighbors by token cost, cheapest first
+bash spells/graph.sh query "where are guest chat rate limits enforced"   # nodes with file and line, ~2k tokens
+bash spells/graph.sh explain "limits_for()"                             # one symbol and its neighbours, ~250 tokens
+bash spells/graph.sh path "chat()" "limits_for()"                       # shortest path between two symbols
+bash spells/graph.sh status                                              # per member: fresh, stale or missing
+bash spells/graph.sh build [Member|all]                                  # full rebuild (about 25 s for all)
 ```
 
-**Outputs:** `log/grimoire-graph.json` (nodes & edges with `tokens`), `log/grimoire-graph.md` (Mermaid; token cost in each label).
+- **Members:** the releasing repos plus Xperimental (not Chrysalis or BaBbLE). Paths in answers start with the member (`RaBbLE-sCoRE/server/usage.py`); an ambiguous name takes `Member/path::symbol`.
+- **Cache:** `log/generated/graph/` (gitignored): `<Member>/graphify/graph.json`, `<Member>/stamp` (HEAD and a hash of uncommitted code), `collective.json`, `refresh.log`.
+- **Fresh:** `query`, `explain` and `path` rebuild stale members first. `spells/hooks/post-commit` starts `graph.sh update <repo>` detached after every commit, once the cache exists.
+- **Offline:** `GRAPHIFY_BACKEND=none`, `--code-only`, graph.html off, `uvx --offline` when graphify is not installed (the RaBbLE-OS `ai-harnesses` role installs the pinned wheel). Never `graphify install`, `hook install`, `export html` or the hosted MCP.
+- **Sees:** functions, classes, imports and calls in Python, JS/TS, Rust, C, bash, SQL. **Does not see:** HTML `<script>` loading, CSS, config wiring between members; for those, grep.
+
+### `graph-grimoire.sh`: retired (S377)
+
+The token-weighted doc graph; its output was last generated 2026-06-21. Now a pointer: `git show 9504ae7:spells/graph-grimoire.sh` restores it. Broken doc links: `grimoire-doctor.sh`.
 
 ### `grimoire-doctor.sh` — Self-Healing Drift Scan
 

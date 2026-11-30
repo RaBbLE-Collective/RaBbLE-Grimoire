@@ -46,6 +46,7 @@ You'll know: what RaBbLE is, where every member stands, what blocks it. The rule
 | Agent behavioral rules, do's/don'ts | `RaBbLE-Agent/RaBbLE-Agent-Protocols.md` |
 | Past decisions and why | `log/DECISIONS.md` · `log/RaBbLE-Development-History.md` |
 | Find any document | `grep -i <term> INDEX.md` |
+| Find code (any member) | finding code: `bash spells/graph.sh query '<question>'` before grep (`explain '<symbol>'`, `path '<a>' '<b>'`; local graphify graph, `SPELLS.md`) |
 
 ---
 

@@ -11,10 +11,33 @@
 #      (repo, hash, subject, harness, provider, model)
 #   2. a provisional token-ledger row if the session has none yet
 # A commit made from a plain terminal (no agent ancestor) records nothing.
+# Also (any committer) starts the code graph refresh in the background (block 0).
 # =============================================================================
 # Silent by design (never fail or noise a commit). RABBLE_HOOK_DEBUG=1 shows why nothing was recorded.
 # RABBLE_GRIMOIRE=<path> overrides the cwd-relative Grimoire discovery.
 OUT=/dev/null; [[ -n "${RABBLE_HOOK_DEBUG:-}" ]] && OUT=/dev/stderr
+
+# 0. Code graph refresh (S377). Starts `spells/graph.sh update <this repo>` fully
+#    detached (setsid + nohup, stdin closed), so the commit never waits on it and its
+#    failure never reaches git; output goes to the cache's refresh.log. Runs for any
+#    committer, agent or plain terminal, so it sits before the provenance block below
+#    (which exits early when no agent is found). Does nothing until the cache exists:
+#    the first `bash spells/graph.sh build` turns it on.
+{
+  graph_grimoire=""
+  for p in ${RABBLE_GRIMOIRE:-} ./RaBbLE-Grimoire ../RaBbLE-Grimoire .; do
+    [[ -f "$p/spells/graph.sh" ]] && graph_grimoire="$(cd "$p" && pwd)" && break
+  done
+  graph_cache="$graph_grimoire/log/generated/graph"
+  graph_repo=$(basename "$(git rev-parse --show-toplevel 2>/dev/null)")
+  if [[ -n "$graph_grimoire" && -d "$graph_cache" && -n "$graph_repo" ]]; then
+    echo "$(date '+%F %T') commit in $graph_repo: refresh started" >> "$graph_cache/refresh.log"
+    setsid nohup bash "$graph_grimoire/spells/graph.sh" update "$graph_repo" \
+      >> "$graph_cache/refresh.log" 2>&1 < /dev/null &
+    disown 2>/dev/null
+  fi
+} >"$OUT" 2>&1 || true
+
 {
   G=""
   for p in ${RABBLE_GRIMOIRE:-} ./RaBbLE-Grimoire ../RaBbLE-Grimoire .; do
