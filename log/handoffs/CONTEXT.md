@@ -12,6 +12,7 @@ New handoffs carry a `## Wards` section, each ward reported as holds, broken or 
 
 ## Active (pending implementation)
 
+- `HANDOFF-S376-Graph-and-Code-Docs.md`: **start here** for the Collective code graph: `spells/graph.sh` (graphify, offline, cached in the Grimoire, refreshed on commit), then the RaBbLE-OS Ansible role for Mark to apply; the code docs pass waits on Mark (D-a, D-b).
 - `HANDOFF-S373-CICD-Sealing-Identity-Session.md`: **start here** for the CI/CD session: CDN `v0.1.1`, sealing as RaBbLE-Dev, quieter Claude traces in public refs.
 - `HANDOFF-S372-Versioning-W2-Release-Spell.md`: versioning (W1, W2, W3, W4 done S373; W5 and W8 remain): W1 and W4 done, World main is two commits, hosting-privacy question for Mark (B-47), then W2 `release.sh`.
 - `HANDOFF-S368-P2-Pulse-Log.md`: **start here** for P2, the Pulse log (murmurs, ripples, WhimPuLsEs): step 0 checks P1's open ward, then questions for Mark before any build.
