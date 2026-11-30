@@ -36,12 +36,6 @@ Who RaBbLE is, how the members fit together, the roadmaps, the member registry, 
 
 ## Quickstart
 
-### Human
-
-Start with the [gist](gist/RaBbLE-Gist-Overview.md) (2 minutes), then [`CONTEXT.md`](CONTEXT.md) (current state) and the [Roadmap](RaBbLE-Agent/RaBbLE-Roadmap.md). Looking for one document: [`INDEX.md`](INDEX.md).
-
-### Agent
-
 From the Collective root:
 
 ```sh
@@ -50,7 +44,7 @@ head -20 RaBbLE-Grimoire/log/SESSION-LOG.md    # where the last session stopped
 bash RaBbLE-Grimoire/spells/status.sh          # members, branches, dirty trees
 ```
 
-Then read `AGENT.md`.
+Then read `AGENT.md`, [`CONTEXT.md`](CONTEXT.md) and the [Roadmap](RaBbLE-Agent/RaBbLE-Roadmap.md). Looking for one document: [`INDEX.md`](INDEX.md).
 
 ## Doc map
 
