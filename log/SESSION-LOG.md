@@ -8,16 +8,23 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-29 · S373 (genesis-releases-readmes)
+## LATEST — 2026-11-29 · S374 (readmes-aether-nebula)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** Genesis releases on main in nine repos, release.sh, eight READMEs restyled, claude branches removed
+**This session:** eleven READMEs restyled with Aether pills, canonical NeBuLA SVG logos, sCoRE Crew Matrix icon, live Pocket render, and BaBbLE captures
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-49 open.
 **Next:** CI/CD session: CDN v0.1.1, RaBbLE-Dev sealing, quieter tooling traces (HANDOFF-S373)
 
 ---
 
 
+
+## 2026-11-29 · Session S374 (readmes-aether-nebula)
+
+- **Repos:** Collective, sCoRE, OS, Aether, NeBuLA, World, Pocket, Grimoire, ScRiBbLE, BaBbLE, Xperimental (all on `new-horizons`).
+- **Asked (Mark):** spice up the `new-horizons` READMEs using `sCoRE`, the `sCoRE`/`OS` sketches, `Octopus-SI-OS`, and `LifeOS`; replace generic badges/ASCII diagrams with Aether-styled pills and Aether/NeBuLA SVGs, use a Crew-coloured Matrix Builder icon for `sCoRE`, add OS/ScRiBbLE screenshots from `BaBbLE`, and render `<nebula-pocket>` live for `Pocket`.
+- **Built:** Aether SVG pill badges (`assets/badges/*.svg`) across all 11 repos; canonical white-cored portal-eye SVG logos (`assets/logo.svg`) including the 9-cell Crew Matrix Builder icon for `sCoRE` and the laptop device logo for `OS`; Aether/NeBuLA SVG architecture diagrams (`assets/architecture.svg`) for `Collective`, `sCoRE`, and `Pocket`; live Playwright `<nebula-pocket>` render (`RaBbLE-Pocket/assets/logo.png`); `OS` Plymouth/login/shell captures and `ScRiBbLE` canvas capture copied from `RaBbLE-BaBbLE` into `assets/shots/`.
+- **Next:** CI/CD session (`HANDOFF-S373`): CDN `v0.1.1`, RaBbLE-Dev sealing, quieter tooling traces; B-47.
 
 ## 2026-11-29 · Session S373 (genesis-releases-readmes)
 
