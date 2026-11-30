@@ -373,3 +373,8 @@ bfc6998b-bc99-46eb-8b83-88e0358925e0	versioning-w1-readmes		rabble	anthropic	cla
 antigravity-1281985-19708519	collective	auto: Aether/NeBuLA README, pills, logo, topology SVG	antigravity	unknown	unknown
 ec0c8b9d	readmes-aether-nebula		manual	unknown	unknown
 b1fbbffb-3013-4d17-ba87-dbf7dc5e19ee	readmes-art-home	README art to the Grimoire, svg tokens, TUI screenshot, genesis landing	rabble	anthropic	claude-sonnet-5-5
+40de7f75-b3e7-4d72-a572-4fcd08425536	grimoire	auto: Echo.Episode.Iteration across the live docs, current.version.yml, READMEs sourced here	claude	anthropic	claude-opus-5-5
+40de7f75-b3e7-4d72-a572-4fcd08425536	grimoire	auto: new-horizons into genesis/0.1.x for v0.1.2; manifests take the released versions, the PENDING genesis.yml draft goes (v0.1.0.yml replaced it)	claude	anthropic	claude-opus-5-5
+40de7f75-b3e7-4d72-a572-4fcd08425536	grimoire	auto: new-horizons into genesis/0.1.x for v0.1.2; manifests take the released versions	claude	anthropic	claude-opus-5-5
+40de7f75-b3e7-4d72-a572-4fcd08425536	release	auto: rc stages only the version files a member has, so the stamp is committed	claude	anthropic	claude-opus-5-5
+40de7f75-b3e7-4d72-a572-4fcd08425536	RaBbLE-Grimoire	auto: stamp 0.1.2 in VERSION for v0.1.2-rc.1	claude	anthropic	claude-opus-5-5

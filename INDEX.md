@@ -474,3 +474,4 @@ Status: [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md).
 ```
 transcribe ~ grimoire >> index complete // %INDEX_LOCKED%
 ```
+- [log/plans/Code-Docs-and-Graph-Plan-S376.md](log/plans/Code-Docs-and-Graph-Plan-S376.md) — PROPOSED S376: code documentation pass and graphify as a local code graph

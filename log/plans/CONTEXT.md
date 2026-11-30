@@ -19,7 +19,8 @@ this table is a one-line pointer. 🟡 = in flight / awaiting Mark · 🔵 = des
 | Plan | Status |
 |---|---|
 | `Thin-Shells-Plan.md` | 🟡 S358: all drawing in Aether and NeBuLA, every page a thin shell; what is left, measured (Pocket `portal.js`, ScRiBbLE ink into NeBuLA, World face rAF) |
-| `Versioning-Episode-Lineage-Plan.md` | 🟡 S370: Episodes return as lineage lines (Genesis = Collective 0.1.x on `genesis/0.1.x`, main = squashed stable tags), members keep own semver, sessions claimed at start, deploys off the laptop (W8); fully ruled, W1 (genesis/0.1.x everywhere) next |
+| `Versioning-Episode-Lineage-Plan.md` | 🟡 S370 plan, S376: Echo.Episode.Iteration in force (`RaBbLE-Versioning.md`); W1, W4, W5 done; W2 release spell built; W6 to W8 open |
+| `Code-Docs-and-Graph-Plan-S376.md` | 🔵 PROPOSED S376: code documentation pass (about 2,700 undocumented functions, prove-unchanged per language) and graphify as a local, spell-wrapped code graph; G1 to G3, D-a, D-b open for Mark |
 | `Session-Isolation-PROPOSAL.md` | 🔵 S370: feature branch + worktree outside members per isolated session; proposal only |
 | `Drift-Audit-S364.md` | 🟡 S364: why the rules were not followed, what was fixed, and the ordered queue before v0.1.1 |
 | `Portal-Plan.md` | 🟡 S363: the new portal page in World; not started |

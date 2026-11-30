@@ -19,6 +19,16 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-29 · Session S376 (docs-drift-genesis)
+
+- **Repos:** Grimoire, Collective, Aether, NeBuLA, World, sCoRE, OS, Pocket, ScRiBbLE, BaBbLE, Xperimental.
+- **Asked (Mark):** a docs fix-up, clean-up and drift rectification of the Collective and the Grimoire for the Genesis `v0.1.x` line; the version is Echo.Episode.Iteration (five Es retired), the Episode is the release unit, Genesis is an invite-only gated preview and Exodus the first public beta; READMEs tracked in the Grimoire; the three lines (main, genesis/0.1.x, new-horizons) kept coherent; the Grimoire released to main. Sub-agents on Haiku allowed. Mid-session: make sure the code is documented well, and look at graphify.
+- **Ruled (Mark):** Echo and Epoch are synonyms; the position file is `registry/current.version.yml`; READMEs sourced in the Grimoire, copied at release; the fix ships as the Grimoire's next Iteration; a member's Iteration joins the open release record; Grimoire and Collective now, member READMEs onto main with the CDN session. `log/DECISIONS.md`, S376.
+- **Built:** `RaBbLE-Versioning.md` and its gist rewritten; `registry/epochs/current.epoch.yml` moved to `registry/current.version.yml` with echo/episode fields, read by status.sh, end-session.sh, init-project.sh, build-kb.py; door-check knows the retired words; five Haiku agents swept about 95 live docs (reviewed: local `v0.0.0.0` dev paths restored, Vision-Arc tiers restructured, a superseded doc reverted, "CDN serves" corrected); rule 5 says a README is a copy of its Grimoire source, synced to every door; `spells/readmes.sh` (check, sync, adopt) and all 11 READMEs adopted into `RaBbLE-<Member>/README.md`; release.sh gained a README ward, record lookup by member and version, and a fix for the stamp that never committed; `VERSION` files now on new-horizons in seven repos and package.json at 0.1.1 in Aether and NeBuLA, because the `merge -s ours` join made the next rc merge delete them; manifests mirror released versions.
+- **Released:** Grimoire `v0.1.2` and Collective `v0.1.1` on main (rc.1 on genesis/0.1.x, record `registry/releases/v0.1.1.yml`, `release.sh check` green for both). new-horizons pushed everywhere (BaBbLE has no remote, B-23).
+- **Left:** member mains still show the S373 READMEs; they ride along with the CDN `v0.1.1` session (B-49: `publish-cdn.sh` still wants four-slot versions). Older plans still say "Echo 1/Echo 2" for horizons; `RaBbLE-Versioning.md` section 1 says how to read them. The Pocket wire format's `u16[5]` version fields are a contract, left for Mark. Proposed, not built: `log/plans/Code-Docs-and-Graph-Plan-S376.md` (graphify trial on sCoRE: 9 s offline, about 2k tokens a query).
+- **Next:** Mark rules G1 to G3 and D-a, D-b; then CDN `v0.1.1` with the member README releases; B-47.
+
 ## 2026-11-29 · Session S375 (readmes-art-home)
 
 - **Repos:** Collective, Grimoire, Aether, NeBuLA, OS, Pocket, sCoRE, ScRiBbLE, World, BaBbLE, Xperimental.
