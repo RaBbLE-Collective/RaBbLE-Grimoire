@@ -457,5 +457,5 @@ Ruled by Mark in S376 (G1 to G3) and S377 (D-a, D-b, the doc graph). Plan: `log/
 | **graphify is an OS package**, pinned by version and wheel sha256, through the `ai-harnesses` role (G2) | RaBbLE-OS `ansible/roles/ai-harnesses/tasks/graphify.yml` |
 | **The Grimoire keeps a cached graph**, refreshed on commit and when stale (G3) | `log/generated/graph/` (gitignored), `spells/hooks/post-commit` |
 | **`graph-grimoire.sh` stays** for docs: graphify sees no docs without its LLM pass | `SPELLS.md` |
-| **The code docs pass runs as planned** (D-a): D1 measure every language and D2 the per-language "only comments changed" proof in one session, then one member per session, worst first | `log/handoffs/HANDOFF-S377-Code-Docs-Pass.md` |
+| **The code docs pass runs as planned** (D-a): D1 measure every language and D2 the per-language "only comments changed" proof in one session, then one member per session, worst first | `log/handoffs/done/HANDOFF-S377-Code-Docs-Pass.md` |
 | **Haiku writes the comments, Sonnet samples them** (D-b) | the same handoff, step 4 |

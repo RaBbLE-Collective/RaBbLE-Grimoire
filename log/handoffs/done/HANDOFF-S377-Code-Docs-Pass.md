@@ -1,3 +1,5 @@
+> **SUPERSEDED (S378):** D1 and D2 are built. Cold start for D3: `log/handoffs/HANDOFF-S378-Code-Docs-D3-sCoRE-Python.md`.
+
 # HANDOFF S377: the code documentation pass
 
 ```
@@ -43,13 +45,13 @@ transcribe ~ grimoire >> cold start for the code docs pass: measure, prove, then
 
 | Ward | Check that breaks it | State |
 |---|---|---|
-| Every member's code is measured, not only Pocket's | `python3 spells/code-lint.py` lists no counts for sCoRE, NeBuLA, the Grimoire, OS, World | not checked |
-| The ratchet guards every member | `jq 'keys' registry/code-lint.json` lacks a measured member, or `rules-check.py` does not run `code-lint.py check` | not checked |
-| Pocket's C numbers survive the store change | `jq '."RaBbLE-Pocket"' registry/code-lint.json` differs from function 466, header 27, long 65, packed 16 (or lower) | not checked |
-| `same` catches a code change in every language | a one-character code edit in a .py, .js, .rs and .sh file passes `code-lint.py same` | not checked |
-| No documentation batch changed code | any D3 commit whose files fail `code-lint.py same` against its parent | not checked |
-| Comments are true | the Sonnet sample finds more than about 1 in 5 untrue, and the batch was committed anyway | not checked |
-| sCoRE still runs on Render | sCoRE's tests fail under Python 3.12 after a sCoRE batch (Render is 3.12; local `.venv` is 3.14; check sCoRE's `AGENT.md` for how it runs them) | not checked |
+| Every member's code is measured, not only Pocket's | `python3 spells/code-lint.py` lists no counts for sCoRE, NeBuLA, the Grimoire, OS, World | holds (S378): `code-lint.py` lists all ten members. zsh, QML, Lua, CSS and HTML have no rule |
+| The ratchet guards every member | `jq 'keys' registry/code-lint.json` lacks a measured member, or `rules-check.py` does not run `code-lint.py check` | holds (S378): `jq 'keys'` shows all ten; `rules-check.py` runs `check` for any code change |
+| Pocket's C numbers survive the store change | `jq '."RaBbLE-Pocket"' registry/code-lint.json` differs from function 466, header 27, long 65, packed 16 (or lower) | holds (S378): `."RaBbLE-Pocket".c` is 466, 27, 65, 16 |
+| `same` catches a code change in every language | a one-character code edit in a .py, .js, .rs and .sh file passes `code-lint.py same` | holds (S378): `spells/tests/code-lint.test.py`, 82 checks |
+| No documentation batch changed code | any D3 commit whose files fail `code-lint.py same` against its parent | not checked: no D3 commit yet |
+| Comments are true | the Sonnet sample finds more than about 1 in 5 untrue, and the batch was committed anyway | not checked: no D3 batch yet |
+| sCoRE still runs on Render | sCoRE's tests fail under Python 3.12 after a sCoRE batch (Render is 3.12; local `.venv` is 3.14; check sCoRE's `AGENT.md` for how it runs them) | not checked: no sCoRE batch yet (baseline in the S378 handoff) |
 
 ## Gotchas
 

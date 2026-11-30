@@ -19,6 +19,16 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-29 · Session S378 (code-docs-tooling)
+
+- **Repos:** Grimoire, Collective (door).
+- **Asked (Mark):** D1 and D2 of the code docs pass (HANDOFF-S377): measure every language, prove per language that a batch changed only comments, store the baseline, order D3. No comments written in any member.
+- **Built:** `spells/code-lint.py` over ten members (C, Python, JS, TS, Rust, bash), with `spells/lib/code_lexers.py`, `code_rules.py`, `code_same.py` (standard library only; `same` also needs NeBuLA's esbuild for JS and TS). `registry/code-lint.json` keyed by member and language. `rules-check.py` runs the ratchet for any code change. `spells/tests/code-lint.test.py`.
+- **Verified:** the test, 82 checks pass. Finders agree with bash (650 functions), TypeScript (2,264, vendored bundle aside) and tree-sitter-rust (863). Over 600 files, simulated comments all proven; one-character code edits all caught. Pocket C unchanged (466, 27, 65, 16); `same --object` still compares Pocket machine code.
+- **Baseline:** 1,621 uncommented functions, 66 headers. sCoRE Python 268 (S376 rough: 597, apparently with tests); Pocket C 466 is the largest. D3 order in plan part A.
+- **Found:** comments that programs read (published docstrings, self-printing shell headers) now fail `same`; the C "generated" pattern hides `rabble_entity_console.c` (4 functions, left for Mark); sCoRE `orchestra` does not import on 3.12 and one sCoRE test fails on each Python (B-52).
+- **Not built:** tree-sitter as the parser (option for Mark, plan A4); nothing looks for duplicated code (Mark asked; not in the plan).
+
 ## 2026-11-29 · Session S377 (graph-spell)
 
 - **Repos:** Grimoire, OS.

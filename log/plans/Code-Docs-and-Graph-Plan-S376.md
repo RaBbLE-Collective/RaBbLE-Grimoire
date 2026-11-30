@@ -1,37 +1,95 @@
 # Code documentation pass and a queryable code graph (S376)
 
-Status (2026-11-29): **B built (S377, section B3); A ruled (D-a, D-b, S377), not started: `log/handoffs/HANDOFF-S377-Code-Docs-Pass.md`.** Asked by Mark in S376: "make sure that the code is documented well", and use [graphify](https://github.com/Graphify-Labs/graphify) "to make my codebase more queryable and use less context when finding things". Both are decisions for Mark (rule 9); defaults in brackets.
+Status (2026-11-29): **B built (S377, section B3); A: ruled (D-a, D-b, S377); D1 and D2 built (S378, sections A2 to A4); D3 not started: `log/handoffs/HANDOFF-S378-Code-Docs-D3-sCoRE-Python.md`.** Asked by Mark in S376: "make sure that the code is documented well", and use [graphify](https://github.com/Graphify-Labs/graphify) "to make my codebase more queryable and use less context when finding things". Both are decisions for Mark (rule 9); defaults in brackets.
 
 The two halves help each other: graphify turns docstrings and header comments into searchable nodes, so every function documented in part A makes part B answer better.
 
 ## A. Documentation pass
 
-### Where the code stands
+### Where the code stands (measured S378, `registry/code-lint.json`)
 
-`spells/code-lint.py` measures C only (Pocket: 466 functions of 8+ lines with no comment, 27 files with no header; `registry/code-lint.json`). A rough S376 count of the rest (functions of 8+ lines with no comment or docstring; scratch script, not a spell yet):
+`python3 spells/code-lint.py` on the untouched trees. `function` counts bodies of 8 lines or more with no comment above or at the start; `header` counts files that do not say what they are for. These replace the S376 rough table.
 
-| Member | Language | Files | No header | Undocumented functions |
-|---|---|---|---|---|
-| sCoRE | Python | 139 | 17 | 597 |
-| sCoRE | Rust (TUI) | 48 | 1 | 104 |
-| NeBuLA | JS | 73 | 13 | 315 |
-| Grimoire | bash spells | 60 | 0 | 236 |
-| Grimoire | Python spells | 32 | 4 | 72 |
-| OS | bash + Python | 77 | 1 | 171 |
-| World | JS + Python | 13 | 0 | 58 |
-| Pocket | JS + Python (host tools) | 19 | 0 | 69 |
-| the rest | | | | about 30 |
+| Member | Language | Files | Files with a finding | `function` | `header` |
+|---|---|---|---|---|---|
+| Pocket | C | 131 | 57 | 466 | 27 |
+| Pocket | JS, Python, bash | 27 | 17 | 75 | 1 |
+| sCoRE | Python | 87 | 75 | 268 | 16 |
+| sCoRE | Rust | 45 | 34 | 107 | 2 |
+| sCoRE | bash, JS, TS | 17 | 7 | 7 | 1 |
+| NeBuLA | JS | 70 | 47 | 286 | 16 |
+| Grimoire | bash, Python, JS, C | 92 | 46 | 163 | 2 |
+| OS | bash, Python, C, JS | 87 | 38 | 154 | 1 |
+| World | JS, bash | 11 | 6 | 37 | 0 |
+| ScRiBbLE | JS | 11 | 7 | 34 | 0 |
+| Xperimental | Python, TS, bash | 14 | 4 | 18 | 0 |
+| Aether | JS, Python, bash | 6 | 3 | 6 | 0 |
+| Collective | bash | 1 | 0 | 0 | 0 |
+| **All** | | | | **1,621** | **66** |
 
-About 2,200 functions outside Pocket's C, plus its 466. File headers are mostly there; function comments are the gap.
+C also keeps `packed` and `long`: Pocket 16 and 65 (unchanged since S364), Grimoire 2 and 6, OS 12 and 7.
+
+Why the S376 rough numbers differ: its sCoRE Python 597 appears to include tests (a plain count finds 277 long undocumented functions in shipping files and 405 in tests). Its Grimoire bash 236 is above the 152 functions of 8 lines or more that `spells/` holds; the cause was not established. NeBuLA (315 to 286) and sCoRE Rust (104 to 107) were close.
+
+**Not measured:** tests, simulators, vendored and generated code, the Grimoire's `log/`, Chrysalis, BaBbLE; and, with no rule written for them, zsh (4 files in OS), QML (8 in Aether), Lua (13 in OS), CSS and HTML (inline scripts included).
 
 ### Plan
 
-1. **D1 Measure every language.** Extend `code-lint.py` with the same `header` and `function` rules for Python, JS/TS, Rust and bash; store a per-member baseline in `registry/code-lint.json`, so `rules-check` ratchets every member, not only Pocket.
-2. **D2 Prove nothing changed** (rule 4). Extend `code-lint.py same` beyond C: Python compares the AST with docstrings removed; JS/TS compares the esbuild output with comments stripped; Rust compares the built objects as Pocket does; bash compares the script with comments stripped, plus `bash -n`. A batch that fails `same` is not committed.
-3. **D3 Write the comments, worst first:** sCoRE Python, NeBuLA, Grimoire spells, Pocket C, OS, World. Each comment says what the function does, its units and its limits (`RaBbLE-Agent/RaBbLE-Code-Style.md`). [Haiku agents write a member at a time, comments only; a Sonnet reviewer reads a sample of each batch for comments that are not true; `same` proves the code is untouched; the ratchet is lowered after each batch.]
-4. A comment that would only restate the name is not written: the target is "someone else can read it", not a count of zero.
+1. **D1 Measure every language.** Built, S378 (A2).
+2. **D2 Prove nothing changed** (rule 4). Built, S378 (A3).
+3. **D3 Write the comments, worst first.** Haiku agents write a member at a time, comments only; a Sonnet reviewer reads a sample of each batch for comments that are not true; `same` proves the code is untouched; the ratchet is lowered after each batch. A comment that would only restate the name is not written: the target is "someone else can read it", not a count of zero.
 
-Size: several sessions. sCoRE alone is about two.
+**D3 order** (sCoRE Python first, as Mark asked in S378; then by measured `function` count):
+
+| Session | Work | `function` | `header` |
+|---|---|---|---|
+| 1 | sCoRE Python | 268 | 16 |
+| 2 | sCoRE Rust, then its bash, JS, TS | 114 | 3 |
+| 3, 4 | Pocket: C (two sessions), its JS, Python, bash | 541 | 28 |
+| 5 | NeBuLA | 286 | 16 |
+| 6 | Grimoire spells and registry | 163 | 2 |
+| 7 | OS | 154 | 1 |
+| 8 | World, ScRiBbLE, Xperimental, Aether | 95 | 0 |
+
+The S377 order put Pocket C fourth, behind NeBuLA and the Grimoire. Measured, it is the largest; Mark can swap sessions 3 to 5.
+
+### A2. D1 built (S378): how each language is read
+
+`spells/code-lint.py` (the command) with `spells/lib/code_rules.py` (the rules) and `spells/lib/code_lexers.py`. Standard library only, so the pre-commit check runs on any machine; all members in under 2 s. Python is read with `ast` and `tokenize`; C as before; JavaScript, TypeScript, Rust and shell with small lexers. Checked once against real parsers (S378):
+
+| Language | Checked against | Result |
+|---|---|---|
+| bash | `bash --pretty-print` and `bash -n` | 200 scripts: the same 650 functions; bash accepts every body as cut out |
+| JS, TS | TypeScript's parser (NeBuLA `node_modules`) | 131 files, 2,264 named functions: differences only in a vendored bundle, which is skipped. Removing every found comment leaves esbuild's reading unchanged |
+| Rust | `tree-sitter-rust` from graphify's uv cache, offline | 48 files: the same 863 function bodies and the same comments |
+
+The store is keyed by member, then language. A language with no baseline fails `check` if it has findings, until `ratchet` records it.
+
+**Generated files:** C keeps the S364 pattern (any "generated" or "do not edit" near the top), so Pocket's counts hold. That pattern would have hidden nine hand-written files in other languages (`palette.py`, three entity generators, five NeBuLA sources), so the other languages need a comment line that begins "generated by" or "generated file". **Open:** the C pattern hides one hand-written Pocket file, `firmware/entities/RaBbLE/src/rabble_entity_console.c` (it includes a generated header): 4 uncommented functions. Fixing it raises Pocket's `function` count to 470, which only Mark's ruling should do.
+
+### A3. D2 built (S378): what `same` compares
+
+`spells/lib/code_same.py`; usage and the guards in `SPELLS.md`.
+
+| Language | Proof |
+|---|---|
+| C | tokens, comments and layout removed (`--object`: machine code, Pocket) |
+| Python | `ast.dump` with docstrings removed |
+| JS, TS | tokens with their line breaks, and esbuild's output with comments removed. esbuild erases TypeScript types, so alone it would pass a changed type |
+| Rust | tokens |
+| bash | `bash -n`; `bash --pretty-print` of both versions (bash's own parser, nothing runs); every multi-line string and heredoc |
+
+It also fails comments that a program reads: `#!` lines, published docstrings (89 route, command, tool and model objects in sCoRE; 8 sCoRE modules use `__doc__`), self-printing shell headers, Rust help text and doc tests.
+
+**Proof of the proof:**
+- `python3 spells/tests/code-lint.test.py` (82 checks, S378: all pass). In a throwaway repository, for `.py`, `.js`, `.ts`, `.rs`, `.sh` and `.c`: each comment-only edit passes, each one-character code edit fails, and a whole batch behaves the same. It also covers the guards, added, deleted, re-moded and data files, commit-to-commit comparison, the rules and the ratchet.
+- One-off, over every measured file: 600 files given simulated header and function comments, all proven; rounds of 1,794 random one-character code edits, all caught.
+
+### A4. Option for Mark: tree-sitter as the one parser
+
+graphify's pinned environment already holds tree-sitter grammars, and one comment-free tree comparison could replace the JS, Rust and shell lexers in `spells/lib/code_lexers.py`. For: real parsers, one mechanism, no esbuild. Against: `rules-check` would depend on the graphify install (`spells/graph.sh` pin; `RaBbLE-OS` `ansible/roles/ai-harnesses/tasks/graphify.yml`, written, not applied), so a fresh machine could not run the ratchet and a graphify bump could move counts. **Not built.** Default: keep the standard-library lexers, and use tree-sitter as a cross-check if one of them is doubted.
+
+**Not covered by the pass:** duplicated code or behaviour (nothing looks for it), and readability changes to code (`same` rejects them; they are a separate refactor with its own proof).
 
 ## B. graphify, a local code graph
 
@@ -121,5 +179,6 @@ A query, explain or path takes about 1 s on a fresh cache. Every member tree sta
 - **G1** Adopt graphify: **ruled yes (Mark, S376)**, code-only, offline, spell-wrapped.
 - **G2** Install: **ruled, an OS package (S376)**, through the ai-harnesses role and the manifest, pinned.
 - **G3** Graph: **ruled, a cached graph kept by the Grimoire (S376)**, refreshed on commit and when stale (section B2).
-- **D-a** Run the documentation pass as planned: **ruled yes (Mark, S377)**, D1 and D2 in one session, then one member per session. Cold start: `log/handoffs/HANDOFF-S377-Code-Docs-Pass.md`.
+- **D-a** Run the documentation pass as planned: **ruled yes (Mark, S377)**, D1 and D2 in one session, then one member per session. Cold start: `log/handoffs/HANDOFF-S378-Code-Docs-D3-sCoRE-Python.md`.
+- **Open (S378):** tree-sitter as the parser (A4); the hidden Pocket C file (A2).
 - **D-b** **ruled (Mark, S377): Haiku writes, Sonnet samples.**

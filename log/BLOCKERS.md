@@ -34,6 +34,7 @@
 - **B-49** — Aether and NeBuLA v0.1.1 not on the CDN (tags do not deploy; publish-cdn.sh wants Five-Es versions); World pinned to v0.1.1-rc.1  ·  owner:Mark  ·  since:2026-11-29  ·  [cdn]
 - **B-50** — README art: screenshots (about 4 MB of PNG) now sit in Grimoire git against SiGiL's bytes-stay-home rule; pick CDN/R2 via SiGiL or keep  ·  owner:Mark  ·  since:2026-11-30  ·  [readme]
 - **B-51** — Crew candidate colours #ff9044 (QuiBbLE) and #31c7d5 (Crew Thread) are in the sCoRE logo but not in the palette; promote or replace  ·  owner:Mark  ·  since:2026-11-30  ·  [palette]
+- **B-52** — sCoRE: orchestra does not import on Python 3.12 (orchestra/events.py:35, zero-argument super() in a slots dataclass), and one test fails on the untouched tree under 3.12 and under the 3.14 .venv (no claude_agent_sdk there); see HANDOFF-S378-Code-Docs-D3-sCoRE-Python  ·  owner:Mark  ·  since:S378  ·  [score]
 
 ## RESOLVED
 
