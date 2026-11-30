@@ -19,6 +19,14 @@ Format: date, what was done, where things were left, what's next.
 
 
 
+## 2026-11-29 · Session S375 (readmes-art-home)
+
+- **Repos:** Collective, Grimoire, Aether, NeBuLA, OS, Pocket, sCoRE, ScRiBbLE, World, BaBbLE, Xperimental.
+- **Asked (Mark):** clean up Gemini's S374 READMEs, one Quickstart with no human/agent split, art that is Aether-native, a real TUI screenshot, READMEs on `genesis/0.1.x`, and all README art in the Grimoire loaded by URL.
+- **Built:** `spells/svg-tokens.py` turns SVG palette colours into `var(--rabble-NAME, hex)` (48 files, pixel-identical in Chromium before and after); the Human/Agent split merged in seven READMEs; the sCoRE TUI screenshot rendered headless (`tui/rabble-tui/examples/shot.rs`, `tui/shots/render.py`); README art moved to `RaBbLE-Grimoire/assets/` (shared badges) and `RaBbLE-<Member>/assets/`, READMEs load it from `main` by raw URL; the convention is in `RaBbLE-Design-System.md`. Genesis commits built with git plumbing (no checkout), eight members plus the Grimoire.
+- **Left:** nothing pushed. Art shows on GitHub only once the Grimoire's genesis line is on `main`. OS keeps its wallpaper and generators (the installer reads them); Aether keeps its design library. New blockers: screenshots in Grimoire git versus SiGiL's bytes-stay-home rule; two unpromoted Crew colours in the sCoRE logo.
+- **Next:** a spell that builds the READMEs at release (placeholders for art, local paths for preview, tag-pinned URLs when sealed); then the CI/CD session (`HANDOFF-S373`): CDN `v0.1.1`, RaBbLE-Dev sealing, B-47.
+
 ## 2026-11-29 · Session S374 (readmes-aether-nebula)
 
 - **Repos:** Collective, sCoRE, OS, Aether, NeBuLA, World, Pocket, Grimoire, ScRiBbLE, BaBbLE, Xperimental (all on `new-horizons`).

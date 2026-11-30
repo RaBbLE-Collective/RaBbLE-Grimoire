@@ -4,7 +4,7 @@
 > Do not hand-edit — use `blockers.sh add` / `resolve`. This is the durable
 > home for blockers so they survive the rewrite of the SESSION-LOG `## LATEST` box.
 >
-> Last synced: 2026-11-29  ·  add: `bash spells/blockers.sh add "…" --tag ep1-gate`
+> Last synced: 2026-11-30  ·  add: `bash spells/blockers.sh add "…" --tag ep1-gate`
 
 ## OPEN
 
@@ -32,6 +32,8 @@
 - **B-46** — distill-gists.sh maps 7 gists only: Entity is hand-written, and the agent-rule docs (Rules, Agent-Protocols, Development-Methodology, DocTemplates) have no gist, so a rule change there never reaches the orientation read. Decide which get gists, then extend the map  ·  owner:Mark  ·  since:2026-11-27  ·  [gists, todo]
 - **B-47** — Hosting and deploy detail is public in git: Render origin hostname in ~35 places in the public Grimoire (incl. Pocket Getting Started), machine/boot ID in sCoRE tasks/done/TASK-0003, wrangler configs, sCoRE neon.ts. Mark picks: private deploy repo, locked origin (secret header), history scrub (see HANDOFF-S372)  ·  owner:Mark  ·  since:2026-11-29  ·  [hosting]
 - **B-49** — Aether and NeBuLA v0.1.1 not on the CDN (tags do not deploy; publish-cdn.sh wants Five-Es versions); World pinned to v0.1.1-rc.1  ·  owner:Mark  ·  since:2026-11-29  ·  [cdn]
+- **B-50** — README art: screenshots (about 4 MB of PNG) now sit in Grimoire git against SiGiL's bytes-stay-home rule; pick CDN/R2 via SiGiL or keep  ·  owner:Mark  ·  since:2026-11-30  ·  [readme]
+- **B-51** — Crew candidate colours #ff9044 (QuiBbLE) and #31c7d5 (Crew Thread) are in the sCoRE logo but not in the palette; promote or replace  ·  owner:Mark  ·  since:2026-11-30  ·  [palette]
 
 ## RESOLVED
 
