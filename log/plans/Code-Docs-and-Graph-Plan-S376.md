@@ -1,6 +1,6 @@
 # Code documentation pass and a queryable code graph (S376)
 
-Status (2026-11-29): **PROPOSED, nothing built.** Asked by Mark in S376: "make sure that the code is documented well", and use [graphify](https://github.com/Graphify-Labs/graphify) "to make my codebase more queryable and use less context when finding things". Both are decisions for Mark (rule 9); defaults in brackets.
+Status (2026-11-29): **B ruled (G1 to G3, S376), nothing built; A proposed.** Asked by Mark in S376: "make sure that the code is documented well", and use [graphify](https://github.com/Graphify-Labs/graphify) "to make my codebase more queryable and use less context when finding things". Both are decisions for Mark (rule 9); defaults in brackets.
 
 The two halves help each other: graphify turns docstrings and header comments into searchable nodes, so every function documented in part A makes part B answer better.
 
@@ -55,10 +55,31 @@ A throwaway export of sCoRE, `GRAPHIFY_BACKEND=none`, `graphify extract . --code
 - **Door line.** One line in `RaBbLE-Agent/RaBbLE-Grimoire-Navigator.md` and the gists: "finding code: `bash spells/graph.sh query '…'` before grep".
 - **Optional later:** the local `graphify-mcp` stdio server (`[mcp]` extra) over the merged graph, alongside the Grimoire MCP.
 
+## B2. Mark's direction (S376) and the shape it gives
+
+Mark: add graphify to RaBbLE-OS as a package; the Grimoire keeps a cached graph ready; the graph is recomputed when it could be stale or when changes are committed.
+
+**Proven local (S376):** inside `unshare -rn` (no network interface) `graphify extract --code-only` and `explain` gave the identical graph. The source has no telemetry (its query log is off by default, written to `~/.cache`). Network appears only in opt-in features: the LLM pass for docs/PDF/images, `graph.html` (loads vis-network, d3 and mermaid from public CDNs when opened), `graphify clone`, the hosted `app.graphify.com` and its MCP, and printed signup links.
+
+**Releases:** PyPI `graphifyy`, 289 releases since 0.1.1 (2026-04-04), 20 to 28 a month lately, still `0.x` (latest `0.9.123`, 2026-11-28), one yanked (0.8.48), no GitHub release tags. Effectively rolling, so it is **pinned** and bumped on purpose.
+
+| Piece | Where | How |
+|---|---|---|
+| Install | RaBbLE-OS `ansible/roles/ai-harnesses` (Aider's pattern: `uv tool install`, version in `defaults/main.yml`) and `ansible/packages/manifest.yml` | `uv tool install "graphifyy[sql]==0.9.123"`; Mark applies it with the layerctl command (agents never run live installs) |
+| Offline posture | the spell's environment | `GRAPHIFY_BACKEND=none`, `--code-only`, `uvx --offline`/the installed tool; `graph.html` never generated |
+| Build | `spells/graph.sh build [Member\|all]` | `graphify extract <member> --code-only` per member, then `graphify merge-graphs` into one Collective graph |
+| Cache | `RaBbLE-Grimoire/log/generated/graph/` (gitignored): one `graph.json` per member plus `collective.json`, and a `stamp` per member (the commit sha it was built from) | a cache, not a doc: about 4 MB per member |
+| Staleness | `spells/graph.sh status` | a member is stale when its `HEAD` differs from its stamp, or its working tree has changed code files |
+| Refresh on commit | the Collective's own `spells/hooks/post-commit` (not `graphify hook install`) | after a commit in a member, start `graph.sh update <member>` in the background (`graphify update`, AST only, a few seconds), then re-merge; never blocks the commit, logs to the cache dir |
+| Refresh when stale | `graph.sh query` | checks the stamps first and rebuilds stale members before answering, so a query never reads an old graph |
+| Door line | `RaBbLE-Agent/RaBbLE-Grimoire-Navigator.md`, the gists | "finding code: `bash spells/graph.sh query '<question>'` before grep" |
+
+Open: the version bump cadence [bump by hand when a feature is wanted, after a re-run of the offline check]; whether `graph.sh` also serves the local `graphify-mcp` over `collective.json` [later].
+
 ## Open for Mark
 
-- **G1** Adopt graphify in this shape? [yes, code-only, spell-wrapped]
-- **G2** Install user-level now, or through the OS manifest? [user-level now, manifest when it proves itself]
-- **G3** Graph output committed or cache? [cache, gitignored]
+- **G1** Adopt graphify: **ruled yes (Mark, S376)**, code-only, offline, spell-wrapped.
+- **G2** Install: **ruled, an OS package (S376)**, through the ai-harnesses role and the manifest, pinned.
+- **G3** Graph: **ruled, a cached graph kept by the Grimoire (S376)**, refreshed on commit and when stale (section B2).
 - **D-a** Run the documentation pass as planned (D1, D2 first, then batches)? [yes; D1 and D2 in one session, then one member per session]
 - **D-b** Haiku writes and Sonnet samples, or Sonnet writes? [Haiku writes, Sonnet samples]
