@@ -253,7 +253,14 @@ do_rc() {
   local stamped
   stamped="$(stamp_version)"
   if [ -n "$(git_in status --porcelain)" ]; then
-    git_in add -A -- VERSION package.json package-lock.json 2>/dev/null || true
+    # Stage only the version files this member has: one missing path makes
+    # `git add` refuse the whole call, which left the stamp uncommitted (S376).
+    local version_file
+    for version_file in VERSION package.json package-lock.json; do
+      if [ -e "$REPO/$version_file" ]; then
+        git_in add -- "$version_file"
+      fi
+    done
     git_in commit -q -m "spark ~ $MEMBER_KEY >> stamp $VERSION in $stamped for $rc_tag // %RC_STAMP%"
     ok "stamped $VERSION in $stamped"
   fi
