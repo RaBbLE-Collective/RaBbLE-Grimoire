@@ -17,7 +17,7 @@ Paths below are in the Grimoire: `RaBbLE-Grimoire/` at the Collective root, `../
 2. **Never type a colour.** Values are data: `registry/palette`, carried by `spells/palette.py`. Inherit a name.
 3. **Comment the code you write and touch.** Every file says what it is for; every function that is not obvious says what it does, its units and its limits; every formula says what it computes and where it comes from; no bare magic number. Never strip a comment that is still true. `RaBbLE-Agent/RaBbLE-Code-Style.md`.
 4. **Readable beats short.** One statement a line, names that say the quantity, no packed one-liners. A refactor for reading must not change behaviour, and must prove it.
-5. **Docs live in the Grimoire.** Members hold code and their door (`AGENT.md`, `CONTEXT.md`, `README.md`). A change that makes a door wrong fixes the door in the same commit.
+5. **Docs live in the Grimoire.** Members hold code and their door (`AGENT.md`, `CONTEXT.md`, `README.md`); a `README.md` is a copy of its Grimoire source, `RaBbLE-<Member>/README.md` (`spells/readmes.sh`). A change that makes a door wrong fixes the door in the same commit.
 6. **Commits:** `[impulse] ~ [organ] >> [revelation] // %STATE%`, on `new-horizons`. No AI attribution. Stage only what you wrote (`spells/mine.sh`).
 7. **Spelling:** RaBbLE, sCoRE, NeBuLA, as written. No em dashes in anything a visitor reads.
 8. **Third-party code:** permissive only, in its own folder with its licence.
@@ -57,7 +57,7 @@ Members reference Grimoire. They do not duplicate it.
 
 See `RaBbLE-Agent/RaBbLE-CommitStyle.md` (Pulse Protocol) for full spec.
 
-**Branch rule:** Work on `new-horizons`. Commit per session. `main` is stable: it receives `release/X.Y.Z` branches by pull request only and carries the semver tags. Full flow: `RaBbLE-Versioning.md` section 3.
+**Branch rule:** Work on `new-horizons`. Commit per session. `main` is stable: each release lands on it as one squashed, tagged commit, and Episode work lives on `genesis/0.1.x` (cut with `spells/release.sh`). Full flow: `RaBbLE-Versioning.md`.
 
 ## Rules of this repo
 
@@ -92,13 +92,13 @@ Reading paths by budget: `RaBbLE-Agent/RaBbLE-Grimoire-Navigator.md`.
 |---|---|
 | Entity identity, voice, behavior | `RaBbLE-Agent/RaBbLE-Identity.md` · philosophy in `RaBbLE/` |
 | Where everything stands / what's next | `RaBbLE-Agent/RaBbLE-Roadmap.md`; Exodus detail in the Post roadmap it links |
-| Blockers / member milestones | `log/BLOCKERS.md` · `registry/epochs/current.epoch.yml` |
+| Blockers / member milestones | `log/BLOCKERS.md` · `registry/current.version.yml` |
 | Any UI | `RaBbLE-Agent/RaBbLE-Design-System.md` |
 | How code is written and commented | `RaBbLE-Agent/RaBbLE-Code-Style.md` |
 | Rules / palette / commits | `RaBbLE-Agent/RaBbLE-Rules.md` first · `RaBbLE-Palette.md` · `RaBbLE-CommitStyle.md` · `RaBbLE-Agent-Protocols.md` (grep it) |
 | Collective map / member wiring | `RaBbLE-Agent/RaBbLE-Collective.md` · `RaBbLE-Integration-Map.md` |
 | A member's docs | `RaBbLE-<Member>/` (OS: start at `RaBbLE-OS/RaBbLE-OS-AgentGuide.md`) |
-| Registry / epoch | `registry/manifests/` · `registry/epochs/current.epoch.yml` |
+| Registry / epoch | `registry/manifests/` · `registry/current.version.yml` |
 | Plans / handoffs | `log/plans/CONTEXT.md` · `log/handoffs/CONTEXT.md` |
 | Spells | `SPELLS.md` · each script's header |
 | Versioning | `RaBbLE-Versioning.md` |
@@ -141,4 +141,4 @@ Slugs are kebab-case, cross-repo prefixed (`os-*`, `score-*`, `world-*`). After 
 
 ## Member Registry
 
-Status and milestone, one line each, kept in one place: `registry/epochs/current.epoch.yml` (`focus:`). Manifests: `registry/manifests/`. What each member is: `../CONTEXT.md`. Live git state: `bash spells/status.sh`.
+Status and milestone, one line each, kept in one place: `registry/current.version.yml` (`focus:`). Manifests: `registry/manifests/`. What each member is: `../CONTEXT.md`. Live git state: `bash spells/status.sh`.

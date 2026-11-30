@@ -98,16 +98,18 @@ Aether's dist being in git means: `wrangler deploy` from World uses whatever is 
 
 ## Versioning
 
-CDN paths follow the Five-Es scheme: `v{Epoch}.{Evolution}.{Echo}.{Episode}`.
+CDN paths use the release string `v{Echo}.{Episode}.{Iteration}`, the same string as the git tag (`RaBbLE-Versioning.md`).
 
-**Current:** `v0.0.0.0` — Epoch 0, pre-Episode-1 across all members.
+**Current:** `v0.1.1` (Episode 1 · Genesis, released on `main`). The CDN serves `v0.1.0` and `v0.1.1-rc.1` (what World prod loads); `v0.1.1` itself is deployed next.
 
-Paths only advance when the corresponding Five-Es milestone is met. Do not increment the version independently per member — all members share the same version clock until Echo 1 ships.
+Local dev paths are different on purpose: `/aether/v0.0.0.0/` and `/nebula/v0.0.0.0/` are a fixed placeholder that `spells/dev-serve.sh` maps to each `dist/`. They are not a version and do not move with releases.
+
+Aether and NeBuLA are the lockstep pair: their path always equals the Collective release. Paths move only when a release is made, never on their own.
 
 ```
-v0.0.0.0   →  pre-Episode-1 (now)
-v0.0.0.1   →  Episode 1 complete
-v0.0.1.0   →  Echo 1 (first big stable release, post several episodes)
+v0.1.0   →  Genesis, first release (live on the CDN)
+v0.1.1   →  Genesis, second release (released; CDN deploy pending)
+v0.2.0   →  Exodus, first public beta (gate: Mark allows public sign-ups)
 ```
 
 ---
@@ -185,8 +187,8 @@ A dedicated `cdn.joinrabble.world` Cloudflare Worker serves Aether and NeBuLA in
 
 1. Loader URLs become absolute:
    ```js
-   var AETHER_URL = 'https://cdn.joinrabble.world/aether/v0.0.0.0/aether.css';
-   var NEBULA_URL = 'https://cdn.joinrabble.world/nebula/v0.0.0.0/nebula.iife.js';
+   var AETHER_URL = 'https://cdn.joinrabble.world/aether/v0.1.1/aether.css';
+   var NEBULA_URL = 'https://cdn.joinrabble.world/nebula/v0.1.1/nebula.iife.js';
    ```
 
 2. CDN workers add CORS headers:

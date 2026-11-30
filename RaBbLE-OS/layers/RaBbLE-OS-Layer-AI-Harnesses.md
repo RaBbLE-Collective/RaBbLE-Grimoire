@@ -86,7 +86,7 @@ cat RaBbLE-OS/RaBbLE-OS-Roadmap.md                     # EP1 gate status
 
 ### Defer until
 
-- EP1 has aired (this is post-EP1 hardening, not a gate)
+- Genesis (Episode 1, `0.1.x`) has shipped (this is post-Genesis hardening, not a gate)
 - sCoRE's subprocess dispatch is stable enough to verify harness paths against
 - Cyberdeck / aarch64 target is considered (system paths must work on Pi too)
 

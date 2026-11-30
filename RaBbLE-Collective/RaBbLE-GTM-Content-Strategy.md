@@ -6,7 +6,7 @@ spark ~ grimoire >> the entity broadcasts before it sells // %EPOCH_0_ECHO_0%
 
 > **What this is:** Canonical GTM strategy — how RaBbLE reaches the people it's built for, what content it produces, and how growth is measured without selling out to vanity metrics.
 >
-> **Status:** Living draft · Epoch 0 · Evolution 0 · authored S[2026-06-18]
+> **Status:** Living draft · Echo 0 (Foundation) · authored S[2026-06-18]
 > **Related:** [Social-and-Aesthetic](RaBbLE-Social-and-Aesthetic.md) · [Membership-Model](RaBbLE-Membership-Model.md) · [Income-Model](RaBbLE-Income-Model.md) · [NovelIdeas](../RaBbLE-Agent/RaBbLE-NovelIdeas.md) · [Stakeholder-Brief](../RaBbLE/RaBbLE-Stakeholder-Brief.md)
 >
 > **Positioning principle:** RaBbLE does not market like a product. The entity broadcasts. The Collective invites. Every piece of content should feel like it originates *from inside* the RaBbLE entity — transmissions from a living system that is curious about you and wants you to join something real. The anti-pattern: SaaS marketing (features, pricing, CTAs). RaBbLE doesn't sell. It *calls*.
@@ -37,7 +37,7 @@ Not necessarily technical. Drawn to the aesthetic and the idea — the entity fr
 
 ### Tertiary: The Sovereign Technologist
 
-Deeply technical. Self-hosting is a value, not a feature. Will arrive through the Epoch 1 OS narrative, GitHub presence, and developer content. High trust ceiling once earned. Excellent evangelists.
+Deeply technical. Self-hosting is a value, not a feature. Will arrive through the OS narrative after Exodus, GitHub presence, and developer content. High trust ceiling once earned. Excellent evangelists.
 
 **Note:** These GTM personas complement the product-altitude archetypes in the PRD (Maker / Creative / Cyberfolk). See [RaBbLE-PRD §4](../RaBbLE/RaBbLE-PRD.md). The PRD personas define *who RaBbLE is built for*; these GTM personas define *who discovers it first and how*.
 
@@ -101,7 +101,7 @@ Format: Carousels (high save rate), long-form caption Reels, Threads/Bluesky tex
 ### 4. Community
 *The Collective is inhabited.*
 
-People using RaBbLE, building rablets, sharing ScRibLE setups, discussing the entity proxy social layer. This pillar emerges naturally once Echo 1 ships — seed it with early members.
+People using RaBbLE, building rablets, sharing ScRibLE setups, discussing the entity proxy social layer. This pillar emerges naturally once Exodus ships — seed it with early members.
 
 Format: reposts, testimonials, rablet showcases, ScRibLE notebook shares.
 
@@ -132,7 +132,7 @@ Bio framing:
 > *living AI for makers & cyberfolk*
 > *↓ joinrabble.world*
 
-### Posting Rhythm (Epoch 0 → Echo 1)
+### Posting Rhythm (Echo 0 → Exodus)
 
 Start minimal. Consistency matters more than volume.
 
@@ -140,7 +140,7 @@ Start minimal. Consistency matters more than volume.
 - 1× Story per day (low-effort: ambient NeBuLA clip, quote transmission, behind-the-build)
 - 1× Broadcast Channel message per week (Collective update, exclusive preview)
 
-Scale up in Echo 1 when content production can be partially automated through sCoRE.
+Scale up at Exodus when content production can be partially automated through sCoRE.
 
 ### DM Automation
 
@@ -210,7 +210,7 @@ Five plays. Each is self-contained and sequenced.
 
 ---
 
-### Play 4 — The Rablet Ecosystem Play (Echo 1+)
+### Play 4 — The Rablet Ecosystem Play (Exodus+)
 
 **Thesis:** A community that builds *with* RaBbLE is stickier than a community that uses RaBbLE.
 
@@ -225,7 +225,7 @@ Five plays. Each is self-contained and sequenced.
 
 ---
 
-### Play 5 — The Sovereign Accord Play (Epoch 1 Adjacent)
+### Play 5 — The Sovereign Accord Play (After Exodus)
 
 **Thesis:** The OS member and self-hosting story is a legitimate commercial angle for the sovereign AI market, even if the consumer audience is small.
 
@@ -242,15 +242,15 @@ Five plays. Each is self-contained and sequenced.
 
 ## Metrics That Matter
 
-RaBbLE's growth should be measured by signals of genuine engagement, not reach. Follower counts and impression numbers are noise until Echo 1.
+RaBbLE's growth should be measured by signals of genuine engagement, not reach. Follower counts and impression numbers are noise until Exodus.
 
 | Metric | What it signals |
 |---|---|
 | **Grimoire activations** | Users with actual Grimoire context (not just a guest chat) |
-| **Rablet installs** | Community members running rablets (Echo 1+ signal) |
+| **Rablet installs** | Community members running rablets (Exodus+ signal) |
 | **Return rate (7-day)** | Percentage of guest chat users who come back within 7 days |
 | **Instagram save rate** | Algorithm signal that matters most; Philosophy + Lore content earns it |
-| **Sovereign conversions** | Hosted users inquiring about self-hosting (Epoch 1 readiness signal) |
+| **Sovereign conversions** | Hosted users inquiring about self-hosting (after Exodus readiness signal) |
 | **Invitation acceptance rate** | Quality signal on invite waves — are invitees the right people? |
 
 Focus on depth of engagement with a small cohort. A hundred users who come back every day is worth more than ten thousand who bounce.

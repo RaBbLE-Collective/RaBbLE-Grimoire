@@ -29,7 +29,7 @@ The intelligence and the entity are never gated behind money. If a user has loca
 
 ## Revenue Streams
 
-### 1. Hosted Cosmos — Continuity (Echo 1+)
+### 1. Hosted Cosmos — Continuity (Exodus+)
 
 The Personal Cosmos (Personal Grimoire, BaBbLE archive, session history, behavioral profile) lives on Collective infrastructure and stays synced across all of a member's devices and attachments.
 
@@ -43,7 +43,7 @@ The data is deeply personal. It grows with the person for years. People pay for 
 
 ---
 
-### 2. Hosted Compute — Collective Intelligence (Echo 1+)
+### 2. Hosted Compute — Collective Intelligence (Exodus+)
 
 When users don't have local hardware and haven't connected a BYO key, they draw from the Collective's LLM compute budget.
 
@@ -57,7 +57,7 @@ The framing is critical: *you are not paying for RaBbLE — you are paying for t
 
 ---
 
-### 3. Community Access — The Network (Echo 1+)
+### 3. Community Access — The Network (Exodus+)
 
 Access to the social/altspace layer is the network product. The community has inherent value as it grows.
 
@@ -69,7 +69,7 @@ Access to the social/altspace layer is the network product. The community has in
 
 ---
 
-### 4. Rablet Economy — Creative Platform (Echo 2+)
+### 4. Rablet Economy — Creative Platform (after Exodus)
 
 When Pairs can sell or monetize their rablets within the Collective, a small platform fee applies. The Pair earns the majority; the Collective takes a cut to fund operations.
 
@@ -89,7 +89,7 @@ When Pairs can sell or monetize their rablets within the Collective, a small pla
 
 ---
 
-### 5. The Shop — Physical Products (Echo 1+)
+### 5. The Shop — Physical Products (Exodus+)
 
 See [RaBbLE-Shop.md](RaBbLE-Shop.md) for the full spec.
 
@@ -108,7 +108,7 @@ Hardware is high-margin, high-emotional-value, and creates deep ecosystem attach
 
 ---
 
-### 7. Platform Attachments — Depth Tiers (EP2–EP3)
+### 7. Platform Attachments — Depth Tiers (after Exodus)
 
 Desktop/mobile attachment software for non-OS platforms has tiered capability:
 
@@ -133,13 +133,13 @@ This is well outside current scope. Document it now so the design space is not a
 
 | Stream | Target | Ethos Fit | Complexity |
 |---|---|---|---|
-| Hosted Cosmos storage | Echo 1 | High | Low |
-| Hosted compute credits | Echo 1 | High | Low |
-| Community access tier | Echo 1 | High | Medium |
-| Shop (first-party) | Echo 1 | High | Medium |
-| Shop (third-party) | Echo 1–2 | High | Medium |
-| Rablet economy | Echo 2 | Medium | Medium |
-| Attachment tiers | EP2–3 | Medium | Medium |
+| Hosted Cosmos storage | Exodus | High | Low |
+| Hosted compute credits | Exodus | High | Low |
+| Community access tier | Exodus | High | Medium |
+| Shop (first-party) | Exodus | High | Medium |
+| Shop (third-party) | Exodus onward | High | Medium |
+| Rablet economy | After Exodus | Medium | Medium |
+| Attachment tiers | After Exodus | Medium | Medium |
 | Hardware | Hardware epoch | Very high | Very high |
 | Enterprise | Far future | TBD | Very high |
 

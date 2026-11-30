@@ -8,16 +8,41 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-29 · S372 (versioning-w1-readmes)
+## LATEST — 2026-11-29 · S375 (readmes-art-home)
 
 **Phase:** Epoch 0 · Foundation.
-**This session:** S372: genesis/0.1.x on origin in 9 repos and release/0.1.0 pruned, Render switched, World main = 2 commits, claim-at-start hook, READMEs cut with sCoRE as the voice pilot, live badge Worker
-**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-48 open.
-**Next:** Mark picks the hosting-privacy option (B-47), then W2 release.sh, W3 records and the other mains; see HANDOFF-S372
+**This session:** README art moved to the Grimoire and loaded by URL; SVGs take Aether tokens; READMEs landed on genesis/0.1.x
+**Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-49/B-50/B-51 open.
+**Next:** A README build spell for releases; CDN v0.1.1, RaBbLE-Dev sealing, B-47
 
 ---
 
 
+
+## 2026-11-29 · Session S375 (readmes-art-home)
+
+- **Repos:** Collective, Grimoire, Aether, NeBuLA, OS, Pocket, sCoRE, ScRiBbLE, World, BaBbLE, Xperimental.
+- **Asked (Mark):** clean up Gemini's S374 READMEs, one Quickstart with no human/agent split, art that is Aether-native, a real TUI screenshot, READMEs on `genesis/0.1.x`, and all README art in the Grimoire loaded by URL.
+- **Built:** `spells/svg-tokens.py` turns SVG palette colours into `var(--rabble-NAME, hex)` (48 files, pixel-identical in Chromium before and after); the Human/Agent split merged in seven READMEs; the sCoRE TUI screenshot rendered headless (`tui/rabble-tui/examples/shot.rs`, `tui/shots/render.py`); README art moved to `RaBbLE-Grimoire/assets/` (shared badges) and `RaBbLE-<Member>/assets/`, READMEs load it from `main` by raw URL; the convention is in `RaBbLE-Design-System.md`. Genesis commits built with git plumbing (no checkout), eight members plus the Grimoire.
+- **Released:** everything pushed (new-horizons everywhere, genesis in nine repos). Grimoire sealed `v0.1.1` with `release.sh` in a clean clone (the live tree is always dirty with logs): VERSION stamped, record names the Grimoire, `main` equals the tag, all 44 README image URLs return 200. Local Grimoire `genesis/0.1.x` was 267 commits behind origin and was reset to it.
+- **Left:** OS keeps its wallpaper and generators (the installer reads them); Aether keeps its design library. New blockers: screenshots in Grimoire git versus SiGiL's bytes-stay-home rule; two unpromoted Crew colours in the sCoRE logo.
+- **Next:** the Grimoire docs rectify (may seal `v0.1.2`); a spell that builds the READMEs at release (placeholders for art, local paths for preview, tag-pinned URLs when sealed); then the CI/CD session (`HANDOFF-S373`): CDN `v0.1.1`, RaBbLE-Dev sealing, B-47.
+
+## 2026-11-29 · Session S374 (readmes-aether-nebula)
+
+- **Repos:** Collective, sCoRE, OS, Aether, NeBuLA, World, Pocket, Grimoire, ScRiBbLE, BaBbLE, Xperimental (all on `new-horizons`).
+- **Asked (Mark):** spice up the `new-horizons` READMEs using `sCoRE`, the `sCoRE`/`OS` sketches, `Octopus-SI-OS`, and `LifeOS`; replace generic badges/ASCII diagrams with Aether-styled pills and Aether/NeBuLA SVGs, use a Crew-coloured Matrix Builder icon for `sCoRE`, add OS/ScRiBbLE screenshots from `BaBbLE`, and render `<nebula-pocket>` live for `Pocket`.
+- **Built:** Aether SVG pill badges (`assets/badges/*.svg`) across all 11 repos; canonical white-cored portal-eye SVG logos (`assets/logo.svg`) including the 9-cell Crew Matrix Builder icon for `sCoRE` and the laptop device logo for `OS`; Aether/NeBuLA SVG architecture diagrams (`assets/architecture.svg`) for `Collective`, `sCoRE`, and `Pocket`; live Playwright `<nebula-pocket>` render (`RaBbLE-Pocket/assets/logo.png`); `OS` Plymouth/login/shell captures and `ScRiBbLE` canvas capture copied from `RaBbLE-BaBbLE` into `assets/shots/`.
+- **Next:** CI/CD session (`HANDOFF-S373`): CDN `v0.1.1`, RaBbLE-Dev sealing, quieter tooling traces; B-47.
+
+## 2026-11-29 · Session S373 (genesis-releases-readmes)
+
+- **Repos:** all nine releasing repos, Grimoire.
+- **Asked (Mark):** sCoRE v0.1.1 to main as a squash; then the Genesis releases and new READMEs across the Collective, commit to the Grimoire, push, every doc link resolving.
+- **Ruled (Mark):** hosting (B-47): private deploy repo plus a secret origin header from the Worker (not built); release number depends on whether the repo already had a `v0.1.0` tag (Aether, NeBuLA, World get `v0.1.1`; Collective, Grimoire, OS, Pocket, ScRiBbLE get `v0.1.0`; sCoRE `v0.1.1`); OS and Pocket get a one-line `VERSION` file.
+- **Built:** `spells/release.sh` (rc, seal, check; dry run until `--go`; fast-forward only), `publish-rc.sh` retired to a pointer. Every repo: `new-horizons` merged into `genesis/0.1.x`, version stamped, tag on the line, one squash commit on `main` with tree equal to the tag, `main` joined back with `merge -s ours`. Records: `registry/releases/v0.1.0.yml` and `v0.1.1.yml`. Eight READMEs restyled to the sCoRE pilot voice. Link check over every README: relative links and Grimoire doc targets resolve; the root README no longer links BaBbLE, Xperimental, Chrysalis (no GitHub repo) and marks Pocket private.
+- **Found:** Pocket and ScRiBbLE `main` shared no history with `genesis`, so `merge -s ours` needed `--allow-unrelated-histories` (fixed in `release.sh`). The Aether and NeBuLA CDN has no `v0.1.1` path: tags do not deploy it (`publish-cdn.sh` still wants Five-Es versions and a laptop wrangler deploy). World stays pinned to `v0.1.1-rc.1`. Root README fix sits one commit past its `v0.1.0` on `main`.
+- **Next:** a proper CI/CD session (`HANDOFF-S373-CICD-Sealing-Identity-Session.md`): CDN `v0.1.1`, sealing as RaBbLE-Dev, quieter Claude traces; B-47.
 
 ## 2026-11-29 · Session S372 (versioning-w1-readmes)
 

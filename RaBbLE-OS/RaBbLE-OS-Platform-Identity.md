@@ -5,7 +5,7 @@ spark ~ entity-core >> the substrate defines the home // %PLATFORM_IDENTITY_LOCK
 ```
 
 > **Document type:** Grimoire identity doc · `RaBbLE-OS/`
-> **Status:** Living draft · Epoch 0 · Evolution 0 · Echo 0
+> **Status:** Living draft · Echo 0 (Foundation) · Episode 1 (Genesis, `0.1.x`) (superseded S376: was "Epoch 0 · Evolution 0 · Echo 0")
 > **Purpose:** Canonize RaBbLE's native platform model, the primacy of RaBbLE-OS as the
 > entity's home, the installer arc and philosophy, and the sidecar model for other platforms.
 > **Author:** Mark McConachie (architect) + planning agent (claude.ai)

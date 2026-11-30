@@ -6,7 +6,7 @@ spark ~ score/accounts >> a visitor becomes a user: scope, slices, decisions // 
 
 > **Status:** scope only, nothing built. Asked by Mark (S322): "create and scope the account formalization work so I can attain users."
 > **Builds on:** `EP2-Accounts-Encryption-Spec.md` Phase 1 (its Phase 2, ingestion and encryption, is out of scope here). Read from `RaBbLE-sCoRE/server/{auth.py, auth_routes.py, sessions.py, rate_limit.py}` on `new-horizons`, 2026-11-10.
-> **Milestone owners:** sCoRE (accounts) and World (the door), per `registry/epochs/current.epoch.yml`.
+> **Milestone owners:** sCoRE (accounts) and World (the door), per `registry/current.version.yml`.
 
 ## 1. Outcome
 

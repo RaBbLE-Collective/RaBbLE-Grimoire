@@ -4,28 +4,28 @@
 harmonize ~ grimoire >> one forward map: milestones per member, arcs as lore // %S322_ROADMAP%
 ```
 
-> **What this is:** the one Collective-level map. Where each member stands and where the arc goes. It **points**; it does not restate.
+> **What this is:** the one Collective-level map. Where each member stands and where the Episodes go. It **points**; it does not restate.
 >
-> - **Member milestones (authoritative):** `registry/epochs/current.epoch.yml`
+> - **Member milestones (authoritative):** `registry/current.version.yml`
 > - **Forward work in detail (Exodus, Echo 1):** [`RaBbLE-Post-EP1-Roadmap.md`](RaBbLE-Post-EP1-Roadmap.md) (filename is historical)
 > - **Open blockers:** [`log/BLOCKERS.md`](../log/BLOCKERS.md) · **Versioning:** [`RaBbLE-Versioning.md`](../RaBbLE-Versioning.md)
 > - **Member detail:** [OS](../RaBbLE-OS/RaBbLE-OS-Roadmap.md) · [sCoRE](../RaBbLE-sCoRE/RaBbLE-sCoRE-Roadmap.md) · [World](../RaBbLE-World/RaBbLE-World-Roadmap.md) · [NeBuLA](../RaBbLE-NeBuLA/RaBbLE-NeBuLA-Roadmap.md) · [Aether](../RaBbLE-Aether/RaBbLE-Aether-Roadmap.md) · [Pocket](../RaBbLE-Pocket/RaBbLE-Pocket-Roadmap.md)
 > - **How we got here:** [`log/RaBbLE-Development-History.md`](../log/RaBbLE-Development-History.md)
 >
-> **Keep it true:** if this doc and `current.epoch.yml` disagree, the epoch file wins and this doc is the bug.
+> **Keep it true:** if this doc and `registry/current.version.yml` disagree, the version file wins and this doc is the bug.
 
 ---
 
-## Position — 2026-11-10 (S322)
+## Position — 2026-11-29 (S376)
 
 ```
-EPOCH 0 · FOUNDATION                  [active since 2026-04-28]
-  Arc GENESIS · expression            [crossed 2026-11-09: joinrabble.world deployed from main]
-  Arc EXODUS  · senses + users        [now]
-  Echo 1      · the loop closes       [the first stable Collective release]
+ECHO 0 · FOUNDATION                   [the era; ends at the first closed loop]
+  Episode 1 · Genesis  0.1.x · expression   [now: invite-only gated preview, released on main]
+  Episode 2 · Exodus   0.2.x · senses + users [next: the first public beta]
+  Echo 1      · the loop closes       [1.0.0, the first stable Collective release]
 ```
 
-Episodes are retired (Mark, S318). Nothing "airs". Each member works toward its own milestone and releases when ready; the Collective marks stability with Echoes. Depth over surface: the three threads that matter now are **accounts** (a visitor becomes a user), **the first closed loop** (observe, store, recall, express), and **one entity** on every surface.
+Episodes are version lines again (S370): Episode 1 Genesis is `0.1.x`, and the Collective is at `v0.1.1`. What stays retired is the air date: nothing "airs", and members plan by milestone. Each member works toward its own milestone and releases when ready; the Collective marks stability with Echoes. Depth over surface: the three threads that matter now are **accounts** (a visitor becomes a user), **the first closed loop** (observe, store, recall, express), and **one entity** on every surface.
 
 ---
 
@@ -37,8 +37,8 @@ Episodes are retired (Mark, S318). Nothing "airs". Each member works toward its 
 |---|---|---|---|
 | **sCoRE** | lockstep | LIVE on Render (`score.joinrabble.world`), guest chat SSE, Groq fast chain, keep-warm cron, transcript logging, `/api/v1/beam` voice turns for Pocket (S243) | the voice: persona chat for any visitor |
 | **World** | lockstep | prod deploys from `main` (S318): five-beat face ("wake RaBbLE" → boot → talk to sCoRE live → Summon → Enter) around `<rabble-entity backend="alive">` (S235), iPhone pass (S241), `os.html` install guide, `setup.sh` + KS redirects | the face at `joinrabble.world` |
-| **NeBuLA** | lockstep | `<rabble-entity backend="alive">` (2D on WebGL + 3D), `setInsets`, effects (starfield, floor, graph), Studio MVP; bundle on CDN `v0.0.0.1-rc.1` | the entity renderer |
-| **Aether** | lockstep | design system on CDN `v0.0.0.1-rc.2`; themes for Firefox, Kvantum, VSCodium consumed by OS | the look, everywhere |
+| **NeBuLA** | lockstep | `<rabble-entity backend="alive">` (2D on WebGL + 3D), `setInsets`, effects (starfield, floor, graph), Studio MVP; released `v0.1.1`, CDN delivery pending | the entity renderer |
+| **Aether** | lockstep | released `v0.1.1`, CDN delivery pending; themes for Firefox, Kvantum, VSCodium consumed by OS | the look, everywhere |
 | **OS** | lockstep (Developer Preview) | Fedora 44 + Hyprland 0.56 (Lua config); branded ISO via `build-iso.sh`, in-installer Bootstrap; VM install passed (S236), bare metal passed (S238); `rdisplay` V1 (S246) | "enter at your own risk" preview on generic x86_64 |
 | **Grimoire** | lockstep | canonical; registry + spells live | the source of truth |
 | **BaBbLE** | lockstep (local surface) | intake workspace; voice vocoder v4 work (S244) | — |

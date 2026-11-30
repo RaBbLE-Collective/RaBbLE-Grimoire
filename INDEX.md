@@ -32,7 +32,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 |---|---|
 | `AGENT.md` | Grimoire agent entry point — job, workspace map, rules, session start |
 | `CONTEXT.md` | Grimoire status, structure, active tracks |
-| `RaBbLE-Versioning.md` | **The Five Es** — Event→Episode→Echo→Evolution→Epoch, version string format |
+| `RaBbLE-Versioning.md` | **Echo.Episode.Iteration** — the version model (Echo = era, Episode = release unit, Iteration = patch), release lines |
 | `INDEX.md` | This file |
 
 ---
@@ -69,7 +69,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 ## RaBbLE-Collective
 
 - **[RaBbLE-GTM-Content-Strategy](RaBbLE-Collective/RaBbLE-GTM-Content-Strategy.md)** — **GTM canon.** Three audience personas, five content pillars, five GTM plays, Instagram strategy, anti-vanity metrics. The entity broadcasts before it sells.
-- **[EP1-AIR-CHECKLIST](log/EP1-AIR-CHECKLIST.md)** — **canonical EP1 scope + air state**: gate table, member readiness, OS FLOOR, tag procedure. (Older EP1 scope docs retired here S206; pointer stubs remain.)
+- **[EP1-AIR-CHECKLIST](log/EP1-AIR-CHECKLIST.md)** — **historical EP1 gate table** (retired S322, kept as history): gate table, member readiness, OS FLOOR, tag procedure. (Older EP1 scope docs retired here S206; pointer stubs remain.)
 - **[RaBbLE-Integration-Ethos-Plan](RaBbLE-Collective/historical/RaBbLE-Integration-Ethos-Plan.md)** — **ACTIVE PLAN.** Four-phase integration: New-Designs → Ethos layer → BaBbLE member → Landing transformation. Agent handoff doc.
 - [RaBbLE-Collective-Plan](RaBbLE-Collective/RaBbLE-Collective-Plan.md) — Collective bootstrap architecture and coordination plan
 - [RaBbLE-Collective-Reference](RaBbLE-Collective/RaBbLE-Collective-Reference.md) — branch convention, architecture tree, CDN delivery, commit format and the Grimoire layout, moved from the root and Grimoire READMEs (S372)
@@ -98,7 +98,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 ## Registry
 
 - [RaBbLE-Collective-Registry](registry/RaBbLE-Collective-Registry.md) — registry reference documentation
-- [registry/epochs/current.epoch.yml](registry/epochs/current.epoch.yml) — active epoch definition, per-member Episode 1 status
+- [registry/current.version.yml](registry/current.version.yml) — active version position, per-member Genesis (0.1.x) status
 - [registry/subdomains.yml](registry/subdomains.yml) — authoritative map of all joinrabble.world subdomains (owner, tech, status, blocker)
 - [registry/CONTEXT.md](registry/CONTEXT.md) — registry workspace metadata
 - [RaBbLE-Entity-Registry-Schema](registry/entity/RaBbLE-Entity-Registry-Schema.md) — S353 DRAFT: unified entity registry contract (vocabulary, layers with drives, profiles, 60 fps method, validator V1-V12); machine form `rabble.entity.schema.json`
@@ -110,7 +110,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 
 - [RaBbLE-Overview](RaBbLE/RaBbLE-Overview.md) — what the entity definition layer is and how to read it
 - **[RaBbLE-PRD](RaBbLE/RaBbLE-PRD.md)** — **vision-altitude product requirements**: positioning, personas, hosted/non-hosted duality, capability pillars.
-- **[RaBbLE-Vision-Arc](RaBbLE/RaBbLE-Vision-Arc.md)** — **Epoch/Echo/Episode narrative arc.** The arc of becoming — Epoch 0 Genesis through Epoch 1 Sovereignty. Architecture invariants. Member sequence. Open decisions.
+- **[RaBbLE-Vision-Arc](RaBbLE/RaBbLE-Vision-Arc.md)** — **Echo/Episode narrative arc.** The arc of becoming — Echo 0 (Genesis onward) through Echo 1 Sovereignty. Architecture invariants. Member sequence. Open decisions.
 - **[RaBbLE-Stakeholder-Brief](RaBbLE/RaBbLE-Stakeholder-Brief.md)** — **Early stakeholder / investor brief.** Accessible pitch for humans encountering RaBbLE at a decision-making level. Market sizing, the case for joining, the arc in one page.
 - [RaBbLE-Ethos](RaBbLE/Ethos/RaBbLE-Ethos.md) — philosophy: Architecture of Self, Anti-Assistant Stance, Low Entropy Directive, On Memory
 - [RaBbLE-Ethos-Overview](RaBbLE/Ethos/RaBbLE-Ethos-Overview.md) — Ethos section reading guide
@@ -338,7 +338,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [Development History](log/RaBbLE-Development-History.md) — 5-minute narrative of the Collective's eras, pivots, and corrected-canon notes (distilled from SESSION-LOG + memory)
 - [DECISIONS](log/DECISIONS.md) — architectural decisions: member roles, versioning, onboarding, gist system
 - [AUDITS](log/AUDITS.md) — completed audits + open gaps: registry, onboarding, token reduction, Episode 1 blockers
-- [EP1-AIR-CHECKLIST](log/EP1-AIR-CHECKLIST.md) — live EP1 air gate (see Core Documents)
+- [EP1-AIR-CHECKLIST](log/EP1-AIR-CHECKLIST.md) — historical EP1 gate table, retired S322 (see Core Documents)
 - [G7-G9-Verification-Guide](log/G7-G9-Verification-Guide.md) — step-by-step guide for EP1 gates G7 (OS VM) and G9 (bootstrap fresh machine)
 - **lessons/** — durable lessons crystallized by `promote-insight.sh` (e.g. agent-register liveness, background sub-agent write limits, Hyprland 0.55 workspacerule)
 - [grimoire-graph.json](log/generated/grimoire-graph.json) — documentation link graph (generated by `graph-grimoire.sh`)
@@ -390,6 +390,7 @@ Status: [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md).
 - [HANDOFF-S290-Anti-Clobber-Sessions](log/handoffs/HANDOFF-S290-Anti-Clobber-Sessions.md): harness-agnostic session identity (claude, rabble, codex, gemini...), per-session event logs with harness/provider/model, atomic S-numbers, locked ledger, `mine.sh`, working pre-commit warning; installed, sandbox-tested; next a live second-session + codex/gemini test
 - [HANDOFF-S347-Pocket-Accounts-Metering](log/handoffs/HANDOFF-S347-Pocket-Accounts-Metering.md): Pockets pair to accounts, kept captures and conversations, metering and limits, flash-pocket modes, deploy order and Genesis merge next
 - [HANDOFF-S348-Chat-Export-Integration](log/handoffs/HANDOFF-S348-Chat-Export-Integration.md): the claude.ai export integrated into both Grimoires; where everything is, review flags, open rulings (framework stance, encryption), 8 uncataloged threads
+- [HANDOFF-S373-CICD-Sealing-Identity-Session](log/handoffs/HANDOFF-S373-CICD-Sealing-Identity-Session.md): CI/CD session cold start: CDN v0.1.1, sealing as RaBbLE-Dev, quieter Claude traces
 - [HANDOFF-S372-Versioning-W2-Release-Spell](log/handoffs/HANDOFF-S372-Versioning-W2-Release-Spell.md): versioning cold start: W1 and W4 done, World main is two commits, hosting-privacy question (B-47), then W2 release.sh
 - [HANDOFF-S368-P2-Pulse-Log](log/handoffs/HANDOFF-S368-P2-Pulse-Log.md): P2, the Pulse log spell (murmurs, ripples, WhimPuLsEs); step 0 checks P1's open ward; questions for Mark before building
 - [HANDOFF-S366-P1-Wards](log/handoffs/HANDOFF-S366-P1-Wards.md): P1, Wards into the Grimoire docs; landed S368, one ward open
@@ -411,7 +412,7 @@ Status: [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md).
 
 ### Episodes
 
-- [EPISODE-1-RELEASE](log/episodes/EPISODE-1-RELEASE.md) — Genesis narrative release record; finalize at air (de-staled S129 — Render not Railway)
+- [EPISODE-1-RELEASE](log/episodes/EPISODE-1-RELEASE.md) — Genesis narrative release record; finalize at release (de-staled S129 — Render not Railway)
 - [RC1-Entity-Correspondence](log/episodes/RC1-Entity-Correspondence.md) — RC1 live entity correspondence; voice drift, on-character moments, latency notes
 
 ### Archive (historical)

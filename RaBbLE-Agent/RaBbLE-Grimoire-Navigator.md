@@ -14,7 +14,7 @@ You'll know: what RaBbLE is, where every member stands, what blocks it. The rule
 
 ### Build something (+ ~5,000 tokens)
 3. `CONTEXT.md` — active tracks, where each kind of work lives
-4. `log/BLOCKERS.md` + `registry/epochs/current.epoch.yml` — open blockers, member milestones
+4. `log/BLOCKERS.md` + `registry/current.version.yml` — open blockers, member milestones
 5. Your member's `AGENT.md` + `CONTEXT.md`, then `RaBbLE-<Member>/` here for architecture + roadmap
 6. `log/plans/CONTEXT.md` — is there already a plan for this?
 
@@ -34,7 +34,7 @@ You'll know: what RaBbLE is, where every member stands, what blocks it. The rule
 | Task | Read |
 |---|---|
 | RaBbLE's character, voice, behavior | `RaBbLE-Agent/RaBbLE-Identity.md` |
-| Current state, blockers, milestones | `log/SESSION-LOG.md` LATEST · `log/BLOCKERS.md` · `registry/epochs/current.epoch.yml` |
+| Current state, blockers, milestones | `log/SESSION-LOG.md` LATEST · `log/BLOCKERS.md` · `registry/current.version.yml` |
 | Where everything stands, what's next | `RaBbLE-Agent/RaBbLE-Roadmap.md` |
 | Working on a specific member | That member's `AGENT.md` + `CONTEXT.md` · `RaBbLE-<Member>/` |
 | How members connect | `RaBbLE-Agent/RaBbLE-Integration-Map.md` |
@@ -42,7 +42,7 @@ You'll know: what RaBbLE is, where every member stands, what blocks it. The rule
 | **Anything visual** | `RaBbLE-Agent/RaBbLE-Design-System.md` |
 | **Writing code** | `RaBbLE-Agent/RaBbLE-Code-Style.md` |
 | Setup and coordination scripts | `SPELLS.md` → `spells/` |
-| Member registry, epoch status | `registry/manifests/` · `registry/epochs/current.epoch.yml` |
+| Member registry, epoch status | `registry/manifests/` · `registry/current.version.yml` |
 | Agent behavioral rules, do's/don'ts | `RaBbLE-Agent/RaBbLE-Agent-Protocols.md` |
 | Past decisions and why | `log/DECISIONS.md` · `log/RaBbLE-Development-History.md` |
 | Find any document | `grep -i <term> INDEX.md` |
@@ -60,7 +60,7 @@ RaBbLE-Grimoire/
 ├── RaBbLE-Mythos/         ← Fiction and creative writing
 ├── RaBbLE-Collective/     ← Ecosystem-level plans: deployment, Cloudflare, membership, secrets, cosmos
 ├── RaBbLE-<Member>/       ← Per-member docs: RaBbLE-<Member>-Architecture.md, -Roadmap.md, ...
-├── registry/              ← manifests/ (one YAML per member) · epochs/current.epoch.yml
+├── registry/              ← manifests/ (one YAML per member) · current.version.yml (position)
 ├── spells/                ← Coordination bash scripts (catalogue: SPELLS.md)
 ├── log/                   ← SESSION-LOG, BLOCKERS, DECISIONS, archive/
 │   ├── plans/             ← active plans (index: plans/CONTEXT.md), done/ for finished
@@ -68,7 +68,7 @@ RaBbLE-Grimoire/
 ├── AGENT.md               ← Grimoire entry point (CLAUDE.md/CODEX.md/GEMINI.md symlink here)
 ├── CONTEXT.md             ← Current state, active tracks
 ├── INDEX.md               ← Full document index
-└── RaBbLE-Versioning.md   ← The Five Es
+└── RaBbLE-Versioning.md   ← Echo.Episode.Iteration
 ```
 
 **Rule:** `RaBbLE-Agent/` is canonical for all members. Members reference it, never duplicate it.

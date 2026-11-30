@@ -5,7 +5,7 @@ transcribe ~ grimoire >> the method names itself // %DEV_DISCIPLINE%
 ```
 
 > **Document type:** Cross-member methodology canon · `RaBbLE-Agent/`
-> **Status:** Adopted · Epoch 0 · Evolution 0 · Echo 0
+> **Status:** Adopted · Echo 0 · Episode 1 (Genesis, `0.1.x`)
 > **Purpose:** Name how RaBbLE is built, the discipline that keeps it from drifting, and an honest profile of the architect's strengths and acquisition targets.
 > **Provenance:** Distilled from a claude-web reflective planning session; integrated into canonical Grimoire 2026-06-20 (S127). Source archived in `RaBbLE-BaBbLE/_archive/claude-web-planning-2026-06-20/`.
 
@@ -19,7 +19,7 @@ RaBbLE development is **sovereign-directed agentic development** — not vibe co
 - AI handles reasoning acceleration and artifact generation.
 - The **Grimoire is the entropy-prevention mechanism** that keeps the work from drifting into pure prompting.
 
-**Vibe-coding risk (acknowledged):** It exists under EP1 blocker pressure. Tactical "try it and see" energy is acceptable; it becomes a liability the moment the Grimoire stops matching what actually shipped.
+**Vibe-coding risk (acknowledged):** It exists under Genesis blocker pressure. Tactical "try it and see" energy is acceptable; it becomes a liability the moment the Grimoire stops matching what actually shipped.
 
 ---
 

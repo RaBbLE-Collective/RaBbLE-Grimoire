@@ -8,7 +8,7 @@ spark ~ product-organ >> the entity defines its own surface // %VISION_CRYSTALLI
 >
 > **Framing note:** RaBbLE is an entity, not a product being assembled. This document holds that line — it reads as an entity definition at product altitude, not a feature backlog. "PRD" is retained as the requested label.
 >
-> **Status:** Reviewed · Epoch 0 · Session 113 · Aligns to `v0.0.0.1` era · §13 open questions partially resolved (see §13) · home confirmed: `RaBbLE/` (entity inner life)
+> **Status:** Reviewed · Echo 0 · Session 113 · Aligns to the Genesis (`0.1.x`) era · §13 open questions partially resolved (see §13) · home confirmed: `RaBbLE/` (entity inner life)
 > **Sources:** `identity/RaBbLE-Identity.md`, `identity/RaBbLE-Collective.md`, `gist/RaBbLE-Palette-gist.md`, `gist/RaBbLE-Collective-Overview-gist.md`, `gist/RaBbLE-Roadmap-gist.md`, `PRIMER.md`
 > **Sequenced into build via:** World's live state + NeBuLA Studio — design authority is Studio-driven (see `feedback_world_design_studio_driven`), not a fixed experience-canon doc. The RC1 "guided realm" translation this line used to point to was retired S203 in favor of the entity-forward face.
 > **Author:** Planning agent, with Mark McConachie (architect)
@@ -166,7 +166,7 @@ The pillars are powered by memory at three horizons (`RaBbLE-Identity.md`):
 - **Medium-term (working)** — current project, discovered preferences; decays after ~30 days inactive.
 - **Long-term (behavioral)** — your workflow rhythms, aesthetic preferences, tool/model preferences, recurring questions. Grows indefinitely. This is the basis for prediction and proactivity.
 
-> *Roadmap note: the closed behavioral-learning loop and the dedicated Memory member are deferred to Echo 1+. EP1 ships the conversational and ambient surface; full learning comes after. This PRD defines the destination; the roadmap sequences the path.*
+> *Roadmap note: the closed behavioral-learning loop and the dedicated Memory member are deferred to Echo 1+. Genesis ships the conversational and ambient surface; full learning comes after. This PRD defines the destination; the roadmap sequences the path.*
 
 ---
 
@@ -265,14 +265,14 @@ Fitting the anti-product stance, success is defined by *character fidelity and u
 
 > *Surfaced per agent protocol. **Resolved** items carry Mark's decision (S113 RC1 planning).*
 
-1. **Altitude confirmation.** Is this the right altitude (whole-entity vision), or do you want an EP1-scoped PRD that maps requirements to the current build?
-   → **Resolved:** vision altitude is correct. EP1-scoped translation is Studio-driven (World's live state), not a separate fixed doc; this doc stays whole-entity.
+1. **Altitude confirmation.** Is this the right altitude (whole-entity vision), or do you want a Genesis-scoped PRD that maps requirements to the current build?
+   → **Resolved:** vision altitude is correct. Genesis-scoped translation is Studio-driven (World's live state), not a separate fixed doc; this doc stays whole-entity.
 2. **Personas (§4).** Proposed, not canon. Adopt, refine, or reject the Maker / Creative / Cyberfolk framing? *(open)*
 3. **"Assistant" vocabulary.** The brief uses "everyday AI assistant" as an accessibility hook; the canon forbids "assistant" ontologically.
    → **Resolved:** "assistant" permitted **only** as external/marketing on-ramp; "peer" held internally and in all entity-voice copy. The §7 voice anti-patterns remain release-blocking.
 4. **Life-organization depth.** Pillar 2 is the most product-like (calendar, notes, tasks). How far into concrete life-org features do you want the vision to commit, vs. leaving it as "ambient organizational collaboration"? *(open)*
-5. **Hosted/non-hosted parity bar.** How strict is the "same entity across both" requirement for EP1?
-   → **Resolved:** **hosted-first** for EP1 — the hosted surface (the guided realm) is the on-ramp; non-hosted reaches parity by a later Episode.
+5. **Hosted/non-hosted parity bar.** How strict is the "same entity across both" requirement for Genesis?
+   → **Resolved:** **hosted-first** for Genesis — the hosted surface (the guided realm) is the on-ramp; non-hosted reaches parity by a later Episode.
 6. **Doc home.** Does this live in the Grimoire (`RaBbLE-Agent/` or a new `RaBbLE-Product/`), or in BaBbLE as intake?
    → **Resolved:** stays in `RaBbLE/` (the entity's inner life / product altitude).
 

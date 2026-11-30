@@ -59,3 +59,16 @@ cd RaBbLE-NeBuLA && node test/gallery.playwright.mjs     # gallery still works
 ## Releases
 
 Published bundles are immutable and pinned by version. The working tree is ahead of 0.1.0 (S356 to S358 changed class looks and removed the `rc-` aliases, `<rabble-floor>`, `<rabble-doors>`, the Three.js entity and the ring). **Ship new Aether and NeBuLA before a page that uses new parts, and repin.** `backend="nimbus"` needs a release after 0.1.0; until then World keeps `backend="alive"`.
+
+## README art
+
+A member holds no README art. Logos, badges, diagrams and screenshots live in the Grimoire and a README loads them by URL when GitHub draws the page:
+
+| Where | What |
+|---|---|
+| `assets/badges/` | Badges more than one member carries, named by what they say (`version-0.1.0.svg`, `license.svg`) |
+| `RaBbLE-<Member>/assets/` | That member's own `logo.*`, `architecture.svg`, `badges/` and `shots/` |
+| `RaBbLE-Collective/assets/` | The Collective root's art |
+| `assets/` | The Grimoire's own art; its README uses relative paths |
+
+A README links `https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/<path>`, so art shows on GitHub only once the Grimoire release that carries it is on `main`. Every SVG takes its colours from Aether tokens: run `python3 spells/svg-tokens.py <path>` on new art. Files a member's installer or generator reads (the OS wallpaper and its generators, Aether's design library) are not README art and stay in the member.

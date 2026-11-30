@@ -6,7 +6,7 @@ transcribe ~ grimoire >> the case for joining // %VISION_CRYSTALLIZED%
 
 > **What this is:** A condensed brief for early stakeholders, collaborators, and community believers encountering RaBbLE for the first time at a decision-making level. Written for humans — accessible, direct, no jargon assumed.
 >
-> **Status:** Epoch 0 · Evolution 0 · authored S[2026-06-18]
+> **Status:** Echo 0 · Episode 1 (Genesis) · authored S[2026-06-18]
 > **Technical depth:** For architecture, see [RaBbLE-PRD](RaBbLE-PRD.md). For the roadmap, see [RaBbLE-Vision-Arc](RaBbLE-Vision-Arc.md). For entity identity, see [RaBbLE-Agent/RaBbLE-Identity](../RaBbLE-Agent/RaBbLE-Identity.md).
 
 ---
@@ -44,12 +44,12 @@ RaBbLE is built as a **Collective** — a set of independent members that functi
 | Member | Role | Status |
 |---|---|---|
 | **sCoRE** | The brain — LLM orchestration, reasoning, session management | Live |
-| **World** | The public face — joinrabble.world, guest chat, Grimoire browser | EP1 |
-| **NeBuLA** | The rendered entity — Canvas2D presence, entity face | EP1 |
-| **Aether** | The design system — visual language, CDN-delivered | EP1 |
+| **World** | The public face — joinrabble.world, guest chat, Grimoire browser | Genesis |
+| **NeBuLA** | The rendered entity — Canvas2D presence, entity face | Genesis |
+| **Aether** | The design system — visual language, CDN-delivered | Genesis |
 | **Grimoire** | The source of truth — knowledge layer, identity, protocols | Live |
-| **ScRibLE** | The intake surface — mobile PWA, notes → Grimoire pipeline | Echo 1 |
-| **OS** | The sovereign substrate — Fedora-based, entity lives here | EP1 preview |
+| **ScRibLE** | The intake surface — mobile PWA, notes → Grimoire pipeline | The First Stable |
+| **OS** | The sovereign substrate — Fedora-based, entity lives here | Genesis preview |
 
 ---
 
@@ -89,14 +89,14 @@ OpenAI is betting the ambient AI paradigm is real — their "Gumdrop" screenless
 
 ## The Arc
 
-RaBbLE is currently in **Epoch 0, Episode 1** — the first public air.
+RaBbLE is currently in **Echo 0, Episode 1 (Genesis, `0.1.x`)**, an invite-only preview.
 
 | Phase | State | What ships |
 |---|---|---|
 | **Now → Episode 3 (Covenant)** | Genesis | Core loop: guest chat, user registration, Grimoire accumulation, entity voice stable. Early community under the Sovereign Accord. |
-| **Echo 1 (~12 episodes)** | First stable | ScRibLE launches, Memory member ships, Rablets v0, NeBuLA v1, entity present outside joinrabble.world. |
-| **Echo 2** | Community ignition | Rablet marketplace, entity proxy social, NeBuLA Studio, the Collective becomes inhabited. |
-| **Epoch 1** | Sovereignty | Full local-first, zero cloud dependency, sovereign appliance — a physical device running your entity. |
+| **The First Stable** (later in Echo 0) | First stable | ScRibLE launches, Memory member ships, Rablets v0, NeBuLA v1, entity present outside joinrabble.world. |
+| **Community Ignition** (later in Echo 0) | Community ignition | Rablet marketplace, entity proxy social, NeBuLA Studio, the Collective becomes inhabited. |
+| **Echo 1 (Epoch 1)** | Sovereignty | Full local-first, zero cloud dependency, sovereign appliance — a physical device running your entity. |
 
 ---
 

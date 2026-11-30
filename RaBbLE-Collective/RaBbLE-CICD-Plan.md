@@ -4,11 +4,11 @@
 spark ~ collective >> CI/CD pipelines, API key vault, logs intake // %CICD_PLAN%
 ```
 
-> Automated deploy pipeline for all Collective members. EP1 scope: push-to-main + tag-triggered deploys. EP2 scope: staging environment, two-step tag promotion.
+> Automated deploy pipeline for all Collective members. Genesis scope: push-to-main + tag-triggered deploys. Exodus scope: staging environment, two-step tag promotion.
 
 ---
 
-## EP1 Scope (current)
+## Genesis Scope (current)
 
 | Member | Platform | Trigger | Status |
 |---|---|---|---|
@@ -71,23 +71,23 @@ Members with a build step (Aether, NeBuLA) run `npm ci && npm run build` before 
 
 ---
 
-## API Key Management (EP1)
+## API Key Management (Genesis)
 
 **Current flow:**
 1. Keys stored in `RaBbLE-sCoRE/server/.env` (gitignored, local machine)
 2. Push to Render: `bash spells/render-ctl.sh env-sync`
 3. Push to GitHub secrets: `bash spells/cloudflare-ctl.sh secrets-setup <member>`
 
-**Gap:** keys are plaintext in `.env`. SOPS/age vault is the EP2 upgrade path.
+**Gap:** keys are plaintext in `.env`. SOPS/age vault is the Exodus upgrade path.
 
-**EP1 discipline until vault is built:**
+**Genesis discipline until vault is built:**
 - Never commit `.env` (already gitignored)
 - Use `render-ctl.sh env-set <KEY> <val>` to set individual keys without touching `.env`
 - Use `render-ctl.sh env-show` to audit what's live on Render
 
 ---
 
-## sCoRE Logs + Insight Intake (EP1)
+## sCoRE Logs + Insight Intake (Genesis)
 
 **Existing:** `bash spells/render-ctl.sh logs [N]` — fetches last N lines from Render.
 
@@ -109,11 +109,11 @@ Intake logic:
 
 Scheduling options:
 - **Local cron (RaBbLE-OS):** `crontab -e` → run every 6h, results to `~/RaBbLE-Captures/logs-intake/`
-- **Cloudflare Worker cron trigger (EP2):** schedule a Worker that calls Render API and writes to R2
+- **Cloudflare Worker cron trigger (Exodus):** schedule a Worker that calls Render API and writes to R2
 
 ---
 
-## EP2 Goals (not in scope now)
+## Exodus Goals (not in scope now)
 
 - **Staging environment:** World preview deploys on PR open; Aether/NeBuLA staged at `v*-rc.*` tags
 - **Two-step promotion:** push to main → staging; v* tag → prod (currently both go to prod)

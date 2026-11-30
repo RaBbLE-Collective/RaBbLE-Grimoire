@@ -428,3 +428,17 @@ Ruled by Mark in S354 (plan: `log/plans/Pocket-Deck/Pocket-Deck-Plan.md`, ruling
 | **Agents may flash and shoot, only with `flash-pocket.sh --mode keep`**; never Wi-Fi or the sCoRE key | D4 |
 | **The Pocket runs undocked (live IMU).** Dock is only for a Parity capture, a 5 s lease, and drops when the console host goes away | D6 (narrows D1) |
 | **Swap duration: 0.6 s with less eye separation** (1.45 s, then 0.7 s, then 0.4 s were tried on the device; 0.4 s is built, 0.6 s is not yet) | D5, D7 |
+
+## S376 rulings: Echo.Episode.Iteration, READMEs in the Grimoire (2026-11-29)
+
+Ruled by Mark in S376. Spec: `RaBbLE-Versioning.md` (rewritten S376). Builds on the S370 plan, `log/plans/Versioning-Episode-Lineage-Plan.md`.
+
+| Ruling | Carried in |
+|---|---|
+| **The version is Echo.Episode.Iteration** (MAJOR.MINOR.PATCH). The five-step ladder (Event, Release, Echo, Evolution, Epoch) is retired | `RaBbLE-Versioning.md` section 1 |
+| **Echo and Epoch are synonyms** for the top slot; it is 0 and stays 0 for a while, so the name matters little. Replaces S370 D1 (Echo reserved, no meaning) | section 1 |
+| **The Episode is the release unit again.** Genesis `0.1.x` is published across the Collective as an invite-only gated preview; Exodus `0.2.x` is the first public beta | section 2 |
+| **The position file is `registry/current.version.yml`** (was `registry/epochs/current.epoch.yml`) | the file; spells read it |
+| **Three lines kept coherent across repos:** the mains work together, the Genesis lines are coherent, `new-horizons` gives no guarantee but tries | section 4 |
+| **Member READMEs are sourced in the Grimoire** (`RaBbLE-<Member>/README.md`) and copied into members at release (`spells/readmes.sh`) | section 7 |
+| **The docs fix-up ships as the Grimoire's next Iteration** through `genesis/0.1.x`, no tag rewritten (S375 had already sealed `v0.1.1`, so this is `v0.1.2`) | `registry/releases/` |

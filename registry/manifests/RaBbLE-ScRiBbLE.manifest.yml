@@ -14,7 +14,7 @@ branch: main
 worktree_root: RaBbLE-ScRiBbLE
 
 # Status
-version: "0.1.0"
+version: "0.1.0"            # mirrors the released version (RaBbLE-Versioning.md section 3); not the source
 epoch: 0
 status: active
 release_track: independent   # own pace — deferred Epoch-1+ member Mark chose to start early

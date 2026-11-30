@@ -25,7 +25,7 @@ subdomains:
     tech: Cloudflare Workers static assets (Worker rabble-collective; deploy-prod on World main)
     purpose: User-facing homepage, entity interaction, chat surface
     status: live
-    notes: EP1 landing + chat wired to sCoRE via score.joinrabble.world
+    notes: Genesis landing + chat wired to sCoRE via score.joinrabble.world
 
   - host: dev.joinrabble.world
     label: World — dev/staging
@@ -60,14 +60,14 @@ subdomains:
     tech: unknown
     purpose: |
       Dual role:
-        (a) Grimoire as MCP server — agents connect here for context retrieval (EP2 target)
+        (a) Grimoire as MCP server — agents connect here for context retrieval (Exodus target)
         (b) Browsable Grimoire — human-readable doc site built from Grimoire markdown
     status: unknown
     notes: |
       Unverified as of S185. To investigate:
         curl -s -o /dev/null -w "%{http_code}" https://grimoire.joinrabble.world
       If live: determine tech (Cloudflare Worker? static site? Render?).
-      MCP endpoint is EP2 (post-entity). Browsable docs site may be EP1.
+      MCP endpoint is Exodus (0.2.x, post-entity). Browsable docs site may be Genesis.
 
   - host: aether.joinrabble.world
     label: Aether — CSS framework CDN
@@ -83,11 +83,11 @@ subdomains:
     label: NeBuLA — JS effects CDN
     owner: RaBbLE-NeBuLA
     tech: Cloudflare R2 + Workers (versioned bundle delivery)
-    purpose: CDN delivery of all NeBuLA versions (nebula.iife.js); NeBuLA Studio (EP2)
+    purpose: CDN delivery of all NeBuLA versions (nebula.iife.js); NeBuLA Studio (Exodus)
     status: live
     notes: |
       v0.0.0.1-rc.1 bundle confirmed HTTP 200 (S153, G3 green).
-      NeBuLA Studio (visual WYSIWYG 2D/3D) is EP2 target.
+      NeBuLA Studio (visual WYSIWYG 2D/3D) is an Exodus target.
       Docs: same pattern as Aether — member page points to Grimoire RaBbLE-NeBuLA/ section.
 
   - host: chrysalis.joinrabble.world
@@ -106,7 +106,7 @@ subdomains:
     purpose: Claude/GPT artifacts, RaBbLE art and ideas, published as-is to play with and share (Instagram)
     status: live
     notes: |
-      S249. Independent of the EP1 lockstep: drops go live on push. Publish with
+      S249. Independent of the Genesis lockstep: drops go live on push. Publish with
       `bash Xperimental-Web/drop.sh <file> --title …`. Repo private, site public.
       A subdomain, not a path, so G10's "no /xperimental on prod" holds.
 
