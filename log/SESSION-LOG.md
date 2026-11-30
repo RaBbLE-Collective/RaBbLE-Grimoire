@@ -8,12 +8,12 @@ Format: date, what was done, where things were left, what's next.
 
 ---
 
-## LATEST — 2026-11-29 · S375 (readmes-art-home)
+## LATEST — 2026-11-29 · S376 (docs-drift-genesis)
 
-**Phase:** Epoch 0 · Foundation.
-**This session:** README art moved to the Grimoire and loaded by URL; SVGs take Aether tokens; READMEs landed on genesis/0.1.x
+**Phase:** Echo 0 · Episode 1 Genesis (v0.1.1).
+**This session:** Echo.Episode.Iteration across the live docs, READMEs sourced in the Grimoire, Grimoire v0.1.2 and Collective v0.1.1 sealed
 **Blockers:** → `log/BLOCKERS.md`. B-09/B-11/B-13/B-15/B-16/B-18/B-20/B-21/B-22/B-23/B-24/B-25/B-26/B-27/B-28/B-29/B-32/B-33/B-38/B-43/B-44/B-46/B-47/B-49/B-50/B-51 open.
-**Next:** A README build spell for releases; CDN v0.1.1, RaBbLE-Dev sealing, B-47
+**Next:** Mark rules the code-docs and graphify plan (G1 to G3, D-a, D-b); CDN v0.1.1 with member README releases; B-47
 
 ---
 
