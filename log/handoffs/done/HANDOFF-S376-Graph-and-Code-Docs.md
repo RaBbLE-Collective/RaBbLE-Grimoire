@@ -1,3 +1,5 @@
+> **Status (S377): done.** Code graph built (`spells/graph.sh`, plan B3); OS task written for Mark (`layerctl apply graphify`); the docs pass moved to `log/handoffs/HANDOFF-S377-Code-Docs-Pass.md`.
+
 # HANDOFF S376: the Collective code graph (graphify), then the code docs pass
 
 Cold start for the next session. Plan and every finding: `log/plans/Code-Docs-and-Graph-Plan-S376.md` (read section B2 in full first).

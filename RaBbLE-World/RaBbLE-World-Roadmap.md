@@ -67,7 +67,6 @@ An Obsidian-style force-directed graph view of the Grimoire: docs as nodes,
 `log/grimoire-graph.json` (nodes with `dir` + `outgoing`/`incoming` link counts,
 and edges) alongside a Mermaid render. World can consume that JSON directly — the
 graph is a rendering problem, not a data problem. Regenerate on doc changes.
-(S377: `graph-grimoire.sh` is retired to a pointer, its output stale since 2026-06; `git show 9504ae7:spells/graph-grimoire.sh` restores it when this view is built.)
 
 **The landing page is a liminal space.** It opens large, empty, and quiet — a
 space that does not yet exist. The Grimoire graph materializes *as spells are cast

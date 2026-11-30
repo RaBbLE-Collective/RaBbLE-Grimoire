@@ -186,7 +186,7 @@ if [[ $ERRORS -eq 0 && $WARNINGS -eq 0 ]]; then
 else
   echo -e "  ${RED}errors: $ERRORS${RESET}   ${YELLOW}warnings: $WARNINGS${RESET}"
 fi
-say "${MUTED}Finding code: bash spells/graph.sh query '<question>' (graph-grimoire.sh retired S377)${RESET}"
+say "${MUTED}Connectivity (orphans/hubs/heaviest): bash spells/graph-grimoire.sh${RESET}"
 
 [[ $STRICT -eq 1 && $ERRORS -gt 0 ]] && exit 1
 exit 0

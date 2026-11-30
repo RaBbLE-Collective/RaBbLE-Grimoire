@@ -1,6 +1,6 @@
 # Code documentation pass and a queryable code graph (S376)
 
-Status (2026-11-29): **B ruled (G1 to G3, S376), nothing built; A proposed.** Asked by Mark in S376: "make sure that the code is documented well", and use [graphify](https://github.com/Graphify-Labs/graphify) "to make my codebase more queryable and use less context when finding things". Both are decisions for Mark (rule 9); defaults in brackets.
+Status (2026-11-29): **B built (S377, section B3); A ruled (D-a, D-b, S377), not started: `log/handoffs/HANDOFF-S377-Code-Docs-Pass.md`.** Asked by Mark in S376: "make sure that the code is documented well", and use [graphify](https://github.com/Graphify-Labs/graphify) "to make my codebase more queryable and use less context when finding things". Both are decisions for Mark (rule 9); defaults in brackets.
 
 The two halves help each other: graphify turns docstrings and header comments into searchable nodes, so every function documented in part A makes part B answer better.
 
@@ -84,7 +84,7 @@ Open: the version bump cadence [bump by hand when a feature is wanted, after a r
 
 ## B3. Built (S377)
 
-`spells/graph.sh` (build | update | status | query | explain | path), cache in `log/generated/graph/` (gitignored), refresh from `spells/hooks/post-commit`, door lines in the Navigator, the Collective gist, the Grimoire `AGENT.md`, `SPELLS.md` and `INDEX.md`. `graph-grimoire.sh` and `grimoire-graph.md` are pointers now (old spell: `git show 9504ae7:spells/graph-grimoire.sh`). The RaBbLE-OS task is written (`roles/ai-harnesses/tasks/graphify.yml`), not applied.
+`spells/graph.sh` (build | update | status | query | explain | path), cache in `log/generated/graph/` (gitignored), refresh from `spells/hooks/post-commit`, door lines in the Navigator, the Collective gist, the Grimoire `AGENT.md`, `SPELLS.md` and `INDEX.md`. `graph-grimoire.sh` was retired to a pointer, then **restored the same session** (Mark): it maps docs and their links (583 nodes, 19 s, no LLM), which graphify cannot do offline (zero doc nodes without its LLM pass). The two are complementary: `graph.sh` for code, `graph-grimoire.sh` for docs. The RaBbLE-OS task is written (`roles/ai-harnesses/tasks/graphify.yml`), not applied.
 
 **Build, all ten members (2026-11-29, ProArt laptop):** 23 s wall, online or under `unshare -rn` (only a downed `lo`); the offline graph had the same node ids as the online one, apart from the four functions the retired spell lost in between.
 
@@ -121,5 +121,5 @@ A query, explain or path takes about 1 s on a fresh cache. Every member tree sta
 - **G1** Adopt graphify: **ruled yes (Mark, S376)**, code-only, offline, spell-wrapped.
 - **G2** Install: **ruled, an OS package (S376)**, through the ai-harnesses role and the manifest, pinned.
 - **G3** Graph: **ruled, a cached graph kept by the Grimoire (S376)**, refreshed on commit and when stale (section B2).
-- **D-a** Run the documentation pass as planned (D1, D2 first, then batches)? [yes; D1 and D2 in one session, then one member per session]
-- **D-b** Haiku writes and Sonnet samples, or Sonnet writes? [Haiku writes, Sonnet samples]
+- **D-a** Run the documentation pass as planned: **ruled yes (Mark, S377)**, D1 and D2 in one session, then one member per session. Cold start: `log/handoffs/HANDOFF-S377-Code-Docs-Pass.md`.
+- **D-b** **ruled (Mark, S377): Haiku writes, Sonnet samples.**

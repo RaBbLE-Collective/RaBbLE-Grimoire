@@ -446,3 +446,16 @@ Ruled by Mark in S376. Spec: `RaBbLE-Versioning.md` (rewritten S376). Builds on 
 | **Pocket 0.1.4 runs on hardware**, both Waveshare dev boards (1.75-B and 1.75-C); the Pocket milestone is now Deck UI usability | `registry/current.version.yml`, `RaBbLE-Pocket/RaBbLE-Pocket-Roadmap.md` |
 | **No lawyer review will occur** (restating 2026-11-05); "lawyer" steps in plans mean Mark's own due diligence | B-27, a note atop each plan that names one |
 | **The Render origin hostname leaves the public Grimoire** (`<render-origin>`); chat spells default to the public proxy `score.joinrabble.world`. History scrub or origin lock still Mark's pick | B-47 |
+
+## S377 rulings: the code graph and the code docs pass (2026-11-29)
+
+Ruled by Mark in S376 (G1 to G3) and S377 (D-a, D-b, the doc graph). Plan: `log/plans/Code-Docs-and-Graph-Plan-S376.md`.
+
+| Ruling | Carried in |
+|---|---|
+| **graphify maps the Collective's code**, code-only and offline, wrapped by a spell; never its installers, git hooks, graph.html or hosted MCP (G1) | `spells/graph.sh`, plan B2, B3 |
+| **graphify is an OS package**, pinned by version and wheel sha256, through the `ai-harnesses` role (G2) | RaBbLE-OS `ansible/roles/ai-harnesses/tasks/graphify.yml` |
+| **The Grimoire keeps a cached graph**, refreshed on commit and when stale (G3) | `log/generated/graph/` (gitignored), `spells/hooks/post-commit` |
+| **`graph-grimoire.sh` stays** for docs: graphify sees no docs without its LLM pass | `SPELLS.md` |
+| **The code docs pass runs as planned** (D-a): D1 measure every language and D2 the per-language "only comments changed" proof in one session, then one member per session, worst first | `log/handoffs/HANDOFF-S377-Code-Docs-Pass.md` |
+| **Haiku writes the comments, Sonnet samples them** (D-b) | the same handoff, step 4 |
