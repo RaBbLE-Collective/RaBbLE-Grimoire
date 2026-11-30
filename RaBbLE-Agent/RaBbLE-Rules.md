@@ -28,7 +28,7 @@ Before you finish: `python3 spells/rules-check.py <repo>` runs every check that 
 |---|---|
 | 1 | `spells/design-lint.py` (pages and bundles); review for firmware and TUI |
 | 2 | `spells/palette.py check` |
-| 3, 4 | `spells/code-lint.py` (C today; a ratchet: the count may only fall) |
+| 3, 4 | `spells/code-lint.py`: C, Python, JavaScript, TypeScript, Rust, bash. `check` is a ratchet (the count may only fall); `same` proves a change is comments only |
 | 5 | `spells/door-check.py`: paths named in doors must exist, retired words must not |
 | 6 | git hooks (`spells/install-hooks.sh`), in every member |
 | the block itself | `spells/sync-rules.py check` |

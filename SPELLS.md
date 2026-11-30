@@ -630,9 +630,29 @@ Every check that enforces `RaBbLE-Agent/RaBbLE-Rules.md`. The pre-commit hook ru
 python3 spells/rules-check.py [Member]       # all of the below
 python3 spells/sync-rules.py check | apply   # the rules block in every AGENT.md
 python3 spells/door-check.py [--docs]        # do the doors lead somewhere, is anything in them retired
-python3 spells/code-lint.py [--list]         # uncommented, packed or long C; `check` is a ratchet, `ratchet` lowers it
-python3 spells/code-lint.py same --object    # Pocket: is the machine code the same as HEAD's
+python3 spells/code-lint.py [--list]         # missing headers and function comments, per member and language
+python3 spells/code-lint.py same             # did anything but comments change?
 ```
+
+## code-lint.py
+
+Counts what a reader is missing, and proves that a change made for the reader changed nothing. Members: the releasing repos and Xperimental. Languages: C, Python, JavaScript, TypeScript, Rust, bash. Not measured: tests, simulators, vendored and generated code, the Grimoire's `log/`, Chrysalis, BaBbLE, zsh, QML, CSS, HTML, Lua.
+
+```bash
+python3 spells/code-lint.py [Member]            # counts per member, language and rule
+python3 spells/code-lint.py --list [Member]     # every finding, file:line
+python3 spells/code-lint.py check [Member]      # exit 1 if a count rose above registry/code-lint.json (rules-check runs it)
+python3 spells/code-lint.py ratchet [Member]    # lower the stored counts; never raises one
+python3 spells/code-lint.py same [file | Member]                       # working tree against HEAD
+python3 spells/code-lint.py same --base <sha>^ --head <sha> <Member>   # a commit against its parent
+python3 spells/code-lint.py same --object [file]                       # Pocket C: the same machine code
+python3 spells/tests/code-lint.test.py                                 # the spell's own test
+```
+
+- **Rules:** `header` (a file that does not say what it is for) and `function` (a body of 8 lines or more with no comment above it or at its start; a Python docstring counts). C also has `packed` and `long`. Exempt a line with `code-lint: ok, <reason>`. Comments added inside a function count toward its 8 lines, so documenting an inner function can bring the outer one into the rule.
+- **`same`** passes comment edits (and, outside JavaScript and TypeScript, layout edits). It fails an added, deleted or re-moded file, any file it cannot read, and a comment that a program reads: a `#!` line; a Python docstring on a web route, command, tool or pydantic model, or a module that uses `__doc__` (write a `#` comment there); the header of a shell script that prints itself; Rust doc comments under a help-deriving `derive`, and doc code blocks. Markdown, the Grimoire's `log/` and the ratchet store are listed as not code.
+- **Needs:** JavaScript and TypeScript need esbuild (`npm install` in RaBbLE-NeBuLA); without it `same` fails rather than guesses. `--object` needs a firmware build.
+- **Limits:** guards look at one file at a time (a pydantic model that inherits through another file is missed); a JavaScript arrow with no braces is not counted; `same` is not a build: still build or run the tests.
 
 ## palette.py
 

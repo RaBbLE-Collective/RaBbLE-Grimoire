@@ -2,233 +2,284 @@
 """code-lint: can someone else read it? And: did a refactor for reading change anything?
 
 Usage:
-  python3 spells/code-lint.py [Member]             counts per member and rule
-  python3 spells/code-lint.py --list [Member]      every finding, file:line
-  python3 spells/code-lint.py check                exit 1 if a count rose above registry/code-lint.json (a ratchet)
-  python3 spells/code-lint.py ratchet              store today's counts; refuses to store a higher one
-  python3 spells/code-lint.py same [file...]       Pocket: is the code the same as HEAD once comments and whitespace are removed?
-  python3 spells/code-lint.py same --object [file...]   the same machine code? Compiles HEAD and the working tree with the
-                                                   firmware's own flags (firmware/build*/compile_commands.json) and compares
-                                                   every section and relocation. No files: every changed one.
+  python3 spells/code-lint.py [Member...]            counts per member, language and rule
+  python3 spells/code-lint.py --list [Member...]     every finding, file:line
+  python3 spells/code-lint.py check [Member...]      exit 1 if a count rose above registry/code-lint.json (a ratchet)
+  python3 spells/code-lint.py ratchet [Member...]    store today's counts; refuses to store a higher one
+  python3 spells/code-lint.py same [file... | Member...]
+                                                     is the code the same as HEAD once comments and layout are removed?
+                                                     No arguments: every changed file of every member.
+  python3 spells/code-lint.py same --base <rev> [--head <rev>] <Member>
+                                                     the same between two commits (--base <sha>^ --head <sha>)
+  python3 spells/code-lint.py same --object [file...]
+                                                     Pocket C: the same machine code? Compiles HEAD and the working tree
+                                                     with the firmware's flags (firmware/build*/compile_commands.json)
+                                                     and compares every section and relocation. No files: all changed.
 
-Rules (C, own shipping code: not tests, the simulator or vendored code; spec RaBbLE-Agent/RaBbLE-Code-Style.md):
+Measured: the shipping code of each member in C, Python, JavaScript, TypeScript, Rust and bash. Not measured: tests,
+simulators, vendored and generated code, the Grimoire's log/, Chrysalis and BaBbLE.
+
+Rules (spec RaBbLE-Agent/RaBbLE-Code-Style.md; details in spells/lib/code_rules.py):
   header    a file that does not say what it is for (a licence line alone does not count)
-  function  a function of 8 lines or more with no comment above it or at its start
-  packed    a line with three statements or more
-  long      a line over 120 columns
+  function  a function of 8 lines or more with no comment above it or at its start (a Python docstring counts)
+  packed    C: a line with three statements or more
+  long      C: a line over 120 columns
 `code-lint: ok, <reason>` on a line exempts it.
+
+`same` passes only what it can prove (spells/lib/code_same.py): an added or deleted file, a changed file mode and a
+changed file in a language it cannot read all fail. Markdown, the Grimoire's log/ and the ratchet store are not code.
 """
 import json
 import re
-import shlex
 import subprocess
 import sys
-import tempfile
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from code_rules import LINT                      # noqa: E402  (the path above must come first)
+from code_same import prove, same_object         # noqa: E402
 
 GRIM = Path(__file__).resolve().parents[1]
 ROOT = GRIM.parent
 STORE = GRIM / "registry/code-lint.json"
 FW = ROOT / "RaBbLE-Pocket/firmware"
-MEMBERS = ["RaBbLE-Pocket"]                       # the members with C of their own
-SKIP = re.compile(r"(^|/)(managed_components|build[^/]*|third_party|lv_hook|test|sim|planning)/|font|_glyphs|\.inc\.")
-MIN_BODY, MAX_COLS, MAX_STATEMENTS = 8, 120, 3
-OK = "code-lint: ok"
-FUNC = re.compile(r"^(?!typedef|struct|enum|union|#|\s)[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{}]*\)\s*(?:__attribute__[^{;]*)?\{", re.M)
-GENERATED = re.compile(r"generated|do not edit", re.I)
+# The releasing repos and Xperimental. Chrysalis (the genesis archive) and BaBbLE (raw intake) are left out on purpose.
+MEMBERS = ["RaBbLE-Grimoire", "RaBbLE-Collective", "RaBbLE-Aether", "RaBbLE-NeBuLA", "RaBbLE-World", "RaBbLE-sCoRE",
+           "RaBbLE-OS", "RaBbLE-Pocket", "RaBbLE-ScRiBbLE", "RaBbLE-Xperimental"]
+
+EXTENSIONS = {".c": "c", ".h": "c", ".py": "python", ".js": "js", ".mjs": "js", ".cjs": "js", ".ts": "ts",
+              ".mts": "ts", ".rs": "rust", ".sh": "bash", ".bash": "bash"}
+PROOF_ONLY = {".cpp": "cpp", ".hpp": "cpp", ".cc": "cpp"}       # `same` reads these; no member ships any to measure
+# Not shipping code. The C pattern is the S364 one, unchanged: the stored Pocket counts depend on it.
+SKIP_C = re.compile(r"(^|/)(managed_components|build[^/]*|third_party|lv_hook|test|sim|planning)/|font|_glyphs|\.inc\.")
+SKIP = re.compile(r"(^|/)(node_modules|dist|build[^/]*|vendor[^/]*|third_party|managed_components|\.venv|lv_hook|"
+                  r"tests?|sim|planning)/|(^|/)(test_[^/]*\.py|conftest\.py|[^/]*_test\.(py|rs|sh)|"
+                  r"[^/]*[.-](test|spec)\.([mc]?[jt]s|sh))$|\.min\.js$")
+SKIP_MEMBER = {"RaBbLE-Grimoire": re.compile(r"^log/")}          # history and one-off plan scripts
+# Changed files that `same` lists but does not hold against a batch: prose and records, never run.
+NOT_CODE = re.compile(r"\.md$")
+NOT_CODE_MEMBER = {"RaBbLE-Grimoire": re.compile(r"^(log/|registry/code-lint\.json$)")}
 
 
-def blank(text, strings=True):
-    """Comments (and strings) replaced by spaces, so positions and line numbers hold."""
-    def sub(m):
-        s = m.group(0)
-        return re.sub(r"[^\n]", " ", s) if s[0] == "/" or strings else s
-    return re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', sub, text, flags=re.S)
+def repo(member):
+    """The member's checkout. The Collective is the root that holds the others."""
+    return ROOT if member == "RaBbLE-Collective" else ROOT / member
 
 
-def body_end(code, start):
-    """Index just past the brace that closes the one at `start`."""
-    depth = 0
-    for i in range(start, len(code)):
-        depth += {"{": 1, "}": -1}.get(code[i], 0)
-        if depth == 0:
-            return i + 1
-    return len(code)
+def git(base, *args):
+    """stdout of a git command in `base`; raises if git fails."""
+    return subprocess.run(["git", "-C", str(base), *args], capture_output=True, text=True, check=True,
+                          errors="replace").stdout
 
 
-def lint(text):
-    """(rule, line) for one C file."""
-    if GENERATED.search(text[:400]):
-        return []
-    found, lines, code = [], text.split("\n"), blank(text)
-    head = re.sub(r"Copyright[^\n*]*|RaBbLE Sovereign Accord\.?|SPDX[^\n*]*|Apache[^\n*]*", "", "\n".join(lines[:14]))
-    comment = " ".join(a or b for a, b in re.findall(r"/\*(.*?)(?:\*/|$)|//([^\n]*)", head, flags=re.S))
-    if len(re.findall(r"[A-Za-z]{2,}", comment)) < 4:
-        found.append(("header", 1))
-    for m in FUNC.finditer(code):
-        open_brace = m.end() - 1
-        end = body_end(code, open_brace)
-        first, last = code.count("\n", 0, m.start()), code.count("\n", 0, end)
-        if last - code.count("\n", 0, open_brace) + 1 < MIN_BODY:
-            continue
-        above = lines[first - 1].strip() if first else ""
-        inside = text[open_brace + 1:open_brace + 200].lstrip()
-        if not (above.endswith("*/") or above.startswith("//") or inside.startswith(("/*", "//"))):
-            found.append(("function", first + 1))
-    for i, (raw, c) in enumerate(zip(lines, code.split("\n")), 1):
-        if len(raw) > MAX_COLS:
-            found.append(("long", i))
-        if re.sub(r"\bfor\s*\([^)]*\)", "", c).count(";") >= MAX_STATEMENTS:
-            found.append(("packed", i))
-    return [(r, n) for r, n in found if OK not in lines[n - 1]]
+def language(path, first_line=""):
+    """The language of a file from its name, or from its `#!` line when it has no extension. None: not one we read."""
+    suffix = Path(path).suffix
+    if suffix:
+        return EXTENSIONS.get(suffix) or PROOF_ONLY.get(suffix)
+    if first_line.startswith("#!"):
+        if re.search(r"\bpython[\d.]*\b", first_line):
+            return "python"
+        if re.search(r"\b(bash|sh)\b", first_line):
+            return "bash"
+        if re.search(r"\bnode\b", first_line):
+            return "js"
+    return None
 
 
 def scan(member):
-    base = ROOT / member
-    out = subprocess.run(["git", "-C", str(base), "ls-files", "*.c", "*.h"], capture_output=True, text=True, check=True).stdout.split()
-    for rel in out:
-        if not SKIP.search(rel) and (base / rel).exists():
-            for rule, line in lint((base / rel).read_text(errors="replace")):
-                yield rel, rule, line
+    """(language, path, [(rule, line)]) for every measured file of a member, clean files included."""
+    base = repo(member)
+    for rel in git(base, "ls-files", "-z").split("\0"):
+        path = base / rel
+        if not rel or path.is_symlink() or not path.is_file():
+            continue
+        first = ""
+        if not path.suffix:
+            with path.open(errors="replace") as f:
+                first = f.readline(200)
+        lang = language(rel, first)
+        if lang not in LINT:
+            continue
+        skip = SKIP_C if lang == "c" else SKIP
+        if skip.search(rel) or (member in SKIP_MEMBER and SKIP_MEMBER[member].search(rel)):
+            continue
+        yield lang, rel, LINT[lang](path.read_text(errors="replace"))
 
 
 def counts(member):
-    return dict(sorted(Counter(r for _, r, _ in scan(member)).items()))
+    """{language: {rule: findings}}. A language with files and no findings is present and empty."""
+    total = {}
+    for lang, _, found in scan(member):
+        total.setdefault(lang, Counter()).update(rule for rule, _ in found)
+    return {lang: dict(sorted(c.items())) for lang, c in sorted(total.items())}
+
+
+# ── counting and the ratchet ─────────────────────────────────────────────────
+def report(command, names):
+    """Print the counts; for `check` and `ratchet`, compare with the store. Returns the exit status."""
+    stored = json.loads(STORE.read_text()) if STORE.exists() else {}
+    worse = False
+    for member in names:
+        if not (repo(member) / ".git").exists():
+            print(f"{member:20} not cloned, skipped")
+            continue
+        now = counts(member)
+        for lang, rules in now.items():
+            was = stored.get(member, {}).get(lang)
+            if was is None:
+                # no baseline yet: `ratchet` stores the first one, `check` accepts only a clean language
+                up = [r for r, n in rules.items() if n] if command == "check" else []
+                note = "   NO BASELINE" if up else ("   first baseline" if command == "ratchet" else "")
+            else:
+                up = [r for r, n in rules.items() if n > was.get(r, 0)]
+                note = "   ROSE: " + ", ".join(up) if up else ""
+            worse |= bool(up)
+            shown = "  ".join(f"{r} {n}" + (f" (was {was[r]})" if was and was.get(r, n) != n else "")
+                              for r, n in rules.items())
+            print(f"{member:20} {lang:7} {shown or 'clean'}{note}")
+        stored[member] = now
+    if command == "ratchet" and not worse:
+        STORE.write_text(json.dumps(stored, indent=2) + "\n")
+    elif command == "ratchet":
+        print("nothing stored: a count rose")
+    return 1 if worse and command else 0
+
+
+def listing(names):
+    """Every finding as Member/path:line: rule."""
+    for member in names:
+        if (repo(member) / ".git").exists():
+            for _, rel, found in scan(member):
+                for rule, line in sorted(found, key=lambda f: f[1]):
+                    print(f"{member}/{rel}:{line}: {rule}")
+    return 0
 
 
 # ── did it change anything ───────────────────────────────────────────────────
-def tokens(text):
-    """The code as a C compiler reads it: strings kept, comments and whitespace gone."""
-    return re.findall(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[A-Za-z_]\w*|\.?\d[\w.]*(?:[eEpP][+-]?\w+)?|\S', re.sub(r"\\\n", " ", blank(text, strings=False)))
+def changes(base_dir, base, head):
+    """[(status, old mode, new mode, path)] between `base` and `head` (None: the working tree, untracked included)."""
+    revisions = [base, head] if head else [base]
+    fields = git(base_dir, "diff", "--raw", "-z", "--no-renames", *revisions, "--").split("\0")
+    out = []
+    for meta, path in zip(fields[::2], fields[1::2]):
+        old_mode, new_mode, _, _, status = meta.lstrip(":").split()
+        out.append((status, old_mode, new_mode, path))
+    if not head:
+        untracked = git(base_dir, "ls-files", "-z", "--others", "--exclude-standard").split("\0")
+        out += [("A", "000000", "100644", path) for path in untracked if path]
+    return out
 
 
-def changed():
-    out = subprocess.run(["git", "-C", str(FW), "diff", "--name-only", "--relative", "HEAD", "--", "*.c", "*.h"], capture_output=True, text=True, check=True).stdout.split()
-    return [f for f in out if (FW / f).exists()]
+def judge(member, change, base, head):
+    """(True proven / False not / None not code, message) for one changed file of a member."""
+    status, old_mode, new_mode, rel = change
+    base_dir = repo(member)
+    not_code = NOT_CODE.search(rel) or (member in NOT_CODE_MEMBER and NOT_CODE_MEMBER[member].search(rel))
+    if not_code:
+        return None, "not code, not part of the proof"
+    if status == "A":
+        return False, "added: a new file is not a comment"
+    if status == "D":
+        return False, "deleted"
+    if status not in ("M", "T"):
+        return False, f"git status {status}: cannot prove"
+    if old_mode != new_mode and new_mode != "000000":
+        return False, f"file mode changed {old_mode} -> {new_mode}"
+    try:
+        old = git(base_dir, "show", f"{base}:{rel}")
+        new = git(base_dir, "show", f"{head}:{rel}") if head else (base_dir / rel).read_text(errors="replace")
+    except (subprocess.CalledProcessError, OSError):
+        return False, "no such file in one of the two versions"
+    lang = language(rel, old.split("\n", 1)[0])
+    if not lang:
+        return False, "cannot prove: not a language this spell reads"
+    why = prove(lang, old, new, root=ROOT)
+    if why:
+        return False, why
+    return True, "same code, comments and layout only" if old != new else "unchanged"
 
 
-def head(rel):
-    return subprocess.run(["git", "-C", str(FW), "show", f"HEAD:./{rel}"], capture_output=True, text=True, check=True).stdout
+def locate(argument):
+    """(member, path inside it) for a file named from here, from the Collective root, or from the Pocket firmware."""
+    candidates = [Path(argument), ROOT / argument, FW / argument]
+    # a deleted file is still a question worth answering: take it as named from the Collective root
+    found = next((c for c in candidates if c.is_file()), ROOT / argument)
+    if found.is_dir() or not found.parent.is_dir():
+        sys.exit(f"code-lint same: name files or a member, not {argument}")
+    top = Path(git(found.resolve().parent, "rev-parse", "--show-toplevel").strip())
+    member = "RaBbLE-Collective" if top == ROOT else top.name
+    return member, str(found.resolve().relative_to(top))
 
 
-def sections(obj, objdump):
-    """Everything in an object that ends up on the device: each section's bytes, and what each relocation points at."""
-    raw = subprocess.run([objdump, "-s", "-r", "-w", str(obj)], capture_output=True, text=True, check=True).stdout
-    keep = []
-    for part in re.split(r"\n(?=Contents of section|RELOCATION RECORDS)", raw):
-        name = re.search(r"\[?(\.[\w.$]+)\]?", part)
-        if name and not re.match(r"\.(comment|debug|xt\.|xtensa|symtab|strtab|shstrtab|note)", name.group(1)):
-            if part.startswith(("Contents", "RELOC")):
-                keep.append(part.strip())
-    return sorted(keep)
+def take_option(args, name, default):
+    """Remove `name <value>` from args and return the value."""
+    if name not in args:
+        return default
+    i = args.index(name)
+    if i + 1 >= len(args):
+        sys.exit(f"code-lint same: {name} needs a revision")
+    value = args[i + 1]
+    del args[i:i + 2]
+    return value
 
 
-def same_object(files):
-    db = {}   # the main build wins; the other entity and the other board fill in what only they compile
-    for tree in [FW / "build", *sorted(FW.glob("build-*"))]:
-        if (tree / "compile_commands.json").exists():
-            for e in json.loads((tree / "compile_commands.json").read_text()):
-                db.setdefault(e["file"], e)
-    with tempfile.TemporaryDirectory(prefix="code-same-") as tmp:
-        old_fw = Path(tmp) / "firmware"
-        old_fw.mkdir()
-        tar = subprocess.run(["git", "-C", str(FW), "archive", "HEAD", "."], capture_output=True, check=True).stdout
-        subprocess.run(["tar", "-x", "-C", str(old_fw)], input=tar, check=True)
-        src_dirs = ("core", "entities", "drivers", "boards")
+def same(args):
+    """The `same` command. Exit 0 only if every file in question is proven (or is not code)."""
+    base = take_option(args, "--base", "HEAD")
+    head = take_option(args, "--head", None)
+    if "--object" in args:
+        files = [locate(a)[1] for a in args if a != "--object"]
+        files = [str((ROOT / "RaBbLE-Pocket" / f).relative_to(FW)) for f in files]
+        if not files:
+            out = git(FW, "diff", "--name-only", "--relative", "HEAD", "--", "*.c", "*.h").split()
+            files = [f for f in out if (FW / f).exists()]
+        return same_object(FW, files)
 
-        def build(rel, tree, name):
-            e = db[str(FW / rel)]
-            args = shlex.split(e["command"])
-            obj = Path(tmp) / f"{name}-{rel.replace('/', '_')}.o"
-            out = []
-            skip = False
-            for a in args:
-                if skip or a in ("-c",):
-                    skip = False
-                    continue
-                if a == "-o":
-                    skip = True
-                    continue
-                for d in src_dirs:   # this tree's own sources and headers; build/config and the SDK are shared
-                    a = a.replace(f"{FW}/{d}", f"{tree}/{d}")
-                out.append(a)
-            # line numbers and paths are the only legitimate difference (asserts, logs): pin both
-            out += ["-g0", "-Wno-builtin-macro-redefined", "-D__LINE__=0", '-D__FILE__="x"', "-Wno-error", "-w", "-c", "-o", str(obj)]
-            r = subprocess.run(out, cwd=e["directory"], capture_output=True, text=True)
-            if r.returncode:
-                return None, r.stderr[-1500:]
-            return sections(obj, args[0].replace("gcc", "objdump")), ""
+    members = [a for a in args if a in MEMBERS]
+    wanted = [locate(a) for a in args if a not in MEMBERS]
+    if (base != "HEAD" or head) and not members and not wanted:
+        sys.exit("code-lint same: --base and --head are one repository's revisions: name the member")
+    if not members:
+        members = sorted({m for m, _ in wanted}) or [m for m in MEMBERS if (repo(m) / ".git").exists()]
 
-        # a changed header reaches every file that includes it: compile all of the component tree's own files
-        units = [f for f in files if f.endswith(".c")]
-        if any(f.endswith(".h") for f in files):
-            units = sorted(str(Path(f).relative_to(FW)) for f in db if f.startswith(str(FW)) and Path(f).relative_to(FW).parts[0] in src_dirs and f.endswith(".c"))
-        bad = unchecked = 0
-
-        def one(rel):
-            if str(FW / rel) not in db:
-                return rel, "not in this build (host test, or another board): compare with `same` or the host suite", None
-            a, ea = build(rel, old_fw, "old")
-            b, eb = build(rel, FW, "new")
-            if a is None and b is None:   # not this change's doing: a component this tree has not fetched
-                return rel, "NOT CHECKED, HEAD does not compile here either: " + ea.strip().split("\n")[0][-110:], None
-            if a is None or b is None:
-                return rel, "does not compile: " + (ea or eb), False
-            return rel, "same machine code" if a == b else "DIFFERENT machine code", a == b
-        with ThreadPoolExecutor(8) as pool:
-            for rel, msg, ok in pool.map(one, units):
-                bad += ok is False
-                unchecked += ok is None
-                if ok is not True or rel in files:
-                    print(f"  {rel}: {msg}")
-        print(f"{len(units) - unchecked} compared, {bad} differ, {unchecked} not checked")
-        return 1 if bad else 0
-
-
-def same(files):
-    bad = 0
-    for rel in files:
-        a, b = tokens(head(rel)), tokens((FW / rel).read_text())
-        if a != b:
-            bad += 1
-            i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
-            print(f"  {rel}: code differs, first at: {' '.join(a[max(0, i - 4):i + 5])}  ->  {' '.join(b[max(0, i - 4):i + 5])}")
-        else:
-            print(f"  {rel}: same code, comments and layout only")
-    return 1 if bad else 0
+    proven = failed = other = 0
+    for member in members:
+        found = changes(repo(member), base, head)
+        paths = [p for m, p in wanted if m == member]
+        if paths:
+            by_path = {c[3]: c for c in found}
+            found = [by_path.get(p, ("M", "100644", "100644", p)) for p in paths]
+        for change in found:
+            ok, message = judge(member, change, base, head)
+            # a file named on the command line must be proven: "not code" is no answer to a direct question
+            if ok is None and paths:
+                ok, message = False, "cannot prove: not code"
+            proven += ok is True
+            failed += ok is False
+            other += ok is None
+            if ok is not None:
+                print(f"  {member}/{change[3]}: {message}")
+    print(f"{proven} proven, {failed} NOT proven, {other} not code")
+    return 1 if failed else 0
 
 
 def main():
+    """Read the command line and run one command. Returns the exit status."""
     args = sys.argv[1:]
     if args[:1] == ["same"]:
-        rest = [a for a in args[1:] if a != "--object"]
-        files = [str(Path(f).resolve().relative_to(FW)) if Path(f).exists() else f for f in rest] or changed()
-        return same_object(files) if "--object" in args else same(files)
+        return same(args[1:])
     if args and args[0] in ("-h", "--help"):
         print(__doc__)
         return 0
-    listing = "--list" in args
-    cmd = next((a for a in args if a in ("check", "ratchet")), "")
-    names = [a for a in args if a.startswith("RaBbLE")] or MEMBERS
-    stored = json.loads(STORE.read_text()) if STORE.exists() else {}
-    worse = False
-    for m in names:
-        if listing:
-            for rel, rule, line in scan(m):
-                print(f"{m}/{rel}:{line}: {rule}")
-            continue
-        now, was = counts(m), stored.get(m, {})
-        up = {r: n for r, n in now.items() if m in stored and n > was.get(r, 0)}
-        worse |= bool(up)
-        print(f"{m:15}", "  ".join(f"{r} {n}" + (f" (was {was[r]})" if was.get(r, n) != n else "") for r, n in now.items()) or "clean",
-              ("   ROSE: " + ", ".join(up)) if up else "")
-        if cmd == "ratchet" and not up:
-            stored[m] = now
-    if cmd == "ratchet" and not worse:
-        STORE.write_text(json.dumps(stored, indent=2) + "\n")
-    return 1 if worse and cmd else 0
+    unknown = [a for a in args if a not in MEMBERS and a not in ("check", "ratchet", "--list")]
+    if unknown:
+        sys.exit(f"code-lint: unknown argument {unknown[0]}. Members: {', '.join(MEMBERS)}")
+    names = [a for a in args if a in MEMBERS] or MEMBERS
+    if "--list" in args:
+        return listing(names)
+    return report(next((a for a in args if a in ("check", "ratchet")), ""), names)
 
 
 if __name__ == "__main__":

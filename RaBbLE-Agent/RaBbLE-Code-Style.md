@@ -48,10 +48,12 @@ static float ring_coverage(float dist_px, float r_px, float half_px)
 
 ## A refactor for reading must prove it changed nothing
 
-1. Comments and layout only: `spells/code-lint.py same <old> <new>` compares the code with comments and whitespace removed.
-2. Renames, named constants, split expressions: the compiled objects match (`spells/code-lint.py same --object`), or the host suite and golden renders pass and the commit says which.
+1. Comments only: `spells/code-lint.py same` compares each changed file with `HEAD` as its language reads it, comments removed (`--base <sha>^ --head <sha> <Member>` for a commit). In C, Python, Rust and bash a layout change passes too; in JavaScript and TypeScript, moving a line break does not.
+2. Renames, named constants, split expressions: the compiled objects match (`spells/code-lint.py same --object`, Pocket C), or the host suite and golden renders pass and the commit says which.
 3. Anything else is a change, not a refactor. Commit it apart.
 
 ## Other languages
 
-Same table. Python: a module docstring with usage; a docstring on each function that is not obvious. Bash: the header block the spells have. CSS: why a value, never what the property does. JS: JSDoc on exports with units.
+Same table. Python: a module docstring with usage; a docstring on each function that is not obvious. Bash: the header block the spells have. Rust: `//!` for the file, `///` for an item. CSS: why a value, never what the property does. JS: JSDoc on exports with units.
+
+Some comments are read by a running program, so changing them changes behaviour. Write a plain `#` comment instead of a docstring on a web route, a command or tool decorator and a pydantic model (the text is published in the API description or help), and take care in a module that uses `__doc__`. In a shell script that prints its own header, leave the header's lines as they are unless the help text is what you are changing. In Rust, `///` on a clap type is its `--help` text, and a code block in a doc comment is a test.

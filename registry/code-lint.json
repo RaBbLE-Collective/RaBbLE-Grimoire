@@ -1,8 +1,110 @@
 {
   "RaBbLE-Pocket": {
-    "function": 466,
-    "header": 27,
-    "long": 65,
-    "packed": 16
+    "bash": {
+      "function": 3
+    },
+    "c": {
+      "function": 466,
+      "header": 27,
+      "long": 65,
+      "packed": 16
+    },
+    "js": {
+      "function": 55
+    },
+    "python": {
+      "function": 17,
+      "header": 1
+    }
+  },
+  "RaBbLE-Grimoire": {
+    "bash": {
+      "function": 92
+    },
+    "c": {
+      "function": 2,
+      "long": 6,
+      "packed": 2
+    },
+    "js": {
+      "function": 2,
+      "header": 1
+    },
+    "python": {
+      "function": 67,
+      "header": 1
+    }
+  },
+  "RaBbLE-Collective": {
+    "bash": {}
+  },
+  "RaBbLE-Aether": {
+    "bash": {},
+    "js": {
+      "function": 1
+    },
+    "python": {
+      "function": 5
+    }
+  },
+  "RaBbLE-NeBuLA": {
+    "js": {
+      "function": 286,
+      "header": 16
+    }
+  },
+  "RaBbLE-World": {
+    "bash": {},
+    "js": {
+      "function": 37
+    }
+  },
+  "RaBbLE-sCoRE": {
+    "bash": {
+      "function": 6
+    },
+    "js": {
+      "function": 1
+    },
+    "python": {
+      "function": 268,
+      "header": 16
+    },
+    "rust": {
+      "function": 107,
+      "header": 2
+    },
+    "ts": {
+      "header": 1
+    }
+  },
+  "RaBbLE-OS": {
+    "bash": {
+      "function": 52
+    },
+    "c": {
+      "function": 1,
+      "long": 7,
+      "packed": 12
+    },
+    "js": {},
+    "python": {
+      "function": 101,
+      "header": 1
+    }
+  },
+  "RaBbLE-ScRiBbLE": {
+    "js": {
+      "function": 34
+    }
+  },
+  "RaBbLE-Xperimental": {
+    "bash": {},
+    "python": {
+      "function": 3
+    },
+    "ts": {
+      "function": 15
+    }
   }
 }

@@ -5,12 +5,14 @@ Usage:
   python3 spells/rules-check.py [Member]     all checks, or one member's
   python3 spells/rules-check.py --staged     only what the staged files call for (the pre-commit hook; always exits 0)
 """
+import runpy
 import subprocess
 import sys
 from pathlib import Path
 
 SPELLS = Path(__file__).resolve().parent
 UI = (".html", ".css", ".js", ".mjs", ".qml")
+CODE = (".c", ".h", ".py", ".js", ".mjs", ".cjs", ".ts", ".mts", ".rs", ".sh", ".bash")   # what code-lint measures
 
 
 def run(label, *cmd):
@@ -22,6 +24,7 @@ def run(label, *cmd):
 
 
 def main():
+    """Run the checks the arguments or the staged files call for. Exit 1 if one failed, 0 when staged."""
     staged = "--staged" in sys.argv
     member = next((a for a in sys.argv[1:] if a.startswith("RaBbLE")), None)
     files = []
@@ -35,13 +38,17 @@ def main():
     if wants("AGENT.md", "RaBbLE-Rules.md"):
         bad += run("rules block in every door", SPELLS / "sync-rules.py", "check")
     if wants("AGENT.md", "CONTEXT.md", "README.md"):
-        bad += run("doors lead somewhere", SPELLS / "door-check.py", *([member] if member and member != "RaBbLE-Collective" else []))
+        one = [member] if member and member != "RaBbLE-Collective" else []
+        bad += run("doors lead somewhere", SPELLS / "door-check.py", *one)
     if wants(*UI):
         bad += run("pages are thin shells over Aether and NeBuLA", SPELLS / "design-lint.py", "--strict")
     if wants(*UI, ".json", ".qml", ".conf", ".h", ".kdl"):
         bad += run("colour is data", SPELLS / "palette.py", "check")
-    if wants(".c", ".h") and member in (None, "RaBbLE-Pocket"):
-        bad += run("code is commented (ratchet)", SPELLS / "code-lint.py", "check")
+    # a script without an extension (a git hook, a `bin/` tool) is code too
+    bare = any("." not in Path(f).name for f in files)
+    measured = runpy.run_path(str(SPELLS / "code-lint.py"))["MEMBERS"]
+    if (wants(*CODE) or bare) and member in (None, *measured):
+        bad += run("code is commented (ratchet)", SPELLS / "code-lint.py", "check", *([member] if member else []))
     if staged and bad:
         print("     rules: RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Rules.md. The commit goes ahead.")
     return 0 if staged else min(bad, 1)
