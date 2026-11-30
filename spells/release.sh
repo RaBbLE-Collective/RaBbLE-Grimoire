@@ -346,6 +346,18 @@ do_seal() {
   for branch in "$LINE" "$DEV_BRANCH"; do
     git_in checkout -q "$branch"
     git_in merge -s ours --allow-unrelated-histories --no-edit "$MAIN_BRANCH"
+    # `-s ours` keeps this branch's tree, so the version files would still hold the
+    # pre-release number and the next merge would revert main's (S376). Carry the
+    # released version files back from the tag.
+    local version_file
+    for version_file in VERSION package.json package-lock.json; do
+      if git_in cat-file -e "$TAG:$version_file" 2>/dev/null; then
+        git_in checkout "$TAG" -- "$version_file"
+      fi
+    done
+    if [ -n "$(git_in status --porcelain --untracked-files=no)" ]; then
+      git_in commit -q -m "spark ~ ${MEMBER_KEY#RaBbLE-} >> $branch carries the released version $VERSION // %SEAL_VERSION%"
+    fi
     git_in push origin "$branch"
   done
   git_in checkout -q "$start_branch"
