@@ -370,3 +370,6 @@ a27a69d7-cdc6-4253-a783-fb2d1bcbd2ac	boot-login-tty-pocket		rabble	anthropic	cla
 5a419f73-775a-4657-91c3-fd353062b7e8	versioning-episode-lineage	S370 audit + plan	rabble	anthropic	claude-opus-5-5
 bfc6998b-bc99-46eb-8b83-88e0358925e0	versioning-w1-readmes		rabble	anthropic	claude-sonnet-5-5
 3842e7ef-cb61-414f-a911-f4c9d2d1c23a	genesis-releases-readmes		rabble	anthropic	claude-sonnet-5-5
+antigravity-1281985-19708519	collective	auto: Aether/NeBuLA README, pills, logo, topology SVG	antigravity	unknown	unknown
+ec0c8b9d	readmes-aether-nebula		manual	unknown	unknown
+b1fbbffb-3013-4d17-ba87-dbf7dc5e19ee	readmes-art-home	README art to the Grimoire, svg tokens, TUI screenshot, genesis landing	rabble	anthropic	claude-sonnet-5-5
