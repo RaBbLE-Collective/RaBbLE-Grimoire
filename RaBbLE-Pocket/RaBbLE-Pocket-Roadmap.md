@@ -2,6 +2,22 @@
 
 Open questions and next steps. Source: Mark's project rundown, 2026-08-07. Update as items close.
 
+**Status (S376, 2026-11-29):** repo `0.1.0` in Genesis (`3db3fd9`, squashed from `genesis/0.1.x`). Firmware `0.1.4` is on R2 for four targets (`dbbe761`, S362). Milestone (`registry/current.version.yml`): 0.1.4 verified on hardware; Deck UI usability. Conflict, left for Mark: `current.version.yml` says 0.1.4 was "not run on hardware (S362)", but the session log (S355 to S356, "flashed in keep mode") and NeBuLA's Orbit parity notes (`1a0f4ac`, `3e985c5`) describe measuring 0.1.4 live on the device. Not resolved here.
+
+**Shipped since 2026-11-20:**
+- Repo `0.1.0` Genesis squash on `main` (`3db3fd9`, S376). Firmware version 0.1.4 (`ede52ec`, S356).
+- Orbit: `>orbit=view` console command, the Orbit view as `@orbit_view` JSON (`80b4a12`, S356); centre colours, `rim_lit` and face ring constants (`4884625`, S356).
+- Settings regrouped into Sound, Sleep & wake and System; Level becomes Calibrate (`4da05c4`, S356). Clock, Battery, Shake to wake and Wi-Fi power settings (`3fc5aaa`, S356).
+- Deck page: six flasher screens and the Orbit serial mirror (`9a4adf7`, S356); one display and matte keys on the mock (`1e4c994`, S355).
+- Swap 0.6 s and arc 30 (`f042a6a`, `bfcc623`, S354 to S355, Mark's D7).
+- Serial touch on the Orbit (`6b0f32f`, S357): committed from a rescued session, marked "not built or flashed" in its own message.
+- Palette from `registry/palette`; red from the palette data (`f2d6a5d`, `3d823ee`, S358).
+- Renderer, motion and ADPCM commented, machine code identical (`8bcf400`, S364).
+- Battery and charging state fed to the mock glass (`9f5b7ee`, S363). Companion pins Aether and NeBuLA `v0.1.1-rc.1`, not deployed (`d49c298`, S367).
+- README cut to overview, quickstart and doc map, sourced from the Grimoire (`f6de106`, `cc4f841`, `006b9c2`, `64b8682`, `dea4a7f`, S372 to S376).
+
+**Now / Next (S376):** the milestone above: 0.1.4 verified on hardware, and Deck UI usability. Open blockers that name Pocket (`log/BLOCKERS.md`): B-22 (voice note dropped after 8 failed sends), B-28 (1.75-B BOOT switch dead), B-27 (SDK/app split decisions D1 to D5, owner Mark); also B-24, B-25, B-29, B-32, B-43 and B-44 carry the `pocket` tag.
+
 ## Open Questions / Next Steps
 
 - [ ] Entity port to 60 fps (S250): see `RaBbLE-Pocket-Entity-Port-Plan.md`. Phase 0 done (80 MHz + TE = 60 fps). Phase 1 done (PIE SIMD). S251: KISS entity (eyes, portals, NN mesh, mic strands, ring, glass) live in the gadget firmware at ~20 fps. S252: **60 fps idle**, about 30 fps busy and turning. Next: `log/handoffs/done/HANDOFF-S252-Pocket-Settings-Orientation-Clean-Room.md`. Fonts (Aether OFL) deferred.
@@ -41,10 +57,10 @@ Open questions and next steps. Source: Mark's project rundown, 2026-08-07. Updat
 
 Pocket is `release_track: independent`, so its Genesis pace is its own (versioning per `RaBbLE-Versioning.md`).
 
-- [ ] **Ship Pocket for Genesis on the SDK firmware** (the S280 tree: `app/RaBbLE` on `sdk/`, `boards/rabble_waveshare_175b`, `drivers/`). Needs: Mark's hand checks on the S280 build; SDK S8-S10 (or an explicit call that EP1 ships before them); the firmware test suite (`log/handoffs/HANDOFF-S280-Pocket-Firmware-Test-Suite.md`); the parked press drafts (`HANDOFF-S278`); an EP1 version tag and a release build.
-- [ ] **Publish the Genesis Pocket firmware + SDK.** RaBbLE-Pocket is private today. Needs before going public: the licence position (Sovereign Accord v1 as is, or v2 parked in `log/plans/Sovereign-Accord-v2-Brand-and-Entity.md`), name clearance (RABBLE filed by others in class 9, which covers hardware: see `log/BLOCKERS.md`), a gitleaks scan of the full history and tags, NOTICE/third_party check, a public README + Getting Started (parked drafts), and Mark's call on where it lives (this repo made public, or an SDK-only export).
+- [ ] **Ship Pocket for Genesis on the SDK firmware** (the S280 tree: `app/RaBbLE` on `sdk/`, `boards/rabble_waveshare_175b`, `drivers/`). Needs: Mark's hand checks on the S280 build; SDK S8-S10 (or an explicit call that EP1 ships before them); the firmware test suite (`log/handoffs/HANDOFF-S280-Pocket-Firmware-Test-Suite.md`); the parked press drafts (`HANDOFF-S278`); an EP1 version tag and a release build. Partly done (S376): the repo has its `v0.1.0` release tag on `main` (`3db3fd9`); the hand checks, test suite and device gate are not verified in this pass.
+- [ ] **Publish the Genesis Pocket firmware + SDK.** RaBbLE-Pocket is private today (B-27 still open, owner Mark; not verified as public in this pass). Needs before going public: the licence position (Sovereign Accord v1 as is, or v2 parked in `log/plans/Sovereign-Accord-v2-Brand-and-Entity.md`), name clearance (RABBLE filed by others in class 9, which covers hardware: see `log/BLOCKERS.md`), a gitleaks scan of the full history and tags, NOTICE/third_party check, a public README + Getting Started (parked drafts), and Mark's call on where it lives (this repo made public, or an SDK-only export).
 - [ ] **1.75C test build:** order/receive the Waveshare 1.75C, add `boards/rabble_waveshare_175c/` against the seam with no SDK edits (SDK placement test 1), wire board selection (SDK plan S10: CMake variable picks app + board), run the device gate on it. Replaces the older "port once -B is stable" item below.
-- [ ] **Installer for novice builders:** flash a Pocket without ESP-IDF or a terminal: e.g. a browser flasher (Web Serial, ESP Web Tools style) or a small desktop app that fetches the Genesis release image, flashes it, and walks Wi-Fi + beam setup. Plan the shape with Mark first (web vs desktop, where release images live, first-run setup on the device vs in the installer).
+- [ ] **Installer for novice builders:** partly in place (S376): the Pocket companion has a flasher with six screens (`9a4adf7`, S356), and flashing is gated behind member sign-in (B-41, S347). Still open: flash without a terminal for a novice builder, e.g. a browser flasher (Web Serial, ESP Web Tools style) or a small desktop app that fetches the Genesis release image, flashes it, and walks Wi-Fi + beam setup. Plan the shape with Mark first (web vs desktop, where release images live, first-run setup on the device vs in the installer).
 
 ## Exodus: Local Beam (Pocket → Laptop sCoRE → Claude)
 

@@ -442,3 +442,4 @@ Ruled by Mark in S376. Spec: `RaBbLE-Versioning.md` (rewritten S376). Builds on 
 | **Three lines kept coherent across repos:** the mains work together, the Genesis lines are coherent, `new-horizons` gives no guarantee but tries | section 4 |
 | **Member READMEs are sourced in the Grimoire** (`RaBbLE-<Member>/README.md`) and copied into members at release (`spells/readmes.sh`) | section 7 |
 | **The docs fix-up ships as the Grimoire's next Iteration** through `genesis/0.1.x`, no tag rewritten (S375 had already sealed `v0.1.1`, so this is `v0.1.2`) | `registry/releases/` |
+| **Echo 1's gate is the first closed loop** (observe, store, recall, express, offline). Sovereignty is a goal on the horizon, not a gate | `RaBbLE-Versioning.md` section 1, `registry/current.version.yml` `echo_next_gate`, `RaBbLE/RaBbLE-Vision-Arc.md` |

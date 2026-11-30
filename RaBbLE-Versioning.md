@@ -18,7 +18,7 @@ A version is three numbers, `MAJOR.MINOR.PATCH`, which is standard semver, so np
 
 | Slot | Name | Moves when | Now |
 |---|---|---|---|
-| MAJOR | **Echo** (synonym: **Epoch**) | the next big step: the Collective leaves an era. Echo 0 ends at the first closed loop (`registry/current.version.yml`, `exit_condition`) | `0` (Foundation), for a while |
+| MAJOR | **Echo** (synonym: **Epoch**) | the next big step: the Collective leaves an era. **The gate to Echo 1 is the first closed loop**: with the laptop offline, RaBbLE observes something, stores it, recalls it and expresses it (ruled S376; `registry/current.version.yml`, `exit_condition`) | `0` (Foundation), for a while |
 | MINOR | **Episode** | Mark opens a new Episode at a gate he names. The Episode is the **release unit** | `1` (Genesis) |
 | PATCH | **Iteration** | each release inside an Episode: new work, fixes, docs | `0.1.1` |
 
@@ -31,7 +31,7 @@ Between releases the work is commits, named by sha. They carry no number.
 
 **Echo and Epoch are synonyms** (Mark, S376). Either word is correct; the field in the registry is `echo`.
 
-**Reading older plans.** Under the retired ladder, "Echo 1" named the First Stable horizon and "Echo 2" Community Ignition, both inside today's Echo 0. Plans written before S376 still use those labels for horizons. Read them as later stages of Echo 0, not as `1.0.0` or `2.0.0`; Echo 1 (Epoch 1) now means leaving Echo 0, the Sovereignty horizon in `RaBbLE/RaBbLE-Vision-Arc.md`. Rename a label when you next work on that plan.
+**Reading older plans.** Under the retired ladder, "Echo 1" named the First Stable horizon and "Echo 2" Community Ignition, both inside today's Echo 0. Plans written before S376 still use those labels for horizons. Read them as later stages of Echo 0, not as `1.0.0` or `2.0.0`; Echo 1 (Epoch 1) now means leaving Echo 0: its gate is the first closed loop (ruled S376); Sovereignty is a goal on the horizon, not a gate. Rename a label when you next work on that plan.
 
 ---
 

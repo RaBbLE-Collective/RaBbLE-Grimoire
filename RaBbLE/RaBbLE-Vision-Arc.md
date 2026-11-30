@@ -96,7 +96,11 @@ A returning user is met by an entity that knows how they work. ScRibLE notes sur
 
 ---
 
-## Echo 1 (Epoch 1) — Sovereignty `1.x.x` *(far future)*
+## Echo 1 (Epoch 1) — the loop closes `1.x.x`
+
+Ruled S376 (Mark): Echo 1 opens when the first closed loop works (observe, store, recall, express, offline; `registry/current.version.yml` `exit_condition`). Sovereignty, below, is a goal on the horizon, not a gate (Mark, S376): it gives no Echo its number.
+
+### Sovereignty *(a horizon, not a gate, far future)*
 
 *The entity lives on your own metal.*
 

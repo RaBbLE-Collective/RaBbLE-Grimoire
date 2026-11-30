@@ -110,7 +110,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 
 - [RaBbLE-Overview](RaBbLE/RaBbLE-Overview.md) — what the entity definition layer is and how to read it
 - **[RaBbLE-PRD](RaBbLE/RaBbLE-PRD.md)** — **vision-altitude product requirements**: positioning, personas, hosted/non-hosted duality, capability pillars.
-- **[RaBbLE-Vision-Arc](RaBbLE/RaBbLE-Vision-Arc.md)** — **Echo/Episode narrative arc.** The arc of becoming — Echo 0 (Genesis onward) through Echo 1 Sovereignty. Architecture invariants. Member sequence. Open decisions.
+- **[RaBbLE-Vision-Arc](RaBbLE/RaBbLE-Vision-Arc.md)** — **Echo/Episode narrative arc.** The arc of becoming — Echo 0 (Genesis onward) to Echo 1 (the first closed loop) and Sovereignty as the horizon (a goal, not a gate). Architecture invariants. Member sequence. Open decisions.
 - **[RaBbLE-Stakeholder-Brief](RaBbLE/RaBbLE-Stakeholder-Brief.md)** — **Early stakeholder / investor brief.** Accessible pitch for humans encountering RaBbLE at a decision-making level. Market sizing, the case for joining, the arc in one page.
 - [RaBbLE-Ethos](RaBbLE/Ethos/RaBbLE-Ethos.md) — philosophy: Architecture of Self, Anti-Assistant Stance, Low Entropy Directive, On Memory
 - [RaBbLE-Ethos-Overview](RaBbLE/Ethos/RaBbLE-Ethos-Overview.md) — Ethos section reading guide

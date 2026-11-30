@@ -15,19 +15,34 @@ transcribe ~ grimoire >> rearchitecture integrated, effects scope added, respons
 
 **Status (S248):** shipped as a release candidate. `v0.0.0.1-rc.1` live at `nebula.joinrabble.world`; World consumes it.
 
+**Status (S376, 2026-11-29):** released `0.1.1` on `main` (S373, `d3505b1`). CDN serves `v0.1.0` and `v0.1.1-rc.1`; World prod loads the rc. The `v0.1.1` CDN deploy is next (B-49). Milestone (`registry/current.version.yml`): entity drawn from the unified rig (`log/plans/Unified-Entity/`).
+
+**Shipped since 2026-11-20:**
+- Released `0.1.1` on `main`, squashed from `genesis/0.1.x` (`d3505b1`, S373). `v0.1.1-rc.1` CDN build (`025415d`, 2026-11-27).
+- Unified entity: `<rabble-entity backend="nimbus">` (`alive` renamed, alias kept), entropy tiers, `nebula.high-entropy` bundle (`b133368`, `e37de46`, S358).
+- One Canvas2D graph; Crew minis and the infinity body on the canonical rig. Three.js backend, doors, floor and Grimoire ring retired (`66a159c`, S358).
+- Design gallery at `gallery/` replaces the examples and the Studio (`5653094`, `e37de46`, S358).
+- Colours inherit `registry/palette`, the trial pages withdrawn (`83c3050`, `3854f45`, S358).
+- Portable entity face and boot in QML and the Plymouth frames; NeBuLA draws the boot art (`a4303d0`, S360).
+- Pocket Orbit parity and the `<nebula-pocket>` and `<nebula-deck>` mirrors (`1a0f4ac`, `3e985c5`, `1e4c994`, S355 to S357).
+- Glyph proposal page with four candidate sets, proposal only (`ff6c23d`, S356).
+- READMEs in RaBbLE's voice, sourced from the Grimoire; `package.json` at `0.1.1` (`a368f45`, `dda90cf`, `c013090`, S372 to S376).
+
+**Now / Next (S376):** milestone is the entity drawn from the unified rig. Next is the CDN deploy of `v0.1.1` for Aether and NeBuLA, then World pins it. Open blocker naming NeBuLA: B-49 (`log/BLOCKERS.md`, owner Mark).
+
 **What ships:**
 - [x] Build configured (esbuild IIFE + ESM); palette layer
 - [x] Canvas2D rearchitecture (modular systems, spatial hash; see `historical/RaBbLE-NeBuLA-Rearchitecture.md`)
-- [x] Three.js environment layer (S107); unified 2D+3D renderer
-- [x] Effects absorbed from World: starfield, `<rabble-floor>`, `<rabble-graph>` custom elements (S182)
-- [x] Studio MVP: WYSIWYG drag-drop page builder (S198)
-- [x] `<rabble-entity backend="alive">`: host-driven boot, moods + Aether states, 2D on WebGL by default (S234–S235)
+- [x] Three.js environment layer (S107); unified 2D+3D renderer. superseded (S376): retired in S358 (`66a159c`), see the Three.js rows below
+- [x] Effects absorbed from World: starfield, `<rabble-floor>`, `<rabble-graph>` custom elements (S182). superseded (S376): floor retired S358 (`66a159c`); the graph is now Canvas2D
+- [x] Studio MVP: WYSIWYG drag-drop page builder (S198). superseded (S376): Studio retired S358 (`e37de46`)
+- [x] `<rabble-entity backend="alive">`: host-driven boot, moods + Aether states, 2D on WebGL by default (S234–S235). superseded (S376): renamed `nimbus` in S358 (`alive` still works)
 - [x] `setInsets()` so the entity settles above host UI (S235)
-- [x] Animation rig POC in `specs/rig/` (S233)
-- [ ] `setInsets` and the alive backend documented in `RaBbLE-NeBuLA-API.md`
-- [x] Released as `v0.1.1` on `main` (lockstep with Aether); CDN deploy of `v0.1.1` pending
-- [ ] `package.json` version and README current with the released `v0.1.1`
-- [ ] Repo visibility decision (private today; blocks anonymous `setup.sh`, G9 / B-17)
+- [x] Animation rig POC in `specs/rig/` (S233). Now the canonical rig in `src/ui/` (`entity-body.js`, `entity-face.js`)
+- [ ] `setInsets` and the alive backend documented in `RaBbLE-NeBuLA-API.md` (still open: `setInsets` is in `src/element.js` and `src/backends/nimbus-backend.js` only, checked 2026-11-29)
+- [x] DONE (S373, `d3505b1`): released as `v0.1.1` on `main` (lockstep with Aether); CDN deploy of `v0.1.1` pending (B-49)
+- [x] DONE (S376, `c013090`; READMEs `a368f45`, `0a94051`, S372 to S374): `package.json` version and README current with the released `v0.1.1`
+- [x] DONE (S250, B-17): repo public (D1). superseded (S376): the earlier "private today" note
 
 > **Note:** the Episode Tracker further down uses NeBuLA's **own pre-Collective episode numbering** and
 > describes the scaffold era. It is kept as design history; the checklist above is the current state.
@@ -65,7 +80,7 @@ NeBuLA is the Collective's unified rendering engine. It does not target a single
 | Backend | Target | Status | Notes |
 |---|---|---|---|
 | **Canvas2D** | Web (2D entity persona) | ✅ shipped (alive 2D runs on WebGL by default) | Replaces `rabble-entity.js` in World |
-| **Three.js / WebGL** | Web (3D Flat-Chaos env) | ✅ shipped (S107) | Quantum visualization layer |
+| **Three.js / WebGL** | Web (3D Flat-Chaos env) | superseded (S376): shipped S107, retired S358 (`66a159c`); the Canvas2D graph and the nimbus backend replace it | Quantum visualization layer |
 | **WebGPU** | Web (advanced shading) | Ep5+ | When browser support stabilises |
 | **C++ / OpenGL** | Native desktop | Future | Enables Qt/QML portability |
 | **Qt / QML** | Desktop app surface | Long-term | RaBbLE-OS native entity renderer |
@@ -105,13 +120,13 @@ NeBuLA must be consumable in RaBbLE-World as a simple script addition — a CDN 
 ## Layer Model (Updated)
 
 **Layer 1 — Entity Persona / Visual Puppet (Canvas2D)**
-- **Current:** `world/js/RaBbLE-NeBuLA.js` in RaBbLE-World — monolithic 663-line Canvas2D renderer; the entity visual puppet lives here transitionally
+- **Current:** superseded (S376): `world/js/RaBbLE-NeBuLA.js` is no longer in RaBbLE-World (checked 2026-11-29; World's dead files removed S358). The entity draws from `src/element.js` and `src/backends/nimbus-backend.js` in this repo.
 - **Future:** NeBuLA `src/puppet/` absorbs Layer 1 when the Canvas2D backend is proven; World becomes a thin adapter
 - The `<rabble-entity>` custom element API (`setEntityState`, `injectEyeJolt`) is the stable interface contract NeBuLA must match — do not change this API shape
 - Draws: eyes, portal rings, particle nebula, blink/saccade, boot sequence, state animations
 - **Visual Puppet concept:** The puppet is a first-class NeBuLA concept — not just a renderer but the entity's visual body. It owns the boot timeline, saccade state machine, and entropy mapping.
 
-**Layer 2 — Quantum Visualization (Three.js / WebGL)**
+**Layer 2 — Quantum Visualization (Three.js / WebGL)** (superseded as a backend, S376: see the Rendering Architecture table)
 - NeBuLA's primary build target — this repo
 - Flat-Chaos Runtime: Stream → Entity → Flux → Render
 - Core primitives: `Entity` (DNA + flux_matrix + entropy), `Stream`, `Runtime`
@@ -122,6 +137,8 @@ NeBuLA must be consumable in RaBbLE-World as a simple script addition — a CDN 
 ---
 
 ## Episode Tracker
+
+> **Numbering (S376):** the Episode numbers below are NeBuLA's own pre-Collective numbering. They predate the Collective Episode lines in `RaBbLE-Versioning.md` and are not the same Episodes.
 
 ### Episode 0 — NeBuLA-JS (Legacy) `[ARCHIVED]`
 
@@ -136,7 +153,7 @@ Original JS implementation in `RaBbLE-NeBuLA-JS/`. Established:
 
 ---
 
-### Episode 1 — Core Engine `[SCAFFOLD EXISTS — backends and puppet pending]`
+### Episode 1 — Core Engine `[SHIPPED IN PART (S376): see the checklist; the scaffold tag is historical]`
 
 **Goal:** Distributable NeBuLA engine with working Canvas2D and Three.js backends, bundled for script-tag delivery.
 
@@ -155,28 +172,28 @@ Original JS implementation in `RaBbLE-NeBuLA-JS/`. Established:
 **Build system:**
 - [x] esbuild added as dev dependency
 - [x] `npm run build` outputs `dist/nebula.iife.js` and `dist/nebula.esm.js`
-- [ ] Three.js is external in both builds; `ThreeJsBackend` accepts `THREE` as constructor arg
+- [ ] Three.js is external in both builds; `ThreeJsBackend` accepts `THREE` as constructor arg. superseded (S376): `ThreeJsBackend` removed in `66a159c` (S358)
 - [x] `dist/nebula.iife.js` sets `window.NeBuLA` with full API
 
 **Canvas2D backend (rearchitecture — see `historical/RaBbLE-NeBuLA-Rearchitecture.md`):**
-- [ ] Modular systems: orchestrator + eye-system + particle-system + connection-system + portal-system + frame-budget
+- [x] DONE (checked 2026-11-29): modular systems present in `src/backends/canvas2d/` (index.js, eye-system, particle-system, connection-system, portal-system, frame-budget)
 - [ ] Eyes render at 60fps regardless of particle load (eye draw < 1ms)
 - [ ] Boot animation with connections at 50+ fps on desktop
 - [ ] Post-boot idle at 58+ fps on desktop
 - [ ] Frame budget: 14ms target, EMA-smoothed cost tracking, priority-ordered draw
 - [ ] Spatial hash for connections: O(n×k) replaces O(n²)
 - [ ] Glow layer compositing: offscreen canvas, shadowBlur every 2 frames
-- [ ] Orchestrator under 150 lines, each system independently modifiable
+- [ ] Orchestrator under 150 lines, each system independently modifiable (not met: `canvas2d/index.js` is 338 lines, checked 2026-11-29)
 - [ ] No visual regression vs known-good baseline (NeBuLA `34dee62`, World `aa66550`)
 
 **Effects systems (absorb bg.js):**
 - [ ] `<rabble-ambient>` custom element or `NeBuLA.createAmbient()` API
 - [ ] Ambient particles, perspective grid, cursor trail, click ripples as composable systems
 - [ ] Shared frame budget with entity renderer (one RAF loop, one GPU pipeline)
-- [ ] bg.js eliminated from World
+- [x] DONE (checked 2026-11-29): no `bg.js` anywhere in RaBbLE-World
 - [ ] Bundle stays under 50KB minified
 
-**Three.js backend:**
+**Three.js backend: superseded (S376).** Retired in S358 (`66a159c` removed `src/backends/threejs-backend.js`); the nimbus backend and the Canvas2D graph replaced it. Items below kept as history.
 - [ ] `ThreeJsBackend` accepts `(canvas, THREE)` — THREE is the global, not an import
 - [ ] InstancedMesh per geometry type: sphere, box, tetrahedron
 - [ ] Two `ShaderMaterial` variants: flat and emissive (additive blending)
@@ -185,19 +202,19 @@ Original JS implementation in `RaBbLE-NeBuLA-JS/`. Established:
 - [ ] 1000 entities render without throw; verified visually in a browser
 
 **Animation system:**
-- [ ] `AnimationMixer` class in `src/core/animation.js`
+- [x] DONE (checked 2026-11-29): `AnimationMixer` class in `src/core/animation.js`
 - [ ] `transition(stream, toState, durationMs)` lerps entity entropy toward state target
 - [ ] State targets: idle→0.3, thinking→0.6, speaking→0.8
 - [ ] `update(deltaMs)` called by Runtime each frame
 
 **Palette:**
-- [ ] `src/puppet/palette.js` reads from Aether CSS variables; falls back to `RaBbLE-Palette.md` hex values
+- superseded (S376): colours are data from `registry/palette` (S358, `83c3050`), not hex fallbacks. `src/puppet/palette.js` exists (checked 2026-11-29); its reading path is not verified.
 - [ ] No raw hex in any other NeBuLA file
 
 **Package:**
 - [ ] Exports as ES module (tree-shakeable)
 - [ ] No RBCNS naming (`q_`, `e_`, `f_` prefixes) — clean JS/JSDoc
-- [ ] `examples/basic-scene.html` loads via importmap, renders without errors
+- superseded (S376): `examples/basic-scene.html` was deleted in `66a159c` (S358); the design gallery at `gallery/` replaces it.
 
 #### Key Implementation Notes
 
@@ -258,7 +275,7 @@ runtime.start();
 
 #### Episode 4 Exit Conditions
 
-**Visual Puppet extraction:**
+**Visual Puppet extraction:** not built (checked 2026-11-29: `src/puppet/` holds only `palette.js`). Partly superseded by the unified nimbus backend (`b133368`, S358).
 - [ ] `src/puppet/index.js` exports `createPuppet({ canvas, particleCount, overscan, THREE })`
 - [ ] Eyes, blink state machine, saccade system extracted from World's `RaBbLE-NeBuLA.js` into `src/puppet/eye-controller.js`
 - [ ] Boot sequence timeline extracted into `src/puppet/boot-sequence.js`
@@ -272,7 +289,7 @@ runtime.start();
 - [ ] Status bar in World shows correct backend and particle count
 - [ ] Mobile: Canvas2D backend auto-selected (no WebGL check needed if device pixel ratio < 2 and screen width < 900)
 
-**NeBuLA Studio:**
+**NeBuLA Studio: superseded (S376).** Retired S358 (`e37de46`); `studio/` is gone from this repo and the design gallery at `gallery/` replaces it (`5653094`). Studio moved to Chrysalis (S358 ruling).
 - [ ] `world/RaBbLE-Studio.html` — standalone developer tool using Tiling WM layout (3 applets)
 - [ ] State switcher: idle / thinking / speaking buttons trigger live transitions
 - [ ] Entropy slider: 0.0–1.0, overrides stream entropy in real time

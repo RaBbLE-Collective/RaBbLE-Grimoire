@@ -33,6 +33,8 @@ intent: >
   Establish the coordination layer, the identity, the visual system and a public
   door. Expression first: a face, a voice, a substrate.
 
+echo_next_gate: "the first closed loop (exit_condition below); Echo 1 opens when it works"  # ruled S376
+
 exit_condition: >
   Echo 0 ends at the first closed loop: with the laptop offline, RaBbLE observes
   something, stores it, recalls it and expresses it. Named in hindsight.
@@ -55,7 +57,7 @@ focus:
     status: "v0.1.0 on main (S373); S376 drift sweep and README source move in progress"
   RaBbLE-sCoRE:
     milestone: "Accounts: a visitor can become a user (log/plans/Accounts-Formalization-Scope.md)"
-    status: "LIVE score.joinrabble.world: guest chat SSE, Groq chain, /api/v1/beam; rabble Rust TUI; no user accounts yet"
+    status: "LIVE: guest chat, /api/v1/beam; invite-gated accounts live since S346 (Architect, entity accounts); metering and limits, Pockets pair to accounts (S347); Collective MCP with OAuth sign-in (S365); rabble Rust TUI; account mail (Resend) not set up yet"
   RaBbLE-World:
     milestone: "Sign-in door on joinrabble.world, wired to sCoRE accounts"
     status: "prod deploys from main (S318); five-beat entity face"

@@ -16,17 +16,30 @@ transcribe ~ grimoire >> web presence and entity interaction surface mapped // %
 **Status (S248):** built and live on **dev.joinrabble.world**; prod updates at the air merge (prod deploys
 only from `main`). Gate G10 awaits Mark's sign-off. Plan of record: `log/plans/done/EP1-Entity-Face-Plan.md` (W0–W2 done).
 
+**Status (S376, 2026-11-29):** released `0.1.1` on `main` (`ad0d962`, squashed from `genesis/0.1.x`; Genesis `0.1.0` is `c28e529`). Production loads Aether and NeBuLA `v0.1.1-rc.1` (`7ead823`, S367), not the `v0.1.1` CDN paths. Milestone (`registry/current.version.yml`): sign-in door on joinrabble.world, wired to sCoRE accounts. `world/account.html` (sign-in, account, captures, admin) exists in this repo; whether it is live on prod is not verified here.
+
+**Shipped since 2026-11-20:**
+- Genesis `0.1.0` on `main` and the `v0.1.1` squash, `main` = initial commit plus one Genesis commit (`c28e529`, `ad0d962`, `1f296db`, S372 and S376).
+- Entity on the nimbus backend; `alive` is now an alias. Aether and NeBuLA `v0.1.1-rc.1` pinned in `RaBbLE-config.js` (`7ead823`, S367).
+- Dead RC1 render code and the Catalog moved to Chrysalis; old URL redirects (`1a4f111`, S358).
+- Palette from `registry/palette`; red and magenta from the palette data (`c8b7c55`, `dab0085`, `cb8a078`, S358).
+- Account page and OS page moved onto Aether tokens; legacy layer removed (`07229ef`, `bc1de48`, S358).
+- README cut to overview, quickstart and doc map; README art loads from the Grimoire, not held here (`c5da2fe`, `4793de9`, `4e9ba87`, S372 to S376).
+- Door reconciled and rule 5 applied to the README (`16e202f`, `089c203`, S364 and S376).
+
+**Now / Next (S376):** the sign-in door on joinrabble.world, wired to sCoRE accounts. Open blockers that name World: B-20 (EP1 prod launch: Render env `DEMO_MODE` and `DEMO_MODE_PUBLIC`, a live guest chat reply, and `e56808a` not yet deployed, all still unverified) and B-49 (World is pinned to `v0.1.1-rc.1`; the `v0.1.1` CDN deploy is pending). Source: `log/BLOCKERS.md`.
+
 **What ships:**
-- [x] Five-beat face: Arrive → Boot → Meet → Summon → Enter around `<rabble-entity backend="alive">` (S235); Arrive is the **"wake RaBbLE"** button, the entity answers "awake. hello." (Mark confirmed live on dev with the sCoRE connection, S248)
+- [x] Five-beat face: Arrive → Boot → Meet → Summon → Enter around `<rabble-entity backend="alive">` (S235); superseded (S376): the entity is now `backend="nimbus"` (S367, `7ead823`), `alive` is an alias. Arrive is the **"wake RaBbLE"** button, the entity answers "awake. hello." (Mark confirmed live on dev with the sCoRE connection, S248)
 - [x] Boot holds on real steps (Aether applied, NeBuLA upgraded, sCoRE health) so a cold Render start reads as boot
 - [x] Chat to sCoRE (guest SSE path, S153); typing/awaiting/streaming drive entity moods
 - [x] Summon = portal-colour preview, nothing persisted ("claim it in Exodus")
 - [x] iPhone pass: scrollable voice stack, 16px input, keyboard-aware dock (S241; keyboard/landscape still being tested)
 - [x] `world/os.html` OS Developer Preview install guide; `/setup.sh` + `/RaBbLE-OS.ks` redirects (S234)
-- [x] Aether rc.2 + NeBuLA rc.1 from CDN; deployed via Cloudflare Workers (dev auto-deploys from `new-horizons`)
+- [x] Aether rc.2 + NeBuLA rc.1 from CDN; deployed via Cloudflare Workers (dev auto-deploys from `new-horizons`). superseded (S376): now `v0.1.1-rc.1` for both (`7ead823`, S367)
 - [ ] Mark sign-off on dev (G10): not yet, the face is the most polished version but needs more work (S249)
 - [x] `/chrysalis/` removed (S249): dev router 301s to `chrysalis.joinrabble.world`; prod's stale folder goes at the air merge
-- [ ] At air: repoint `_redirects` (`RaBbLE-OS.ks`, `/roadmap`) to `main`; pin bundles to `v0.1.1` (released; CDN deploy pending)
+- [ ] At air: repoint `_redirects` (`RaBbLE-OS.ks`, `/roadmap`) to `main` (not verified in this pass); pin bundles to `v0.1.1` (released; CDN deploy pending, B-49; World is on `v0.1.1-rc.1` until then)
 
 **Retired:** the "grimoire browser" deliverable (May plan) and the S190 liminal passage (frozen in Chrysalis).
 
@@ -78,6 +91,7 @@ fused into one gesture — exploration that doubles as summoning.
 
 | Date | Change |
 |---|---|
+| 2026-11-29 | S376 reconciliation: status, shipped-since list, Now/Next and blockers checked against git, `registry/current.version.yml` and `log/BLOCKERS.md`; nimbus and rc pin noted. |
 | 2026-06-02 | Added Ep2+ vision: Grimoire graph view (Obsidian-style) + liminal landing space that fills as spells are cast / entity is summoned. Cites existing `graph-grimoire.sh` data layer. |
 | 2026-05-15 | Episode 1 roadmap created |
 

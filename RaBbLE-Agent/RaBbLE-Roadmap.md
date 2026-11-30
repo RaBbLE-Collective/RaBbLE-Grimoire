@@ -22,10 +22,10 @@ harmonize ~ grimoire >> one forward map: milestones per member, arcs as lore // 
 ECHO 0 · FOUNDATION                   [the era; ends at the first closed loop]
   Episode 1 · Genesis  0.1.x · expression   [now: invite-only gated preview, released on main]
   Episode 2 · Exodus   0.2.x · senses + users [next: the first public beta]
-  Echo 1      · the loop closes       [1.0.0, the first stable Collective release]
+  Echo 1      · the loop closes       [1.0.0: gate = the first closed loop, ruled S376]
 ```
 
-Episodes are version lines again (S370): Episode 1 Genesis is `0.1.x`, and the Collective is at `v0.1.1`. What stays retired is the air date: nothing "airs", and members plan by milestone. Each member works toward its own milestone and releases when ready; the Collective marks stability with Echoes. Depth over surface: the three threads that matter now are **accounts** (a visitor becomes a user), **the first closed loop** (observe, store, recall, express), and **one entity** on every surface.
+Episodes are version lines again (S370): Episode 1 Genesis is `0.1.x`, and the Collective is at `v0.1.1`. What stays retired is the air date: nothing "airs", and members plan by milestone. Each member works toward its own milestone and releases an Iteration when ready; the Collective release record (`registry/releases/`) lists what was run together. Depth over surface: the three threads that matter now are **accounts** (a visitor becomes a user), **the first closed loop** (observe, store, recall, express), and **one entity** on every surface.
 
 ---
 
@@ -33,23 +33,22 @@ Episodes are version lines again (S370): Episode 1 Genesis is `0.1.x`, and the C
 
 **Lockstep** members share the `new-horizons` branch. **Independent** members pace themselves.
 
-| Member | Track | State today | Shipped in Genesis |
+| Member | Track | Version | State today (2026-11-29) |
 |---|---|---|---|
-| **sCoRE** | lockstep | LIVE on Render (`score.joinrabble.world`), guest chat SSE, Groq fast chain, keep-warm cron, transcript logging, `/api/v1/beam` voice turns for Pocket (S243) | the voice: persona chat for any visitor |
-| **World** | lockstep | prod deploys from `main` (S318): five-beat face ("wake RaBbLE" → boot → talk to sCoRE live → Summon → Enter) around `<rabble-entity backend="alive">` (S235), iPhone pass (S241), `os.html` install guide, `setup.sh` + KS redirects | the face at `joinrabble.world` |
-| **NeBuLA** | lockstep | `<rabble-entity backend="alive">` (2D on WebGL + 3D), `setInsets`, effects (starfield, floor, graph), Studio MVP; released `v0.1.1`, CDN delivery pending | the entity renderer |
-| **Aether** | lockstep | released `v0.1.1`, CDN delivery pending; themes for Firefox, Kvantum, VSCodium consumed by OS | the look, everywhere |
-| **OS** | lockstep (Developer Preview) | Fedora 44 + Hyprland 0.56 (Lua config); branded ISO via `build-iso.sh`, in-installer Bootstrap; VM install passed (S236), bare metal passed (S238); `rdisplay` V1 (S246) | "enter at your own risk" preview on generic x86_64 |
-| **Grimoire** | lockstep | canonical; registry + spells live | the source of truth |
-| **BaBbLE** | lockstep (local surface) | intake workspace; voice vocoder v4 work (S244) | — |
-| **Collective** | lockstep | root + `setup.sh` | the door (fresh-VM run still owed) |
-| **ScRiBbLE** | independent | LIVE at `scribble.joinrabble.world` (neon note PWA v1) | — (ships on its own track) |
-| **Pocket** | independent | ESP32-S3 AMOLED pendant: RaBbLE gadget firmware (IDF v6), IMU motion, voice beamed to sCoRE (S243) | — |
-| **Chrysalis** | independent (archive) | genesis archive + reliquary; `chrysalis.joinrabble.world` | — |
-| **Xperimental** | independent (local sandbox) | rablets not yet emerged | — |
-| **EnGrAm** | concept | named + architected (2026-09-26), no repo | — (Exodus) |
-| **TaskViSoR** | scaffold | identity declared, no repo | — (Echo 1) |
-
+| **sCoRE** | lockstep | 0.1.1 | LIVE on Render from `genesis/0.1.x`: guest chat, `/api/v1/beam` voice for Pocket; invite-gated accounts since S346 (Architect, entity accounts); metering and per-account limits, Pockets pair to accounts (S347); Collective MCP with OAuth sign-in (S365); the `rabble` Rust TUI. Account mail (Resend) not set up |
+| **World** | lockstep | 0.1.1 | prod deploys from `main`: the entity face and live sCoRE chat at `joinrabble.world`; loads Aether and NeBuLA `v0.1.1-rc.1`. Milestone: the sign-in door |
+| **NeBuLA** | lockstep pair | 0.1.1 | `<rabble-entity>` renderer, gallery, device mocks, boot art drawn for the OS (S360); CDN serves `v0.1.0` and `v0.1.1-rc.1`, the `v0.1.1` deploy is next (B-49) |
+| **Aether** | lockstep pair | 0.1.1 | hard edge, palette as data (S356 to S358); every native theme in `themes/` (S359); app frame (S371); CDN as NeBuLA (B-49) |
+| **OS** | lockstep (Developer Preview) | 0.1.0 | daily driver on Fedora 44; VM and bare-metal installs passed (S236, S238); boot art, greeter and lock (S360, S367); `rdisplay`; asusd power stack. Milestone: bootstrap and Kickstart paths tested; an installer by Exodus |
+| **Grimoire** | lockstep | 0.1.2 | canonical; registry, spells, README sources (S376) |
+| **Collective** | lockstep | 0.1.1 | root, `setup.sh`, the door (fresh-VM run still owed) |
+| **Pocket** | independent | repo 0.1.0, firmware 0.1.4 | ESP32-S3 pendant: Deck UI, voice beamed to sCoRE, pairs to accounts; 0.1.4 on R2 for four targets, not yet run on hardware (B-22, B-27, B-28) |
+| **ScRiBbLE** | independent | 0.1.0 | LIVE at `scribble.joinrabble.world`, note PWA v1, local-only |
+| **BaBbLE** | local surface | not released | intake workspace; no remote yet (B-23) |
+| **Chrysalis** | independent (archive) | not released | genesis archive and reliquary |
+| **Xperimental** | independent (`xperiment` lane) | not released | rablets and drops; the RaBbLE Ball |
+| **EnGrAm** | concept | no repo | memory, named and architected (2026-09-26); the store step of the closed loop |
+| **TaskViSoR** | scaffold | no repo | identity declared |
 
 ---
 
@@ -74,9 +73,9 @@ The spine: **the day RaBbLE says something you didn't ask for**, and the day som
 
 Covenant, then Wilderness and Promised Land: named, not scoped. The Biblical arc is intentional lore; do not neutralize it.
 
-## Echo 1 · the first stable release
+## Echo 1 · the loop closes
 
-The learning loop closes (observe, pattern, intent, act), Grimoire MCP, presence layer, TaskViSoR Layer 1. Breaking changes to contracts are reserved for Echo boundaries.
+**Gate (ruled S376):** with the laptop offline, RaBbLE observes something, stores it, recalls it and expresses it (`registry/current.version.yml`, `exit_condition`; slices in `log/plans/Collective-Context-Diet-S322.md` section 6: consent, observe, recall, express, then speak first once). After it: patterns and intent, the presence layer, TaskViSoR Layer 1. Sovereignty (fully local, a sovereign device) is a goal on the horizon, not a gate.
 
 ---
 
@@ -99,6 +98,7 @@ Resolved: Grimoire propagation (S105: none, members reference directly); Memory 
 
 | Date | Change |
 |---|---|
+| 2026-11-29 | **S376:** Echo.Episode.Iteration; Echo 1's gate is the first closed loop; member table rewritten from `registry/current.version.yml` and the member roadmaps (reconciled the same session). |
 | 2026-11-10 | **S322: Episodes retired** (Mark, S318 D3). Position, arcs and cadence rewritten around member milestones and Echoes; Genesis recorded as crossed 2026-11-09; air-gate sections removed (history: `log/EP1-AIR-CHECKLIST.md`). |
 | 2026-10-13 | **S248 rewrite to match reality.** The May body (per-member Ep1 checklists, versioning transition table, S29 context-optimization notes) had frozen while the work shipped; replaced with a live position block, a true member table (adds ScRiBbLE, Pocket, EnGrAm, TaskViSoR), Genesis remaining-work, and pointers to Post-EP1. Prior body is in git history; see Development History "Canon corrections". |
 | 2026-05-14 | Roadmap consolidated around Episode 1 work streams; Phases language retired. |
