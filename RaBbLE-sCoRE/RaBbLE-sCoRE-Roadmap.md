@@ -39,7 +39,7 @@ Grouped from the sCoRE `new-horizons` history (132 commits). Pure docs, README a
 **What ships:**
 - [x] OpenRouter integration configured (Groq optional — OpenRouter covers all tiers)
 - [x] Endpoint wired (query → API → response) — `/api/v1/chat` SSE, verified end-to-end (browser + live)
-- [x] **Deployed to Render — LIVE** at `https://rabble-score-x7qq.onrender.com` (S106, 2026-06-15)
+- [x] **Deployed to Render — LIVE** at `<render-origin>` (S106, 2026-06-15)
 - [x] Guest chat path + CORS for the web demo (S153); Groq fast-chain override clears free-tier 429s (G5)
 - [x] Custom domain `score.joinrabble.world` via proxy Worker; keep-warm cron every 10 min (S234). Keep-warm moved to every 14 min (65855ad, S333)
 - [x] Transcript logging, session UUID only, no user identity (S176)

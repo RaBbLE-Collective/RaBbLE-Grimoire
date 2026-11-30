@@ -49,7 +49,7 @@ subdomains:
     tech: Render (free tier Web Service); subdomain CNAME → Render URL
     purpose: LLM chat API endpoint; all World chat traffic routes here
     status: live
-    notes: rabble-score-x7qq.onrender.com; managed via spells/render-ctl.sh
+    notes: <render-origin>; managed via spells/render-ctl.sh
 
   - host: grimoire.joinrabble.world
     label: Grimoire — MCP + browsable docs

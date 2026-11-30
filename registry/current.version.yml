@@ -71,8 +71,8 @@ focus:
     milestone: "Genesis 0.1.x: bootstrap and Kickstart paths documented and tested; by Exodus (0.2.x): an actual installer (log/plans/OS-Installer-Scope-Genesis-to-Echo1.md)"
     status: "daily driver; VM install S236, bare metal S238; audit S318: 1 critical, 10 high open"
   RaBbLE-Pocket:
-    milestone: "0.1.4 verified on hardware; Deck UI usability"
-    status: "0.1.4 on R2 for four targets, not run on hardware (S362); renderer commented, machine code unchanged (S364); B-22, B-27, B-28 open"
+    milestone: "Deck UI usability"
+    status: "firmware 0.1.4 on R2 for four targets and running on both Waveshare boards, 1.75-B and 1.75-C (Mark, S376); renderer commented, machine code unchanged (S364); B-22, B-27, B-28 open"
   RaBbLE-ScRiBbLE:
     milestone: "none set"
     status: "LIVE scribble.joinrabble.world: note PWA v1, local-only"

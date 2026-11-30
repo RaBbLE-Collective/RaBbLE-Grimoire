@@ -1,5 +1,8 @@
 # Sovereign Accord v2 · code shared with limits, the entity and brand protected
 
+> **No lawyer review (Mark, ruled 2026-11-05, restated S376):** none will occur. Read every "lawyer" step below as Mark's own due diligence.
+
+
 > Drafted 2026-10-25 (S278) from Mark's ask: "make the Entity fully TM by the Collective and keep the artistic IP of the brand protected while offering the code as open with limits." Rev 2 the same day after a QuiBbLE critique (sources cited inline). **A proposal for Mark's decisions, not a finished license, and not legal advice.** The final text and any filing go past an IP lawyer.
 
 ## The headline: the name is what's at risk this week, not the code license

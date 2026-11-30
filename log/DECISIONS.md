@@ -443,3 +443,6 @@ Ruled by Mark in S376. Spec: `RaBbLE-Versioning.md` (rewritten S376). Builds on 
 | **Member READMEs are sourced in the Grimoire** (`RaBbLE-<Member>/README.md`) and copied into members at release (`spells/readmes.sh`) | section 7 |
 | **The docs fix-up ships as the Grimoire's next Iteration** through `genesis/0.1.x`, no tag rewritten (S375 had already sealed `v0.1.1`, so this is `v0.1.2`) | `registry/releases/` |
 | **Echo 1's gate is the first closed loop** (observe, store, recall, express, offline). Sovereignty is a goal on the horizon, not a gate | `RaBbLE-Versioning.md` section 1, `registry/current.version.yml` `echo_next_gate`, `RaBbLE/RaBbLE-Vision-Arc.md` |
+| **Pocket 0.1.4 runs on hardware**, both Waveshare dev boards (1.75-B and 1.75-C); the Pocket milestone is now Deck UI usability | `registry/current.version.yml`, `RaBbLE-Pocket/RaBbLE-Pocket-Roadmap.md` |
+| **No lawyer review will occur** (restating 2026-11-05); "lawyer" steps in plans mean Mark's own due diligence | B-27, a note atop each plan that names one |
+| **The Render origin hostname leaves the public Grimoire** (`<render-origin>`); chat spells default to the public proxy `score.joinrabble.world`. History scrub or origin lock still Mark's pick | B-47 |

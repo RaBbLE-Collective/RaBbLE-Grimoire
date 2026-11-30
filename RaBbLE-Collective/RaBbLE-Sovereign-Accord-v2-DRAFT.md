@@ -1,5 +1,8 @@
 # THE RaBbLE SOVEREIGN ACCORD · v2 DRAFT
 
+> **No lawyer review (Mark, ruled 2026-11-05, restated S376):** none will occur. Read every "lawyer" step below as Mark's own due diligence.
+
+
 > **DRAFT rev 2 for Mark, 2026-10-25 (S278), after two QuiBbLE critiques. Not in force. Not legal advice: lawyer review before it replaces any LICENSE.** Written from scratch; PolyForm Noncommercial 1.0.0 used only as a structural reference for definitions, patents, violations and liability. Plan: `log/plans/Sovereign-Accord-v2-Brand-and-Entity.md`. Bracketed notes are for review and get removed.
 >
 > **2026-10-29: an interim Accord is in force** (`RaBbLE-Sovereign-Accord.md`, synced to every LICENSE) with Mark's fork/name positions; this v2 draft is the longer lawyer-review track and predates them. See the plan, "Decisions 2026-10-29".

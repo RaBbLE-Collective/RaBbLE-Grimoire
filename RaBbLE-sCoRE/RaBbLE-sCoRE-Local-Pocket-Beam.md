@@ -35,7 +35,7 @@ spark ~ sCoRE >> pocket reaches claude through the paired laptop or the cloud, w
 | Fact | Evidence |
 |---|---|
 | Pocket firmware on the device: **`c698884`** (new-horizons, offline voice notes on flash), clean build. Not W6. | sCoRE beam `hello fw=c698884` from `RaBbLE-Pocket-5EB8`; app descriptor of `firmware/build/rabble_pocket.bin` |
-| Firmware compile-time beam URL is the **cloud**: `wss://rabble-score-x7qq.onrender.com/api/v1/beam`. v0.1's claim that the default is `ws://rabble-os.local:8000` was wrong; S269 set the laptop URL by hand (`>beam.url=`). | `RaBbLE-Pocket/firmware/sdkconfig.defaults:92` |
+| Firmware compile-time beam URL is the **cloud**: `<render-origin>/api/v1/beam`. v0.1's claim that the default is `ws://rabble-os.local:8000` was wrong; S269 set the laptop URL by hand (`>beam.url=`). | `RaBbLE-Pocket/firmware/sdkconfig.defaults:92` |
 | Firmware has **no mDNS component** and **no Bluetooth stack** enabled. TLS (`esp_crt_bundle`) and `esp_websocket_client` are in. | `rabble_beam_score.c`, `idf_component.yml`, `sdkconfig.defaults` |
 | Internal RAM after boot: ~14.7 KB free. A BLE stack (NimBLE) costs tens of KB of it. | HANDOFF-S270 gotchas |
 | Laptop firewalld: `wlp99s0` sits in the **`public`** zone, and `8000/tcp` was opened there permanently in S269 (so: on every Wi-Fi network the laptop joins, not just home). | `firewall-cmd --list-all` |
@@ -225,7 +225,7 @@ Node and local can be one process with two roles; the rule is what listens where
 ### 9.2 Config (`~/.config/rabble/node.env`, 0600, Ansible-templated from vault)
 
 ```bash
-SCORE_NODE_URL=wss://rabble-score-x7qq.onrender.com/api/v1/node   # wss only; ws:// refused off loopback
+SCORE_NODE_URL=<render-origin>/api/v1/node   # wss only; ws:// refused off loopback
 SCORE_NODE_ID=rabble-os
 SCORE_NODE_SECRET=<from vault, >= 32 chars>
 CC_COMMAND=claude
@@ -289,7 +289,7 @@ All firewall changes go through Ansible (role vars + `layerctl`), not by hand, a
 
 | Phase | Work | Repos | Gate |
 |---|---|---|---|
-| **P0 — close the hole** (S271) | Stop the `:8000` process (done). Mark removes the firewalld rule. Pocket back on cloud: `>beam.url=wss://rabble-score-x7qq.onrender.com/api/v1/beam`. Fix `llm.py:446` comment. Local sCoRE refuses `DEMO_MODE` on a non-loopback bind. | sCoRE, OS (by hand once) | `firewall-cmd --list-ports` empty; `ss -ltn` shows no `:8000`; Pocket beams to cloud |
+| **P0 — close the hole** (S271) | Stop the `:8000` process (done). Mark removes the firewalld rule. Pocket back on cloud: `>beam.url=<render-origin>/api/v1/beam`. Fix `llm.py:446` comment. Local sCoRE refuses `DEMO_MODE` on a non-loopback bind. | sCoRE, OS (by hand once) | `firewall-cmd --list-ports` empty; `ss -ltn` shows no `:8000`; Pocket beams to cloud |
 | **P1 — node link** | `/api/v1/node` on cloud; `node` provider; `rabble-score-node` client; sandboxed Claude argv (section 7) + context dir; per-owner routing with fallback; deadline + health | sCoRE | Pocket voice turn answered by laptop Claude with the laptop's LAN closed; same turn falls back to Groq when the node is stopped (no Pocket-visible error); sandbox test denies `.env` read |
 | **P2 — per-device pairing** | Devices/nodes tables (hashed secrets); `rabble-pocket pair/revoke`; legacy token window | sCoRE, Pocket `ops/` | Re-paired Pocket works; revoked secret gets 401; logs never show a secret |
 | **P2b — persistence** | Ansible: `rabble-score-node.service`, `node.env` from vault, context-dir sync | OS | Fresh login → node link up without a terminal |

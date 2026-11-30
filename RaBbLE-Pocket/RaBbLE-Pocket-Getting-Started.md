@@ -107,7 +107,7 @@ Settings persist across reboots (NVS). Also: `>wifi.on=1` / `>wifi.on=0` (radio)
 The Pocket talks to sCoRE over a WebSocket ("the beam"). The firmware default is:
 
 ```
-wss://rabble-score-x7qq.onrender.com/api/v1/beam
+<render-origin>/api/v1/beam
 ```
 
 sCoRE refuses the connection without a token, even in demo mode. Hosted tokens are issued by the Collective (Episode 1 is invite-only; there is no public signup yet). If you have one:

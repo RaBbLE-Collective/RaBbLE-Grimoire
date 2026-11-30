@@ -147,7 +147,7 @@ durability, (3) EP1 air readiness, (4) post-EP1 vision consolidation.
 
 ### Blocking Episode 1
 
-**1. ✅ RESOLVED (S106) — sCoRE Render deploy** — LIVE at `https://rabble-score-x7qq.onrender.com`, managed via `spells/render-ctl.sh`. Blocker B-06 resolved.
+**1. ✅ RESOLVED (S106) — sCoRE Render deploy** — LIVE at `<render-origin>`, managed via `spells/render-ctl.sh`. Blocker B-06 resolved.
 
 **2. bootstrap.sh not verified end-to-end** — Bootstrap script exists at `/home/rabble/RaBbLE-Collective/bootstrap.sh`. Requires run on clean VM; verify all members clone, configure, symlinks wire correctly. *Status: files in place, live test pending — EP1 air gate G9.*
 

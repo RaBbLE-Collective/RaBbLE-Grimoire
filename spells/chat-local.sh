@@ -36,7 +36,7 @@ DEMO_ACCOUNT="$GRIMOIRE_ROOT/.render/demo_account.json"
 
 WEB_PORT="${WEB_PORT:-8080}"
 BRIDGE_PORT="${BRIDGE_PORT:-8000}"
-RENDER_URL="${RENDER_URL:-https://rabble-score-x7qq.onrender.com}"
+RENDER_URL="${RENDER_URL:-https://score.joinrabble.world}"   # the public proxy; the Render origin is private (B-47)
 CHAT_LOG_DIR="${CHAT_LOG_DIR:-$ROOT/RaBbLE-sCoRE/chats}"
 
 header "RaBbLE — Local Chat (live Render backend)"

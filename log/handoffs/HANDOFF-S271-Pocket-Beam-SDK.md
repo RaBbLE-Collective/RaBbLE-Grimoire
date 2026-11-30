@@ -7,7 +7,7 @@
 
 | Repo | State |
 |---|---|
-| RaBbLE-Pocket `new-horizons` | `7fc004f` SDK S0, `a9f0799` + `e741ac4` orb fixes (hand-checked by Mark). **Flashed:** an export of `e741ac4` (firmware matches HEAD; version string has no git hash). Beam URL on the device: cloud `wss://rabble-score-x7qq.onrender.com/api/v1/beam`, connected. Not pushed |
+| RaBbLE-Pocket `new-horizons` | `7fc004f` SDK S0, `a9f0799` + `e741ac4` orb fixes (hand-checked by Mark). **Flashed:** an export of `e741ac4` (firmware matches HEAD; version string has no git hash). Beam URL on the device: cloud `<render-origin>/api/v1/beam`, connected. Not pushed |
 | RaBbLE-Pocket `28da7fa` | **SDK S1 committed** (Sonnet agent): `sdk/rabble_core`, `sdk/rabble_lvgl_port`, `ops/sdk-layers.py --symbols` (core enforced clean), `firmware/test/paths.sh`. Builds, internal RAM -16 B, host tests identical before/after (6 scripts fail identically before and after: missing `esp_littlefs.h`/session-ticket decls in host builds, LeakSanitizer in battery 11b-d, `nebula_lite.h` path in input_test). **Not flashed yet:** flash + hand check (boot, face 60 fps, Orbit, voice turn) is the open S1 gate |
 | RaBbLE-sCoRE `e56808a` | P0 + P1 + all §14 review fixes **committed, not deployed** (86 passed / 1 skipped: Mark runs `RUN_CLAUDE_SMOKE=1` once). Owner = sub `pocket`: Mark's own JWT/API key reaches CLI providers only via `CLI_ALLOWED_SUBS`. `server/test_api.sh` register calls 404 unless `ALLOW_REGISTER=true` |
 | Laptop | S269 `:8000` sCoRE stopped. **firewalld `8000/tcp` in the public zone may still be open**: `sudo firewall-cmd --permanent --zone=public --remove-port=8000/tcp && sudo firewall-cmd --reload` (Mark) |

@@ -55,7 +55,7 @@ Anything not listed is post-Episode-1 scope.
 **Verify:**
 - [ ] Render service `rabble-score` created via Blueprint
 - [ ] `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `RABBLE_ADMIN_KEY` env vars set
-- [ ] `curl https://rabble-score.onrender.com/health` returns 200
+- [ ] `curl <render-origin>/health` returns 200
 - [ ] Chat works end-to-end: World → Render → LLM response
 - [ ] TTFT documented (warm and cold-start)
 
