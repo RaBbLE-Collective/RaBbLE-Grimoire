@@ -16,7 +16,8 @@ from pathlib import Path
 
 GRIM = Path(__file__).resolve().parents[1]
 ROOT = GRIM.parent
-ARCHIVES = {"RaBbLE-Chrysalis"}
+# The archive is read-only history. Both names work until the old clone folder is gone.
+ARCHIVES = {"RaBbLE-Reliquary", "RaBbLE-Chrysalis"}
 RETIRED = [
     # Episodes came back in S370 as version lines (Episode 1 Genesis = 0.1.x), so
     # "Episode N" is true again; only the old EP1 shorthand and air-date talk stay retired.

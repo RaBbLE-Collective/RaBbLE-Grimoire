@@ -151,7 +151,7 @@ authoritative contract before depending on internal fields.
 
 ## `<rabble-graph>`: knowledge graph (Canvas2D)
 
-Source: `src/elements/graph.js`. Replaces `<rabble-floor>` and the Three.js graph (S358). `<rabble-doors>` is retired with no successor. Frozen copies: `RaBbLE-Chrysalis/Chrysalis-Web/entity-renders/`.
+Source: `src/elements/graph.js`. Replaces `<rabble-floor>` and the Three.js graph (S358). `<rabble-doors>` is retired with no successor. Frozen copies: `RaBbLE-Reliquary/Chrysalis-Web/entity-renders/`.
 
 `setData({docs, kinds, seals, memberUV?, edges})`, `owners()`, `focusOwner(k)`, `traceOwner(k)` and `narrateRandom(k?)` (both return the doc), `ownerScreenPos(k)`, `centerScreenPos()`, `resetView()`, `zoomIn()`, `zoomOut()`. Attribute `zoom`.
 Events: `rabble-graph-ready`, `rabble-graph-select` `{doc, kind, seal, col}` (col is a hex string), `rabble-graph-deselect`.

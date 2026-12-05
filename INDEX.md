@@ -102,7 +102,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [registry/subdomains.yml](registry/subdomains.yml) — authoritative map of all joinrabble.world subdomains (owner, tech, status, blocker)
 - [registry/CONTEXT.md](registry/CONTEXT.md) — registry workspace metadata
 - [RaBbLE-Entity-Registry-Schema](registry/entity/RaBbLE-Entity-Registry-Schema.md) — S353 DRAFT: unified entity registry contract (vocabulary, layers with drives, profiles, 60 fps method, validator V1-V12); machine form `rabble.entity.schema.json`
-- **manifests/**: RaBbLE-Collective · RaBbLE-OS · RaBbLE-sCoRE · RaBbLE-Aether · RaBbLE-NeBuLA · RaBbLE-World · RaBbLE-BaBbLE · RaBbLE-Chrysalis · RaBbLE-TaskViSoR · RaBbLE-Xperimental · RaBbLE-Pocket
+- **manifests/**: RaBbLE-Collective · RaBbLE-OS · RaBbLE-sCoRE · RaBbLE-Aether · RaBbLE-NeBuLA · RaBbLE-World · RaBbLE-BaBbLE · RaBbLE-Reliquary · RaBbLE-TaskViSoR · RaBbLE-Xperimental · RaBbLE-Pocket
 
 ---
 
@@ -238,7 +238,7 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 - [Thin-Shells-Plan](log/plans/Thin-Shells-Plan.md) — all rendering in Aether and NeBuLA, apps as thin shells: what moved (S358), what is left
 - [RaBbLE-NeBuLA-Entropy-Tiers](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Entropy-Tiers.md) — stable / in progress / High Entropy: rules and measured cost per renderer (S358)
 - [RaBbLE-NeBuLA-Gallery](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Gallery.md) — design gallery: Aether + NeBuLA specimens and real app pages under one look panel (S358, `RaBbLE-NeBuLA/gallery/`)
-- [RaBbLE-NeBuLA-Studio](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Studio.md) — retired S358, frozen in Chrysalis (was the WYSIWYG page builder)
+- [RaBbLE-NeBuLA-Studio](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Studio.md) — retired S358, frozen in the Reliquary (was the WYSIWYG page builder)
 - [RaBbLE-NeBuLA-Identity-Audit-0.1.0](RaBbLE-NeBuLA/historical/RaBbLE-NeBuLA-Identity-Audit-0.1.0.md) — every 0.1.0 component rendered and graded for RaBbLE feel vs AI tells, with fix instructions (S356; renders in `RaBbLE-NeBuLA/gallery/0.1.0/`)
 - [RaBbLE-NeBuLA-API](RaBbLE-NeBuLA/RaBbLE-NeBuLA-API.md) — public API reference
 - [RaBbLE-NeBuLA-Effects-Support](RaBbLE-NeBuLA/RaBbLE-NeBuLA-Effects-Support.md) — generated from the entity registry: per-effect, per-surface support (full, reduced, none), moves; do not hand-edit
@@ -286,9 +286,9 @@ High-density distilled summaries. Full picture in **~3,000 tokens** (`bash spell
 
 ---
 
-## RaBbLE-Chrysalis
+## RaBbLE-Reliquary
 
-- [README](RaBbLE-Chrysalis/RaBbLE-Chrysalis-Overview.md) — genesis archive: NeBuLA-JS, WebOS, RaBbLE.py, RaBbLE-Server (pre-Collective origin); Reliquary for archived branches from any member
+- [README](RaBbLE-Reliquary/RaBbLE-Reliquary-Overview.md) — the archive (was Chrysalis): NeBuLA-JS, WebOS, RaBbLE.py, RaBbLE-Server (pre-Collective origin); home of archived branches from any member
 
 ---
 
@@ -420,7 +420,7 @@ Status: [log/handoffs/CONTEXT.md](log/handoffs/CONTEXT.md).
 - [FABLE-GAP-ANALYSIS-S57](log/archive/FABLE-GAP-ANALYSIS-S57.md) — S57 gap analysis: "90% visual, 0% sensory"; defer Watcher to Ep2
 - [EP1-READINESS-AUDIT-S103](log/archive/EP1-READINESS-AUDIT-S103.md) — S103 full Collective audit; cross-cutting EP1 blockers
 - [EP1-Dispatch-State](log/archive/EP1-Dispatch-State.md) — S58 handoff: sCoRE Render pivot decision, manual deploy runbook
-- [S104-BABBLE-CAPTURES-GIT-REORG-PLAN](log/archive/S104-BABBLE-CAPTURES-GIT-REORG-PLAN.md) — S104 BaBbLE reorg plan (superseded by Chrysalis/Xperimental split)
+- [S104-BABBLE-CAPTURES-GIT-REORG-PLAN](log/archive/S104-BABBLE-CAPTURES-GIT-REORG-PLAN.md) — S104 BaBbLE reorg plan (superseded by Chrysalis (now Reliquary)/Xperimental split)
 - [chat-export-2026-11-17](log/archive/chat-export-2026-11-17/README.md) — claude.ai account export: 68 RaBbLE chat digests, 32 artifact inventory, 5 un-homed design docs (raw data + personal material in Personal Grimoire, Incenergy work in ~/Incenergy)
 
 ---

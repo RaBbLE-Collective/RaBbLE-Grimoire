@@ -18,7 +18,7 @@ from pathlib import Path
 GRIM = Path(__file__).resolve().parents[1]
 ROOT = GRIM.parent
 SOURCE = GRIM / "RaBbLE-Agent/RaBbLE-Rules.md"
-ARCHIVES = {"RaBbLE-Chrysalis"}
+ARCHIVES = {"RaBbLE-Reliquary", "RaBbLE-Chrysalis"}   # the archive was renamed from Chrysalis; both names are skipped
 BLOCK = re.compile(r"<!-- rules:begin -->.*?<!-- rules:end -->", re.S)
 
 

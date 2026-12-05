@@ -27,7 +27,7 @@ for d in ~/RaBbLE-Collective/RaBbLE-*/; do
   git -C "$d" log --oneline -1 @{u}.. 2>/dev/null   # unpushed commits, if any
 done
 ```
-- Members live on `new-horizons` (Chrysalis/Xperimental on `main`). Commit this
+- Members live on `new-horizons` (Reliquary/Xperimental on `main`). Commit this
   session's work (Grimoire, RaBbLE-OS) and push every repo before upgrading.
 
 ### 1b · UNVERSIONED — the real backup targets

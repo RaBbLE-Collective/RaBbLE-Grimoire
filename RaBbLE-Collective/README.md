@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-Collective/assets/badges/epoch.svg" alt="Epoch 0: Genesis">
-  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-Collective/assets/badges/version.svg" alt="Version v0.1.0">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-Collective/assets/badges/version.svg" alt="Version v0.1.1">
   <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/assets/badges/license.svg" alt="License: Sovereign Accord">
 </p>
 
@@ -48,7 +48,7 @@ Setup clones this repo, the Grimoire, and every member, checks out each member's
 
 | Member | What it is | Version |
 |---|---|---|
-| [Grimoire](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire) | All documentation, the member registry, and the helper scripts | `v0.1.1` |
+| [Grimoire](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire) | All documentation, the member registry, and the helper scripts | `v0.1.2` |
 | [World](https://github.com/RaBbLE-Collective/RaBbLE-World) | The portal and homepage: face, chat, and member sign-in | `v0.1.1` |
 | [sCoRE](https://github.com/RaBbLE-Collective/RaBbLE-sCoRE) | The agent router, and `rabble`, the terminal coding agent | `v0.1.1` |
 | [NeBuLA](https://github.com/RaBbLE-Collective/RaBbLE-NeBuLA) | The animation engine: the `<rabble-entity>` face | `v0.1.1` |
@@ -56,7 +56,7 @@ Setup clones this repo, the Grimoire, and every member, checks out each member's
 | [OS](https://github.com/RaBbLE-Collective/RaBbLE-OS) | A Fedora 44 + Hyprland desktop setup, built with Ansible | `v0.1.0` |
 | [Pocket](https://github.com/RaBbLE-Collective/RaBbLE-Pocket) (private) | ESP32-S3 pendant firmware; voice goes to sCoRE | `v0.1.0` |
 | [ScRiBbLE](https://github.com/RaBbLE-Collective/RaBbLE-ScRiBbLE) | Handwriting and notes web app | `v0.1.0` |
-| BaBbLE · Xperimental · Chrysalis | Intake workspace, sandbox, archive of the earliest builds | - |
+| BaBbLE · Xperimental · Reliquary | Intake workspace, sandbox, archive of the earliest builds and sealed branches | - |
 
 ## Docs
 

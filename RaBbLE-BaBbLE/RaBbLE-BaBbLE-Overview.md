@@ -28,7 +28,7 @@ BaBbLE is not Grimoire-canonical, but it acts somewhat like a Grimoire: it has s
 ## What BaBbLE Is Not
 
 - Not a development environment — nothing is built or deployed from BaBbLE
-- Not Chrysalis — Chrysalis holds the genesis code archive; BaBbLE holds visual and ideation material
+- Not the Reliquary (formerly Chrysalis): the Reliquary holds the genesis code archive; BaBbLE holds visual and ideation material
 - Not canonical — content here is reference and intake, not source of truth
 
 ---
@@ -59,7 +59,7 @@ The entity uses this graph to surface relevant intake material when working with
 
 ```
 Physical intake (sCRibLE, voice, camera) → BaBbLE → reviewed by Pair → Personal Grimoire
-External intake (Downloads, /tmp, generated ideas) → BaBbLE → reviewed by Pair → Grimoire or Chrysalis
+External intake (Downloads, /tmp, generated ideas) → BaBbLE → reviewed by Pair → Grimoire or Reliquary
 ```
 
 Matured content migrates: BaBbLE keeps the original as reference; the destination holds the canonical version.
@@ -91,12 +91,12 @@ This keeps the Personal Cosmos alive and prevents valuable session work from van
 
 ---
 
-## Relationship to Chrysalis and Xperimental
+## Relationship to the Reliquary and Xperimental
 
 | Member | Holds | Temporal frame |
 |---|---|---|
 | **BaBbLE** | Ideation, visual, intake, creation lore | Present and ongoing |
-| **Chrysalis** (was Xperimental) | Genesis code archive, archived branches, historical projects | Past — primordial soup |
+| **Reliquary** (was Chrysalis, was Xperimental) | Genesis code archive, archived branches, historical projects | Past — primordial soup |
 | **Xperimental** (new) | Active rablet development, sandboxed experiments not yet emerged | Present and active |
 
 ---

@@ -14,7 +14,7 @@ How a surface gets its colours:
              old value to the new one in place, as #hex, 0xhex, bare hex with or without alpha, r,g,b and r;g;b.
 Every tracked text file in `repos` is a surface unless `skip` names it, so a new file is covered without being listed
 (`include` names living files inside a skipped folder).
-Archives (Chrysalis, BaBbLE, Xperimental) and the log are history and are never rewritten.
+Archives (Reliquary, BaBbLE, Xperimental) and the log are history and are never rewritten.
 """
 import colorsys
 import fnmatch

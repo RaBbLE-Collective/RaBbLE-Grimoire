@@ -11,7 +11,7 @@
 | `main` | Stable. One squashed commit per release, its tree equal to its `vX.Y.Z` tag. In RaBbLE-World a push to `main` deploys production. |
 | `feature/*` | Optional short-lived branches, rebased onto `new-horizons` before merge. |
 
-RaBbLE-Chrysalis (the archive) works on `main`. Full release flow: `RaBbLE-Grimoire/RaBbLE-Versioning.md`.
+RaBbLE-Reliquary (the archive) works on `main`. Full release flow: `RaBbLE-Grimoire/RaBbLE-Versioning.md`.
 
 ## Architecture
 

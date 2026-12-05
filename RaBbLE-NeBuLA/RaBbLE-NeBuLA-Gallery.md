@@ -36,4 +36,4 @@ Test: `PLAYWRIGHT=<playwright-core dir> node test/gallery.playwright.mjs [shots 
 - ScRiBbLE is not framed: it registers a service worker, which would take over the shared dev origin.
 - NeBuLA reads palette tokens when it mounts. Theme changes remount a live specimen; on app pages press Reload.
 - Pages that set their own px values do not follow the tokens. That is a finding about the page.
-- World's Catalog (the Atlas) and NeBuLA Studio are retired and frozen in Chrysalis; this is their replacement.
+- World's Catalog (the Atlas) and NeBuLA Studio are retired and frozen in the Reliquary; this is their replacement.

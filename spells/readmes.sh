@@ -30,7 +30,7 @@ GRIMOIRE="$(cd "$SPELLS_DIR/.." && pwd)"
 COLLECTIVE_ROOT="$(cd "$GRIMOIRE/.." && pwd)"
 
 # Members whose README is sourced here. Collective means the root repo.
-MEMBERS=(Collective Aether NeBuLA World sCoRE OS Pocket ScRiBbLE BaBbLE Xperimental Chrysalis)
+MEMBERS=(Collective Aether NeBuLA World sCoRE OS Pocket ScRiBbLE BaBbLE Xperimental Reliquary)
 
 VERB="${1:-check}"
 GO=false
@@ -47,6 +47,9 @@ source_of() {
 copy_of() {
   if [ "$1" = "Collective" ]; then
     echo "$COLLECTIVE_ROOT/README.md"
+  elif [ "$1" = "Reliquary" ] && [ ! -d "$COLLECTIVE_ROOT/RaBbLE-Reliquary" ] && [ -d "$COLLECTIVE_ROOT/RaBbLE-Chrysalis" ]; then
+    # The archive was renamed from Chrysalis; a clone made before the rename still has the old folder name.
+    echo "$COLLECTIVE_ROOT/RaBbLE-Chrysalis/README.md"
   else
     echo "$COLLECTIVE_ROOT/RaBbLE-$1/README.md"
   fi

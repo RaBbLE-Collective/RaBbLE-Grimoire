@@ -176,16 +176,16 @@ Agent harnesses (Claude Code, Codex) run shell commands wrapped in a `sh -c '<en
 - `-newermt '-7 days'` → `-mmin -10080`
 - Very short windows (`-newermt '-8 seconds'`) have no clean `-mmin` equivalent — `-mmin -1` is the closest (60s). These short-window checks are secondary heuristic fallbacks; leaving them broken is acceptable since hook-based primary state is authoritative.
 
-### RaBbLE-Xperimental is now RaBbLE-Chrysalis — know the difference
+### RaBbLE-Xperimental and RaBbLE-Reliquary (was Chrysalis): know the difference
 
-As of S92, the repo formerly called `RaBbLE-Xperimental` was renamed:
+As of S92, the repo formerly called `RaBbLE-Xperimental` was renamed Chrysalis; on 2026-12-05 Chrysalis was renamed RaBbLE-Reliquary, the name that says its job:
 
 | Name | What it is | Location | Use |
 |---|---|---|---|
-| **RaBbLE-Chrysalis** | Genesis archive — primordial soup, origin code | `~/RaBbLE-Collective/RaBbLE-Chrysalis/` | Mine for lore. Do not develop. |
+| **RaBbLE-Reliquary** | The archive: origin code and sealed branches | `~/RaBbLE-Collective/RaBbLE-Reliquary/` (an older clone may still be `RaBbLE-Chrysalis/`) | Mine for lore. Do not develop. |
 | **RaBbLE-Xperimental** (new) | Active sandbox — rablets, prototypes, experiments | `~/RaBbLE-Collective/RaBbLE-Xperimental/` | Active dev, high entropy |
 
-If you navigate to `RaBbLE-Chrysalis` expecting the development sandbox, you are in the wrong place. The new Xperimental is where active experimental work goes. GitHub rename of `markm1206/RaBbLE-Xperimental → RaBbLE-Chrysalis` may be pending — check the manifest if the remote URL is ambiguous.
+If you navigate to `RaBbLE-Reliquary` (or the older `RaBbLE-Chrysalis`) expecting the development sandbox, you are in the wrong place. The new Xperimental is where active experimental work goes. GitHub rename of `markm1206/RaBbLE-Chrysalis → RaBbLE-Reliquary` is pending (Mark's action) — check the manifest if the remote URL is ambiguous.
 
 ---
 

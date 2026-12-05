@@ -237,10 +237,10 @@ BUNDLES = [
      ]),
 
     ("14-Members-Registry-and-Spells.md", "Minor Members, Registry & Spells",
-     "BaBbLE / Chrysalis / Xperimental / ScRiBbLE overviews, the member registry + epoch definition + manifests, and the spell system.",
+     "BaBbLE / Reliquary / Xperimental / ScRiBbLE overviews, the member registry + epoch definition + manifests, and the spell system.",
      [
         "RaBbLE-BaBbLE/RaBbLE-BaBbLE-Overview.md",
-        "RaBbLE-Chrysalis/RaBbLE-Chrysalis-Overview.md",
+        "RaBbLE-Reliquary/RaBbLE-Reliquary-Overview.md",
         "RaBbLE-Xperimental/RaBbLE-Xperimental-Overview.md",
         "RaBbLE-ScRiBbLE/RaBbLE-ScRiBbLE-Overview.md",
         "registry/RaBbLE-Collective-Registry.md",
@@ -253,7 +253,7 @@ BUNDLES = [
         ("registry/manifests/RaBbLE-NeBuLA.manifest.yml", "yaml"),
         ("registry/manifests/RaBbLE-Aether.manifest.yml", "yaml"),
         ("registry/manifests/RaBbLE-BaBbLE.manifest.yml", "yaml"),
-        ("registry/manifests/RaBbLE-Chrysalis.manifest.yml", "yaml"),
+        ("registry/manifests/RaBbLE-Reliquary.manifest.yml", "yaml"),
         ("registry/manifests/RaBbLE-Xperimental.manifest.yml", "yaml"),
         "SPELLS.md",
      ]),

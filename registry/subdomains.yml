@@ -91,8 +91,8 @@ subdomains:
       Docs: same pattern as Aether — member page points to Grimoire RaBbLE-NeBuLA/ section.
 
   - host: chrysalis.joinrabble.world
-    label: Chrysalis — reliquary channel
-    owner: RaBbLE-Chrysalis
+    label: Reliquary channel (subdomain still carries the old Chrysalis name)
+    owner: RaBbLE-Reliquary
     tech: Cloudflare Workers static assets (Worker rabble-chrysalis-web; deploy.yml on Chrysalis main)
     purpose: Archive + memorial site for never-aired/retired pages; parallel channel to dev
     status: live

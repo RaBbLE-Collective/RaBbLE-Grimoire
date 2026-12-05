@@ -52,7 +52,7 @@ focus:
     status: "served at joinrabble.world/setup.sh; anonymous clones verified S250; fresh-VM run not done"
   RaBbLE-Grimoire:
     milestone: "Grimoire v0.1.1: every live doc true to Genesis 0.1.x, member READMEs sourced here"
-    status: "v0.1.0 on main (S373); S376 drift sweep and README source move in progress"
+    status: "v0.1.2 on main (VERSION 0.1.2); no registry/releases/v0.1.2.yml yet; README sources here, copies not yet synced out (spells/readmes.sh)"
   RaBbLE-sCoRE:
     milestone: "Accounts: a visitor can become a user (log/plans/Accounts-Formalization-Scope.md)"
     status: "LIVE score.joinrabble.world: guest chat SSE, Groq chain, /api/v1/beam; rabble Rust TUI; no user accounts yet"
@@ -80,6 +80,6 @@ focus:
   RaBbLE-Xperimental:
     milestone: "none (sandbox)"
     status: "rablets and drops"
-  RaBbLE-Chrysalis:
+  RaBbLE-Reliquary:
     milestone: "none (archive)"
     status: "genesis archive + reliquary; holds the June 2026 World build"

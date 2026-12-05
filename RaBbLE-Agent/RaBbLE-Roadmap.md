@@ -45,7 +45,7 @@ Episodes are version lines again (S370): Episode 1 Genesis is `0.1.x`, and the C
 | **Collective** | lockstep | root + `setup.sh` | the door (fresh-VM run still owed) |
 | **ScRiBbLE** | independent | LIVE at `scribble.joinrabble.world` (neon note PWA v1) | — (ships on its own track) |
 | **Pocket** | independent | ESP32-S3 AMOLED pendant: RaBbLE gadget firmware (IDF v6), IMU motion, voice beamed to sCoRE (S243) | — |
-| **Chrysalis** | independent (archive) | genesis archive + reliquary; `chrysalis.joinrabble.world` | — |
+| **Reliquary** | independent (archive) | genesis archive + reliquary; `chrysalis.joinrabble.world` | — |
 | **Xperimental** | independent (local sandbox) | rablets not yet emerged | — |
 | **EnGrAm** | concept | named + architected (2026-09-26), no repo | — (Exodus) |
 | **TaskViSoR** | scaffold | identity declared, no repo | — (Echo 1) |

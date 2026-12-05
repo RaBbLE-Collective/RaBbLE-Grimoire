@@ -16,7 +16,7 @@ The Collective is the unified ecosystem of independent projects (organs of one o
 | World | Web presence, entity chat (joinrabble.world) | Live, deploys from `main` |
 | Aether | Everything styled: CSS, tokens, every native theme | CDN 0.1.0 |
 | BaBbLE | Intake: concept art, prototypes, captures | Active |
-| Chrysalis | Genesis archive, reliquary | Genesis-archive |
+| Reliquary | The archive (was Chrysalis): genesis code, sealed branches | Genesis-archive |
 | Xperimental | Sandbox for rablets, experiments | Active |
 | ScRiBbLE | Notes PWA | Live (`scribble.joinrabble.world`) |
 | Pocket | ESP32-S3 AMOLED pendant, push-to-talk | Active, independent |

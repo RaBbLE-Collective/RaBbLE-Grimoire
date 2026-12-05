@@ -4,8 +4,8 @@
 transcribe ~ grimoire >> Xperimental: active sandbox for rablets and experiments not yet emerged // %XPERIMENTAL_ACTIVE%
 ```
 
-> **New repo** created S92 — distinct from [RaBbLE-Chrysalis](../RaBbLE-Chrysalis/RaBbLE-Chrysalis-Overview.md) (the former Xperimental, which holds the genesis archive).
-> **Related:** [RaBbLE-Chrysalis](../RaBbLE-Chrysalis/RaBbLE-Chrysalis-Overview.md) · [Personal Cosmos](../RaBbLE-Collective/RaBbLE-Personal-Cosmos.md) · [Xperimental manifest](../registry/manifests/RaBbLE-Xperimental.manifest.yml)
+> **New repo** created S92 — distinct from [RaBbLE-Reliquary](../RaBbLE-Reliquary/RaBbLE-Reliquary-Overview.md) (the former Xperimental, which holds the genesis archive).
+> **Related:** [RaBbLE-Reliquary](../RaBbLE-Reliquary/RaBbLE-Reliquary-Overview.md) · [Personal Cosmos](../RaBbLE-Collective/RaBbLE-Personal-Cosmos.md) · [Xperimental manifest](../registry/manifests/RaBbLE-Xperimental.manifest.yml)
 
 ---
 
@@ -13,7 +13,7 @@ transcribe ~ grimoire >> Xperimental: active sandbox for rablets and experiments
 
 `RaBbLE-Xperimental` is the **active creative sandbox** — the space for things that have not yet emerged. Custom rablets in development, prototype members, experiments not ready for their own repo. High entropy by design.
 
-This is not the genesis archive. That is [RaBbLE-Chrysalis](../RaBbLE-Chrysalis/RaBbLE-Chrysalis-Overview.md).
+This is not the genesis archive. That is [RaBbLE-Reliquary](../RaBbLE-Reliquary/RaBbLE-Reliquary-Overview.md).
 
 ---
 
@@ -44,7 +44,7 @@ Self-contained HTML only (an artifact that relies on `window.claude` or a runtim
   - Rablet ready to publish → Published Rablets layer in Personal Cosmos
   - Project ready to become a member → `bash spells/init-project.sh --slug RaBbLE-[Name]`
 - **Branch structure:** `main` + `feature/*` per experiment
-- **No archive branches here** — completed/deprecated work goes to Chrysalis's Reliquary
+- **No archive branches here** — completed/deprecated work goes to the Reliquary
 - **Receives Grimoire doc propagation:** no — too high-entropy for canonical docs
 
 ---
@@ -69,5 +69,5 @@ Local: `~/RaBbLE-Collective/RaBbLE-Xperimental/` (scaffold pending GitHub repo c
 ---
 
 ```
-transcribe ~ grimoire >> Xperimental active: sandbox for rablets and experiments, distinct from Chrysalis // %XPERIMENTAL_ACTIVE%
+transcribe ~ grimoire >> Xperimental active: sandbox for rablets and experiments, distinct from the Reliquary // %XPERIMENTAL_ACTIVE%
 ```

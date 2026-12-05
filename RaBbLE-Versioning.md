@@ -84,7 +84,7 @@ Aether's and NeBuLA's first `v0.1.0` tags sit on `main` (made before the Episode
 - **While the Episode is current** (Genesis now): `new-horizons` is merged into `genesis/0.1.x` for each rc.
 - **Once the next Episode opens:** `exodus/0.2.x` is cut from `new-horizons`, and `genesis/0.1.x` takes fixes only, and only fixes already on `new-horizons`, cherry-picked with `git cherry-pick -x`. A fix is never made on an old line alone, so it cannot vanish from the next Episode. Mark decides how long an old line lives.
 
-RaBbLE-Chrysalis (the archive), RaBbLE-BaBbLE (intake) and RaBbLE-Xperimental (the `xperiment` lane) are not released and have no Episode line.
+RaBbLE-Reliquary (the archive, formerly Chrysalis), RaBbLE-BaBbLE (intake) and RaBbLE-Xperimental (the `xperiment` lane) are not released and have no Episode line.
 
 ---
 

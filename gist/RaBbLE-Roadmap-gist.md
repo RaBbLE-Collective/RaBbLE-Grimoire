@@ -18,7 +18,7 @@ The one Collective-level map. If it disagrees with `registry/current.version.yml
 | One entity | every surface draws the same rig | `log/plans/Unified-Entity/` |
 | OS | fresh install passes on a generic VM | S318 `audit-ansible.md` |
 
-**Tracks:** lockstep on `new-horizons`: sCoRE, World, NeBuLA, Aether, OS, Grimoire, BaBbLE, Collective. Independent: ScRiBbLE, Pocket, Chrysalis, Xperimental. Not built: EnGrAm (memory), TaskViSoR.
+**Tracks:** lockstep on `new-horizons`: sCoRE, World, NeBuLA, Aether, OS, Grimoire, BaBbLE, Collective. Independent: ScRiBbLE, Pocket, Reliquary, Xperimental. Not built: EnGrAm (memory), TaskViSoR.
 
 **Later:** Echo 1 is the first stable release: the learning loop closes. Contract-breaking changes only at Echo boundaries. Later names (Covenant and on) are lore, not gates.
 

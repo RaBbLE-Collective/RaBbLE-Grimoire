@@ -1,6 +1,6 @@
 # manifests/RaBbLE-NeBuLA.manifest.yml
 # Visual entity renderer — the Flat-Chaos quantum visualization engine.
-# NeBuLA-JS (original) is archived in RaBbLE-Chrysalis. This is the v2 rebuild.
+# NeBuLA-JS (original) is archived in RaBbLE-Reliquary (formerly Chrysalis). This is the v2 rebuild.
 
 # Identity
 name: RaBbLE-NeBuLA
@@ -37,5 +37,5 @@ notes: >
   Registers on World pages via the IIFE bundle loaded from CDN.
   Episode 1 deliverable: Canvas2D entity renderer at 60 FPS, CDN-ready bundle.
   Three.js Layer 2 deferred to Episode 2+.
-  Original NeBuLA-JS code archived in RaBbLE-Chrysalis.
+  Original NeBuLA-JS code archived in RaBbLE-Reliquary (formerly Chrysalis).
   Lore + architecture specs live in RaBbLE-Grimoire/RaBbLE-NeBuLA/.

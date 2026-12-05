@@ -1,7 +1,7 @@
 # manifests/RaBbLE-Xperimental.manifest.yml
 # NEW RaBbLE-Xperimental — created S92 as the active sandbox for rablet development
 # and experiments not yet ready to emerge as a full Collective member.
-# The former Xperimental genesis archive is now RaBbLE-Chrysalis.
+# The former Xperimental genesis archive is now RaBbLE-Reliquary (formerly Chrysalis).
 
 # Identity
 name: RaBbLE-Xperimental
@@ -28,7 +28,7 @@ pulse_protocol: true
 
 # Notes
 notes: >
-  Created S92. New repo — distinct from RaBbLE-Chrysalis (the former Xperimental,
+  Created S92. New repo — distinct from RaBbLE-Reliquary (formerly Chrysalis) (the former Xperimental,
   which holds the genesis archive). This is the active creative sandbox.
   Cloned and active — on branch new-horizons since S189.
   Content: custom rablets in development, prototype member repos, sandboxed experiments.

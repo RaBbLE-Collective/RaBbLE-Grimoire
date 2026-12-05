@@ -1,19 +1,22 @@
-# manifests/RaBbLE-Chrysalis.manifest.yml
-# Genesis archive for the RaBbLE Collective — the origin code, not a playground.
+# manifests/RaBbLE-Reliquary.manifest.yml
+# The archive of the RaBbLE Collective: genesis code and every sealed branch. Not a playground.
+# Renamed from RaBbLE-Chrysalis (2026-12-05, Mark) because the name should say the function.
+# The repo URL below, the subdomain and the Worker keep the old name until Mark moves them
+# (checklist: RaBbLE-Reliquary/RaBbLE-Reliquary-Overview.md).
 # Contains extracted originals: RaBbLE.py, RaBbLE-Server, NeBuLA-JS, WebOS.
 # Frozen history — mined for lore and lineage. RaBbLE-BaBbLE handles new intake.
-# Renamed from RaBbLE-Xperimental (S92). RaBbLE-Reliquary = archived branches here.
+# Renamed from RaBbLE-Xperimental (S92). Its archived branches (archive/, reliquary/) are the Reliquary.
 
 # Identity
-name: RaBbLE-Chrysalis
-slug: RaBbLE-Chrysalis
+name: RaBbLE-Reliquary
+slug: RaBbLE-Reliquary
 description: "Genesis archive — origin code from October 2025: RaBbLE.py, NeBuLA-JS, WebOS, first server"
 role: archive
 
 # Repository
-repo: https://github.com/markm1206/RaBbLE-Chrysalis.git
+repo: https://github.com/markm1206/RaBbLE-Chrysalis.git   # still the old name until the GitHub rename (GitHub will redirect)
 branch: main
-worktree_root: RaBbLE-Chrysalis
+worktree_root: RaBbLE-Reliquary
 
 # Status
 phase: 0
