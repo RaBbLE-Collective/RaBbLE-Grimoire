@@ -36,6 +36,8 @@ def main():
         bad += run("rules block in every door", SPELLS / "sync-rules.py", "check")
     if wants("AGENT.md", "CONTEXT.md", "README.md"):
         bad += run("doors lead somewhere", SPELLS / "door-check.py", *([member] if member and member != "RaBbLE-Collective" else []))
+    if wants("README.md", "VERSION", "CONTEXT.md", ".manifest.yml", ".svg", "package.json"):
+        bad += run("versions agree with their sources", SPELLS / "version-check.py", "--quiet")
     if wants(*UI):
         bad += run("pages are thin shells over Aether and NeBuLA", SPELLS / "design-lint.py", "--strict")
     if wants(*UI, ".json", ".qml", ".conf", ".h", ".kdl"):

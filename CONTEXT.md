@@ -6,7 +6,7 @@ transcribe ~ grimoire >> context established // %CONTEXT_LOCKED%
 
 ```
 echo: 0 | episode: 1 (Genesis) | status: active
-version: v0.1.1 · Episode 1 Genesis (0.1.x, invite-only gated preview); members carry semver and plan by milestone (the air date is retired)
+version: v0.1.2 · Episode 1 Genesis (0.1.x, invite-only gated preview); members carry semver and plan by milestone (the air date is retired)
 ```
 
 ---
